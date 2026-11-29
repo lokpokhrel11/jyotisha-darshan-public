@@ -187,13 +187,14 @@ const exaltedPlanets=[
  {name:'बृहस्पति',house:4},{name:'बुध',house:6},{name:'शनि',house:7},
  {name:'केतु',house:9},{name:'मङ्गल',house:10},{name:'शुक्र',house:12}
 ];
+const chartPlanetShort={सूर्य:'सू.',चन्द्र:'च.',मङ्गल:'मं.',बुध:'बु.',बृहस्पति:'गु.',शुक्र:'शु.',शनि:'श.',राहु:'रा.',केतु:'के.'};
 const exaltedByHouse=Object.fromEntries(exaltedPlanets.map(p=>[p.house,p.name]));
 const ep=$('exaltedPlanet');exaltedPlanets.forEach((p,i)=>ep.add(new Option(p.name,String(i))));
 let showExalted=false;
 function drawExalted(){const g=$('exaltedChartLabels');g.replaceChildren();houseCenters.forEach(([x,y],i)=>{
  const n=i+1;const a=document.createElementNS('http://www.w3.org/2000/svg','text');a.setAttribute('x',x);a.setAttribute('y',y-5);a.setAttribute('font-size','18');a.textContent=String(n);g.append(a);
  const b=document.createElementNS('http://www.w3.org/2000/svg','text');b.setAttribute('x',x);b.setAttribute('y',y+10);b.setAttribute('font-size','10');b.textContent=roman[i];g.append(b);
- if(showExalted&&exaltedByHouse[n]){const c=document.createElementNS('http://www.w3.org/2000/svg','text');c.setAttribute('x',x);c.setAttribute('y',y+23);c.setAttribute('font-size','11');c.textContent=exaltedByHouse[n];g.append(c);}
+ if(showExalted&&exaltedByHouse[n]){const c=document.createElementNS('http://www.w3.org/2000/svg','text');c.setAttribute('x',x);c.setAttribute('y',y+23);c.setAttribute('font-size','11');c.textContent=chartPlanetShort[exaltedByHouse[n]];c.setAttribute('aria-label',exaltedByHouse[n]);g.append(c);}
 });}
 function revealExalted(){const p=exaltedPlanets[Number(ep.value)];$('exaltedResult').textContent=`मेष लग्नमा ${p.name} ${signs[p.house-1]} राशिमा राखिएको छ। राशि सङ्ख्या ${p.house} भएकाले यो ${p.house} औँ भाव हो। यो उच्च राशिको परम्परागत शिक्षण उदाहरण हो, वास्तविक जन्मकुण्डली होइन।`;}
 $('exaltedReveal').addEventListener('click',revealExalted);
