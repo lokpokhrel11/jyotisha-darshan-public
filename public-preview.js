@@ -100,17 +100,8 @@ window.addEventListener('jyotisha-assessment-updated',renderSavedChapter1Progres
 renderSavedChapter1Progress();
 renderQuestion();
 // Chapter 1 expanded learning tools. Angles are hypothetical teaching inputs.
-const tithiGroups=['नन्दा','भद्रा','जया','रिक्ता','पूर्णा'];
-for(let i=1;i<=15;i++)$('tithiNumber').add(new Option(`${i} औँ तिथि`,String(i)));
-function showTithiGroup(){const n=Number($('tithiNumber').value);$('tithiGroupResult').textContent=`${n} औँ तिथि: ${tithiGroups[(n-1)%5]} समूह।`;}
-$('tithiNumber').addEventListener('change',showTithiGroup);showTithiGroup();
 const chapterAngle=v=>{v=v.trim().replace(/[०-९]/g,c=>String('०१२३४५६७८९'.indexOf(c)));if(/^\d+(?:\.\d+)?$/.test(v)){const n=Number(v);return n<360?Math.min(1295999999,Math.round(n*3600000)):null;}const p=v.split('/');if(p.length!==4||p.some(x=>!/^\d+$/.test(x)))return null;const [r,d,m,sec]=p.map(Number);return r<12&&d<30&&m<60&&sec<60?((r*30+d)*3600+m*60+sec)*1000:null;};
 function validAngle(id){return chapterAngle($(id).value);}
-$('nakCalculate').addEventListener('click',()=>{
- const d=validAngle('nakDegree');if(d===null){$('nakResult').textContent='दशमलव अंश वा राशि/अंश/कला/विकला (राशि ०–११) राख्नुहोस्।';return;}
- const globalPada=Math.floor(d/12000000);const n=Math.floor(globalPada/4)+1;const pad=globalPada%4+1;
- $('nakResult').textContent=`कुल भोगांश ${(d/3600000).toFixed(6)}° ÷ ३°२०′ (एक पाउ) गर्दा ${globalPada} पूरा पाउ बितेका छन्। त्यसैले नक्षत्र क्रम ${n} र त्यसको ${pad} औँ पाउ चलिरहेको छ। यो २७ नक्षत्रको समान कोणीय विभाजनमा आधारित अभ्यास हो। ${d%12000000===0?'ठीक चरण-सीमामा नयाँ चरण सुरु हुन्छ।':''}`;
-});
 $('tithiCalculate').addEventListener('click',()=>{
  const sun=validAngle('sunLongitude'),moon=validAngle('moonLongitude');
  if(sun===null||moon===null){$('tithiCalcResult').textContent='दुवै भोगांश ० देखि ३६० भन्दा कम हुनुपर्छ।';return;}
@@ -131,7 +122,9 @@ const yogas27=['विष्कुम्भ','प्रीति','आयुष�
 const yogas28=['आनन्द','कालदण्ड','धूम्र','धाता','सौम्य','ध्वाङ्क्ष','ध्वज','श्रीवत्स','वज्र','मुद्गर','छत्र','मित्र','मानस','पद्म','लुम्ब','उत्पात','मृत्यु','काण','सिद्धि','शुभ','अमृत','मुसल','गद','मातङ्ग','राक्षस','चर','स्थिर','वर्धमान'];
 $('yoga27').textContent=yogas27.map((x,i)=>`${i+1}. ${x}`).join(' · ');
 $('yoga28').textContent=yogas28.map((x,i)=>`${i+1}. ${x}`).join(' · ');
-const lagna=$('lagna'),bhava=$('bhava');signs.forEach((s,i)=>lagna.add(new Option(`${i+1} · ${s}`,String(i+1))));for(let i=1;i<=12;i++)bhava.add(new Option(`${i} औँ भाव`,String(i)));lagna.value='5';bhava.value='9';
+const lagna=$('lagna');
+signs.forEach((sign,i)=>lagna.add(new Option(`${i+1} · ${sign}`,String(i+1))));
+lagna.value='5';
 // Fixed North Indian chart houses: 1 top diamond, 4 left diamond, 7 bottom diamond, 10 right diamond.
 // Other houses occupy the corner triangles. Labels are at approximate visual centers.
 const houseCenters=[[200,91],[105,51],[51,106],[92,200],[51,293],[106,348],[200,309],[294,348],[349,294],[309,200],[349,106],[294,51]];
@@ -162,25 +155,20 @@ function updateChart(){
  const r=(l+selectedHouse-2)%12+1;
  $('chartSelection').textContent=`भाव ${chartNumber(selectedHouse)} (${roman[selectedHouse-1]}) · राशि ${chartNumber(r)} (${signs[r-1]}) · स्वामी ${lords[r-1]} · ${[1,4,7,10].includes(selectedHouse)?'केन्द्र':([5,9].includes(selectedHouse)?'त्रिकोण':([6,8,12].includes(selectedHouse)?'दुःस्थान':'अन्य भाव'))}`;
 }
-function calculate(){const l=Number(lagna.value),h=Number(bhava.value),idx=(l+h-2)%12;$('result').textContent=`${h} औँ भावमा ${idx+1} नम्बरको ${signs[idx]} राशि पर्छ। यसको स्वामी ${lords[idx]} हो।`;updateChart();}
-$('calculate').addEventListener('click',calculate);lagna.addEventListener('change',()=>{$('result').textContent='लग्न परिवर्तन भयो। नयाँ नतिजा हेर्न गणना गर्नुहोस्।';updateChart();});bhava.addEventListener('change',()=>{$('result').textContent='राशि पत्ता लगाउनुहोस् बटन थिच्नुहोस्।';});$('newExample').addEventListener('click',()=>{lagna.value=String(Math.floor(Math.random()*12)+1);bhava.value=String(Math.floor(Math.random()*12)+1);$('result').textContent='नयाँ उदाहरण छानियो। पहिले आफैँ गणना गर्नुहोस्।';updateChart();});
+lagna.addEventListener('change',updateChart);
+$('newExample').addEventListener('click',()=>{
+ lagna.value=String(Math.floor(Math.random()*12)+1);
+ updateChart();
+});
 updateChart();
 // No service worker in staging.
 
 
 // Chapter 2: source-aligned introductory exercises (master notes, sections 2.1–2.6).
 const meanings=['शरीर, स्वभाव','धन, आफन्त','साहस, भाइबहिनी','आमा, घर','सन्तान, विद्या','रोग, शत्रु','विवाह, विदेश','मृत्यु, अवरोध','धर्म, भाग्य','बुबा, कर्म','आय, लाभ','खर्च, विदेश'];
-for(const id of ['reverseLagna','reverseRashi']){const sel=$(id);signs.forEach((s,i)=>sel.add(new Option(`${i+1} · ${s}`,String(i+1))));}
 for(let i=1;i<=12;i++)$('houseMeaning').add(new Option(`${i} औँ भाव`,String(i)));
 function updateHouseMeaning(){const n=Number($('houseMeaning').value);$('houseMeaningResult').textContent=`${n} औँ भाव: ${meanings[n-1]}।`;}
 $('houseMeaning').addEventListener('change',updateHouseMeaning);updateHouseMeaning();
-$('reverseLagna').value='1';$('reverseRashi').value='4';
-function reverseCalculate(){const l=Number($('reverseLagna').value),r=Number($('reverseRashi').value);const n=(r-l+12)%12+1;$('reverseResult').textContent=`लग्न ${signs[l-1]} (${l}) र खोजिएको राशि ${signs[r-1]} (${r}) हो। गणना: (${r} − ${l} + १२) mod १२ + १ = ${n}। त्यसैले ${signs[r-1]} राशि ${n} औँ भावमा पर्छ।`;}
-$('reverseCalculate').addEventListener('click',reverseCalculate);
-for(const id of ['reverseLagna','reverseRashi'])$(id).addEventListener('change',()=>{$('reverseResult').textContent='चयन परिवर्तन भयो। नयाँ नतिजाका लागि गणना गर्नुहोस्।';});
-reverseCalculate();
-
-
 // The master notes' nine-planet exaltation teaching chart, section 2.1 (p. 12).
 // This is a synthetic exercise, NOT a natal or astronomical chart.
 const exaltedPlanets=[
@@ -261,8 +249,8 @@ renderChapter2Exam();
  const key='jyotisha-public-opened-v1';
  const chapter=new URLSearchParams(location.search).get('chapter');
  const groups={
-  1:['pathshala','practice'],
-  2:['chapter2','planetExample','chapter2exam']
+  1:['pathshala'],
+  2:['chapter2','practice','planetExample','chapter2exam']
  };
  function readOpened(){
   try{
@@ -357,47 +345,11 @@ renderChapter2Exam();
  window.addEventListener('hashchange',openUnit);
 })();
 
-/* Keep the calculator's duration value and its mobile fields in sync. */
+
 (function(){
- const durationIds = ['htBYIshta','htBYPrev','htBYToday','htBYCurrent','htBYAkshaya','htBYKshaya','htBYGrowthPrev','htBYGrowthEnd','htBGPrev','htBGToday','htBGCurrent','htBGNext','htBGAkshaya','htBGKshaya','htBGGrowthPrev','htBGGrowthEnd','htNameA','htNameB'];
- const syncFields = [];
- for(const id of durationIds){
-  const original = document.getElementById(id);
-  const label = document.querySelector('label[for="'+id+'"]');
-  if(!original || !label)continue;
-  if(!label.id)label.id = id+'-label';
-  original.classList.add('has-duration-parts');
-  const group = document.createElement('div');
-  group.className = 'duration-parts';
-  group.setAttribute('role','group');
-  group.setAttribute('aria-labelledby',label.id);
-  const fields = ['घडी','पला','विपला'].map((unit,index)=>{
-   const fieldLabel = document.createElement('label');
-   fieldLabel.textContent = unit;
-   const input = document.createElement('input');
-   input.type = 'text';
-   input.inputMode = index===2?'decimal':'numeric';
-   input.maxLength = index===1?2:4;
-   fieldLabel.append(input);
-   group.append(fieldLabel);
-   return input;
-  });
-  original.after(group);
-  function sync(){
-   const values = original.value.split('/');
-   fields.forEach((field,index)=>{if(field.value!==(values[index]||''))field.value=values[index]||'';});
-  }
-  sync();
-  syncFields.push(sync);
-  original.addEventListener('input',sync);
-  group.addEventListener('input',()=>{
-   const [ghadi,pala,vipala] = fields.map(field=>field.value.trim());
-   original.value = ghadi+'/'+pala+(vipala?'/'+vipala:'');
-   original.dispatchEvent(new Event('input',{bubbles:true}));
-  });
- }
- // Presets set the original inputs directly before calculating.
- document.addEventListener('click',event=>{
-  if(event.target.closest('button'))syncFields.forEach(sync=>sync());
- });
+ if(location.hash!=='#tithiCalculate')return;
+ const lesson=document.getElementById('lesson');
+ lesson.hidden=false;
+ document.getElementById('openLesson').setAttribute('aria-expanded','true');
+ requestAnimationFrame(()=>document.getElementById('tithiCalculate').scrollIntoView({block:'center'}));
 })();
