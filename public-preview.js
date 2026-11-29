@@ -43,10 +43,10 @@ $('closeLesson').addEventListener('click',()=>{$('lesson').hidden=true;$('openLe
 // Chapter 1 formative assessment. Each item includes its study-note section.
 const questions=[
  {unit:'१.१',q:'पञ्चाङ्गका पाँच अङ्गमध्ये कुन पर्दछ?',options:['लग्न','करण','भावेश'],correct:1,why:'तिथि, वार, नक्षत्र, योग र करण पाँच अङ्ग हुन्।'},
- {unit:'१.१',q:'पञ्चाङ्गका पाँच अङ्गमध्ये कुन पर्दैन?',options:['योग','नक्षत्र','दशा'],correct:2,why:'दशा ज्योतिष अध्ययनको विषय हो तर पञ्चाङ्गका पाँच अङ्गमध्ये होइन।'},
+ {unit:'१.१',q:'तिथि, वार, नक्षत्र र करण टिप्नुभयो। पञ्चाङ्ग पूरा गर्न कुन अङ्ग थप्नुहुन्छ?',options:['भाव','दशा','योग'],correct:2,why:'पाँच अङ्गमध्ये सूचीमा योग मात्र छुटेको छ।'},
  {unit:'१.२',q:'चन्द्रमासमा कुल कति तिथि मानिन्छन्?',options:['१५','३०','२७'],correct:1,why:'शुक्ल र कृष्ण पक्षमा १५–१५ गरी ३० तिथि हुन्छन्।'},
  {unit:'१.२',q:'३० तिथि भए पनि छुट्टाछुट्टै नाम कति छन्?',options:['१५','१६','३०'],correct:1,why:'प्रतिपदादेखि चतुर्दशीसम्मका १४ नाम शुक्ल र कृष्ण दुवै पक्षमा दोहोरिन्छन्। शुक्ल पक्षको पन्ध्रौँ तिथि पूर्णिमा र कृष्ण पक्षको पन्ध्रौँ तिथि औँसी भएकाले अलग नाम जम्मा १६ हुन्छन्।'},
- {unit:'१.२',q:'पाँचौँ तिथि कुन नन्दादि समूहमा पर्छ?',options:['पूर्णा','जया','रिक्ता'],correct:0,why:'तिथिहरूलाई नन्दा, भद्रा, जया, रिक्ता र पूर्णा गरी पाँच समूहमा राखिन्छ। यही पाँच समूहको क्रम तीनपटक दोहोरिन्छ। त्यसैले पाँचौँ, दशौँ र पन्ध्रौँ तिथि पूर्णा समूहमा पर्छन्।'},
+ {unit:'१.२',q:'पाँच समूहको क्रम दोहोरिन्छ। दशौँ तिथि कुन नन्दादि समूहमा पर्छ?',options:['पूर्णा','जया','रिक्ता'],correct:0,why:'तिथिहरूलाई नन्दा, भद्रा, जया, रिक्ता र पूर्णा गरी पाँच समूहमा राखिन्छ। यही पाँच समूहको क्रम तीनपटक दोहोरिन्छ। त्यसैले पाँचौँ, दशौँ र पन्ध्रौँ तिथि पूर्णा समूहमा पर्छन्।'},
  {unit:'१.२क',q:'३६०° लाई ३० तिथिमा बाँड्दा एक तिथिको कोण कति?',options:['१०°','१२°','१३°२०′'],correct:1,why:'३६०° ÷ ३० = १२°।'},
  {unit:'१.२क',q:'एक अंशमा कति कला हुन्छन्?',options:['३०','६०','१००'],correct:1,why:'१ अंश = ६० कला; १ कला = ६० विकला।'},
  {unit:'१.३',q:'परम्परागत वारहरूको संख्या कति?',options:['५','७','९'],correct:1,why:'आइतबारदेखि शनिबारसम्म सात वार हुन्छन्।'},
@@ -211,7 +211,7 @@ const chapter2Questions=[
  ['२.१','सातौँ भाव कहाँ हुन्छ?',['माथि बीच','तल बीच','दायाँ बीच'],1,'सातौँ भाव तल बीचको हीरा हो।'],
  ['२.१','दशौँ भाव कहाँ हुन्छ?',['दायाँ बीच','बायाँ बीच','माथि बीच'],0,'दशौँ भाव दायाँ बीचको हीरा हो।'],
  ['२.१','दोस्रो भावको स्थान कुन हो?',['माथि दायाँ त्रिकोण','माथि बायाँ त्रिकोण','तल बायाँ त्रिकोण'],1,'दोस्रो भाव माथि बायाँ त्रिकोण हो।'],
- ['२.२','कुण्डलीभित्रको ५ अङ्कले सामान्यतः के जनाउँछ?',['पाँचौँ भाव','सिंह राशि','सूर्य ग्रह त्यहीँ बसेको'],1,'अङ्क ५ सिंह राशि हो; सूर्यको स्वामित्व र सूर्यको उपस्थिति एउटै होइनन्।'],
+ ['२.२','कन्या लग्नको बाह्रौँ भावमा ५ र सू. लेखिएको छ। सही पढाइ कुन हो?',['सूर्य पाँचौँ भावमा छ','सूर्य सिंह राशिमा बाह्रौँ भावमा छ','सूर्य कन्या राशिमा छ'],1,'५ सिंहको राशि अङ्क हो। कोठाको स्थानले बाह्रौँ भाव जनाउँछ र सू. सूर्यको सङ्केत हो।'],
  ['२.२','भावको स्थान कुन अवस्थामा बदलिन्छ?',['लग्न बदलिँदा','ग्रह बदलिँदा','यहाँको हीराकार ढाँचामा बदलिँदैन'],2,'यहाँको हीराकार ढाँचामा भावको स्थान स्थिर रहन्छ।'],
  ['२.३','वृश्चिक राशिको स्वामी को हो?',['मङ्गल','बुध','शुक्र'],0,'राशि १ र ८ मङ्गलका घर हुन्।'],
  ['२.३','धनु राशिको स्वामी को हो?',['शनि','बृहस्पति','चन्द्र'],1,'राशि ९ र १२ बृहस्पतिका घर हुन्।'],
@@ -299,7 +299,7 @@ renderChapter2Exam();
  panel.className='cards two';
  panel.setAttribute('aria-label','निःशुल्क अध्यायको अभ्यास प्रगति');
  const entries=[
-  {name:'अध्याय १ · पञ्चाङ्ग',key:'jd-chapter1-v05',total:15,pass:12},
+  {name:'अध्याय १ · पञ्चाङ्ग',key:'jd-chapter1-v05',total:questions.length,pass:Math.ceil(questions.length*0.8)},
   {name:'अध्याय २ · राशि र भाव',key:'jyotisha-chapter2-score',total:20,pass:16}
  ];
  function render(){
@@ -319,4 +319,85 @@ renderChapter2Exam();
  window.addEventListener('jyotisha-assessment-updated',render);
  window.addEventListener('storage',render);
  window.addEventListener('pageshow',render);
+})();
+
+/* Chapter 1 subsection bookmarks stay in this browser. */
+(function(){
+ const units = [...document.querySelectorAll('#chapter1Expanded details[id^="intro-unit-"]')];
+ const lesson = document.getElementById('lesson');
+ if(!units.length || !lesson)return;
+ const key = 'jyotisha-intro-last-unit';
+ const resume = document.createElement('a');
+ resume.className = 'button';
+ resume.textContent = 'पछिल्लो उपपाठबाट जारी राख्नुहोस्';
+ resume.hidden = true;
+ document.getElementById('openLesson').after(resume);
+ function remember(unit){
+  resume.href = '?chapter=1#'+unit.id;
+  resume.hidden = false;
+  try{localStorage.setItem(key,unit.id);}catch(_){}
+ }
+ for(const unit of units){
+  unit.addEventListener('toggle',()=>{if(unit.open)remember(unit);});
+ }
+ try{
+  const last=units.find(unit=>unit.id===localStorage.getItem(key));
+  if(last)remember(last);
+ }catch(_){}
+ function openUnit(){
+  const unit=units.find(item=>'#'+item.id===location.hash);
+  if(!unit)return;
+  lesson.hidden=false;
+  document.getElementById('openLesson').setAttribute('aria-expanded','true');
+  unit.open=true;
+  remember(unit);
+  requestAnimationFrame(()=>unit.scrollIntoView({block:'start'}));
+ }
+ openUnit();
+ window.addEventListener('hashchange',openUnit);
+})();
+
+/* Keep the calculator's duration value and its mobile fields in sync. */
+(function(){
+ const durationIds = ['htBYIshta','htBYPrev','htBYToday','htBYCurrent','htBYAkshaya','htBYKshaya','htBYGrowthPrev','htBYGrowthEnd','htBGPrev','htBGToday','htBGCurrent','htBGNext','htBGAkshaya','htBGKshaya','htBGGrowthPrev','htBGGrowthEnd','htNameA','htNameB'];
+ const syncFields = [];
+ for(const id of durationIds){
+  const original = document.getElementById(id);
+  const label = document.querySelector('label[for="'+id+'"]');
+  if(!original || !label)continue;
+  if(!label.id)label.id = id+'-label';
+  original.classList.add('has-duration-parts');
+  const group = document.createElement('div');
+  group.className = 'duration-parts';
+  group.setAttribute('role','group');
+  group.setAttribute('aria-labelledby',label.id);
+  const fields = ['घडी','पला','विपला'].map((unit,index)=>{
+   const fieldLabel = document.createElement('label');
+   fieldLabel.textContent = unit;
+   const input = document.createElement('input');
+   input.type = 'text';
+   input.inputMode = index===2?'decimal':'numeric';
+   input.maxLength = index===1?2:4;
+   fieldLabel.append(input);
+   group.append(fieldLabel);
+   return input;
+  });
+  original.after(group);
+  function sync(){
+   const values = original.value.split('/');
+   fields.forEach((field,index)=>{if(field.value!==(values[index]||''))field.value=values[index]||'';});
+  }
+  sync();
+  syncFields.push(sync);
+  original.addEventListener('input',sync);
+  group.addEventListener('input',()=>{
+   const [ghadi,pala,vipala] = fields.map(field=>field.value.trim());
+   original.value = ghadi+'/'+pala+(vipala?'/'+vipala:'');
+   original.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+ }
+ // Presets set the original inputs directly before calculating.
+ document.addEventListener('click',event=>{
+  if(event.target.closest('button'))syncFields.forEach(sync=>sync());
+ });
 })();

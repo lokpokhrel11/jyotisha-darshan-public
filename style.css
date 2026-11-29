@@ -2314,3 +2314,17 @@ body.chapter-focus .chapter-editorial-hero[id]{scroll-margin-top:var(--chapter-a
   .study-guide-goals li { align-items: flex-start; flex-direction: column; }
   .study-guide-goals a { align-self: flex-start; }
 }
+.duration-parts { display: none; }
+@media (max-width: 600px) {
+  input.has-duration-parts { display: none; }
+  .duration-parts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+    margin-bottom: .6rem;
+  }
+  .duration-parts label { min-width: 0; margin: 0; font-size: .875rem; }
+  .duration-parts input { min-width: 0; width: 100%; }
+}
+
+[id^="intro-unit-"], #intro-case-2-question { scroll-margin-top: 6rem; }
