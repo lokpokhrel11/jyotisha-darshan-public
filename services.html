@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="ज्योतिष दर्शनका पाठ्यक्रम सदस्यता, गुरुकुल समूह, चिना, कुण्डली मिलान, लिखित फलादेश र परामर्शका शुल्क तथा भुक्तानीका माध्यम।">
 <title>सेवा र शुल्क | ज्योतिष दर्शन</title>
-<link rel="stylesheet" href="style.css?v=207">
+<link rel="stylesheet" href="style.css?v=208">
 <link rel="icon" href="icon.svg">
 <script src="public-theme.js"></script>
 <style>
@@ -45,10 +45,10 @@
 .svc-page a:focus-visible,.svc-region button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:600px){.svc-page table thead{display:none}.svc-page table tr{display:grid;padding:.5rem 0;border-bottom:1px solid var(--line)}.svc-page table td{border:0;padding:.15rem 0}.svc-page table td::before{content:attr(data-l) ": ";color:var(--muted);font-weight:600}.svc-npr img{float:none;display:block;margin:0 0 .8rem}}
 </style>
-</head>
+<link rel="alternate" hreflang="ne" href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html"><link rel="alternate" hreflang="en" href="https://lokpokhrel11.github.io/jyotisha-darshan-public/en/services.html"></head>
 <body>
 <a class="skip-to-content" href="#main-content">मुख्य सामग्रीमा जानुहोस्</a>
-<header class="site-header"><a class="brand" href="index.html#home"><span class="brandmark">ॐ</span><span><strong>ज्योतिष दर्शन</strong></span></a><button type="button" id="themeToggle" class="theme-toggle" aria-label="अँध्यारो रूप" aria-pressed="false">☾</button></header>
+<header class="site-header"><a class="brand" href="index.html#home"><span class="brandmark">ॐ</span><span><strong>ज्योतिष दर्शन</strong></span></a><a class="lang-switch" href="en/services.html" lang="en" hreflang="en">English</a><button type="button" id="themeToggle" class="theme-toggle" aria-label="अँध्यारो रूप" aria-pressed="false">☾</button></header>
 <main id="main-content" class="svc-page" tabindex="-1">
 <h1>सेवा र शुल्क</h1>
 <p class="svc-lead">पाठ्यक्रम सदस्यता, १२ हप्ताको गुरुकुल समूह र व्यक्तिगत कुण्डली सेवाका सुरुवाती दर।</p>
@@ -115,15 +115,10 @@
 <p class="note">अद्यावधिक · <time datetime="2026-11-30">३० नोभेम्बर २०२६</time></p>
 </main>
 <footer><div><strong>ज्योतिष दर्शन</strong><p>स्वतन्त्र शैक्षिक परियोजना</p></div><div><a aria-current="page" href="services.html">सेवा र शुल्क</a><a href="course.html#course-sources">स्रोत र आभार</a><a href="copyright.html">प्रतिलिपि अधिकार</a></div></footer>
-<script>
+<script src="services-links.js"></script><script>
 {
-  /* भुक्तानी लिङ्क यहाँ राख्नुहोस्। खाली छोडेको ठाउँमा बटनको सट्टा "१ जनवरी २०२७ देखि" देखिन्छ। */
-  const LINKS = {
-    form: '',                 /* जातक विवरण फारम (Tally / Google Forms) */
-    qr: '',                   /* नेपाल QR को चित्र, जस्तै 'nepal-qr.png' */
-    card: { gulf: {}, west: {} },   /* Stripe Payment Link: card.west.chart = 'https://buy.stripe.com/...' */
-    crypto: { gulf: {}, west: {} }  /* NOWPayments invoice link: crypto.west.chart = 'https://nowpayments.io/payment/?iid=...' */
-  };
+  /* भुक्तानी लिङ्क services-links.js मा राख्नुहोस्; नेपाली र अङ्ग्रेजी दुवै पृष्ठले त्यही प्रयोग गर्छन्। */
+  const LINKS = window.JD_LINKS || { form: '', qr: '', card: { gulf: {}, west: {} }, crypto: { gulf: {}, west: {} } };
   const services = [
     {id:'chart',  name:'चिना बनाउने', what:'इष्टकाल, नक्षत्र-चरण, ग्रह स्पष्ट, लग्न कुण्डली, दशा तालिका (PDF); ५–७ दिन', np:'रु १,५००', gulf:'USD 20', west:'USD 30', cad:'CAD 40'},
     {id:'match',  name:'कुण्डली मिलान', what:'दुवैको चिना जाँच, गुण मिलान, दोष र परिहार; ५–७ दिन', np:'रु २,५००', gulf:'USD 35', west:'USD 50', cad:'CAD 70'},

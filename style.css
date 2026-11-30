@@ -2328,3 +2328,8 @@ body.chapter-focus .chapter-editorial-hero[id]{scroll-margin-top:var(--chapter-a
 }
 
 [id^="intro-unit-"], #intro-case-2-question { scroll-margin-top: 6rem; }
+/* Language switch (English / नेपाली) */
+.lang-switch{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink);font-size:.92rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.lang-switch:hover,.lang-switch:focus-visible{border-color:var(--gold)}
+[data-theme="dark"] .lang-switch{background:#253c46;color:#f0f3ee;border-color:#5a7077}
+@media (max-width:420px){.lang-switch{padding:0 10px;font-size:.85rem}.site-header{gap:10px}}
