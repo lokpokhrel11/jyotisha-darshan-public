@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="Fees and payment methods for Jyotisha Darshan: course membership, the Gurukula cohort, birth charts, chart matching, written readings and consultations." name="description"/>
 <title>Services and fees | Jyotisha Darshan</title>
-<link href="../style.css?v=208" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@500;600&amp;display=swap" rel="stylesheet"><link href="../style.css?v=300" rel="stylesheet"/>
 <link href="../icon.svg" rel="icon"/>
 <script src="../public-theme.js"></script>
 <style>
@@ -23,17 +23,17 @@
 .svc-points b{display:block;margin-bottom:.2rem}
 .svc-region{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 1.1rem}
 .svc-region button{font:inherit;min-height:44px;padding:0 1rem;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.svc-region button[aria-pressed="true"]{background:var(--gold)!important;border-color:var(--gold)!important;color:#1b1b1b!important;font-weight:700}
+.svc-region button[aria-pressed="true"]{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--cream)!important;font-weight:600}
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.9rem}
 .svc-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem}
 .svc-card.feature{border:2px solid var(--gold)}
 .svc-card h3{font-size:1.08rem;margin:0}
 .svc-card .what{color:var(--muted);font-size:.92rem;margin:0}
-.svc-card .price{font-size:1.55rem;font-weight:800;margin:.2rem 0 0}
+.svc-card .price{font-family:var(--serif);font-size:1.75rem;font-weight:600;margin:.2rem 0 0}
 .svc-card .price small{font-size:.85rem;font-weight:500;color:var(--muted);margin-left:.4rem}
 .svc-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:.5rem}
 .svc-btns a,.svc-btns span{display:inline-flex;align-items:center;min-height:42px;padding:0 .9rem;border-radius:8px;border:1px solid var(--line);font-size:.92rem;text-decoration:none;font-weight:600}
-.svc-btns a.main{background:var(--gold);border-color:var(--gold);color:#1b1b1b}
+.svc-btns a.main{background:var(--gold);border-color:var(--gold);color:#FFF8EE}.svc-btns a.alt{border:0;min-height:0;padding:0;font-weight:500;color:var(--muted);text-decoration:underline}
 .svc-btns span{color:var(--muted);border-style:dashed}
 .svc-page table{width:100%;border-collapse:collapse;font-size:.95rem}
 .svc-page th,.svc-page td{border-bottom:1px solid var(--line);padding:.55rem .5rem;text-align:left;vertical-align:top}
@@ -42,14 +42,14 @@
 .svc-npr img{width:10rem;height:10rem;background:#fff;border-radius:8px;float:right;margin-left:1rem}
 .svc-steps{counter-reset:s;list-style:none;padding:0;margin:.6rem 0 0}
 .svc-steps li{counter-increment:s;padding:.35rem 0 .35rem 2.2rem;position:relative}
-.svc-steps li::before{content:counter(s,devanagari);position:absolute;left:0;top:.3rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--gold);color:#1b1b1b;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+.svc-steps li::before{content:counter(s);position:absolute;left:0;top:.3rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--gold);color:#FFF8EE;font-weight:700;display:grid;place-items:center;font-size:.9rem}
 .svc-page a:focus-visible,.svc-region button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:600px){.svc-page table thead{display:none}.svc-page table tr{display:grid;padding:.5rem 0;border-bottom:1px solid var(--line)}.svc-page table td{border:0;padding:.15rem 0}.svc-page table td::before{content:attr(data-l) ": ";color:var(--muted);font-weight:600}.svc-npr img{float:none;display:block;margin:0 0 .8rem}}
 </style>
 <link href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html" hreflang="ne" rel="alternate"/><link href="https://lokpokhrel11.github.io/jyotisha-darshan-public/en/services.html" hreflang="en" rel="alternate"/></head>
 <body>
 <a class="skip-to-content" href="#main-content">Skip to main content</a>
-<header class="site-header"><a class="brand" href="index.html#home"><span class="brandmark">ॐ</span><span><strong>Jyotisha Darshan</strong></span></a><a class="lang-switch" href="../services.html" hreflang="ne" lang="ne">नेपाली</a><button aria-label="Dark theme" aria-pressed="false" class="theme-toggle" id="themeToggle" type="button">☾</button></header>
+<header class="site-header pub-header"><a class="brand" href="index.html#home"><span class="brandmark mark-svg"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 4 L36 20 L20 36 L4 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="20" r="3.2" fill="currentColor"/></svg></span><span><strong>Jyotisha Darshan</strong><small>LOK POKHREL · JYOTIṢA</small></span></a><nav id="nav" aria-label="Main navigation"><a href="services.html" aria-current="page">Consultations</a><a href="index.html#course-intro">Course</a><a href="index.html#dashboard">Free study</a><a href="akshara-chakra.html">Name syllables</a><a href="index.html#about">About</a></nav><a class="lang-switch" href="../services.html" lang="ne" hreflang="ne">नेपाली</a><a class="button primary header-cta" href="services.html#how">Book a reading</a><button type="button" class="menu" id="menu" aria-label="Open the menu" aria-controls="nav" aria-expanded="false">☰ <span>Menu</span></button><button type="button" id="themeToggle" class="theme-toggle" aria-label="Dark theme" aria-pressed="false">☾</button></header>
 <main class="svc-page" id="main-content" tabindex="-1">
 <h1>Services and fees</h1>
 <p class="svc-lead">Introductory rates for course membership, the 12-week Gurukula cohort and personal birth-chart services.</p>
@@ -95,7 +95,7 @@
 <tr><td data-l="Method">Crypto: BTC, ETH, SOL, XRP, USDC</td><td data-l="For">Residents outside Nepal only</td><td data-l="Notes">See the note below</td></tr>
 </tbody>
 </table>
-<p class="svc-notice" id="svc-crypto-note"><strong>Crypto:</strong> only for clients living outside Nepal, and only where the law of your country allows it. Crypto transactions are illegal in Nepal, so crypto is not accepted from residents of Nepal. Fees are set in USD; the crypto amount is shown at the rate current when you pay. Refunds are made at the USD equivalent.</p>
+<p class="note svc-crypto" id="svc-crypto-note"><strong>Crypto:</strong> only for clients living outside Nepal, and only where the law of your country allows it. Crypto transactions are illegal in Nepal, so crypto is not accepted from residents of Nepal. Fees are set in USD; the crypto amount is shown at the rate current when you pay. Refunds are made at the USD equivalent.</p>
 </div>
 <div aria-labelledby="how-h" class="svc-sec" id="how" role="region">
 <h2 id="how-h">How to book</h2>
@@ -111,7 +111,7 @@
 </div>
 <p class="note">Updated · <time datetime="2026-11-30">30 November 2026</time></p>
 </main>
-<footer><div><strong>Jyotisha Darshan</strong><p>Independent educational project</p></div><div><a aria-current="page" href="services.html">Services and fees</a><a href="course.html#course-sources">Sources and acknowledgements</a><a href="copyright.html">Copyright</a></div></footer>
+<footer><div><strong>Jyotisha Darshan</strong><p>Lok Pokhrel · Traditional Jyotiṣa, Surrey, BC and online</p></div><div><a href="services.html" aria-current="page">Services and fees</a><a href="course.html">Study plan</a><a href="akshara-chakra.html">Name syllables</a><a href="course.html#course-sources">Sources and acknowledgements</a><a href="copyright.html">Copyright</a></div></footer>
 <script src="../services-links.js"></script><script>
 {
   /* Payment links live in ../services-links.js and are shared with the Nepali page. */
@@ -129,8 +129,8 @@
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const btn = (url, label, main) => url
-    ? `<a${main ? ' class="main"' : ''} href="${esc(url)}" rel="noopener">${esc(label)}</a>`
-    : `<span>${esc(label)} · from 1 Jan 2027</span>`;
+    ? `<a class="${main ? 'main' : 'alt'}" href="${esc(url)}" rel="noopener">${esc(label)}</a>`
+    : '';
   const cards = document.getElementById('svc-cards');
   const npr = document.getElementById('svc-npr');
   const cnote = document.getElementById('svc-crypto-note');
@@ -140,13 +140,13 @@
       let price, extra = '', btns;
       if (r === 'np') {
         price = s.np;
-        btns = `<a class="main" href="#svc-npr">Pay by QR code</a>`;
+        btns = LINKS.qr ? `<a class="main" href="#svc-npr">Pay by QR code</a>` : '';
       } else {
         price = r === 'gulf' ? s.gulf : s.west;
         if (r === 'west') extra = `<small>in Canada ${esc(s.cad)}</small>`;
         btns = btn(LINKS.card[r][s.id], 'Card / PayPal', true) + btn(LINKS.crypto[r][s.id], 'Crypto', false);
       }
-      return `<article class="svc-card${s.feature ? ' feature' : ''}"><h3>${esc(s.name)}</h3><p class="what">${esc(s.what)}</p><p class="price">${esc(price)}${extra}</p><div class="svc-btns">${btns}</div></article>`;
+      return `<article class="svc-card${s.feature ? ' feature' : ''}"><h3>${esc(s.name)}</h3><p class="what">${esc(s.what)}</p><p class="price">${esc(price)}${extra}</p>${btns ? `<div class="svc-btns">${btns}</div>` : ''}</article>`;
     }).join('');
     npr.style.display = r === 'np' ? 'block' : 'none';
     cnote.style.display = r === 'np' ? 'none' : 'block';
@@ -155,8 +155,8 @@
   }
   document.querySelectorAll('.svc-region button').forEach(b => b.addEventListener('click', () => render(b.dataset.r)));
   if (LINKS.qr) { const q = document.getElementById('svc-qr'); q.src = /^(https?:|\/)/.test(LINKS.qr) ? LINKS.qr : '../' + LINKS.qr; q.hidden = false; }
-  document.getElementById('svc-npr-btn').innerHTML = btn(LINKS.form, 'Send the form and proof of payment', true);
-  document.getElementById('svc-form-btn').innerHTML = btn(LINKS.form, 'Fill in the client details form', true);
+  document.getElementById('svc-npr-btn').innerHTML = btn(LINKS.form, 'Send the form and proof of payment', true) || `<p class="note">The client details form opens on 1 January 2027.</p>`;
+  document.getElementById('svc-form-btn').innerHTML = btn(LINKS.form, 'Fill in the client details form', true) || `<p class="note">The client details form opens on 1 January 2027.</p>`;
   let start = 'west';
   try { start = localStorage.getItem('jd-region') || 'west'; } catch (e) {}
   render(['np', 'gulf', 'west'].includes(start) ? start : 'west');
