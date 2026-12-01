@@ -229,3 +229,10 @@ label small,.check-table td small,.field-hint{font-size:.875rem}
 .app-footer{max-width:1200px;margin:28px auto 0;padding:18px max(22px,calc((100vw - 1200px)/2)) 34px;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem;text-align:center}
 .app-footer p{margin:4px 0}.app-footer a{color:var(--accent)}
 @media print{.app-footer{display:none}.byline .pilot{border:0}}
+/* time menus: hour : minute : second  AM/PM */
+.tp{display:block;margin:5px 0 8px}
+.tp-row{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.tp-row select{width:auto;flex:1 1 0;min-width:0;margin:0;padding:8px 4px 8px 8px;font-variant-numeric:tabular-nums}
+.tp-row .tp-p{flex:1.9 1 0}
+.tp-sep{color:var(--muted);font-weight:600}
+.tp-dt .tp-date{margin:0 0 6px}
