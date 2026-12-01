@@ -2469,3 +2469,12 @@ footer strong{font-family:var(--serif);font-size:1.2rem;font-weight:600}
 body .ac-hero{background:#21242e!important}
 :root[data-theme="dark"] .site-header{background:color-mix(in srgb,var(--cream) 94%,transparent)!important;border-color:var(--line)!important}
 @media(max-width:440px){.site-header .menu span:not([aria-hidden]){display:none}.site-header .lang-switch{padding:0 10px}.site-header .brand strong{font-size:1.02rem}.site-header .brand{gap:8px}}
+.svc-photo{float:right;width:170px;height:170px;border-radius:50%;object-fit:cover;margin:0 0 1rem 1.6rem;padding:6px;border:1px solid var(--accent-line);background:var(--white)}
+.svc-sec::after{content:"";display:block;clear:both}
+@media(max-width:600px){.svc-photo{width:118px;height:118px;margin:0 0 .6rem 1rem}}
+:root:not([data-theme="dark"]) .svc-btns a.main{color:#FFF8EE!important}
+:root[data-theme="dark"] .svc-btns a.main{color:#15171D!important}
+:root[data-theme="dark"] .svc-page .note{background:transparent!important}
+.svc-card .price small{font-family:var(--sans)}
+.svc-card h3,.svc-page h1,.svc-page h2{font-family:var(--serif);font-weight:500}
+.site-header .menu{gap:8px}
