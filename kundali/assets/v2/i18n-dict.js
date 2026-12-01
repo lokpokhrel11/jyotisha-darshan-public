@@ -2,7 +2,7 @@
 export const DICT = {
   __title: ['Kundali Kaksha · Private chart maker', 'कुंडली कक्ष · निजी गणक', 'कुण्डली कक्ष · Private chart builder'],
   'कुण्डली कक्ष': ['Kundali Kaksha', 'कुंडली कक्ष'],
-  'ज्योतिष दर्शन · निजी गणक': ['Jyotisha Darshan · private chart maker', 'ज्योतिष दर्शन · निजी गणक'],
+  'लोक पोखरेल · ज्योतिष दर्शन': ['Lok Pokhrel · Jyotisha Darshan', 'लोक पोखरेल · ज्योतिष दर्शन'],
   'फाइल खोल्नुहोस्': ['Open file', 'फ़ाइल खोलें'],
   'अफलाइन संस्करण': ['Offline version', 'ऑफ़लाइन संस्करण'],
   'जन्मकुण्डली निर्माण': ['Birth chart maker', 'जन्मकुंडली निर्माण'],
@@ -229,4 +229,10 @@ export const DICT = {
   '२४ घण्टाको घडी: घण्टा:मिनेट:सेकेन्ड': ['24-hour clock: hours:minutes:seconds', '24 घंटे की घड़ी: घंटा:मिनट:सेकंड'],
   'निजी कुण्डली गणक': ['Private chart maker', 'निजी कुंडली गणक'],
   'भरिएका मान हेर्नुहोस्': ['Go to the filled-in values', 'भरे गए मान देखें'],
+  'विकासकर्ता:': ['Developed by', 'विकासकर्ता:'],
+  'लोक पोखरेल': ['Lok Pokhrel', 'लोक पोखरेल'],
+  'परीक्षण संस्करण': ['Pilot version', 'परीक्षण संस्करण'],
+  '© २०२६': ['© 2026', '© 2026'],
+  '· कुण्डली कक्ष, परीक्षण संस्करण': ['· Kundali Kaksha, pilot version', '· कुंडली कक्ष, परीक्षण संस्करण'],
+  'ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: OpenStreetMap योगदानकर्ता': ['Planetary calculation: Swiss Ephemeris (Astrodienst AG) · Places: OpenStreetMap contributors', 'ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: OpenStreetMap योगदानकर्ता'],
 };
