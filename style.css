@@ -2478,3 +2478,16 @@ body .ac-hero{background:#21242e!important}
 .svc-card .price small{font-family:var(--sans)}
 .svc-card h3,.svc-page h1,.svc-page h2{font-family:var(--serif);font-weight:500}
 .site-header .menu{gap:8px}
+
+/* v4.2 document pages (privacy) */
+.doc-page{max-width:46rem;margin:0 auto;padding:clamp(1.6rem,5vw,4rem) clamp(1rem,4vw,2rem) 4rem}
+.doc-page h1{font-size:clamp(2.1rem,5.5vw,3.3rem);margin:.2rem 0 .8rem;letter-spacing:-.01em}
+.doc-lead{font-size:1.12rem;color:var(--muted)}
+.doc-updated{font-size:.88rem;color:var(--muted)}
+.doc-toc{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 .4rem}
+.doc-toc a{border:1px solid var(--line);border-radius:999px;padding:.4rem .85rem;font-size:.9rem;color:var(--ink)!important}
+.doc-toc a:hover{border-color:var(--gold)}
+.doc-sec{border-top:1px solid var(--line);margin-top:1.8rem;padding-top:1.3rem;scroll-margin-top:90px}
+.doc-sec h2{font-size:clamp(1.5rem,3.5vw,1.95rem);margin-bottom:.6rem}
+.doc-sec ul{padding-left:1.25rem}.doc-sec li{margin:.3rem 0}
+.doc-mail{font-weight:600;white-space:nowrap}
