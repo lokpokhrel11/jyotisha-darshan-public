@@ -1,5 +1,6 @@
 import NepaliDate from './vendor/nepali-date.mjs';
 import {findBirthplaces} from './birthplace.js';
+import {initTimePickers} from './timepick.js';
 import {L, lang, num, names, names as nameLists, nakName, syllable, translateDOM, setLang} from './i18n.js';
 const byId = id => document.getElementById(id);
 const form = byId('chartForm');
@@ -21,7 +22,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.01-ui4';
+const APP_VERSION = '2026.12.01-ui5';
 let current = null;
 let reopening = null;
 let ephemeris;
@@ -128,7 +129,7 @@ function angle(value, label) {
 
 function clock(value, label) {
   const match = /^(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(ascii(value));
-  if (!match) throw Error(L(label + ' HH:MM वा HH:MM:SS मा राख्नुहोस्।', label + ': use HH:MM or HH:MM:SS.', label + ' HH:MM या HH:MM:SS में लिखें।'));
+  if (!match) throw Error(L(label + ': घण्टा, मिनेट र पूर्वाह्न/अपराह्न पूरा छान्नुहोस्।', label + ': choose the hour, minute and AM/PM.', label + ': घंटा, मिनट और पूर्वाह्न/अपराह्न पूरा चुनें।'));
   const [h,m,s=0] = match.slice(1).map(part => part === undefined ? undefined : Number(part));
   if (h >= 24 || m >= 60 || s >= 60) throw Error(L(label + ' को समय मिलाउनुहोस्।', label + ': check the time.', label + ' का समय ठीक करें।'));
   return h*3600 + m*60 + s;
@@ -861,6 +862,11 @@ window.addEventListener('langchange', () => {
   }
 });
 translateDOM();
+initTimePickers([
+  [form.elements.time,{required:true}],[form.elements.rise,{}],[form.elements.priorRise,{}],
+  [form.elements.nakStart,{withDate:true}],[form.elements.nakEnd,{withDate:true}],
+  [document.querySelector('[name=cRise]'),{}],[document.querySelector('[name=cFrom]'),{seconds:false}],[document.querySelector('[name=cTo]'),{seconds:false}]
+]);
 
 // ── 24-hour birth time: accept 1420, 14.20, 14:20 or 14:20:00 in either script ──
 function normalizeTime(value) {
