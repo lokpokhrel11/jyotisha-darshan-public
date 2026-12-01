@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F2E8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://api.anthropic.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>कुण्डली कक्ष · Private chart builder</title>
+<script src="assets/v2/theme.js"></script>
+<link rel="icon" href="assets/v2/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/v2/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="कुण्डली कक्ष">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="assets/v2/style.css">
+<script defer src="assets/v2/nakshatra-data.js"></script>
+<script defer src="assets/v2/start.js"></script>
+</head>
+<body>
+<header><a href="./" class="brand" aria-label="कुण्डली कक्ष"><span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 4 L36 20 L20 36 L4 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="20" r="3.2" fill="currentColor"/></svg></span><span class="brand-text"><strong>कुण्डली कक्ष</strong><small>ज्योतिष दर्शन · निजी गणक</small></span></a><div class="header-actions"><select id="langSelect" class="lang-select" aria-label="भाषा · Language · भाषा" data-no-i18n><option value="ne" lang="ne">नेपाली</option><option value="en" lang="en">English</option><option value="hi" lang="hi">हिन्दी</option></select><label class="import">फाइल खोल्नुहोस्<input type="file" id="import" accept=".json,application/json" disabled></label><a class="dl" download href="Jyotisha-Kundali-Maker.zip">अफलाइन संस्करण</a><button type="button" id="themeToggle" class="theme-toggle" aria-label="अँध्यारो / उज्यालो रूप" aria-pressed="false">☾</button></div></header>
+<nav id="sectionNav" class="section-nav" aria-label="यस पृष्ठमा" hidden><a href="#chartForm">जन्म विवरण</a><a href="#resultTitle">कुण्डली</a><a href="#secPlanets">ग्रह</a><a href="#secDasha">दशा</a><a href="#check" id="navCheck">चिना जाँच</a><a href="#secRecord">अभिलेख</a></nav>
+<main>
+  <div class="intro"><p class="kicker">निजी कुण्डली गणक</p><h1>जन्मकुण्डली निर्माण</h1><p>जन्म विवरणबाट लग्न, नवांश, पञ्चाङ्ग र महादशाको चार्ट तयार गर्नुहोस्। गणना यही ब्राउजरमा हुन्छ। फाइल बचत तपाईंले रोजेपछि मात्र हुन्छ।</p><p><strong>चिना जाँच:</strong> कुण्डली बनेपछि तल पुरानो चिना, विद्यार्थीको अभ्यास वा पञ्चाङ्गका मान राखेर फरक कहाँबाट सुरु भयो भनेर चरणअनुसार हेर्न सकिन्छ।</p><p class="practice-links" id="practiceLinks"><strong>चिना जाँच अभ्यास:</strong></p></div>
+  <div class="layout">
+  <form id="chartForm" class="panel">
+    <h2>जन्म विवरण</h2>
+    <div class="fields">
+      <label>जन्ममितिको पात्रो<select name="calendar"><option value="bs">वि.सं. (BS)</option><option value="ad">ई.सं. (AD)</option></select></label>
+      <label id="bsField">जन्ममिति (BS / वि.सं.)<input name="bsDate" inputmode="text" placeholder="2031-01-10" maxlength="10"></label>
+      <label id="adField" hidden>जन्ममिति (AD / ई.सं.)<input name="date" required type="date"></label>
+      <p id="datePreview" class="hint date-preview" aria-live="polite"></p>
+      <label>नाम वा केस सङ्केत <small>वैकल्पिक</small><input name="name" maxlength="80" placeholder="जस्तै केस ०१"></label>
+      <label>जन्मस्थान<input name="place" required maxlength="120" placeholder="Ghodagaun, Rolpa वा घोडागाउँ, रोल्पा"></label>
+      <label>स्थानीय जन्म समय<input name="time" required inputmode="numeric" autocomplete="off" maxlength="8" placeholder="१४:२०:००" aria-describedby="timeHint"><small id="timeHint" class="field-hint">२४ घण्टाको घडी: घण्टा:मिनेट:सेकेन्ड</small></label>
+    </div>
+    <label id="birthplaceChoice" hidden>ठ्याक्कै जन्मस्थान छान्नुहोस्
+      <select id="birthplaceMatches"></select>
+    </label>
+    <details id="advanced">
+      <summary>थप विकल्प</summary>
+    <div class="fields">
+        <label>समयक्षेत्र (IANA)<input name="zone" placeholder="Asia/Kathmandu" maxlength="60"></label>
+        <label>UTC फरक · वैकल्पिक<input name="offset" placeholder="+05:45" maxlength="9"></label>
+    </div>
+    <hr>
+    <h2>गणना विधि</h2>
+    <label>ग्रहस्थितिको स्रोत<select name="mode" id="mode"><option value="auto">स्वचालित निरयण गणना</option><option value="manual">सूर्य पञ्चाङ्ग वा प्रमाणित ग्रहस्थिति</option></select></label>
+    <div id="manual">
+      <label>पात्रो / संस्करण / गणना स्रोत<input name="source" maxlength="180" placeholder="पात्रो, वर्ष, पृष्ठ र लागू गणना पद्धति"></label>
+      <p class="hint">जन्मक्षणका निरयण ग्रहस्पष्ट राख्नुहोस्। दशमलव अंश वा राशि/अंश/कला/विकला लेख्न सकिन्छ। राशि अङ्क मेष = ०, मीन = ११। दिनको सुरुको ग्रहस्पष्ट मात्र उपलब्ध भए जन्मक्षणको मान छुट्टै निकाल्नुहोस्।</p>
+      <div class="fields" id="longitudes"></div>
+      <p class="hint">केतु राहुको ठीक विपरीत (१८०°) बाट निकालिन्छ।</p>
+    </div>
+    <div id="auto" hidden>
+      <p class="hint">Swiss Ephemeris / Moshier को गणना। प्रारम्भिक विकल्प लाहिरी अयनांश र मध्यम राहु हुन्। यसलाई कुनै नेपाली पात्रोको ग्रहगणितसँग मिलेको मान्नुअघि तुलना गर्नुहोस्।</p>
+      <div class="fields">
+        <label>जन्मस्थानको नक्सा<select name="preset"><option value="">स्थान छान्नुहोस् वा निर्देशाङ्क राख्नुहोस्</option><option value="kathmandu">काठमाडौँ</option><option value="pokhara">पोखरा</option><option value="biratnagar">विराटनगर</option><option value="birgunj">वीरगञ्ज</option><option value="nepalgunj">नेपालगञ्ज</option><option value="vancouver">Vancouver</option></select></label>
+        <label>अक्षांश °<input name="lat" type="number" min="-89.9" max="89.9" step="any" placeholder="27.7172"></label>
+        <label>देशान्तर °<input name="lon" type="number" min="-180" max="180" step="any" placeholder="85.3240"></label>
+        <label>अयनांश<select name="ayan"><option value="">छान्नुहोस्</option><option value="lahiri" selected>लाहिरी (चित्रपक्ष)</option><option value="raman">रामन</option><option value="krishnamurti">कृष्णमूर्ति</option></select></label>
+        <label>राहु विकल्प<select name="node"><option value="">छान्नुहोस्</option><option value="mean" selected>मध्यम राहु</option><option value="true">स्पष्ट राहु</option></select></label>
+      </div>
+      <p class="hint">पश्चिम र दक्षिण ऋणात्मक। जन्मको दिन लागू भएको UTC फरक प्रयोग गर्नुहोस्, विशेषतः पुराना मिति र daylight saving भएका स्थानमा। समयक्षेत्र दिँदा सो दिनको UTC फरक स्वतः निकालिन्छ।</p>
+    </div>
+    <details id="sunrise">
+      <summary>स्थानीय सूर्योदय र इष्टकाल <small>वैकल्पिक</small></summary>
+      <div class="fields">
+        <label>सूर्योदय स्रोत<select name="riseMode"><option value="auto">खगोलीय सूर्योदय · स्वचालित</option><option value="">सूर्योदय प्रयोग नगर्ने</option><option value="local">जन्मस्थानको सूर्योदय</option><option value="ktm">काठमाडौँ पात्रो + देशान्तर संशोधन</option></select></label>
+        <label>जन्मदिनको सूर्योदय<input name="rise" type="time" step="1"></label>
+        <label>अघिल्लो दिनको सूर्योदय<input name="priorRise" type="time" step="1"></label>
+        <label id="riseLongitude" hidden>जन्मस्थानको देशान्तर °<input name="riseLon" type="number" min="-180" max="180" step="any" placeholder="85.3240"></label>
+      </div>
+      <p class="hint">जन्म सूर्योदयअघि भए अघिल्लो दिनको मान दिनुहोस्। इष्टकालमा पात्रोको समय एकाइ प्रयोग हुन्छ।</p>
+    </details>
+    <details id="manualNakshatra">
+      <summary>पात्रोको भयात र भभोग <small>३ विधिमध्ये एउटा</small></summary>
+      <p class="hint">घडी/पला/विपला लेख्नुहोस् वा नक्षत्र सुरु र समाप्त हुने स्थानीय मिति तथा समय राख्नुहोस्। समय विधिका लागि माथि समयक्षेत्र वा UTC फरक पनि चाहिन्छ। सूर्य पञ्चाङ्गको घडी–पला राख्दा इष्टकालको आधार सूर्योदय भएको दिनलाई ० मान्नुहोस्। अघिल्लो दिन −१ र भोलिपल्ट +१।</p>
+      <div class="fields">
+        <label>भयात<input name="bhayat" placeholder="१४/४०"></label>
+        <label>भभोग<input name="bhavog" placeholder="५५/५८"></label>
+        <label>नक्षत्र सुरु · ई.सं.<input name="nakStart" type="datetime-local" step="1"></label>
+        <label>नक्षत्र समाप्ति · ई.सं.<input name="nakEnd" type="datetime-local" step="1"></label>
+        <label>नक्षत्र सुरु भएको दिन (आज ०, हिजो −१)<input name="nakStartDay" type="number" min="-2" max="2" step="1" placeholder="-1"></label>
+        <label>अघिल्लो नक्षत्रको अन्त्य<input name="nakStartGhadi" placeholder="५०/५३"></label>
+        <label>नक्षत्र सकिने दिन (आज ०, भोलि +१)<input name="nakEndDay" type="number" min="-2" max="2" step="1" placeholder="0"></label>
+        <label>जन्म नक्षत्रको अन्त्य<input name="nakEndGhadi" placeholder="५५/१९"></label>
+
+      </div>
+    </details>
+    </details>
+    <button class="primary" type="submit" id="generate" disabled>कुण्डली बनाउनुहोस्</button> <button type="button" id="sample" disabled>भाव गणना नमुना</button>
+    <p id="calculationStatus" class="hint" role="status">गणक खुल्दै छ…</p>
+    <p id="error" class="error" role="alert"></p>
+    <noscript><p class="error">गणक चलाउन Safari मा JavaScript सक्रिय गर्नुहोस्। / Enable JavaScript in Safari to use the chart maker.</p></noscript>
+  </form>
+  <section class="panel output" aria-labelledby="resultTitle">
+    <h2 id="resultTitle" tabindex="-1">जन्मकुण्डली</h2>
+    <p id="recordLine" class="hint" aria-live="polite"></p>
+    <div id="empty" class="empty"><span><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="4" y="4" width="92" height="92"/><path d="M4 4 L96 96 M96 4 L4 96 M50 4 L4 50 L50 96 L96 50 Z"/></g></svg></span><p>जन्म विवरण पूरा गरेर कुण्डली बनाउनुहोस्।</p></div>
+    <div id="results" hidden>
+      <div id="printSummary" class="print-summary"></div>
+      <div class="chart-style"><label for="chartStyle">चार्ट शैली</label><select id="chartStyle"><option value="north">उत्तर भारतीय</option><option value="south">दक्षिण भारतीय</option><option value="east">पूर्वी भारतीय</option></select></div>
+      <div class="charts">
+        <figure class="chart-fig"><figcaption><h3>लग्न कुण्डली · D1</h3></figcaption><canvas id="chart" width="720" height="720" role="img" aria-label="जन्मकुण्डली"></canvas></figure>
+        <figure class="chart-fig"><figcaption><h3>नवांश कुण्डली · D9</h3></figcaption><canvas id="navamsa" width="720" height="720" role="img" aria-label="नवांश कुण्डली"></canvas></figure>
+      </div>
+      <p class="hint" id="chartHintFixed" hidden></p><p class="hint" id="chartHint">चार्टमा अङ्कले राशि जनाउँछ (१ = मेष, ६ = कन्या)। माथिको बीचको कोठा लग्न हो। ग्रहहरू सू. (सूर्य), च. (चन्द्र), मं. (मङ्गल), बु. (बुध), गु. (बृहस्पति), शु. (शुक्र), श. (शनि), रा. (राहु), के. (केतु) का रूपमा लेखिएका छन्।</p>
+      <div id="metrics" class="metrics"></div>
+      <details open id="secPlanets" class="sec"><summary>ग्रह स्थिति</summary><div class="table"><table><thead><tr><th>ग्रह</th><th>स्पष्ट</th><th>राशि</th><th>भाव</th><th>नवांश</th><th>नक्षत्र / पाउ</th></tr></thead><tbody id="planetRows"></tbody></table></div></details>
+      <details><summary>१२ भाव र भावेश</summary><div class="table"><table><thead><tr><th>भाव</th><th>राशि</th><th>भावेश</th><th>भावेश बसेको भाव</th><th>ग्रह</th></tr></thead><tbody id="houseRows"></tbody></table></div></details>
+      <details open id="secDasha" class="sec"><summary>विंशोत्तरी महादशा</summary><p id="dashaBasis" class="hint"></p><div class="table"><table><thead><tr><th>दशास्वामी</th><th>अवधि</th><th>समाप्ति मिति (उमेर)</th></tr></thead><tbody id="dashaRows"></tbody></table></div></details>
+      <details><summary>त्रिभागी दशा · ८० वर्षको चक्र</summary><div class="table"><table><thead><tr><th>दशास्वामी</th><th>अवधि</th><th>समाप्ति मिति (उमेर)</th></tr></thead><tbody id="triRows"></tbody></table></div></details>
+      <details><summary>योगिनी दशा · ३६ वर्षको चक्र</summary><div class="table"><table><thead><tr><th>योगिनी / ग्रह</th><th>अवधि</th><th>समाप्ति मिति (उमेर)</th></tr></thead><tbody id="yoginiRows"></tbody></table></div></details>
+      <details id="kpSection" hidden><summary>KP · प्लेसिडस भावारम्भ र उप-नक्षत्र स्वामी</summary><p id="kpNote" class="hint"></p><div class="table"><table><thead><tr><th>बिन्दु</th><th>स्पष्ट</th><th>राशि स्वामी</th><th>नक्षत्र स्वामी</th><th>उप-नक्षत्र स्वामी</th><th>उप-उप स्वामी</th></tr></thead><tbody id="kpRows"></tbody></table></div></details>
+      <details open><summary>गणनाको आधार</summary><ul id="audit"></ul></details>
+      <details open class="case-box sec" id="secRecord"><summary>गणनाको अभिलेख</summary><dl id="caseRecord" class="case-record"></dl></details>
+      <div class="actions"><button type="button" id="save">फाइल सुरक्षित गर्नुहोस्</button><button type="button" id="print">प्रिन्ट / PDF</button></div>
+    </div>
+  </section>
+  </div>
+<section class="panel check-manual" id="checkManual" hidden><p class="kicker">चिना जाँच</p><p>चिना जाँच स्वचालित गणनामा मात्र चल्छ, किनकि त्यसले समय र स्थान बदलेर फेरि गणना गर्छ। यो नमुनाका ग्रहस्पष्ट हातले राखिएका छन्। चिना जाँच हेर्न तलको अभ्यास खोल्नुहोस्।</p><p id="manualPractice" class="practice-links"></p></section>
+<section class="panel check" id="check" aria-labelledby="checkTitle" hidden>
+  <p class="kicker">चिना जाँच</p>
+  <h2 id="checkTitle">चिना र यो कुण्डली कहाँबाट फरक पर्‍यो?</h2>
+  <div id="practiceBanner" class="practice-banner" hidden data-no-i18n></div>
+  <p>हातले बनाएको चिना, विद्यार्थीको अभ्यास, अर्को एप वा पञ्चाङ्गका मान यहाँ राख्नुहोस्। माथिको गणनासँग चरणअनुसार दाँजेर पहिलो फरक कहाँ सुरु भयो र त्यसले पछिका कुन भाग बदल्यो भनेर देखाउँछ। थाहा भएका मान मात्र भर्नुहोस्; बाँकी खाली छोड्नुहोस्।</p>
+  <form id="checkForm" novalidate>
+    <details class="photo-read" open>
+      <summary>चिनाको फोटोबाट भर्नुहोस् <small>वैकल्पिक</small></summary>
+      <div class="photo-grid">
+        <div>
+          <label>फोटो खिच्नुहोस् वा छान्नुहोस्<input type="file" id="cPhoto" accept="image/*" capture="environment"></label>
+          <label>Claude API key <small>तपाईंको आफ्नै</small><input type="password" id="cApiKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
+          <label class="inline"><input type="checkbox" id="cApiRemember"> यो उपकरणमा key सम्झनुहोस्</label>
+          <p class="hint">यो बटन थिच्दा मात्र फोटो Anthropic को Claude मा पढ्न पठाइन्छ; अरू बेला यो एपले केही पठाउँदैन। पढिएका मान पहेँलो किनारामा देखिन्छन्; चिनासँग रुजु गरेर मात्र जाँच गर्नुहोस्। ग्राहकको चिना भए पठाउनुअघि उहाँको सहमति लिनुहोस्।</p>
+          <button type="button" id="cPhotoRead" disabled>फोटोबाट मान पढ्नुहोस्</button>
+          <p id="cPhotoMsg" class="hint" role="status"></p>
+          <button type="button" id="cPhotoJump" class="link-btn" hidden>भरिएका मान हेर्नुहोस्</button>
+        </div>
+        <img id="cPhotoPreview" alt="चिनाको फोटो" hidden>
+      </div>
+    </details>
+    <div class="fields">
+      <label>चिनाको स्रोत<select name="cSource"><option value="hand">हस्तलिखित चिना</option><option value="student">विद्यार्थीको अभ्यास</option><option value="app">अर्को सफ्टवेयर वा एप</option><option value="almanac">मुद्रित पञ्चाङ्ग</option></select></label>
+      <label>संस्करण, पृष्ठ वा टिपोट<input name="cRef" maxlength="160" placeholder="जस्तै: सूर्य पञ्चाङ्ग २०३१, पृ. ४२"></label>
+    </div>
+    <fieldset><legend>समय शृङ्खला</legend><div class="fields">
+      <label>वि.सं. मिति<input name="cBs" placeholder="२०३१-०१-१०"></label>
+      <label>ई.सं. मिति <small>AD</small><input name="cAd" placeholder="1974-04-23"></label>
+      <label>प्रयोग गरिएको UTC फरक <small>वा LMT</small><input name="cOffset" placeholder="+०५:३० वा LMT"></label>
+      <label>सूर्योदय<input name="cRise" placeholder="०५:४२:१०"></label>
+      <label>इष्टकाल <small>घडी/पला/विपला</small><input name="cIshta" placeholder="१/२७/३०"></label>
+      <label>लग्न राशि<select name="cLagnaSign" id="cLagnaSign"></select></label>
+      <label>लग्नको अंश <small>अंश/कला</small><input name="cLagnaDeg" placeholder="१२/३०"></label>
+      <label>नवांश लग्न<select name="cNavamsa" id="cNavamsa"></select></label>
+    </div></fieldset>
+    <fieldset><legend>चन्द्र शृङ्खला</legend><div class="fields">
+      <label>चन्द्र स्पष्ट <small>राशि/अंश/कला</small><input name="cMoon" placeholder="०/१८/४०"></label>
+      <label>नक्षत्र<select name="cNak" id="cNak"></select></label>
+      <label>पाउ<select name="cPada" id="cPada"></select></label>
+      <label>भयात <small>घडी/पला</small><input name="cBhayat" placeholder="१४/४०"></label>
+      <label>भभोग <small>घडी/पला</small><input name="cBhabhoga" placeholder="५५/५८"></label>
+      <label>दशा स्वामी<select name="cDashaLord" id="cDashaLord"></select></label>
+      <label>भोग्य दशा (शेष) <small>वर्ष/महिना/दिन</small><input name="cBalance" placeholder="७/४/१७"></label>
+    </div></fieldset>
+    <fieldset><legend>जन्म समय अनिश्चित भए</legend><p class="hint">जन्म समय ठ्याक्कै थाहा नभए सम्भावित दायरा राख्नुहोस्, जस्तै ०९:५० देखि १०:१०। दायराभरि कुन नतिजा स्थिर रहन्छ र कुन बदलिन्छ देखाइन्छ। चिनाका मान पनि भरे ती सबै मिल्ने समय खोजिन्छ।</p><div class="fields">
+      <label>सबैभन्दा चाँडो<input name="cFrom" placeholder="०९:५०"></label>
+      <label>सबैभन्दा ढिलो<input name="cTo" placeholder="१०:१०"></label>
+    </div></fieldset>
+    <button class="primary" type="submit" id="checkRun">चिना जाँच गर्नुहोस्</button>
+    <p id="checkProgress" class="hint" role="status"></p>
+    <p id="checkError" class="error" role="alert"></p>
+  </form>
+  <div id="checkOut" hidden>
+    <h3 id="checkResultTitle" tabindex="-1">जाँचको नतिजा</h3>
+    <p id="checkCase" class="hint"></p>
+    <ul id="checkSummary" class="check-summary"></ul>
+    <div id="explanations" class="explanations" hidden></div>
+    <h3>के बदलियो?</h3>
+    <div id="whatChanged" class="what-changed"></div>
+    <div id="windowOut" hidden><h3>जन्म समय दायरामा के स्थिर रह्यो</h3><p id="windowNote" class="hint"></p><p id="windowMatch" class="window-match"></p><div id="windowPerValue" class="window-per" hidden></div><div class="table"><table class="check-table window-table"><thead><tr><th>विषय</th><th>दायराभरि</th><th>स्थिति</th></tr></thead><tbody id="windowRows"></tbody></table></div></div>
+    <div id="checkTables">
+    <h3>चरणअनुसार तुलना</h3>
+    <p class="hint">कुनै चरण थिचेर दुवै मान, तिनको स्रोत, एउटा मान्यता बदल्दा के हुन्छ, र मूल चिनामा के जाँच्ने भनेर हेर्नुहोस्।</p>
+    <div class="table"><table class="check-table"><thead><tr><th>चरण</th><th>चिनामा</th><th>एपको गणना</th><th>फरक</th><th>स्थिति</th></tr></thead><tbody id="checkRows"></tbody></table></div>
+    <h3>एक पटकमा एउटा परिवर्तन</h3>
+    <p class="hint">हरेक पङ्क्तिमा एउटा मात्र सेटिङ बदलिएको छ। बाक्लो अक्षर: आधारभन्दा बदलिएको मान। ✓: चिनाको मानसँग मिल्यो।</p>
+    <div class="table"><table class="whatif"><thead><tr><th>परिवर्तन</th><th>सूर्योदय</th><th>इष्टकाल</th><th>लग्न</th><th>नवांश लग्न</th><th>चन्द्र</th><th>नक्षत्र · पाउ</th><th>भोग्य दशा (शेष)</th></tr></thead><tbody id="whatIfRows"></tbody></table></div>
+    <p class="hint">स्थिति: <strong>जन्म विवरणको फरक</strong> = मिति, समय वा UTC जस्ता आधार विवरण फरक; <strong>विधि फरक</strong> = सूर्योदय, अयनांश वा पाउ निकाल्ने तरिका फरक; <strong>हिसाब त्रुटि</strong> = चिनाकै अघिल्ला मानबाट यो मान आउँदैन; <strong>अनिर्णीत</strong> = कारण छुट्याउन स्रोतमा पर्याप्त विवरण छैन।</p>
+    </div>
+    <details open class="case-box"><summary>गणनाको अभिलेख</summary><dl id="checkCaseRecord" class="case-record"></dl></details>
+    <div class="actions"><button type="button" id="checkPrint">जाँच पाना प्रिन्ट / PDF</button></div>
+  </div>
+</section>
+<section class="panel trust" aria-labelledby="trustTitle">
+<h2 id="trustTitle">जाँच र विश्वसनीयता</h2>
+<p>स्वचालित गणनाका नतिजा JPL मा आधारित Swiss Ephemeris का उच्च-परिशुद्ध फाइलहरूबाट स्वतन्त्र रूपमा निकालिएका मानसँग १९०० देखि २०८० ई.सं. सम्मका २४० वटा जन्म-विवरणमा दाँजिएका छन्। (जाँच मिति: ३० नोभेम्बर २०२६)</p>
+<ul>
+<li><strong>ग्रह र लग्न:</strong> चन्द्रमा २.६ विकलाभित्र र अन्य ग्रह १.१ विकलाभित्र मिले। मध्यम राहु पूर्ण रूपमा मिल्यो; स्पष्ट राहुमा अधिकतम ३१ विकला (आधा कलाभन्दा कम) फरक। लग्न ०.०१ विकलाभित्र। राशि, भाव, नवांश, नक्षत्र र पाउ, तिथि, योग, करण र वक्री स्थिति सबै मिले।</li>
+<li><strong>समय गणना:</strong> भयात र भभोग ५ सेकेन्डभित्र, विंशोत्तरी दशा शेष १ दिनभित्र र स्थानीय सूर्योदय १ सेकेन्डभित्र मिले। पात्रोबाट प्रविष्ट भयात १४/४० र भभोग ५५/५८ ले रोहिणीमा चन्द्र दशा शेष ७.३७९४ वर्ष (७ वर्ष ४ महिना १७ दिन) दियो, जुन अध्ययन नोटको उदाहरणसँग मिल्छ।</li>
+<li><strong>वि.सं. रूपान्तरण:</strong> २००० देखि २०९० सालसम्मका ३३,२३८ दिन अर्को स्वतन्त्र तालिकासँग दाँजियो। २०६२ र २०८७ साल बाहेक सबै मिले। २०६२ मा यो एप <a href="https://vedicmarga.com/hindu-calendar/2005/05/" target="_blank" rel="noreferrer">vedicmarga.com</a> को पात्रोसँग मिल्छ (जेठ १ = १४ मे २००५); २०८७ भविष्यको अनुमानित तालिका भएकाले आधिकारिक पात्रो आएपछि रुजु गर्नुहोस्।</li>
+<li><strong>सीमा:</strong> नेपाल र भारतबाहिर सन् १९७० अघि जन्मेकाका लागि ब्राउजरको समयक्षेत्र इतिहास कहिलेकाहीँ गलत हुन सक्छ। जाँचमा ओस्लो (१९१८) र रेक्याभिक (१९०२, १९०५) का यस्ता तीन जन्ममा फरक भेटियो। त्यस्ता जन्ममा थप विकल्पमा समयक्षेत्र खाली छोडेर जन्मदिनको UTC फरक मात्र राख्नुहोस्; गणकले पनि यस्ता जन्ममा सावधानी देखाउँछ।</li>
+<li><strong>पद्धति:</strong> स्वचालित गणना आधुनिक खगोलीय (दृक्) पद्धतिको हो। सूर्य पञ्चाङ्गको परम्परागत ग्रहगणितसँग यसको मान फरक पर्न सक्छ; त्यो पद्धति पछ्याउन पात्रोका ग्रहस्पष्ट म्यानुअल विधिमा राख्नुहोस्।</li>
+</ul>
+</section>
+  <details class="panel sources"><summary>स्रोत र गणना सीमा</summary>
+   <p>भाव र राशि मिलाउने विधि अध्ययन नोट §२.४, पृ. १४–१५ मा आधारित छ। सूर्योदय र इष्टकालका लागि अध्ययन नोट §§४.३–४.६ र ज्योतिष दर्शन गणना मानक प्रयोग गरिएको छ। देशान्तर मात्रबाट गरेको सूर्योदय संशोधन पात्रोमा आधारित अनुमान हो।</p>
+   <ul>
+     <li>ग्रह स्पष्ट गर्ने, प्रथम लग्न सारिणीबाट लग्न निकाल्ने र लग्न/राशि कुण्डली बनाउने प्रारम्भिक पाठ्यक्रम। पात्रो प्रविष्टिमा त्यही विधिबाट निकालेका मान राख्न सकिन्छ। <a href="https://ctevt.org.np/uploads/docs/2019-07-16_Prarambhik%20Jyotish%202017.pdf" target="_blank" rel="noreferrer">CTEVT · मोड्युल ४, पृ. २८–४०</a></li>
+     <li>२०८३ को प्रारम्भिक केतकीय निर्देशन र त्यसपछि २०८२ अनुरूप जारी गर्ने निर्णय। प्रयोग गरेको पात्रो र संस्करण टिप्नुहोस्। <a href="https://npns.gov.np/content/10/panchanga-publication-20830602/" target="_blank" rel="noreferrer">समितिको सूचना</a> · <a href="https://npns.gov.np/content/13/press-release-20251216/" target="_blank" rel="noreferrer">पछिल्लो विज्ञप्ति</a></li>
+     <li>तुलनात्मक खगोलीय गणना, निरयण मोड र लग्न। <a href="https://www.astro.com/swisseph/swephprg.htm" target="_blank" rel="noreferrer">Swiss Ephemeris · §§३, १२, १५</a></li>
+   </ul>
+   <p>जन्मस्थानको अक्षांश, देशान्तर र समयक्षेत्र समाविष्ट स्थान सूचीबाट स्वतः लिइन्छ। <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> · <a href="https://www.openstreetmap.org/node/9695203425" target="_blank" rel="noreferrer">OpenStreetMap · घोडागाउँ</a></p>
+   <p>वि.सं. रूपान्तरण २०००–२०९० सालको समाविष्ट क्यालेन्डर तालिकाबाट। भविष्यका वा फरक संस्करणका मिति आधिकारिक पात्रोसँग रुजु गर्नुहोस्। <a href="https://npns.gov.np/pages/panchanga-of-the-year-2083-5/" target="_blank" rel="noreferrer">समितिको २०८३ पञ्चाङ्ग</a> · <a href="https://www.ashesh.com.np/nepali-calendar/?year=2070&amp;month=Baishakh" target="_blank" rel="noreferrer">Ashesh नेपाली पात्रो · मिति रुजु</a></p>
+   <p class="hint">सूर्य पञ्चाङ्गको प्रामाणिक गणनासँग मिलाउन सोही संस्करणका ग्रहस्पष्ट, लग्न र नक्षत्रका मान प्रविष्ट गर्नुहोस्। स्वचालित विधि गुरुजीको पात्रो वा समितिको गणना पद्धतिसँग प्रमाणित गर्न बाँकी छ। फाइल बचत गर्दा जन्म विवरण समावेश हुन्छ।</p>
+   
+  </details>
+</main>
+</body>
+</html>
