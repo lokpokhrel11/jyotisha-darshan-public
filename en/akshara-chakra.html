@@ -93,4 +93,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function sync(){const dark=document.documentElement.dataset.theme==='dark';toggle.setAttribute('aria-pressed',String(dark));toggle.setAttribute('aria-label',dark?'Use the light theme':'Use the dark theme');toggle.textContent=dark?'☀':'☾'}
  toggle.addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('jyotisha-reader-theme-v1',theme)}catch(e){}sync()});sync();
 })();
-</script></body></html>
+</script><script src="../site-search.js?v=1" defer></script></body></html>
