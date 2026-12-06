@@ -102,3 +102,8 @@ Owner decisions (6 December, same session): approved the wording fixes, the priv
 
 - `qa/app-quality` merged into `main` with the owner's approval; this restores the public Kundali Kaksha app withdrawn earlier the same day. The merged tree is identical to `qa/app-quality`.
 - With the owner's approval, the real birth was removed from the whole history with `git filter-repo` (all branches, including the committed ZIP files). Commit IDs from the app's first commit onward changed; `docs/HISTORY-REWRITE.md` maps old IDs to new ones, and the IDs in these notes were updated.
+
+## 2026-12-06 · Session 3 (continued) · second repository cleaned; Phase 5 notes
+
+- With the owner's approval, `jyotisha-darshan-master` was rewritten the same way (one BS date placeholder in `Jyotisha-Private.html` history). Branch tips: `main` 59c807a → 587e7fb, `private-chart-download` eef1505 → d038b1f. The current files did not change. `jyotisha-darshan` (the published course site) was scanned and holds no trace.
+- Phase 5 architecture notes written as a Claude Doc ("Phase 5 architecture notes"): five domains and their boundaries, shared core, data classes, staged roadmap with approval gates (Stages 0 to 2 free; 3 and 4 need cost, hosting and licence decisions). No monetization activated.
