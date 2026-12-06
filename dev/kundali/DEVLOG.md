@@ -34,3 +34,29 @@ Next
 - Validation packets for practitioners (Phase 3), separating astronomy, calendar arithmetic, traditional conventions, interpretive rules and phalādeśa.
 - Independent checks of the चिना जाँच diagnosis beyond the three practice cases, and of iṣṭakāla input (ghaṭī-pala entry) round trips.
 - Antardaśā, graha dṛṣṭi, bhāva and yoga cannot be validated until built (P1A, needs approval).
+
+## 2026-12-06 · Session 2 · चिना जाँच diagnosis with planted slips
+
+Baseline: `qa/independent-reference` at `fbf4064`, all CI jobs passing (run 47705362090).
+
+Increment
+- `tests/china/planted.cjs`: 16 scenarios. Each "चिना" is calculated under one changed assumption (the planted cause), then the true birth details are entered and the चिना values given to the check. Births are invented. The planted values come from the app's own engine, so this tests the diagnosis logic only; astronomy is covered by the reference suites.
+- Added to CI (browser-tests job).
+
+Results (executed locally; log `tests/china/last-run.json`)
+- 16 of 16 as expected:
+  - UTC offset +05:30 planted on +05:45 births (2) and +05:45 on +05:30 births (2): single correct explanation each time.
+  - Raman (2) and Krishnamurti (2) ayanāṃśa: single correct explanation.
+  - Local mean time at Nepalgunj 1969: single correct explanation.
+  - Bombay Time at Mumbai 1950: two explanations offered, Bombay Time +04:51 and Mumbai LMT +04:51:31. Correct: 31 s apart, so the चिना values cannot separate them; the app says so.
+  - Two unchanged चिनाs: "every value agrees".
+  - A daśā balance off by one year: "arithmetic slip within the chart's own values: daśā and balance".
+  - Birth time wrong by 12 minutes, with a 09:30–10:30 search window: the window 10:11:20–10:12:44 found.
+  - Sparse चिनाs (lagna, nakṣatra and pāda only) with a planted offset and a planted Raman ayanāṃśa: still a single correct explanation.
+- No app file changed.
+
+Found
+- The चिना form's example placeholders show a real birth date (details removed). This conflicts with the rule against real birth information; replacing them with invented dates is proposed, not done.
+
+Next
+- Phase 3 validation packets for practitioners.

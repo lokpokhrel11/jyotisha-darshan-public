@@ -38,6 +38,9 @@ jobs:
       - name: Update, cache invalidation, rollback and offline behaviour
         if: always()
         run: node tests/ui/update.cjs
+      - name: चिना जाँच diagnosis with planted slips
+        if: always()
+        run: node tests/china/planted.cjs
       - name: Upgrade from the pre-P0 baseline with a stored key
         if: always()
         run: node tests/ui/upgrade.cjs
