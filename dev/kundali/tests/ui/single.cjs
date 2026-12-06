@@ -10,7 +10,7 @@ const results = []; const check = (id, ok, d) => { results.push(ok); console.log
   page.on('pageerror', e => errs.push(e.message));
   await page.addInitScript(() => localStorage.setItem('jyotisha-kundali-lang', 'en'));
   await page.goto('file://' + file); await page.waitForFunction(() => !document.getElementById('generate').disabled, null, {timeout: 60000});
-  await H.fillForm(page, {calendar: 'ad', date: '1988-11-30', time: '07:20:00', place: 'Kathmandu'}); await H.generate(page);
+  await H.fillForm(page, {calendar: 'ad', date: '1988-02-14', time: '07:40:00', place: 'Ghorahi'}); await H.generate(page);
   const r = await H.extract(page);
   check('single file: automatic chart with the bundled birthplace list', !r.error && /Ghorahi/.test(r.record), r.error || r.record);
   check('single file: consent box present, remember-key box absent', await page.evaluate(() => !!document.getElementById('cConsent') && !document.getElementById('cApiRemember')), '');
