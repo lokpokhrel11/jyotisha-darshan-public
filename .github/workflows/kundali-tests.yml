@@ -36,13 +36,17 @@ jobs:
       - name: Update, cache invalidation, rollback and offline behaviour
         if: always()
         run: node tests/ui/update.cjs
+      - name: Accessibility and basic usability
+        if: always()
+        run: node tests/ui/a11y.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kundali-test-output
           path: |
             dev/kundali/tests/regression/out/
-            dev/kundali/tests/*/last-run.json
+            dev/kundali/tests/*/last-*.json
+            dev/kundali/tests/ui/a11y-out/
           retention-days: 14
 
   build:

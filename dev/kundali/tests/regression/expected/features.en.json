@@ -531,8 +531,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Sagittarius: empty; House 2 Capricorn: empty; House 3 Aquarius: Moon, Saturn; House 4 Pisces: empty; House 5 Aries: empty; House 6 Taurus: Ketu; House 7 Gemini: empty; House 8 Cancer: Venus; House 9 Leo: Sun, Mercury; House 10 Virgo: Mars, Jupiter; House 11 Libra: empty; House 12 Scorpio: Rāhu.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Gemini: Mars; House 2 Cancer: Jupiter; House 3 Leo: Sun, Mercury; House 4 Virgo: empty; House 5 Libra: Venus, Saturn; House 6 Scorpio: Moon, Rāhu; House 7 Sagittarius: empty; House 8 Capricorn: empty; House 9 Aquarius: empty; House 10 Pisces: empty; House 11 Aries: empty; House 12 Taurus: Ketu.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1993-08-31T08:45:00Z · Asia/Kathmandu (+05:45) · JD 2449230.86458333",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -1121,8 +1121,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Sagittarius: empty; House 2 Capricorn: empty; House 3 Aquarius: Mars, Saturn; House 4 Pisces: Sun, Mercury, Venus, Rāhu; House 5 Aries: Jupiter; House 6 Taurus: Moon; House 7 Gemini: empty; House 8 Cancer: empty; House 9 Leo: empty; House 10 Virgo: Ketu; House 11 Libra: empty; House 12 Scorpio: empty.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Cancer: Moon, Ketu; House 2 Leo: empty; House 3 Virgo: empty; House 4 Libra: empty; House 5 Scorpio: Jupiter, Venus; House 6 Sagittarius: empty; House 7 Capricorn: Rāhu; House 8 Aquarius: empty; House 9 Pisces: Sun, Mercury; House 10 Aries: Mars, Saturn; House 11 Taurus: empty; House 12 Gemini: empty.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 2024-04-12T18:15:30Z · Asia/Kathmandu (+05:45) · JD 2460413.26076389",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -1711,8 +1711,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Virgo: empty; House 2 Libra: Mars, Ketu; House 3 Scorpio: Mercury, Saturn; House 4 Sagittarius: Sun, Venus; House 5 Capricorn: Jupiter; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: Rāhu; House 9 Taurus: empty; House 10 Gemini: empty; House 11 Cancer: empty; House 12 Leo: Moon.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Taurus: empty; House 2 Gemini: Moon; House 3 Cancer: Venus, Rāhu; House 4 Leo: Sun, Jupiter; House 5 Virgo: empty; House 6 Libra: Saturn; House 7 Scorpio: empty; House 8 Sagittarius: empty; House 9 Capricorn: Ketu; House 10 Aquarius: empty; House 11 Pisces: Mars, Mercury; House 12 Aries: empty.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1985-12-31T18:20:00Z · Asia/Kathmandu (+05:30) · JD 2446431.26388889",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -2293,8 +2293,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Virgo: empty; House 2 Libra: Mars, Ketu; House 3 Scorpio: Mercury, Saturn; House 4 Sagittarius: Sun, Venus; House 5 Capricorn: Jupiter; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: Rāhu; House 9 Taurus: empty; House 10 Gemini: empty; House 11 Cancer: empty; House 12 Leo: Moon.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Gemini: Moon; House 2 Cancer: Venus, Rāhu; House 3 Leo: Sun, Jupiter; House 4 Virgo: empty; House 5 Libra: Saturn; House 6 Scorpio: empty; House 7 Sagittarius: empty; House 8 Capricorn: Ketu; House 9 Aquarius: empty; House 10 Pisces: Mars, Mercury; House 11 Aries: empty; House 12 Taurus: empty.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1985-12-31T18:35:00Z · Asia/Kathmandu (+05:45) · JD 2446431.27430556",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -2882,8 +2882,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Leo: Mars, Jupiter; House 2 Virgo: empty; House 3 Libra: empty; House 4 Scorpio: empty; House 5 Sagittarius: empty; House 6 Capricorn: Ketu; House 7 Aquarius: empty; House 8 Pisces: empty; House 9 Aries: Moon; House 10 Taurus: empty; House 11 Gemini: Sun, Saturn; House 12 Cancer: Mercury, Venus, Rāhu.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Scorpio: Mercury; House 2 Sagittarius: Moon; House 3 Capricorn: Saturn; House 4 Aquarius: Ketu; House 5 Pisces: empty; House 6 Aries: empty; House 7 Taurus: Jupiter; House 8 Gemini: Sun, Mars; House 9 Cancer: empty; House 10 Leo: Venus, Rāhu; House 11 Virgo: empty; House 12 Libra: empty.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1944-07-15T04:30:00Z · +05:30 (+05:30) · JD 2431286.68750000",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -3473,8 +3473,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Virgo: empty; House 2 Libra: empty; House 3 Scorpio: empty; House 4 Sagittarius: empty; House 5 Capricorn: Ketu; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: Moon; House 9 Taurus: empty; House 10 Gemini: Sun, Saturn; House 11 Cancer: Mercury, Venus, Rāhu; House 12 Leo: Mars, Jupiter.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Capricorn: Saturn; House 2 Aquarius: Ketu; House 3 Pisces: empty; House 4 Aries: empty; House 5 Taurus: Jupiter; House 6 Gemini: Sun, Mars; House 7 Cancer: empty; House 8 Leo: Venus, Rāhu; House 9 Virgo: empty; House 10 Libra: empty; House 11 Scorpio: Mercury; House 12 Sagittarius: Moon.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1944-07-15T04:51:10Z · +05:08:50 (+05:08:50) · JD 2431286.70219907",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -4064,8 +4064,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Pisces: Sun, Mercury; House 2 Aries: empty; House 3 Taurus: empty; House 4 Gemini: Jupiter; House 5 Cancer: Ketu; House 6 Leo: empty; House 7 Virgo: empty; House 8 Libra: empty; House 9 Scorpio: empty; House 10 Sagittarius: Moon; House 11 Capricorn: Mars, Venus, Saturn, Rāhu; House 12 Aquarius: empty.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Leo: Sun; House 2 Virgo: Mercury; House 3 Libra: Moon; House 4 Scorpio: empty; House 5 Sagittarius: Jupiter; House 6 Capricorn: Saturn, Ketu; House 7 Aquarius: empty; House 8 Pisces: empty; House 9 Aries: Mars; House 10 Taurus: empty; House 11 Gemini: empty; House 12 Cancer: Venus, Rāhu.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Krishnamurti (KP) · mean Rāhu · UTC 1990-03-21T00:15:00Z · Asia/Kathmandu (+05:45) · JD 2447971.51041667",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -4654,8 +4654,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Virgo: Mercury; House 2 Libra: empty; House 3 Scorpio: empty; House 4 Sagittarius: Mars, Ketu; House 5 Capricorn: empty; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: empty; House 9 Taurus: Saturn; House 10 Gemini: Moon, Jupiter, Rāhu; House 11 Cancer: Venus; House 12 Leo: Sun.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Cancer: Mercury, Saturn, Ketu; House 2 Leo: empty; House 3 Virgo: empty; House 4 Libra: empty; House 5 Scorpio: Sun, Moon; House 6 Sagittarius: empty; House 7 Capricorn: Rāhu; House 8 Aquarius: Venus; House 9 Pisces: Jupiter; House 10 Aries: empty; House 11 Taurus: empty; House 12 Gemini: Mars.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Raman · true Rāhu · UTC 2001-09-11T12:46:00Z · America/New_York (−04:00) · JD 2452164.03194444",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -5137,8 +5137,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Virgo: empty; House 2 Libra: empty; House 3 Scorpio: empty; House 4 Sagittarius: empty; House 5 Capricorn: Moon, Ketu; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: empty; House 9 Taurus: Jupiter, Saturn; House 10 Gemini: Sun, Mars, Mercury, Venus; House 11 Cancer: Rāhu; House 12 Leo: empty.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Capricorn: Saturn, Ketu; House 2 Aquarius: Jupiter; House 3 Pisces: empty; House 4 Aries: empty; House 5 Taurus: Mercury; House 6 Gemini: empty; House 7 Cancer: Rāhu; House 8 Leo: Moon; House 9 Virgo: empty; House 10 Libra: empty; House 11 Scorpio: Sun; House 12 Sagittarius: Mars, Venus.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 2000-06-21T10:00:00Z · Europe/Oslo (+02:00) · JD 2451716.91666667",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -5619,8 +5619,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Aquarius: empty; House 2 Pisces: empty; House 3 Aries: empty; House 4 Taurus: Jupiter, Saturn; House 5 Gemini: Rāhu; House 6 Cancer: empty; House 7 Leo: empty; House 8 Virgo: empty; House 9 Libra: Moon, Mars; House 10 Scorpio: empty; House 11 Sagittarius: Sun, Mercury, Ketu; House 12 Capricorn: Venus.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Capricorn: Saturn; House 2 Aquarius: empty; House 3 Pisces: Moon, Jupiter; House 4 Aries: Rāhu; House 5 Taurus: Sun, Mercury; House 6 Gemini: empty; House 7 Cancer: Venus; House 8 Leo: empty; House 9 Virgo: empty; House 10 Libra: Ketu; House 11 Scorpio: Mars; House 12 Sagittarius: empty.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 2000-12-21T11:00:00Z · Europe/Oslo (+01:00) · JD 2451899.95833333",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -6208,8 +6208,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Cancer: empty; House 2 Leo: empty; House 3 Virgo: empty; House 4 Libra: empty; House 5 Scorpio: Rāhu; House 6 Sagittarius: Mars; House 7 Capricorn: Mercury; House 8 Aquarius: Sun, Jupiter, Venus; House 9 Pisces: Moon; House 10 Aries: empty; House 11 Taurus: Ketu; House 12 Gemini: Saturn.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Sagittarius: empty; House 2 Capricorn: empty; House 3 Aquarius: empty; House 4 Pisces: Saturn; House 5 Aries: Ketu; House 6 Taurus: Venus; House 7 Gemini: Mercury, Jupiter; House 8 Cancer: empty; House 9 Leo: Moon; House 10 Virgo: empty; House 11 Libra: Sun, Rāhu; House 12 Scorpio: Mars.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1975-02-14T08:05:33Z · Australia/Sydney (+11:00) · JD 2442457.83718750",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -6798,8 +6798,8 @@
     "Mercury"
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Cancer: empty; House 2 Leo: empty; House 3 Virgo: empty; House 4 Libra: empty; House 5 Scorpio: Rāhu; House 6 Sagittarius: Mars; House 7 Capricorn: Mercury; House 8 Aquarius: Sun, Jupiter, Venus; House 9 Pisces: Moon; House 10 Aries: empty; House 11 Taurus: Ketu; House 12 Gemini: Saturn.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Sagittarius: empty; House 2 Capricorn: empty; House 3 Aquarius: empty; House 4 Pisces: Saturn; House 5 Aries: Ketu; House 6 Taurus: Venus; House 7 Gemini: Mercury, Jupiter; House 8 Cancer: empty; House 9 Leo: Moon; House 10 Virgo: empty; House 11 Libra: Sun, Rāhu; House 12 Scorpio: Mars.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1975-02-14T08:05:33Z · Australia/Sydney (+11:00) · JD 2442457.83718750",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -7388,8 +7388,8 @@
     "Mercury"
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Cancer: empty; House 2 Leo: empty; House 3 Virgo: empty; House 4 Libra: empty; House 5 Scorpio: Rāhu; House 6 Sagittarius: Mars; House 7 Capricorn: Mercury; House 8 Aquarius: Sun, Jupiter, Venus; House 9 Pisces: Moon; House 10 Aries: empty; House 11 Taurus: Ketu; House 12 Gemini: Saturn.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Sagittarius: empty; House 2 Capricorn: empty; House 3 Aquarius: empty; House 4 Pisces: Saturn; House 5 Aries: Ketu; House 6 Taurus: Venus; House 7 Gemini: Mercury, Jupiter; House 8 Cancer: empty; House 9 Leo: Moon; House 10 Virgo: empty; House 11 Libra: Sun, Rāhu; House 12 Scorpio: Mars.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1975-02-14T08:05:33Z · Australia/Sydney (+11:00) · JD 2442457.83718750",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -7978,8 +7978,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Leo: empty; House 2 Virgo: empty; House 3 Libra: Sun, Mars, Mercury; House 4 Scorpio: Moon, Ketu; House 5 Sagittarius: Venus; House 6 Capricorn: Jupiter, Saturn; House 7 Aquarius: empty; House 8 Pisces: empty; House 9 Aries: empty; House 10 Taurus: Rāhu; House 11 Gemini: empty; House 12 Cancer: empty.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Gemini: Venus; House 2 Cancer: empty; House 3 Leo: empty; House 4 Virgo: Jupiter, Ketu; House 5 Libra: empty; House 6 Scorpio: empty; House 7 Sagittarius: Mercury; House 8 Capricorn: Mars; House 9 Aquarius: Moon; House 10 Pisces: Rāhu; House 11 Aries: Sun; House 12 Taurus: Saturn.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 2021-11-07T08:30:00Z · America/Vancouver (−07:00) · JD 2459525.85416667",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -8568,8 +8568,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Pisces: empty; House 2 Aries: empty; House 3 Taurus: Ketu; House 4 Gemini: empty; House 5 Cancer: empty; House 6 Leo: empty; House 7 Virgo: empty; House 8 Libra: empty; House 9 Scorpio: Mercury, Jupiter, Rāhu; House 10 Sagittarius: Sun, Moon, Mars, Saturn; House 11 Capricorn: Venus; House 12 Aquarius: empty.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Aquarius: empty; House 2 Pisces: Mercury, Rāhu; House 3 Aries: empty; House 4 Taurus: Venus, Saturn; House 5 Gemini: empty; House 6 Cancer: empty; House 7 Leo: Moon; House 8 Virgo: Sun, Jupiter, Ketu; House 9 Libra: Mars; House 10 Scorpio: empty; House 11 Sagittarius: empty; House 12 Capricorn: empty.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1900-01-01T06:38:50Z · Asia/Kolkata (+05:21:10) · JD 2415020.77696759",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -9159,8 +9159,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Pisces: Rāhu; House 2 Aries: empty; House 3 Taurus: empty; House 4 Gemini: empty; House 5 Cancer: empty; House 6 Leo: Moon; House 7 Virgo: Ketu; House 8 Libra: empty; House 9 Scorpio: empty; House 10 Sagittarius: Sun; House 11 Capricorn: Mercury, Jupiter, Saturn; House 12 Aquarius: Mars, Venus.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Sagittarius: empty; House 2 Capricorn: Mercury; House 3 Aquarius: Ketu; House 4 Pisces: empty; House 5 Aries: Mars; House 6 Taurus: empty; House 7 Gemini: Saturn; House 8 Cancer: empty; House 9 Leo: Sun, Rāhu; House 10 Virgo: Moon, Jupiter; House 11 Libra: Venus; House 12 Scorpio: empty.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 2080-12-31T06:15:00Z · Asia/Kathmandu (+05:45) · JD 2481129.76041667",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -9749,8 +9749,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Leo: Jupiter; House 2 Virgo: empty; House 3 Libra: empty; House 4 Scorpio: empty; House 5 Sagittarius: empty; House 6 Capricorn: Moon, Ketu; House 7 Aquarius: empty; House 8 Pisces: Saturn; House 9 Aries: empty; House 10 Taurus: Sun; House 11 Gemini: Mercury, Venus; House 12 Cancer: Mars, Rāhu.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Virgo: Moon; House 2 Libra: Mercury, Jupiter; House 3 Scorpio: empty; House 4 Sagittarius: Mars; House 5 Capricorn: Venus; House 6 Aquarius: Saturn, Rāhu; House 7 Pisces: empty; House 8 Aries: empty; House 9 Taurus: empty; House 10 Gemini: Sun; House 11 Cancer: empty; House 12 Leo: Ketu.",
   "audit": [
    "Caution: this date is outside the tested range (AD 1900–2080). It is calculated, but results for it have not been independently checked.",
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1850-06-01T06:18:44Z · Asia/Kathmandu (+05:41:16) · JD 2396909.76300926",
@@ -10344,8 +10344,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Leo: Mars; House 2 Virgo: empty; House 3 Libra: Rāhu; House 4 Scorpio: empty; House 5 Sagittarius: Moon; House 6 Capricorn: empty; House 7 Aquarius: Saturn; House 8 Pisces: Jupiter; House 9 Aries: Mercury, Ketu; House 10 Taurus: Sun, Venus; House 11 Gemini: empty; House 12 Cancer: empty.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Leo: Venus; House 2 Virgo: Moon; House 3 Libra: Mercury, Jupiter, Rāhu; House 4 Scorpio: empty; House 5 Sagittarius: empty; House 6 Capricorn: empty; House 7 Aquarius: Saturn; House 8 Pisces: empty; House 9 Aries: Ketu; House 10 Taurus: Sun; House 11 Gemini: Mars; House 12 Cancer: empty.",
   "audit": [
    "Caution: this date is outside the tested range (AD 1900–2080). It is calculated, but results for it have not been independently checked.",
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 2200-06-01T06:15:00Z · Asia/Kathmandu (+05:45) · JD 2524744.76041667",
@@ -10939,8 +10939,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Virgo: Moon, Mars, Saturn; House 2 Libra: empty; House 3 Scorpio: empty; House 4 Sagittarius: empty; House 5 Capricorn: Ketu; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: empty; House 9 Taurus: empty; House 10 Gemini: Venus; House 11 Cancer: Sun, Mercury, Rāhu; House 12 Leo: Jupiter.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Virgo: Mars; House 2 Libra: Jupiter; House 3 Scorpio: empty; House 4 Sagittarius: Mercury; House 5 Capricorn: Saturn; House 6 Aquarius: Venus, Rāhu; House 7 Pisces: Sun; House 8 Aries: empty; House 9 Taurus: empty; House 10 Gemini: Moon; House 11 Cancer: empty; House 12 Leo: Ketu.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1980-08-15T04:36:22Z · Asia/Kathmandu (+05:30) · JD 2444466.69192130",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -11530,8 +11530,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Gemini: Venus; House 2 Cancer: Sun, Mercury, Rāhu; House 3 Leo: Jupiter; House 4 Virgo: Moon, Mars, Saturn; House 5 Libra: empty; House 6 Scorpio: empty; House 7 Sagittarius: empty; House 8 Capricorn: Ketu; House 9 Aquarius: empty; House 10 Pisces: empty; House 11 Aries: empty; House 12 Taurus: empty.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Sagittarius: Mercury; House 2 Capricorn: Saturn; House 3 Aquarius: Venus, Rāhu; House 4 Pisces: Sun; House 5 Aries: empty; House 6 Taurus: empty; House 7 Gemini: empty; House 8 Cancer: empty; House 9 Leo: Moon, Ketu; House 10 Virgo: Mars; House 11 Libra: Jupiter; House 12 Scorpio: empty.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1980-08-15T20:09:18Z · Asia/Kathmandu (+05:30) · JD 2444467.33979167",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -12121,8 +12121,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Virgo: Moon, Mars, Saturn; House 2 Libra: empty; House 3 Scorpio: empty; House 4 Sagittarius: empty; House 5 Capricorn: Ketu; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: empty; House 9 Taurus: empty; House 10 Gemini: Venus; House 11 Cancer: Sun, Mercury, Rāhu; House 12 Leo: Jupiter.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Leo: Ketu; House 2 Virgo: Mars; House 3 Libra: Jupiter; House 4 Scorpio: empty; House 5 Sagittarius: Mercury; House 6 Capricorn: Saturn; House 7 Aquarius: Venus, Rāhu; House 8 Pisces: Sun; House 9 Aries: empty; House 10 Taurus: empty; House 11 Gemini: Moon; House 12 Cancer: empty.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1980-08-15T04:30:04Z · Asia/Kathmandu (+05:30) · JD 2444466.68754630",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -12704,8 +12704,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Virgo: Moon, Mars, Saturn; House 2 Libra: empty; House 3 Scorpio: empty; House 4 Sagittarius: empty; House 5 Capricorn: Ketu; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: empty; House 9 Taurus: empty; House 10 Gemini: Venus; House 11 Cancer: Sun, Mercury, Rāhu; House 12 Leo: Jupiter.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Leo: Ketu; House 2 Virgo: Mars; House 3 Libra: Jupiter; House 4 Scorpio: empty; House 5 Sagittarius: Mercury; House 6 Capricorn: Saturn; House 7 Aquarius: Venus, Rāhu; House 8 Pisces: Sun; House 9 Aries: empty; House 10 Taurus: empty; House 11 Gemini: Moon; House 12 Cancer: empty.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1980-08-15T04:30:00Z · Asia/Kathmandu (+05:30) · JD 2444466.68750000",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -13105,8 +13105,8 @@
    ]
   ],
   "kp": null,
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Leo: Mercury; House 2 Virgo: Ketu; House 3 Libra: empty; House 4 Scorpio: Sun, Venus; House 5 Sagittarius: Jupiter; House 6 Capricorn: Saturn; House 7 Aquarius: empty; House 8 Pisces: Rāhu; House 9 Aries: empty; House 10 Taurus: empty; House 11 Gemini: empty; House 12 Cancer: Moon, Mars.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Aries: Mercury, Jupiter; House 2 Taurus: empty; House 3 Gemini: empty; House 4 Cancer: Sun, Mars, Venus; House 5 Leo: empty; House 6 Virgo: Ketu; House 7 Libra: empty; House 8 Scorpio: Moon; House 9 Sagittarius: empty; House 10 Capricorn: Saturn; House 11 Aquarius: empty; House 12 Pisces: Rāhu.",
   "audit": [
    "Longitudes entered by the user for the moment of birth. Source: Invented longitudes for testing",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -13495,8 +13495,8 @@
    ]
   ],
   "kp": null,
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Leo: Mercury; House 2 Virgo: Ketu; House 3 Libra: empty; House 4 Scorpio: Sun, Venus; House 5 Sagittarius: Jupiter; House 6 Capricorn: Saturn; House 7 Aquarius: empty; House 8 Pisces: Rāhu; House 9 Aries: empty; House 10 Taurus: Moon; House 11 Gemini: empty; House 12 Cancer: Mars.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Aries: Mercury, Jupiter; House 2 Taurus: Moon; House 3 Gemini: empty; House 4 Cancer: Sun, Mars, Venus; House 5 Leo: empty; House 6 Virgo: Ketu; House 7 Libra: empty; House 8 Scorpio: empty; House 9 Sagittarius: empty; House 10 Capricorn: Saturn; House 11 Aquarius: empty; House 12 Pisces: Rāhu.",
   "audit": [
    "Longitudes entered by the user for the moment of birth. Source: Notes worked example",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -14061,8 +14061,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Virgo: Ketu; House 2 Libra: empty; House 3 Scorpio: Mercury, Venus; House 4 Sagittarius: Sun, Mars; House 5 Capricorn: empty; House 6 Aquarius: Saturn; House 7 Pisces: Rāhu; House 8 Aries: Jupiter; House 9 Taurus: empty; House 10 Gemini: empty; House 11 Cancer: empty; House 12 Leo: Moon.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Cancer: Moon, Jupiter; House 2 Leo: Sun; House 3 Virgo: Venus, Ketu; House 4 Libra: empty; House 5 Scorpio: empty; House 6 Sagittarius: Saturn; House 7 Capricorn: empty; House 8 Aquarius: empty; House 9 Pisces: Mercury, Rāhu; House 10 Aries: Mars; House 11 Taurus: empty; House 12 Gemini: empty.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 2023-12-31T21:00:00Z · Asia/Qatar (+03:00) · JD 2460310.37500000",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
@@ -14649,8 +14649,8 @@
     ""
    ]
   ],
-  "chart": [],
-  "navamsa": [],
+  "chart": "Lagna chart (North Indian). House 1 Scorpio: Moon, Saturn; House 2 Sagittarius: empty; House 3 Capricorn: empty; House 4 Aquarius: empty; House 5 Pisces: Mars; House 6 Aries: Ketu; House 7 Taurus: Venus; House 8 Gemini: Sun, Mercury; House 9 Cancer: empty; House 10 Leo: empty; House 11 Virgo: Jupiter; House 12 Libra: Rāhu.",
+  "navamsa": "Navāṃśa chart (North Indian). House 1 Virgo: Jupiter; House 2 Libra: empty; House 3 Scorpio: Rāhu; House 4 Sagittarius: empty; House 5 Capricorn: Mars; House 6 Aquarius: Sun, Moon; House 7 Pisces: Saturn; House 8 Aries: Venus; House 9 Taurus: Ketu; House 10 Gemini: Mercury; House 11 Cancer: empty; House 12 Leo: empty.",
   "audit": [
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1958-06-29T18:00:00Z · America/Sao_Paulo (−03:00) · JD 2436384.25000000",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",

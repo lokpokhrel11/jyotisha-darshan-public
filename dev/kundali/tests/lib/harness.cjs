@@ -102,7 +102,8 @@ async function extract(page) {
   return page.evaluate(() => {
     const txt = el => el ? el.innerText.replace(/\s+\n/g, '\n').trim() : null;
     const rows = id => { const b = document.getElementById(id); return b ? [...b.rows].map(r => [...r.cells].map(c => c.innerText.trim())) : null; };
-    const svgText = id => { const s = document.getElementById(id); return s ? [...s.querySelectorAll('text')].map(t => t.textContent) : null; };
+    // Charts are drawn on canvas; their accessible description lists every house with its sign and planets.
+    const chartText = id => document.getElementById(id)?.getAttribute('aria-label') ?? null;
     const mask = s => s && s.replace(/[0-9०-९]{4}\.[0-9०-९]{2}\.[0-9०-९]{2}-[A-Za-z0-9०-९.]+/g, '<APP_VERSION>');
     const resultsHidden = document.getElementById('results').hidden;
     return {
@@ -115,7 +116,7 @@ async function extract(page) {
       dashaBasis: txt(document.getElementById('dashaBasis')),
       dasha: rows('dashaRows'), tribhagi: rows('triRows'), yogini: rows('yoginiRows'),
       kp: document.getElementById('kpSection').hidden ? null : rows('kpRows'),
-      chart: svgText('chart'), navamsa: svgText('navamsa'),
+      chart: chartText('chart'), navamsa: chartText('navamsa'),
       audit: [...document.querySelectorAll('#audit li')].map(l => l.innerText.trim()),
       caseRecord: [...document.querySelectorAll('#caseRecord dt')].map(dt => [dt.innerText.trim(), mask(dt.nextElementSibling?.innerText.trim())]),
     };
