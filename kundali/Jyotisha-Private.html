@@ -426,6 +426,8 @@ label small,.check-table td small,.field-hint{font-size:.875rem}
 /* Narrow phones: keep the time menus inside the screen; AM/PM moves to its own line. */
 .fields > *, .tp, .tp-row{min-width:0}
 @media (max-width:380px){.tp-row{flex-wrap:wrap;row-gap:6px}.tp-row .tp-p{flex:1 1 100%}}
+.lesson-banner{margin:0 0 1rem;padding:.7rem .9rem;border:1px solid var(--border);border-radius:8px;background:var(--panel)}.lesson-banner a{margin-left:.4em}#lessonLinks{columns:2 16rem;padding-left:1.1rem}#lessonLinks li{break-inside:avoid;margin:.2rem 0}
+@media print{#lessonBanner,#secLessons{display:none!important}}
 </style>
 <script>// Course reference transcription; original print verification pending.
 window.JyotishaNakshatra = {"data":[{"name":"अश्विनी","syll":["चु","चे","चो","ला"],"lord":"केतु","signs":["मेष"]},{"name":"भरणी","syll":["ली","लु","ले","लो"],"lord":"शुक्र","signs":["मेष"],"alternatives":{"2":["लू"]}},{"name":"कृत्तिका","syll":["अ","इ","उ","ए"],"lord":"सूर्य","signs":["मेष","वृष"],"alternatives":{"2":["ई"]}},{"name":"रोहिणी","syll":["ओ","वा","वी","वु"],"lord":"चन्द्र","signs":["वृष"]},{"name":"मृगशिरा","syll":["वे","वो","का","की"],"lord":"मङ्गल","signs":["वृष","मिथुन"]},{"name":"आर्द्रा","syll":["कु","घ","ङ","छ"],"lord":"राहु","signs":["मिथुन"]},{"name":"पुनर्वसु","syll":["के","को","हा","ही"],"lord":"बृहस्पति","signs":["मिथुन","कर्कट"]},{"name":"पुष्य","syll":["हु","हे","हो","डा"],"lord":"शनि","signs":["कर्कट"]},{"name":"आश्लेषा","syll":["डी","डु","डे","डो"],"lord":"बुध","signs":["कर्कट"],"alternatives":{"2":["डू"]}},{"name":"मघा","syll":["मा","मी","मु","मे"],"lord":"केतु","signs":["सिंह"],"alternatives":{"3":["मू"]}},{"name":"पूर्वाफाल्गुनी","syll":["मो","टा","टी","टु"],"lord":"शुक्र","signs":["सिंह"],"alternatives":{"4":["टू"]}},{"name":"उत्तराफाल्गुनी","syll":["टे","टो","पा","पी"],"lord":"सूर्य","signs":["सिंह","कन्या"]},{"name":"हस्त","syll":["पु","ष","ण","ठ"],"lord":"चन्द्र","signs":["कन्या"],"alternatives":{"1":["पू"]}},{"name":"चित्रा","syll":["पे","पो","रा","री"],"lord":"मङ्गल","signs":["कन्या","तुला"]},{"name":"स्वाती","syll":["रु","रे","रो","ता"],"lord":"राहु","signs":["तुला"],"alternatives":{"1":["रू"]}},{"name":"विशाखा","syll":["ती","तु","ते","तो"],"lord":"बृहस्पति","signs":["तुला","वृश्चिक"],"alternatives":{"2":["तू"]}},{"name":"अनुराधा","syll":["ना","नी","नु","ने"],"lord":"शनि","signs":["वृश्चिक"],"alternatives":{"3":["नू"]}},{"name":"ज्येष्ठा","syll":["नो","या","यी","यु"],"lord":"बुध","signs":["वृश्चिक"],"alternatives":{"4":["यू"]}},{"name":"मूल","syll":["ये","यो","भा","भी"],"lord":"केतु","signs":["धनु"]},{"name":"पूर्वाषाढा","syll":["भु","धा","फा","ढा"],"lord":"शुक्र","signs":["धनु"],"alternatives":{"1":["भू"]}},{"name":"उत्तराषाढा","syll":["भे","भो","जा","जी"],"lord":"सूर्य","signs":["धनु","मकर"]},{"name":"श्रवण","syll":["खी","खु","खे","खो"],"lord":"चन्द्र","signs":["मकर"],"alternatives":{"2":["खू"]}},{"name":"धनिष्ठा","syll":["गा","गी","गु","गे"],"lord":"मङ्गल","signs":["मकर","कुम्भ"]},{"name":"शतभिषा","syll":["गो","सा","सी","सु"],"lord":"राहु","signs":["कुम्भ"],"alternatives":{"4":["सू"]}},{"name":"पूर्वाभाद्रपदा","syll":["से","सो","दा","दी"],"lord":"बृहस्पति","signs":["कुम्भ","मीन"]},{"name":"उत्तराभाद्रपदा","syll":["दु","थ","झ","ञ"],"lord":"शनि","signs":["मीन"]},{"name":"रेवती","syll":["दे","दो","चा","ची"],"lord":"बुध","signs":["मीन"]}],"signs":["मेष","वृष","मिथुन","कर्कट","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुम्भ","मीन"],"lords":["मङ्गल","शुक्र","बुध","चन्द्र","सूर्य","बुध","शुक्र","मङ्गल","बृहस्पति","शनि","शनि","बृहस्पति"],"source":"सूर्य पञ्चाङ्ग, अवकहडा चक्र, अध्ययन नोट §५.६ क, पृ. ६०–६१ को प्रतिलिपि; मूल छापाको अक्षरशः पुष्टि बाँकी।","supplementary":{"name":"अभिजित","syll":["जु","जे","जो","ख"],"includedIn108":false}};
@@ -7611,6 +7613,109 @@ window.addEventListener("langchange", () => {
   renderPracticeBanner();
 });
 renderPracticeLinks();
+var COURSE = "https://lokpokhrel11.github.io/jyotisha-darshan/";
+var lessonUrl = (chapter, anchor) => COURSE + (lang === "en" ? "en/" : "") + "index.html?chapter=" + chapter + "#" + anchor;
+var KTM = { place: "Kathmandu", zone: "Asia/Kathmandu", lat: "27.7172", lon: "85.324" };
+var EXAMPLES = {
+  lagna: {
+    chapter: 2,
+    anchor: "chapter2",
+    focus: "resultTitle",
+    inputs: { calendar: "ad", date: "1988-11-30", time: "07:20:00", ...KTM },
+    title: ["\u0905\u0927\u094D\u092F\u093E\u092F \u0968 \u0915\u094B \u0909\u0926\u093E\u0939\u0930\u0923: \u0932\u0917\u094D\u0928 \u0930 \u092D\u093E\u0935", "Chapter 2 example: lagna and houses", "\u0905\u0927\u094D\u092F\u093E\u092F 2 \u0915\u093E \u0909\u0926\u093E\u0939\u0930\u0923: \u0932\u0917\u094D\u0928 \u0914\u0930 \u092D\u093E\u0935"]
+  },
+  istakala: {
+    chapter: 4,
+    anchor: "istakala",
+    focus: "resultTitle",
+    inputs: { calendar: "ad", date: "2001-02-17", time: "05:10:00", place: "Pokhara", zone: "Asia/Kathmandu", lat: "28.2096", lon: "83.9856" },
+    title: ["\u0905\u0927\u094D\u092F\u093E\u092F \u096A \u0915\u094B \u0909\u0926\u093E\u0939\u0930\u0923: \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F\u0905\u0918\u093F\u0915\u094B \u091C\u0928\u094D\u092E\u0915\u094B \u0907\u0937\u094D\u091F\u0915\u093E\u0932", "Chapter 4 example: i\u1E63\u1E6Dak\u0101la for a birth before sunrise", "\u0905\u0927\u094D\u092F\u093E\u092F 4 \u0915\u093E \u0909\u0926\u093E\u0939\u0930\u0923: \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F \u0938\u0947 \u092A\u0939\u0932\u0947 \u091C\u0928\u094D\u092E \u0915\u093E \u0907\u0937\u094D\u091F\u0915\u093E\u0932"]
+  },
+  dasha: {
+    chapter: 5,
+    anchor: "dashaBalance",
+    focus: "secDasha",
+    inputs: { calendar: "ad", date: "1995-07-12", time: "14:20:00", ...KTM },
+    title: ["\u0905\u0927\u094D\u092F\u093E\u092F \u096B\u2013\u096C \u0915\u094B \u0909\u0926\u093E\u0939\u0930\u0923: \u092D\u092F\u093E\u0924, \u092D\u092D\u094B\u0917 \u0930 \u0926\u0936\u093E \u0936\u0947\u0937", "Chapters 5\u20136 example: bhay\u0101ta, bhabhoga and the da\u015B\u0101 balance", "\u0905\u0927\u094D\u092F\u093E\u092F 5\u20136 \u0915\u093E \u0909\u0926\u093E\u0939\u0930\u0923: \u092D\u092F\u093E\u0924, \u092D\u092D\u094B\u0917 \u0914\u0930 \u0926\u0936\u093E \u0936\u0947\u0937"]
+  }
+};
+var LESSONS = [
+  [1, "chapter1Expanded", ["\u0924\u093F\u0925\u093F, \u0935\u093E\u0930, \u092F\u094B\u0917 \u0930 \u0915\u0930\u0923", "Tithi, weekday, yoga and kara\u1E47a", "\u0924\u093F\u0925\u093F, \u0935\u093E\u0930, \u092F\u094B\u0917 \u0914\u0930 \u0915\u0930\u0923"]],
+  [1, "nakshatraTable", ["\u0928\u0915\u094D\u0937\u0924\u094D\u0930, \u092A\u093E\u0909 \u0930 \u0928\u093E\u092E\u093E\u0915\u094D\u0937\u0930", "Nak\u1E63atra, p\u0101da and name syllable", "\u0928\u0915\u094D\u0937\u0924\u094D\u0930, \u092A\u093E\u0926 \u0914\u0930 \u0928\u093E\u092E\u093E\u0915\u094D\u0937\u0930"]],
+  [2, "chapter2", ["\u0932\u0917\u094D\u0928, \u0930\u093E\u0936\u093F \u0930 \u092D\u093E\u0935", "Lagna, signs and houses", "\u0932\u0917\u094D\u0928, \u0930\u093E\u0936\u093F \u0914\u0930 \u092D\u093E\u0935"]],
+  [3, "chapter3", ["\u0917\u094D\u0930\u0939 \u0930 \u0924\u093F\u0928\u0915\u094B \u0938\u094D\u0925\u093F\u0924\u093F", "The planets and their condition", "\u0917\u094D\u0930\u0939 \u0914\u0930 \u0909\u0928\u0915\u0940 \u0938\u094D\u0925\u093F\u0924\u093F"]],
+  [4, "istakala", ["\u0907\u0937\u094D\u091F\u0915\u093E\u0932", "I\u1E63\u1E6Dak\u0101la", "\u0907\u0937\u094D\u091F\u0915\u093E\u0932"]],
+  [4, "localSunrise", ["\u0938\u094D\u0925\u093E\u0928\u0940\u092F \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F", "Local sunrise", "\u0938\u094D\u0925\u093E\u0928\u0940\u092F \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F"]],
+  [5, "chapter5", ["\u092D\u092F\u093E\u0924 \u0930 \u092D\u092D\u094B\u0917", "Bhay\u0101ta and bhabhoga", "\u092D\u092F\u093E\u0924 \u0914\u0930 \u092D\u092D\u094B\u0917"]],
+  [5, "dashaBalance", ["\u0935\u093F\u0902\u0936\u094B\u0924\u094D\u0924\u0930\u0940 \u0926\u0936\u093E \u0936\u0947\u0937", "Vi\u1E43\u015Bottar\u012B da\u015B\u0101 balance", "\u0935\u093F\u0902\u0936\u094B\u0924\u094D\u0924\u0930\u0940 \u0926\u0936\u093E \u0936\u0947\u0937"]],
+  [6, "antardasha", ["\u0905\u0928\u094D\u0924\u0930\u094D\u0926\u0936\u093E", "Antarda\u015B\u0101", "\u0905\u0902\u0924\u0930\u094D\u0926\u0936\u093E"]],
+  [6, "tribhagi", ["\u0924\u094D\u0930\u093F\u092D\u093E\u0917\u0940 \u0926\u0936\u093E", "Tribh\u0101g\u012B da\u015B\u0101", "\u0924\u094D\u0930\u093F\u092D\u093E\u0917\u0940 \u0926\u0936\u093E"]],
+  [6, "yogini", ["\u092F\u094B\u0917\u093F\u0928\u0940 \u0926\u0936\u093E", "Yogin\u012B da\u015B\u0101", "\u092F\u094B\u0917\u093F\u0928\u0940 \u0926\u0936\u093E"]]
+];
+var lessonExample = null;
+function renderLessons() {
+  const box = byId("secLessons");
+  if (!box) return;
+  box.querySelector("summary").textContent = L("\u0938\u092E\u094D\u092C\u0928\u094D\u0927\u093F\u0924 \u092A\u093E\u0920", "Related lessons", "\u0938\u0902\u092C\u0902\u0927\u093F\u0924 \u092A\u093E\u0920");
+  box.querySelector("p").textContent = L("\u092F\u0940 \u092E\u093E\u0928 \u0915\u0938\u0930\u0940 \u0928\u093F\u0915\u093E\u0932\u093F\u0928\u094D\u091B\u0928\u094D \u092D\u0928\u094D\u0928\u0947 \u0915\u0941\u0930\u093E \u091C\u094D\u092F\u094B\u0924\u093F\u0937 \u0926\u0930\u094D\u0936\u0928\u0915\u093E \u092A\u093E\u0920\u092E\u093E \u091B\u0964", "How these values are worked out is taught in the Jyotisha Darshan course.", "\u092F\u0947 \u092E\u093E\u0928 \u0915\u0948\u0938\u0947 \u0928\u093F\u0915\u093E\u0932\u0947 \u091C\u093E\u0924\u0947 \u0939\u0948\u0902, \u092F\u0939 \u091C\u094D\u092F\u094B\u0924\u093F\u0937 \u0926\u0930\u094D\u0936\u0928 \u0915\u0947 \u092A\u093E\u0920\u094B\u0902 \u092E\u0947\u0902 \u0939\u0948\u0964");
+  const ul = byId("lessonLinks");
+  ul.replaceChildren();
+  for (const [chapter, anchor, label2] of LESSONS) {
+    const li = document.createElement("li"), a2 = document.createElement("a");
+    a2.href = lessonUrl(chapter, anchor);
+    a2.textContent = pick(label2);
+    a2.rel = "noopener";
+    li.append(a2, " \xB7 " + L("\u0905\u0927\u094D\u092F\u093E\u092F ", "chapter ", "\u0905\u0927\u094D\u092F\u093E\u092F ") + nep(chapter));
+    ul.append(li);
+  }
+  const banner = byId("lessonBanner"), e3 = lessonExample && EXAMPLES[lessonExample];
+  banner.hidden = !e3;
+  banner.replaceChildren();
+  if (!e3) return;
+  const strong = document.createElement("strong");
+  strong.textContent = pick(e3.title);
+  const back = document.createElement("a");
+  back.href = lessonUrl(e3.chapter, e3.anchor);
+  back.textContent = L("\u092A\u093E\u0920\u092E\u093E \u092B\u0930\u094D\u0915\u0928\u0941\u0939\u094B\u0938\u094D", "Back to the lesson", "\u092A\u093E\u0920 \u092A\u0930 \u0932\u094C\u091F\u0947\u0902");
+  banner.append(strong, " \xB7 " + L("\u0915\u093E\u0932\u094D\u092A\u0928\u093F\u0915 \u091C\u0928\u094D\u092E; \u0915\u0941\u0928\u0948 \u0935\u094D\u092F\u0915\u094D\u0924\u093F\u0915\u094B \u0935\u093F\u0935\u0930\u0923 \u0939\u094B\u0907\u0928\u0964", "An invented birth, not a real person.", "\u0915\u093E\u0932\u094D\u092A\u0928\u093F\u0915 \u091C\u0928\u094D\u092E; \u0915\u093F\u0938\u0940 \u0935\u094D\u092F\u0915\u094D\u0924\u093F \u0915\u093E \u0935\u093F\u0935\u0930\u0923 \u0928\u0939\u0940\u0902\u0964"), back);
+}
+function loadExample(id) {
+  const e3 = EXAMPLES[id];
+  if (!e3) return;
+  if (generate.disabled) {
+    setTimeout(() => loadExample(id), 60);
+    return;
+  }
+  lessonExample = id;
+  clearBirthplaceChoice();
+  form.reset();
+  for (const [key, value] of Object.entries({ mode: "auto", name: pick(e3.title), ...e3.inputs })) {
+    const control = form.elements.namedItem(key);
+    if (control && "value" in control) control.value = value;
+  }
+  syncMode();
+  previewDate();
+  const done = () => {
+    if (!byId("results").hidden) {
+      renderLessons();
+      byId(e3.focus)?.scrollIntoView({ block: "start" });
+    } else setTimeout(done, 100);
+  };
+  generate.click();
+  setTimeout(done, 100);
+}
+for (const type of ["input", "change"]) form.addEventListener(type, (event) => {
+  if (lessonExample && event.isTrusted) {
+    lessonExample = null;
+    renderLessons();
+  }
+});
+window.addEventListener("langchange", renderLessons);
+renderLessons();
+{
+  const id = new URLSearchParams(location.search).get("example");
+  if (id && EXAMPLES[id]) setTimeout(() => loadExample(id), 0);
+}
 async function sweReady() {
   if (!ephemeris) ephemeris = Promise.resolve().then(() => (init_ephemeris(), ephemeris_exports)).then((module) => module.default.init(window.JYOTISHA_WASM_URL)).catch((error) => {
     ephemeris = null;
@@ -7747,6 +7852,7 @@ for (const id of ["generate", "sample", "import"]) document.getElementById(id).d
     <h2 id="resultTitle" tabindex="-1">जन्मकुण्डली</h2>
     <p id="recordLine" class="hint" aria-live="polite"></p>
     <p id="rangeNote" class="range-note" role="note" hidden></p>
+    <p id="lessonBanner" class="lesson-banner" role="note" hidden data-no-i18n></p>
     <div id="empty" class="empty"><span><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="4" y="4" width="92" height="92"/><path d="M4 4 L96 96 M96 4 L4 96 M50 4 L4 50 L50 96 L96 50 Z"/></g></svg></span><p>जन्म विवरण पूरा गरेर कुण्डली बनाउनुहोस्।</p></div>
     <div id="results" hidden>
       <div id="printSummary" class="print-summary"></div>
@@ -7765,6 +7871,7 @@ for (const id of ["generate", "sample", "import"]) document.getElementById(id).d
       <details id="kpSection" hidden><summary>KP · प्लेसिडस भावारम्भ र उप-नक्षत्र स्वामी</summary><p id="kpNote" class="hint"></p><div class="table"><table><thead><tr><th>बिन्दु</th><th>स्पष्ट</th><th>राशि स्वामी</th><th>नक्षत्र स्वामी</th><th>उप-नक्षत्र स्वामी</th><th>उप-उप स्वामी</th></tr></thead><tbody id="kpRows"></tbody></table></div></details>
       <details open><summary>गणनाको आधार</summary><ul id="audit"></ul></details>
       <details open class="case-box sec" id="secRecord"><summary>गणना विवरण</summary><dl id="caseRecord" class="case-record"></dl></details>
+      <details id="secLessons" class="sec lessons" data-no-i18n><summary></summary><p class="hint"></p><ul id="lessonLinks"></ul></details>
       <div class="actions"><button type="button" id="save">फाइल सुरक्षित गर्नुहोस्</button><button type="button" id="print">प्रिन्ट / PDF</button></div>
     </div>
   </section>
