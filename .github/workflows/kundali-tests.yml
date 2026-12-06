@@ -20,6 +20,8 @@ jobs:
         working-directory: dev/kundali
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the upgrade test builds the pre-P0 baseline from history
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -36,6 +38,9 @@ jobs:
       - name: Update, cache invalidation, rollback and offline behaviour
         if: always()
         run: node tests/ui/update.cjs
+      - name: Upgrade from the pre-P0 baseline with a stored key
+        if: always()
+        run: node tests/ui/upgrade.cjs
       - name: Accessibility and basic usability
         if: always()
         run: node tests/ui/a11y.cjs

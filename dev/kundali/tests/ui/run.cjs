@@ -175,6 +175,19 @@ const want = g => !only.length || only.includes(g);
     const fr = p3.frames().find(f => f.url().startsWith(srv.url));
     const framed = fr ? await fr.evaluate(() => { const k = document.getElementById('cApiKey'); return k ? {disabled: k.disabled, readOnly: k.readOnly} : null; }) : null;
     check('key entry disabled when framed', framed && (framed.disabled || framed.readOnly), JSON.stringify(framed));
+    // Even if a script forces the controls on, the framed app sends nothing to the API.
+    let framedCalls = 0;
+    await c3.route('https://api.anthropic.com/**', r => { framedCalls++; r.abort(); });
+    if (fr) {
+      const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==', 'base64');
+      await fr.setInputFiles('#cPhoto', {name: 'c.png', mimeType: 'image/png', buffer: png}).catch(() => {});
+      await fr.evaluate(k => { for (const id of ['cApiKey', 'cConsent', 'cPhotoRead']) document.getElementById(id).disabled = false;
+        const key = document.getElementById('cApiKey'); key.value = k; key.dispatchEvent(new Event('input'));
+        const c = document.getElementById('cConsent'); c.checked = true; c.dispatchEvent(new Event('change'));
+        document.getElementById('cPhotoRead').disabled = false; document.getElementById('cPhotoRead').click(); }, KEY);
+      await p3.waitForTimeout(1500);
+    }
+    check('framed: no API request even with controls forced on', fr && framedCalls === 0, `${framedCalls} requests`);
     await c3.close();
   }
 
