@@ -1,0 +1,153 @@
+{
+ "_comment": "Preferred spellings for key terms. 'avoid' forms fail the audit (dev/kundali/tests/quality/audit.cjs) when they appear in the visible Nepali or English text of the app or the course pages. 'also' lists accepted synonyms. Hindi interface text is not checked.",
+ "terms": [
+  {
+   "ne": "कुण्डली",
+   "en": "kuṇḍalī (chart)",
+   "avoid_ne": [
+    "कुंडली"
+   ]
+  },
+  {
+   "ne": "पञ्चाङ्ग",
+   "en": "Pañcāṅga",
+   "avoid_ne": [
+    "पंचांग",
+    "पञ्चांग"
+   ],
+   "avoid_en": [
+    "Panchang",
+    "Panchanga"
+   ]
+  },
+  {
+   "ne": "मङ्गल",
+   "en": "Mars (Maṅgala)",
+   "avoid_ne": [
+    "मंगल"
+   ]
+  },
+  {
+   "ne": "चन्द्र",
+   "en": "Moon (Candra)",
+   "avoid_ne": [
+    "चंद्र"
+   ]
+  },
+  {
+   "ne": "बृहस्पति",
+   "en": "Jupiter (Bṛhaspati)",
+   "also_ne": [
+    "गुरु"
+   ],
+   "avoid_ne": [
+    "वृहस्पति"
+   ]
+  },
+  {
+   "ne": "विंशोत्तरी",
+   "en": "Viṃśottarī",
+   "avoid_ne": [
+    "विम्शोत्तरी"
+   ],
+   "avoid_en": [
+    "Vimśottarī",
+    "Vimshottari"
+   ]
+  },
+  {
+   "ne": "औँसी",
+   "en": "Amāvasyā",
+   "also_ne": [
+    "अमावस्या"
+   ],
+   "avoid_ne": [
+    "औंसी"
+   ],
+   "avoid_en": [
+    "Amāvāsyā"
+   ]
+  },
+  {
+   "ne": "पाउ",
+   "en": "pāda",
+   "also_ne": [
+    "चरण"
+   ],
+   "avoid_en": [
+    "pada"
+   ]
+  },
+  {
+   "ne": "घडी",
+   "en": "ghaṭī",
+   "avoid_ne": [],
+   "avoid_en": [
+    "ghati"
+   ]
+  },
+  {
+   "ne": "नवांश",
+   "en": "Navāṃśa",
+   "avoid_en": [
+    "Navamsa",
+    "Navāmśa"
+   ]
+  },
+  {
+   "ne": "अयनांश",
+   "en": "ayanāṃśa",
+   "avoid_en": [
+    "ayanamsa",
+    "Ayanamsa"
+   ]
+  },
+  {
+   "ne": "नक्षत्र",
+   "en": "nakṣatra",
+   "avoid_en": [
+    "nakshatra",
+    "Nakshatra"
+   ]
+  },
+  {
+   "ne": "स्वाती",
+   "en": "Svātī",
+   "avoid_ne": [
+    "स्वाति"
+   ],
+   "avoid_en": [
+    "Swati",
+    "Svāti"
+   ]
+  },
+  {
+   "ne": "अङ्क",
+   "en": "number",
+   "avoid_ne": [
+    "अंक"
+   ]
+  },
+  {
+   "ne": "केन्द्र",
+   "en": "kendra",
+   "avoid_ne": [
+    "केंद्र"
+   ]
+  },
+  {
+   "ne": "अन्तर",
+   "en": "difference",
+   "avoid_ne": [
+    "अंतर"
+   ]
+  },
+  {
+   "ne": "सङ्ख्या",
+   "en": "number",
+   "avoid_ne": [
+    "संख्या"
+   ]
+  }
+ ]
+}

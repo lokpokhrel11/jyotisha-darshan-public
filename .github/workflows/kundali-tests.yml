@@ -53,9 +53,12 @@ jobs:
       - name: Course quiz answer keys
         if: always()
         run: node tests/quality/quiz_keys.cjs
-      - name: Error handling, app network isolation and site links
+      - name: Error handling, no third-party requests, site links and glossary
         if: always()
         run: node tests/quality/audit.cjs
+      - name: Chart file contract (format 2) and reopen
+        if: always()
+        run: node tests/quality/chart_file.cjs
       - name: Offline single-file edition
         if: always()
         env:
@@ -120,6 +123,8 @@ jobs:
           node-version: '22'
       - name: No cross-origin script on any covered same-origin page
         run: node public/dev/kundali/tools/check_script_policy.cjs public course master
+      - name: Shared reference tables match their single source (app, preview and course site)
+        run: python3 public/tools/sync_shared.py --check --course course
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,578 @@
+{
+ "_comment": "Single source for the nakṣatra, pāda-syllable, sign and lord tables. Edit here, then run tools/sync_shared.py; CI fails if a generated copy differs.",
+ "headers": {
+  "ne": "// Course reference transcription; original print verification pending.",
+  "en": "// English edition: names, lords and signs translated; name syllables kept in Devanagari and shown with IAST."
+ },
+ "source": {
+  "ne": "सूर्य पञ्चाङ्ग, अवकहडा चक्र, अध्ययन नोट §५.६ क, पृ. ६०–६१ को प्रतिलिपि; मूल छापाको अक्षरशः पुष्टि बाँकी।",
+  "en": "Sūrya Pañcāṅga, Avakahaḍā cakra, study notes §5.6a, pp. 60–61 (transcription; letter-by-letter check against the original print pending)."
+ },
+ "planets": {
+  "ketu": {
+   "ne": "केतु",
+   "en": "Ketu"
+  },
+  "venus": {
+   "ne": "शुक्र",
+   "en": "Venus"
+  },
+  "sun": {
+   "ne": "सूर्य",
+   "en": "Sun"
+  },
+  "moon": {
+   "ne": "चन्द्र",
+   "en": "Moon"
+  },
+  "mars": {
+   "ne": "मङ्गल",
+   "en": "Mars"
+  },
+  "rahu": {
+   "ne": "राहु",
+   "en": "Rāhu"
+  },
+  "jupiter": {
+   "ne": "बृहस्पति",
+   "en": "Jupiter"
+  },
+  "saturn": {
+   "ne": "शनि",
+   "en": "Saturn"
+  },
+  "mercury": {
+   "ne": "बुध",
+   "en": "Mercury"
+  }
+ },
+ "signs": [
+  {
+   "ne": "मेष",
+   "en": "Aries"
+  },
+  {
+   "ne": "वृष",
+   "en": "Taurus"
+  },
+  {
+   "ne": "मिथुन",
+   "en": "Gemini"
+  },
+  {
+   "ne": "कर्कट",
+   "en": "Cancer"
+  },
+  {
+   "ne": "सिंह",
+   "en": "Leo"
+  },
+  {
+   "ne": "कन्या",
+   "en": "Virgo"
+  },
+  {
+   "ne": "तुला",
+   "en": "Libra"
+  },
+  {
+   "ne": "वृश्चिक",
+   "en": "Scorpio"
+  },
+  {
+   "ne": "धनु",
+   "en": "Sagittarius"
+  },
+  {
+   "ne": "मकर",
+   "en": "Capricorn"
+  },
+  {
+   "ne": "कुम्भ",
+   "en": "Aquarius"
+  },
+  {
+   "ne": "मीन",
+   "en": "Pisces"
+  }
+ ],
+ "signLords": [
+  "mars",
+  "venus",
+  "mercury",
+  "moon",
+  "sun",
+  "mercury",
+  "venus",
+  "mars",
+  "jupiter",
+  "saturn",
+  "saturn",
+  "jupiter"
+ ],
+ "nakshatras": [
+  {
+   "ne": "अश्विनी",
+   "en": "Aśvinī",
+   "syll": [
+    "चु",
+    "चे",
+    "चो",
+    "ला"
+   ],
+   "lord": "ketu",
+   "signs": [
+    0
+   ]
+  },
+  {
+   "ne": "भरणी",
+   "en": "Bharaṇī",
+   "syll": [
+    "ली",
+    "लु",
+    "ले",
+    "लो"
+   ],
+   "lord": "venus",
+   "signs": [
+    0
+   ],
+   "alternatives": {
+    "2": [
+     "लू"
+    ]
+   }
+  },
+  {
+   "ne": "कृत्तिका",
+   "en": "Kṛttikā",
+   "syll": [
+    "अ",
+    "इ",
+    "उ",
+    "ए"
+   ],
+   "lord": "sun",
+   "signs": [
+    0,
+    1
+   ],
+   "alternatives": {
+    "2": [
+     "ई"
+    ]
+   }
+  },
+  {
+   "ne": "रोहिणी",
+   "en": "Rohiṇī",
+   "syll": [
+    "ओ",
+    "वा",
+    "वी",
+    "वु"
+   ],
+   "lord": "moon",
+   "signs": [
+    1
+   ]
+  },
+  {
+   "ne": "मृगशिरा",
+   "en": "Mṛgaśirā",
+   "syll": [
+    "वे",
+    "वो",
+    "का",
+    "की"
+   ],
+   "lord": "mars",
+   "signs": [
+    1,
+    2
+   ]
+  },
+  {
+   "ne": "आर्द्रा",
+   "en": "Ārdrā",
+   "syll": [
+    "कु",
+    "घ",
+    "ङ",
+    "छ"
+   ],
+   "lord": "rahu",
+   "signs": [
+    2
+   ]
+  },
+  {
+   "ne": "पुनर्वसु",
+   "en": "Punarvasu",
+   "syll": [
+    "के",
+    "को",
+    "हा",
+    "ही"
+   ],
+   "lord": "jupiter",
+   "signs": [
+    2,
+    3
+   ]
+  },
+  {
+   "ne": "पुष्य",
+   "en": "Puṣya",
+   "syll": [
+    "हु",
+    "हे",
+    "हो",
+    "डा"
+   ],
+   "lord": "saturn",
+   "signs": [
+    3
+   ]
+  },
+  {
+   "ne": "आश्लेषा",
+   "en": "Āśleṣā",
+   "syll": [
+    "डी",
+    "डु",
+    "डे",
+    "डो"
+   ],
+   "lord": "mercury",
+   "signs": [
+    3
+   ],
+   "alternatives": {
+    "2": [
+     "डू"
+    ]
+   }
+  },
+  {
+   "ne": "मघा",
+   "en": "Maghā",
+   "syll": [
+    "मा",
+    "मी",
+    "मु",
+    "मे"
+   ],
+   "lord": "ketu",
+   "signs": [
+    4
+   ],
+   "alternatives": {
+    "3": [
+     "मू"
+    ]
+   }
+  },
+  {
+   "ne": "पूर्वाफाल्गुनी",
+   "en": "Pūrvaphālgunī",
+   "syll": [
+    "मो",
+    "टा",
+    "टी",
+    "टु"
+   ],
+   "lord": "venus",
+   "signs": [
+    4
+   ],
+   "alternatives": {
+    "4": [
+     "टू"
+    ]
+   }
+  },
+  {
+   "ne": "उत्तराफाल्गुनी",
+   "en": "Uttaraphālgunī",
+   "syll": [
+    "टे",
+    "टो",
+    "पा",
+    "पी"
+   ],
+   "lord": "sun",
+   "signs": [
+    4,
+    5
+   ]
+  },
+  {
+   "ne": "हस्त",
+   "en": "Hasta",
+   "syll": [
+    "पु",
+    "ष",
+    "ण",
+    "ठ"
+   ],
+   "lord": "moon",
+   "signs": [
+    5
+   ],
+   "alternatives": {
+    "1": [
+     "पू"
+    ]
+   }
+  },
+  {
+   "ne": "चित्रा",
+   "en": "Citrā",
+   "syll": [
+    "पे",
+    "पो",
+    "रा",
+    "री"
+   ],
+   "lord": "mars",
+   "signs": [
+    5,
+    6
+   ]
+  },
+  {
+   "ne": "स्वाती",
+   "en": "Svātī",
+   "syll": [
+    "रु",
+    "रे",
+    "रो",
+    "ता"
+   ],
+   "lord": "rahu",
+   "signs": [
+    6
+   ],
+   "alternatives": {
+    "1": [
+     "रू"
+    ]
+   }
+  },
+  {
+   "ne": "विशाखा",
+   "en": "Viśākhā",
+   "syll": [
+    "ती",
+    "तु",
+    "ते",
+    "तो"
+   ],
+   "lord": "jupiter",
+   "signs": [
+    6,
+    7
+   ],
+   "alternatives": {
+    "2": [
+     "तू"
+    ]
+   }
+  },
+  {
+   "ne": "अनुराधा",
+   "en": "Anurādhā",
+   "syll": [
+    "ना",
+    "नी",
+    "नु",
+    "ने"
+   ],
+   "lord": "saturn",
+   "signs": [
+    7
+   ],
+   "alternatives": {
+    "3": [
+     "नू"
+    ]
+   }
+  },
+  {
+   "ne": "ज्येष्ठा",
+   "en": "Jyeṣṭhā",
+   "syll": [
+    "नो",
+    "या",
+    "यी",
+    "यु"
+   ],
+   "lord": "mercury",
+   "signs": [
+    7
+   ],
+   "alternatives": {
+    "4": [
+     "यू"
+    ]
+   }
+  },
+  {
+   "ne": "मूल",
+   "en": "Mūla",
+   "syll": [
+    "ये",
+    "यो",
+    "भा",
+    "भी"
+   ],
+   "lord": "ketu",
+   "signs": [
+    8
+   ]
+  },
+  {
+   "ne": "पूर्वाषाढा",
+   "en": "Pūrvāṣāḍhā",
+   "syll": [
+    "भु",
+    "धा",
+    "फा",
+    "ढा"
+   ],
+   "lord": "venus",
+   "signs": [
+    8
+   ],
+   "alternatives": {
+    "1": [
+     "भू"
+    ]
+   }
+  },
+  {
+   "ne": "उत्तराषाढा",
+   "en": "Uttarāṣāḍhā",
+   "syll": [
+    "भे",
+    "भो",
+    "जा",
+    "जी"
+   ],
+   "lord": "sun",
+   "signs": [
+    8,
+    9
+   ]
+  },
+  {
+   "ne": "श्रवण",
+   "en": "Śravaṇa",
+   "syll": [
+    "खी",
+    "खु",
+    "खे",
+    "खो"
+   ],
+   "lord": "moon",
+   "signs": [
+    9
+   ],
+   "alternatives": {
+    "2": [
+     "खू"
+    ]
+   }
+  },
+  {
+   "ne": "धनिष्ठा",
+   "en": "Dhaniṣṭhā",
+   "syll": [
+    "गा",
+    "गी",
+    "गु",
+    "गे"
+   ],
+   "lord": "mars",
+   "signs": [
+    9,
+    10
+   ]
+  },
+  {
+   "ne": "शतभिषा",
+   "en": "Śatabhiṣā",
+   "syll": [
+    "गो",
+    "सा",
+    "सी",
+    "सु"
+   ],
+   "lord": "rahu",
+   "signs": [
+    10
+   ],
+   "alternatives": {
+    "4": [
+     "सू"
+    ]
+   }
+  },
+  {
+   "ne": "पूर्वाभाद्रपदा",
+   "en": "Pūrvabhādrapadā",
+   "syll": [
+    "से",
+    "सो",
+    "दा",
+    "दी"
+   ],
+   "lord": "jupiter",
+   "signs": [
+    10,
+    11
+   ]
+  },
+  {
+   "ne": "उत्तराभाद्रपदा",
+   "en": "Uttarabhādrapadā",
+   "syll": [
+    "दु",
+    "थ",
+    "झ",
+    "ञ"
+   ],
+   "lord": "saturn",
+   "signs": [
+    11
+   ]
+  },
+  {
+   "ne": "रेवती",
+   "en": "Revatī",
+   "syll": [
+    "दे",
+    "दो",
+    "चा",
+    "ची"
+   ],
+   "lord": "mercury",
+   "signs": [
+    11
+   ]
+  }
+ ],
+ "supplementary": {
+  "ne": "अभिजित",
+  "en": "Abhijit",
+  "syll": [
+   "जु",
+   "जे",
+   "जो",
+   "ख"
+  ],
+  "includedIn108": false
+ }
+}

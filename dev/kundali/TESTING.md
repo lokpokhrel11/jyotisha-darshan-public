@@ -21,6 +21,7 @@ CI runs the same commands on every push (`.github/workflows/kundali-tests.yml`).
 | `tests/traditional` | Does the app follow the stated Jyotiṣa conventions and reproduce worked examples? | The app disagrees with a convention or a worked example named in the test. |
 | `tests/china` | Does the चिना जाँच name the cause planted in a synthetic चिना (offset, LMT, ayanāṃśa, time, arithmetic slips, an almanac Moon)? | The diagnosis logic missed or misnamed a cause. |
 | `tests/quality` | Do the course calculators and quiz keys agree with the app and with first principles; are bad inputs handled; does the app stay off the network; do site links resolve? | A consistency, error-handling, privacy or link fault; see `docs/qa/APP-QUALITY.md`. |
+| `tests/quality/chart_file.cjs` | Does the saved chart file keep the documented contract, and reopen? | The file format changed without a new version; see `docs/CHART-FILE-FORMAT.md`. |
 
 A regression pass does not show that a value is right; it shows that it has not changed since the expected files were written. The reference and traditional suites are the ones that say something about correctness, and each covers only what it names.
 

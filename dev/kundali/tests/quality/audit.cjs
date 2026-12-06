@@ -133,6 +133,18 @@ async function textSection(browser, url) {
     findings.text[lang] = await page.evaluate(() => document.body.innerText + '\n' + [...document.querySelectorAll('[placeholder],[aria-label],[title]')].map(e => [e.placeholder, e.getAttribute('aria-label'), e.title].filter(Boolean).join(' ')).join('\n') + '\n' + [...document.querySelectorAll('option')].map(o => o.textContent).join('\n'));
     await ctx.close();
   }
+  // Course pages, both editions, for the glossary check.
+  for (const [lang, pages] of [['ne', ['index.html?chapter=1', 'index.html?chapter=2', 'course.html', 'akshara-chakra.html', 'services.html', 'privacy.html', 'copyright.html']],
+    ['en', ['en/index.html?chapter=1', 'en/index.html?chapter=2', 'en/course.html', 'en/akshara-chakra.html', 'en/services.html', 'en/privacy.html', 'en/copyright.html']]]) {
+    const ctx = await browser.newContext({serviceWorkers: 'block'}); await ctx.route(u => !u.href.startsWith(url), r => r.abort());
+    const page = await ctx.newPage(); let all = '';
+    for (const p of pages) { await page.goto(url + p, {waitUntil: 'load'}).catch(() => {}); await page.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
+      all += '\n' + await page.evaluate(() => document.body.innerText); }
+    // Quiz banks show one question at a time, so add the course script's own text too (one language per file).
+    all += '\n' + fs.readFileSync(path.join(H.REPO, lang === 'en' ? 'en/public-preview.js' : 'public-preview.js'), 'utf8');
+    findings.text['course-' + lang] = all;
+    await ctx.close();
+  }
 }
 
 (async () => {
@@ -161,7 +173,17 @@ async function textSection(browser, url) {
     if (bs && !/month is 1–12/.test(bs.message)) fail.push('errors: an impossible BS month is reported as out of range'); }
   if (!only || only === 'network') for (const [pg, hosts] of Object.entries(findings.network)) if (Object.keys(hosts).length) fail.push(`network: ${pg} contacted ` + Object.keys(hosts).join(', '));
   if (!only || only === 'links') for (const l of findings.links) fail.push(`links: ${l.page} → ${l.link} (${l.problem})`);
+  if (!only || only === 'text') {   // glossary: forms to avoid in the visible Nepali and English text
+    const G = JSON.parse(fs.readFileSync(path.join(H.REPO, 'shared/glossary.json'), 'utf8')).terms;
+    for (const [key, text] of Object.entries(findings.text)) {
+      const lang = key.endsWith('en') ? 'en' : 'ne';
+      for (const t of G) for (const bad of t['avoid_' + lang] || []) {
+        const re = lang === 'en' ? new RegExp('(^|[^\\p{L}])' + bad + '(?![\\p{L}\\p{M}])', 'u') : new RegExp(bad + '(?![\\p{M}])', 'u');
+        if (re.test(text)) fail.push(`glossary: «${bad}» in ${key} text; use «${lang === 'en' ? t.en : t.ne}»`);
+      }
+    }
+  }
   fail.forEach(f => console.log('FAIL ' + f));
-  console.log(fail.length ? `FAIL: ${fail.length}` : 'PASS: error handling, no third-party requests, links');
+  console.log(fail.length ? `FAIL: ${fail.length}` : 'PASS: error handling, no third-party requests, links, glossary');
   process.exit(fail.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });
