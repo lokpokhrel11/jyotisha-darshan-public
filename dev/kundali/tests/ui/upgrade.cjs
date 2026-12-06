@@ -26,7 +26,17 @@ const load = ref => { fs.rmSync(tmp, {recursive: true, force: true}); fs.mkdirSy
   before.caches = await page.evaluate(async () => caches.keys());
   check('baseline installed and key stored by the old "remember" option', before.stored && before.remember, JSON.stringify(before.caches));
   load(null);   // deploy the P0 build to the same address
-  await page.reload({waitUntil: 'networkidle'}); await ready(); await page.waitForTimeout(1500);
+  await page.reload({waitUntil: 'networkidle'}); await ready();
+  // The browser checks sw.js on this visit; the new worker installs in the background and takes over.
+  const old = before.caches;
+  const t0 = Date.now();
+  let done = false;
+  while (!done && Date.now() - t0 < 60000) {
+    const k = await page.evaluate(() => caches.keys());
+    done = k.length === 1 && !old.includes(k[0]);
+    if (!done) await page.waitForTimeout(500);
+  }
+  check('upgrade completes in the background on the first visit after deployment', done, `${((Date.now() - t0) / 1000).toFixed(1)} s after the page loaded`);
   await page.reload({waitUntil: 'networkidle'}); await ready();
   const after = await page.evaluate(async k => ({stored: Object.entries(localStorage).filter(([, v]) => v.includes(k)).map(([n]) => n),
     remember: !!document.getElementById('cApiRemember'), consent: !!document.getElementById('cConsent'), field: document.getElementById('cApiKey').value,
