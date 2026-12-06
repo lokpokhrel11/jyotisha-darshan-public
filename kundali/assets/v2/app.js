@@ -698,6 +698,7 @@ function display(record, dates, position, rise, period, metadata, relabel=false)
   notes.push(L('नवांशमा प्रत्येक राशिका नौ समान भाग छन्। चरबाट सोही राशि, स्थिरबाट नवौँ र द्विस्वभावबाट पाँचौँ राशि सुरु हुन्छ।','Navāṃśa divides each sign into nine equal parts. Movable signs start from the same sign, fixed signs from the ninth, dual signs from the fifth.','नवांश में प्रत्येक राशि के नौ समान भाग हैं। चर से वही राशि, स्थिर से नवीं और द्विस्वभाव से पाँचवीं राशि शुरू होती है।'));
   const caution = rangeCaution(dates.ad);
   if (caution) notes.unshift(caution);
+  byId('rangeNote').textContent = caution || ''; byId('rangeNote').hidden = !caution;
   for (const note of notes) addText(audit,'li',note);
   byId('empty').hidden = true;
   byId('results').hidden = false;
@@ -783,7 +784,7 @@ function invalidate() {
   showResultsLayout(null);
   byId('results').hidden=true;
   byId('empty').hidden=false;
-  byId('recordLine').textContent='';
+  byId('recordLine').textContent=''; byId('rangeNote').hidden = true;
   window.dispatchEvent(new Event('chartinvalidated'));
   calculationStatus.textContent = '';
   calculationError.textContent = '';
