@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Upgrade from the pre-P0 baseline (9f44a65) on a device that had installed it and saved a key with "remember".
+// Upgrade from the pre-P0 baseline (db30764) on a device that had installed it and saved a key with "remember".
 // Checks that the new version replaces the cached old one and removes the stored key, so the old behaviour
 // does not come back from the cache.
 'use strict';
@@ -12,7 +12,7 @@ const load = ref => { fs.rmSync(tmp, {recursive: true, force: true}); fs.mkdirSy
   if (ref) execFileSync('sh', ['-c', `git -C "${H.REPO}" archive ${ref} kundali | tar -x -C "${tmp}" --strip-components=1`]);
   else { fs.cpSync(H.APP_DIR, tmp, {recursive: true}); execFileSync('python3', [path.join(__dirname, '../../tools/make_sw.py'), tmp]); } };
 (async () => {
-  load('9f44a65');
+  load('db30764');
   const srv = await H.serve(tmp); const b = await H.launch();
   const ctx = await b.newContext({serviceWorkers: 'allow'}); const page = await ctx.newPage();
   await page.addInitScript(() => { try { localStorage.setItem('jyotisha-kundali-lang', 'en'); } catch (_) {} });
