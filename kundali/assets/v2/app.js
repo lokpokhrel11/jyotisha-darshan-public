@@ -166,7 +166,8 @@ function calendars(record) {
     const match = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(ascii(record.bsDate));
     if (!match) throw Error(L('वि.सं. मिति वर्ष/महिना/गते ढाँचामा लेख्नुहोस्।','Write the BS date as year/month/day.','वि.सं. तिथि वर्ष/माह/दिन रूप में लिखें।'));
     const [year,month,day] = match.slice(1).map(Number);
-    if (year<2000 || year>2090 || month<1 || month>12 || day<1 || day>32) throw Error(L('वि.सं. मिति २०००–२०९० तालिकाभित्र राख्नुहोस्।','BS dates must be within the 2000–2090 table.','वि.सं. तिथि 2000–2090 तालिका के भीतर रखें।'));
+    if (year<2000 || year>2090) throw Error(L('वि.सं. मिति २०००–२०९० तालिकाभित्र राख्नुहोस्।','BS dates must be within the 2000–2090 table.','वि.सं. तिथि 2000–2090 तालिका के भीतर रखें।'));
+    if (month<1 || month>12 || day<1 || day>32) throw Error(L('वि.सं. महिना १–१२ र गते १–३२ भित्र हुनुपर्छ।','A BS month is 1–12 and a day 1–32.','वि.सं. माह 1–12 और दिन 1–32 के भीतर होना चाहिए।'));
     let bs;
     try { bs = new NepaliDate(year,month-1,day); }
     catch (_) { throw Error(L('वि.सं. मिति रूपान्तरण तालिकाको सीमाभन्दा बाहिर छ।','This BS date is outside the conversion table.','यह वि.सं. तिथि रूपांतरण तालिका की सीमा से बाहर है।')); }
@@ -325,7 +326,7 @@ function nationalDate(ad) {
   while (day>=lengths[month]) { day-=lengths[month]; month+=1; }
   return {year:year-78,month,day:day+1};
 }
-// KP chain for a sidereal longitude: sign lord, star lord, sub-lord, sub-sub-lord (Vimśottarī proportions).
+// KP chain for a sidereal longitude: sign lord, star lord, sub-lord, sub-sub-lord (Viṃśottarī proportions).
 function kpChain(deg) {
   const nakWidth=40/3, nak=Math.floor(deg/nakWidth)%27;
   let pos=deg-nak*nakWidth, start=nak%9, width=nakWidth;
@@ -653,7 +654,7 @@ function display(record, dates, position, rise, period, metadata, relabel=false)
       const line=(label,deg)=>{const row=document.createElement('tr');for (const t of [label,dmsText(deg),...kpChain(deg).map(i=>planets[i])]) addText(row,'td',t);body.append(row);};
       if (kp.cusps) { head(L('भावारम्भ (प्लेसिडस कस्प)','Cusps (Placidus)','भावारंभ (प्लेसिडस कस्प)')); kp.cusps.forEach((deg,i)=>line(nep(i+1),deg)); }
       head(L('ग्रह','Planets','ग्रह')); kp.planets.forEach((deg,i)=>line(planets[i],deg));
-      byId('kpNote').textContent=L('कृष्णमूर्ति (KP) अयनांशमा, माथि जुनसुकै अयनांश छाने पनि। राहु माथिको विकल्प अनुसार ('+(record.node==='mean'?'मध्यम':'स्पष्ट')+')। नक्षत्र, उप-नक्षत्र र उप-उप स्वामी विंशोत्तरी अनुपातमा।','Krishnamurti (KP) ayanāṃśa, whatever ayanāṃśa is chosen above. Rāhu as chosen above ('+(record.node==='mean'?'mean':'true')+'). Star, sub and sub-sub lords follow Vimśottarī proportions.','कृष्णमूर्ति (KP) अयनांश में, ऊपर चाहे जो अयनांश चुना हो। राहु ऊपर के विकल्प अनुसार ('+(record.node==='mean'?'मध्यम':'स्पष्ट')+')। नक्षत्र, उप और उप-उप स्वामी विंशोत्तरी अनुपात में।')+(kp.cusps?'':L(' यस अक्षांशमा प्लेसिडस भावारम्भ परिभाषित हुँदैनन्।',' Placidus cusps are not defined at this latitude.',' इस अक्षांश पर प्लेसिडस भाव संधि परिभाषित नहीं होतीं।'));
+      byId('kpNote').textContent=L('कृष्णमूर्ति (KP) अयनांशमा, माथि जुनसुकै अयनांश छाने पनि। राहु माथिको विकल्प अनुसार ('+(record.node==='mean'?'मध्यम':'स्पष्ट')+')। नक्षत्र, उप-नक्षत्र र उप-उप स्वामी विंशोत्तरी अनुपातमा।','Krishnamurti (KP) ayanāṃśa, whatever ayanāṃśa is chosen above. Rāhu as chosen above ('+(record.node==='mean'?'mean':'true')+'). Star, sub and sub-sub lords follow Viṃśottarī proportions.','कृष्णमूर्ति (KP) अयनांश में, ऊपर चाहे जो अयनांश चुना हो। राहु ऊपर के विकल्प अनुसार ('+(record.node==='mean'?'मध्यम':'स्पष्ट')+')। नक्षत्र, उप और उप-उप स्वामी विंशोत्तरी अनुपात में।')+(kp.cusps?'':L(' यस अक्षांशमा प्लेसिडस भावारम्भ परिभाषित हुँदैनन्।',' Placidus cusps are not defined at this latitude.',' इस अक्षांश पर प्लेसिडस भाव संधि परिभाषित नहीं होतीं।'));
     }
   }
   const audit = byId('audit');

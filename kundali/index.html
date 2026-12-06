@@ -151,30 +151,30 @@
     </details>
     <div class="fields">
       <label>चिनाको स्रोत<select name="cSource"><option value="hand">हस्तलिखित चिना</option><option value="student">विद्यार्थीको अभ्यास</option><option value="app">अर्को सफ्टवेयर वा एप</option><option value="almanac">मुद्रित पञ्चाङ्ग</option></select></label>
-      <label>संस्करण, पृष्ठ वा टिपोट<input name="cRef" maxlength="160" placeholder="जस्तै: सूर्य पञ्चाङ्ग २०३१, पृ. ४२"></label>
+      <label>संस्करण, पृष्ठ वा टिपोट<input name="cRef" maxlength="160" placeholder="जस्तै: सूर्य पञ्चाङ्ग २०४५, पृ. ४२"></label>
     </div>
     <fieldset><legend>समय शृङ्खला</legend><div class="fields">
       <label>वि.सं. मिति<input name="cBs" placeholder="२०४५-०८-१५"></label>
       <label>ई.सं. मिति <small>AD</small><input name="cAd" placeholder="1988-11-30"></label>
       <label>प्रयोग गरिएको UTC फरक <small>वा LMT</small><input name="cOffset" placeholder="+०५:३० वा LMT"></label>
-      <label>सूर्योदय<input name="cRise" placeholder="०५:४२:१०"></label>
-      <label>इष्टकाल <small>घडी/पला/विपला</small><input name="cIshta" placeholder="१/२७/३०"></label>
+      <label>सूर्योदय<input name="cRise" placeholder="०६:४०:२८"></label>
+      <label>इष्टकाल <small>घडी/पला/विपला</small><input name="cIshta" placeholder="१/३८/५०"></label>
       <label>लग्न राशि<select name="cLagnaSign" id="cLagnaSign"></select></label>
-      <label>लग्नको अंश <small>अंश/कला</small><input name="cLagnaDeg" placeholder="१२/३०"></label>
+      <label>लग्नको अंश <small>अंश/कला</small><input name="cLagnaDeg" placeholder="२२/५६"></label>
       <label>नवांश लग्न<select name="cNavamsa" id="cNavamsa"></select></label>
     </div></fieldset>
     <fieldset><legend>चन्द्र शृङ्खला</legend><div class="fields">
-      <label>चन्द्र स्पष्ट <small>राशि/अंश/कला</small><input name="cMoon" placeholder="०/१८/४०"></label>
+      <label>चन्द्र स्पष्ट <small>राशि/अंश/कला</small><input name="cMoon" placeholder="४/१/७"></label>
       <label>नक्षत्र<select name="cNak" id="cNak"></select></label>
       <label>पाउ<select name="cPada" id="cPada"></select></label>
-      <label>भयात <small>घडी/पला</small><input name="cBhayat" placeholder="१४/४०"></label>
-      <label>भभोग <small>घडी/पला</small><input name="cBhabhoga" placeholder="५५/५८"></label>
+      <label>भयात <small>घडी/पला</small><input name="cBhayat" placeholder="५/३६"></label>
+      <label>भभोग <small>घडी/पला</small><input name="cBhabhoga" placeholder="६७/१२"></label>
       <label>दशा स्वामी<select name="cDashaLord" id="cDashaLord"></select></label>
-      <label>भोग्य दशा (शेष) <small>वर्ष/महिना/दिन</small><input name="cBalance" placeholder="७/४/१७"></label>
+      <label>भोग्य दशा (शेष) <small>वर्ष/महिना/दिन</small><input name="cBalance" placeholder="६/५/०"></label>
     </div></fieldset>
     <fieldset><legend>जन्म समय अनिश्चित भए</legend><p class="hint">जन्म समय ठ्याक्कै थाहा नभए सम्भावित दायरा राख्नुहोस्, जस्तै ०९:५० देखि १०:१०। दायराभरि कुन नतिजा स्थिर रहन्छ र कुन बदलिन्छ देखाइन्छ। चिनाका मान पनि भरे ती सबै मिल्ने समय खोजिन्छ।</p><div class="fields">
-      <label>सबैभन्दा चाँडो<input name="cFrom" placeholder="०९:५०"></label>
-      <label>सबैभन्दा ढिलो<input name="cTo" placeholder="१०:१०"></label>
+      <label>सबैभन्दा चाँडो<input name="cFrom" placeholder="०७:१०"></label>
+      <label>सबैभन्दा ढिलो<input name="cTo" placeholder="०७:३०"></label>
     </div></fieldset>
     <button class="primary" type="submit" id="checkRun">चिना जाँच गर्नुहोस्</button>
     <p id="checkProgress" class="hint" role="status"></p>

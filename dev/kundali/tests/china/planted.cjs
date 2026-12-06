@@ -29,6 +29,13 @@ const SCENARIOS = [
   ['sparse-offset', {date: '1990-12-12', time: '08:08:00', ...KTM}, {zone: '', offset: '+05:30'}, /\+05:30/, 'sparse'],
   ['sparse-raman', {date: '2010-10-10', time: '22:10:00', ...KTM}, {ayan: 'raman'}, /Raman/, 'sparse'],
   ['wrong-time-window', {date: '2003-03-03', time: '10:00:00', ...KTM}, {time: '10:12:00'}, /Birth time/, 'window'],
+  // Replacements for the hand-run cases once recorded in kundali/VERIFICATION.md (those used a real birth).
+  // Two slips inside one student worksheet: navamsa inconsistent with its own lagna, balance inconsistent with its own bhayat-bhabhoga.
+  ['slips-two', {date: '1985-08-08', time: '04:30:00', ...KTM}, {}, /slip/i, 'slip2'],
+  // A panchanga Moon 1°02' ahead: the Moon should stay unresolved and later Moon-chain steps carried from it.
+  ['moon-ahead', {date: '1997-11-30', time: '13:13:00', ...KTM}, {}, /Moon|चन्द्र/, 'moon'],
+  // Lagna and navamsa only, +05:45 planted on a 1971 chart, with a time window: two explanations expected.
+  ['sparse-window-0545', {date: '1971-04-30', time: '09:40:00', ...KTM}, {zone: '', offset: '+05:45'}, /\+05:45/, 'lagnaonly'],
 ];
 
 const unit = 3600000;   // milliarcseconds per degree
@@ -55,11 +62,18 @@ function ymd(years) { const y = Math.floor(years + 1e-9), mf = (years - y) * 12,
     const nak = Math.floor(moon / (40 / 3)), pada = Math.floor((moon % (40 / 3)) / (10 / 3));
     const nt = j.nakshatraTiming, frac = nt.elapsed / nt.total;
     let balance = YEARS[nak % 9] * (1 - frac);
-    if (kind === 'slip') balance += 1;   // an arithmetic slip inside the चिना itself
+    if (kind === 'slip' || kind === 'slip2') balance += 1;   // an arithmetic slip inside the चिना itself
     const china = {cLagnaSign: String(Math.floor(lag / 30)), cLagnaDeg: dm(lag % 30), cNavamsa: String(Math.floor(lag / (10 / 3)) % 12),
       cMoon: moonText(moon), cNak: String(nak), cPada: String(pada), cBhayat: ghadi(nt.elapsed), cBhabhoga: ghadi(nt.total),
       cDashaLord: String(nak % 9), cBalance: ymd(balance)};
     if (kind === 'window') { china.cFrom = '09:30:00'; china.cTo = '10:30:00'; }
+    if (kind === 'slip2') china.cNavamsa = String((Number(china.cNavamsa) + 1) % 12);
+    if (kind === 'moon') {   // shift the Moon 1°02' and redo the values a panchanga would derive from it
+      const m2 = moon + 62 / 60, n2 = Math.floor(m2 / (40 / 3)), p2_ = Math.floor((m2 % (40 / 3)) / (10 / 3));
+      const el2 = (m2 % (40 / 3)) / (40 / 3) * nt.total;
+      Object.assign(china, {cMoon: moonText(m2), cNak: String(n2), cPada: String(p2_), cBhayat: ghadi(el2), cDashaLord: String(n2 % 9), cBalance: ymd(YEARS[n2 % 9] * (1 - el2 / nt.total))});
+    }
+    if (kind === 'lagnaonly') { for (const k of ['cMoon', 'cNak', 'cPada', 'cBhayat', 'cBhabhoga', 'cDashaLord', 'cBalance']) china[k] = ''; china.cFrom = '09:10:00'; china.cTo = '10:10:00'; }
     if (kind === 'sparse') for (const k of ['cNavamsa', 'cMoon', 'cBhayat', 'cBhabhoga', 'cDashaLord', 'cBalance']) china[k] = '';
     // 2. The true birth details, then the check.
     await H.fillForm(page, {...base, advanced: true});
@@ -73,9 +87,16 @@ function ymd(years) { const y = Math.floor(years + 1e-9), mf = (years - y) * 12,
     await page.evaluate(() => document.getElementById('checkRun').click());
     await page.waitForFunction(() => !document.getElementById('checkRun').disabled && (document.getElementById('checkSummary').children.length || document.getElementById('checkError').textContent), null, {timeout: 120000}).catch(() => {});
     const out = await page.evaluate(() => ({head: document.querySelector('#checkSummary li')?.innerText || '', error: document.getElementById('checkError').textContent,
-      fits: [...document.querySelectorAll('#explanations li, #explanations tr')].map(x => x.innerText.split('\n')[0]).slice(0, 6)}));
-    const ok = !out.error && (kind === 'multi' || kind === 'sparse' && /explanations fit/.test(out.head) ? /explanations fit/.test(out.head) && out.fits.some(f => expect.test(f)) : expect.test(out.head));
-    results.push({id, kind, planted: change, expect: String(expect), ok, headline: out.head, error: err1 || out.error, fits: out.fits, china, pageErrors: errors});
+      fits: [...document.querySelectorAll('#explanations li, #explanations tr')].map(x => x.innerText.split('\n')[0]).slice(0, 6),
+      rows: [...document.querySelectorAll('#checkRows tr:not(.step-detail)')].filter(tr => tr.cells.length === 5).map(tr => [tr.cells[0].innerText, tr.cells[4].querySelector('strong')?.textContent || '']),
+      text: document.getElementById('checkOut').innerText}));
+    const st = name => (out.rows.find(r => r[0].startsWith(name)) || [])[1];
+    let ok;
+    if (kind === 'slip2') ok = !out.error && out.rows.filter(r => r[1] === 'Arithmetic slip').length >= 2;
+    else if (kind === 'moon') ok = !out.error && /Unresolved/.test(out.rows.filter(r => /^Moon/.test(r[0])).map(r => r[1]).join(' ')) && out.rows.some(r => r[1] === 'Carried from above');
+    else if (kind === 'lagnaonly') ok = !out.error && /explanations fit/.test(out.head) && out.fits.some(f => expect.test(f));
+    else ok = !out.error && (kind === 'multi' || kind === 'sparse' && /explanations fit/.test(out.head) ? /explanations fit/.test(out.head) && out.fits.some(f => expect.test(f)) : expect.test(out.head));
+    results.push({id, kind, planted: change, expect: String(expect), ok, headline: out.head, error: err1 || out.error, fits: out.fits, rows: out.rows, summary: out.text.slice(0, 1500), china, pageErrors: errors});
     console.log(`${ok ? 'PASS' : 'FAIL'} ${id}  ${(err1 || out.error || out.head).slice(0, 170)}`);
     await ctx.close();
   }

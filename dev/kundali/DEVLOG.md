@@ -56,7 +56,37 @@ Results (executed locally; log `tests/china/last-run.json`)
 - No app file changed.
 
 Found
-- The चिना form's example placeholders show a real birth date (details removed). This conflicts with the rule against real birth information; replacing them with invented dates is proposed, not done.
+- The चिना form's example placeholders showed a real birth date. This conflicts with the rule against real birth information; replaced in Session 3 (see below).
 
 Next
 - Phase 3 validation packets for practitioners.
+
+## 2026-12-06 · Session 3 · Phase 4 application quality
+
+Baseline: `qa/independent-reference` at `904828f`, all CI jobs passing (run 47706208194). New branch `qa/app-quality`. The release candidate was approved by the owner on 6 December; merging to `main` is held because `main` serves the public site and a merge would restore the withdrawn Kundali access. No licence applied.
+
+Increment
+- Real birth details removed from the चिना form placeholders, the photo-reading example and `kundali/VERIFICATION.md`; replaced with an invented chart. The removed hand-run cases were re-run with invented births as three new scenarios in `tests/china/planted.cjs` (now 19).
+- An impossible BS month or day now gets its own message instead of "outside the 2000–2090 table".
+- "Vimśottarī" corrected to "Viṃśottarī" in the app's English text.
+- New `tests/quality/`: `tithi_consistency.cjs`, `quiz_keys.cjs`, `audit.cjs` (error handling, network requests, touch targets, links, rendered text). Added to CI.
+- Report: `docs/qa/APP-QUALITY.md`.
+
+Results (executed locally)
+- Planted चिना scenarios: 19 of 19.
+- Course tithi calculator vs app, 240 births × 2 editions: 480 of 480 agree.
+- Quiz keys: 40 questions per edition, 18 recomputed independently, 0 problems.
+- Error handling: 12 bad inputs × 2 languages, all give a message in the right language, no chart, no script error.
+- Network: the Kundali app made no outside request; course pages request Google Fonts only.
+- Links: none broken on 13 pages.
+- Regression: zero differences (240 births, 26 feature cases, ne and en). Traditional 10/10, UI 34/34, accessibility 30 checks without critical failure.
+
+Found (for decision)
+- The app's manual-entry note names Guruji's almanac and an unnamed committee.
+- Course pages load Google Fonts (disclosed); self-hosting would remove the only third-party request.
+- Amāvasyā (course) and Amāvāsyā (app).
+- Privacy page does not yet describe the Kundali app or its optional photo reading.
+- The real birth remains in git history; removing it needs a history rewrite (approval required).
+
+Next
+- Owner decisions above; then Phase 5 architecture notes (no monetization).

@@ -19,6 +19,8 @@ CI runs the same commands on every push (`.github/workflows/kundali-tests.yml`).
 | `tests/reference` | Do the app's astronomical values agree with an independent high-precision calculation? | An astronomical error larger than the stated tolerance. |
 | `tests/independent` | Do the app's values agree with a reference that shares no code with it (Skyfield + JPL, formulas written separately, an independent BS calendar)? | An error in the app or the reference; see `docs/qa/INDEPENDENT-VALIDATION.md`. |
 | `tests/traditional` | Does the app follow the stated Jyotiṣa conventions and reproduce worked examples? | The app disagrees with a convention or a worked example named in the test. |
+| `tests/china` | Does the चिना जाँच name the cause planted in a synthetic चिना (offset, LMT, ayanāṃśa, time, arithmetic slips, an almanac Moon)? | The diagnosis logic missed or misnamed a cause. |
+| `tests/quality` | Do the course calculators and quiz keys agree with the app and with first principles; are bad inputs handled; does the app stay off the network; do site links resolve? | A consistency, error-handling, privacy or link fault; see `docs/qa/APP-QUALITY.md`. |
 
 A regression pass does not show that a value is right; it shows that it has not changed since the expected files were written. The reference and traditional suites are the ones that say something about correctness, and each covers only what it names.
 
@@ -46,7 +48,7 @@ A regression pass does not show that a value is right; it shows that it has not 
 | Ascendant | 1″ | 0.5″ |
 | Bhayāta, bhabhoga | 6 s | 4.1 s |
 | Local sunrise | 2 s | 0.5 s |
-| Vimśottarī balance | 1 day | 0.7 day |
+| Viṃśottarī balance | 1 day | 0.7 day |
 
 - Categorical values must match exactly: signs, navāṃśa, retrograde flags, D9 lagna, tithi, yoga, karaṇa, UTC offset.
 - Three births are excluded as a documented limitation of browser time-zone data (Oslo 1918, Reykjavík 1902 and 1905); see `kundali/VERIFICATION.md`.
@@ -59,7 +61,7 @@ Each check names its source. Current checks:
 | Check | Convention or example |
 |---|---|
 | T1 | Study notes worked example: bhayāt 14/40, bhabhoga 55/58 in Rohiṇī gives a Moon balance of 7 y 4 m 17 d |
-| T2 | Vimśottarī order and year lengths 7, 20, 6, 10, 7, 18, 16, 19, 17 |
+| T2 | Viṃśottarī order and year lengths 7, 20, 6, 10, 7, 18, 16, 19, 17 |
 | T3 | Iṣṭakāla units: 1 ghaṭī = 24 min, 1 pala = 24 s, 1 vipala = 0.4 s |
 | T4 | Navāṃśa from movable, fixed and dual signs |
 | T5 | Whole-sign houses from the lagna sign |
@@ -68,7 +70,7 @@ Each check names its source. Current checks:
 Conventions recorded but not yet verified against an authoritative worked example (not to be extended until verified):
 
 - Daśā period lengths are shown as years, months of 1/12 year and days of 1/360 year; end dates are placed with a 365.25-day year from the moment of birth.
-- Tribhāgī uses two-thirds of each Vimśottarī period (an 80-year cycle), following the study notes.
+- Tribhāgī uses two-thirds of each Viṃśottarī period (an 80-year cycle), following the study notes.
 
 ## Interface, security and privacy checks
 

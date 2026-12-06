@@ -47,6 +47,15 @@ jobs:
       - name: Accessibility and basic usability
         if: always()
         run: node tests/ui/a11y.cjs
+      - name: Course tithi calculator agrees with the app (240 births, both editions)
+        if: always()
+        run: node tests/quality/tithi_consistency.cjs
+      - name: Course quiz answer keys
+        if: always()
+        run: node tests/quality/quiz_keys.cjs
+      - name: Error handling, app network isolation and site links
+        if: always()
+        run: node tests/quality/audit.cjs
       - name: Offline single-file edition
         if: always()
         env:
@@ -61,6 +70,7 @@ jobs:
           path: |
             dev/kundali/tests/regression/out/
             dev/kundali/tests/*/last-*.json
+            dev/kundali/tests/quality/*-last-run.json
             dev/kundali/tests/ui/a11y-out/
           retention-days: 14
 

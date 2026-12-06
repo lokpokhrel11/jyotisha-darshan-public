@@ -23,7 +23,7 @@ What is compared: the values the app shows on the page, which are rounded to who
 | Ascendant | 0.5″ | 0.3″ | 1″ |
 | Bhayāt | 4.1 s | 0.8 s | 6 s |
 | Bhabhoga | 1.9 s | 0.5 s | 6 s |
-| Vimśottarī balance at birth | 0.7 day | 0.3 day | 1 day |
+| Viṃśottarī balance at birth | 0.7 day | 0.3 day | 1 day |
 | Local sunrise | 0.5 s | 0.3 s | 2 s |
 
 Every sign, navāṃśa, D9 lagna, retrograde flag, tithi, yoga, karaṇa and UTC offset matched.
@@ -56,7 +56,7 @@ The automatic calculation was checked against an independent high-precision refe
 | Ascendant | 0.002″ | 0.001″ |
 | Bhayāt (elapsed nakṣatra time) | 4.1 s | 0.8 s |
 | Bhabhoga (total nakṣatra time) | 1.9 s | 0.5 s |
-| Vimśottarī balance at birth | 0.3 day | 0.04 day |
+| Viṃśottarī balance at birth | 0.3 day | 0.04 day |
 | Local sunrise (Hindu rising, sea level) | 0.5 s | 0.3 s |
 
 Every sign, house, navāṃśa, nakṣatra and pada, tithi, yoga, karaṇa, D9 ascendant, retrograde flag and UTC offset matched.
@@ -75,13 +75,13 @@ The browser's time-zone data merges some zones whose histories differ before 197
 
 Automatic mode is modern astronomical (dṛk) calculation. Values from a Sūrya Siddhānta-based pañcāṅga can differ; to follow such an edition, enter its planetary positions in manual mode.
 
-## चिना जाँच test cases (1 December 2026)
+## चिना जाँच test cases
 
-Base chart: [a real birth; details removed from the history on 6 December 2026].
+These cases were first run by hand on 1 December 2026 with a real person's birth. That record has been removed, and the same cases were run again on 6 December 2026 with invented births as part of the automated test `dev/kundali/tests/china/planted.cjs` (19 scenarios, all passing). The planted values come from the app's own engine, so these cases test the diagnosis logic; the astronomy is tested separately against independent references.
 
-1. A चिना made with today's +05:45 instead of the offset in use at the birth. The check reported the first difference at the UTC offset (input), marked sunrise, इष्टकाल, लग्न, नवांश लग्न, चन्द्र, भयात and दशा शेष as following from it, and found that the single change "UTC +05:45" reproduces every entered value. The लग्न stayed मेष while the नवांश लग्न moved from तुला to कन्या.
-2. A student worksheet with three slips (इष्टकाल subtracted wrongly, नवांश inconsistent with its own लग्न, दशा शेष inconsistent with its own भयात–भभोग). All three were flagged as arithmetic slips with the expected values; the correct entries were marked as matching.
-3. Values from a पञ्चाङ्ग with the Moon 1°02′ ahead. The Moon was marked unresolved (not explained by ayanāṃśa or offset), and the later नक्षत्र–पाउ and भयात–भभोग differences were marked as following from it.
+1. Kathmandu, 1971-04-30, 09:40 (+05:30 in 1971), with a चिना made with today's +05:45. The check found the single change "UTC offset +05:45" reproduced every entered value.
+2. Kathmandu, 1985-08-08, 04:30, a student worksheet with two slips: a navāṃśa lagna inconsistent with its own lagna, and a daśā balance inconsistent with its own bhayāta–bhabhoga. Both were flagged as arithmetic slips (navāṃśa: worksheet Scorpio, app Libra; balance: worksheet Ketu 1 y 2 m 22 d, app Ketu 0 y 2 m 22 d). The lagna, Moon, nakṣatra–pāda and bhayāta–bhabhoga were marked as matching.
+3. Kathmandu, 1997-11-30, 13:13, with values from a पञ्चाङ्ग whose Moon is 1°02′ ahead (Scorpio 17°56′ against 16°54′). The Moon was marked unresolved (no single change explains it), and bhayāta–bhabhoga and the daśā balance were marked as following from it.
 
 ## Photo reading (1 December 2026)
 
@@ -102,6 +102,6 @@ Delhi, 15 July 1944, 10:00. The browser's time-zone data gives India's wartime o
 ## Pilot features (1 December 2026)
 
 - Chart results for the 240 test births are unchanged.
-- The +05:45 test chart entered with lagna and navāṃśa only, and a 05:50–06:30 time range, gives two explanations (UTC +05:45, or a birth at 05:59:12–06:00:47 on +05:30) and names sunrise (05:45:42 against 05:30:42) as the value that separates them.
+- The 1971 +05:45 test chart, entered with lagna and navāṃśa only and a 09:10–10:10 time range, gives two explanations (UTC +05:45, or a birth at 09:23:53–09:26:08 on +05:30) and names sunrise (05:29:49 against 05:14:49) as the value that separates them. (Re-run 6 December 2026 with an invented birth; the 1 December run used a real birth and has been removed.)
 - The Bombay 1950 test gives two explanations (Bombay Time and local mean time) and says that no chart value separates them.
 - A saved case reopened in a new session reproduced every position exactly and every check status; a file with one position altered by 7.2″ was reported as differing by 7.20″.

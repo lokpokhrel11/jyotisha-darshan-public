@@ -17,7 +17,7 @@ The P0 reference (`tests/reference`) uses JPL files and IANA time zones but the 
 | Sunrise | Skyfield's rise finder, geocentric disc centre on the horizon, no refraction |
 | Time zones | Python zoneinfo (IANA tzdata), not the browser |
 | Tithi, yoga, karaṇa, nakṣatra, pāda, iṣṭakāla, bhayāt, bhabhoga, weekday | Written here from their textbook definitions |
-| Vimśottarī, tribhāgī, yoginī sequences and dates | Written here: fixed orders and years, balance by the time fraction (bhabhoga − bhayāt) ÷ bhabhoga, 365.25-day years |
+| Viṃśottarī, tribhāgī, yoginī sequences and dates | Written here: fixed orders and years, balance by the time fraction (bhabhoga − bhayāt) ÷ bhabhoga, 365.25-day years |
 | Nāmākṣara | The Sūrya Pañcāṅga avakahaḍā table as reproduced in the study notes |
 | BS calendar | nepali-datetime 1.0.8.5 (an independently maintained Python calendar), every day 2000–2090 BS |
 
@@ -36,7 +36,7 @@ Inputs: the same 240 synthetic births (seed 108, no real person). 237 checked; 3
 | Local sunrise | 232 | 0.63 s | 0.29 s | 3 s |
 | Iṣṭakāla | 232 | 0.63 s | 0.30 s | 3 s |
 | Bhayāt and bhabhoga | 304 | 6.5 s | 0.74 s | 10 s |
-| Daśā end dates (Vimśottarī, tribhāgī, yoginī; every period) | 3,952 | 1 day | 0 days | 1.5 days |
+| Daśā end dates (Viṃśottarī, tribhāgī, yoginī; every period) | 3,952 | 1 day | 0 days | 1.5 days |
 
 Exact matches required and found for every checked birth: UTC offset, rāśi of every body, navāṃśa of every body, navāṃśa lagna, tithi, yoga, karaṇa, nakṣatra, pāda, weekday (from sunrise, or from midnight where the app says there is no sunrise), the lord of every daśā period in all three systems, and the nāmākṣara (0 differences from the study notes' table).
 
