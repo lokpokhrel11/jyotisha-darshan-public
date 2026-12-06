@@ -107,3 +107,12 @@ Owner decisions (6 December, same session): approved the wording fixes, the priv
 
 - With the owner's approval, `jyotisha-darshan-master` was rewritten the same way (one BS date placeholder in `Jyotisha-Private.html` history). Branch tips: `main` 59c807a → 587e7fb, `private-chart-download` eef1505 → d038b1f. The current files did not change. `jyotisha-darshan` (the published course site) was scanned and holds no trace.
 - Phase 5 architecture notes written as a Claude Doc ("Phase 5 architecture notes"): five domains and their boundaries, shared core, data classes, staged roadmap with approval gates (Stages 0 to 2 free; 3 and 4 need cost, hosting and licence decisions). No monetization activated.
+
+## 2026-12-06 · Session 4 · Stage 0 (no cost, not deployed)
+
+Branches: `stage0/shared-core` (this repository, 2ce5d22) and `stage0/privacy-fonts` (`jyotisha-darshan`, 34f1661). CI passes on both.
+- `shared/reference.json` is now the single source of the nakṣatra, syllable, sign and lord tables. `tools/sync_shared.py` writes the three copies here (byte-identical to the files before) and CI checks them and the course site's two copies.
+- `shared/glossary.json` with a gating check over the visible Nepali and English text of the app, the course pages and the quiz banks. One avoided form was found (संख्या) and normalised on both sites.
+- `docs/CHART-FILE-FORMAT.md` documents format 2; `tests/quality/chart_file.cjs` checks it and a reopen.
+- Course site: fonts self-hosted, the Kundali privacy section added (same text as the preview), service worker cache v84, search index rebuilt. Course tests pass locally and in CI.
+- Not done, waiting for the owner: which course repository is canonical, and one site or two.
