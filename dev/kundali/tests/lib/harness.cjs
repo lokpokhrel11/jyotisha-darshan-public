@@ -37,7 +37,8 @@ function serve(dir = APP_DIR) {
 async function launch() {
   const {chromium} = loadPlaywright();
   const opts = {};
-  if (process.env.CHROME_PATH) opts.executablePath = process.env.CHROME_PATH;
+  if (process.env.PW_CHANNEL) opts.channel = process.env.PW_CHANNEL;            // e.g. 'chrome' in CI
+  else if (process.env.CHROME_PATH) opts.executablePath = process.env.CHROME_PATH;
   else if (!process.env.CI && fs.existsSync('/usr/bin/google-chrome')) opts.executablePath = '/usr/bin/google-chrome';
   return chromium.launch(opts);
 }
@@ -104,6 +105,22 @@ async function extract(page) {
   });
 }
 
+// The browser's own time-zone database decides UTC offsets, so results can depend on the browser build.
+// These probes identify rule changes that matter for the test set.
+async function tzProbe(browser) {
+  const ctx = await browser.newContext(); const page = await ctx.newPage();
+  const r = await page.evaluate(() => {
+    const off = (zone, iso) => { const d = new Date(iso); const f = new Intl.DateTimeFormat('en-US', {timeZone: zone, timeZoneName: 'longOffset'}); return f.formatToParts(d).find(p => p.type === 'timeZoneName').value; };
+    return {
+      'America/Vancouver 2029-01-10 (tzdata 2026a+: permanent -07)': off('America/Vancouver', '2029-01-10T16:00:00Z'),
+      'Asia/Kathmandu 1985-06-01 (+05:30 before 1986)': off('Asia/Kathmandu', '1985-06-01T06:00:00Z'),
+      'Europe/Oslo 1918-09-07': off('Europe/Oslo', '1918-09-07T12:00:00Z'),
+    };
+  });
+  await ctx.close();
+  return r;
+}
+
 function diff(a, b, at = '') {
   if (JSON.stringify(a) === JSON.stringify(b)) return [];
   if (a && b && typeof a === 'object' && typeof b === 'object') {
@@ -113,4 +130,4 @@ function diff(a, b, at = '') {
   return [{at, expected: a, actual: b}];
 }
 
-module.exports = {REPO, APP_DIR, serve, launch, openApp, fillForm, generate, extract, diff};
+module.exports = {REPO, APP_DIR, serve, launch, openApp, fillForm, generate, extract, diff, tzProbe};

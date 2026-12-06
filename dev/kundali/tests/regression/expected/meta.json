@@ -1,0 +1,10 @@
+{
+ "written": "2026-12-06T16:29:00.000Z",
+ "browser": "153.0.8010.12",
+ "tz": {
+  "America/Vancouver 2029-01-10 (tzdata 2026a+: permanent -07)": "GMT-07:00",
+  "Asia/Kathmandu 1985-06-01 (+05:30 before 1986)": "GMT+05:30",
+  "Europe/Oslo 1918-09-07": "GMT+02:00"
+ },
+ "note": "Expected files written from baseline 9f44a65 (app 2026.12.06-ui6) with Chrome for Testing."
+}

@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  # Google Chrome stable, so the browser's time-zone data is current (see TESTING.md, time-zone data).
+  PW_CHANNEL: chrome
 concurrency:
   group: kundali-tests-${{ github.ref }}
   cancel-in-progress: true
@@ -21,7 +24,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chrome
       - name: Regression (zero unintended differences)
         run: node tests/regression/run.cjs
       - name: Traditional methodological validation
@@ -80,7 +83,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chrome
       - run: pip install pyswisseph==2.10.3.2 tzdata
       - name: Fetch JPL-based Swiss Ephemeris files (reference only, not deployed)
         run: |

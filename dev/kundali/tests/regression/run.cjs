@@ -30,7 +30,18 @@ const SUITES = {
   const srv = await H.serve();
   const browser = await H.launch();
   fs.mkdirSync(OUT, {recursive: true}); fs.mkdirSync(EXP, {recursive: true});
-  const summary = {app: H.APP_DIR, browser: browser.version(), started: new Date().toISOString(), suites: []};
+  const summary = {app: H.APP_DIR, browser: browser.version(), tz: await H.tzProbe(browser), started: new Date().toISOString(), suites: []};
+  const metaPath = path.join(EXP, 'meta.json');
+  if (args.update) fs.writeFileSync(metaPath, JSON.stringify({written: summary.started, browser: summary.browser, tz: summary.tz}, null, 1));
+  else if (fs.existsSync(metaPath)) {
+    const meta = JSON.parse(fs.readFileSync(metaPath));
+    console.log(`browser ${summary.browser} (expected files written with ${meta.browser})`);
+    if (JSON.stringify(meta.tz) !== JSON.stringify(summary.tz)) {
+      console.log('WARNING: this browser\'s time-zone data differs from the data used to write the expected files.');
+      console.log('  expected files:', JSON.stringify(meta.tz)); console.log('  this browser:  ', JSON.stringify(summary.tz));
+      console.log('  Differences in UTC offset for the affected zones and dates come from the browser, not the app.');
+    }
+  }
   let failed = 0;
   for (const name of Object.keys(SUITES).filter(s => !args.only || args.only.split(',').includes(s))) {
     const cases = SUITES[name]();

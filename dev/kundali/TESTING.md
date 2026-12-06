@@ -72,3 +72,12 @@ Conventions recorded but not yet verified against an authoritative worked exampl
 ## Interface, security and privacy checks
 
 `tests/ui/run.cjs` checks the time pickers, the credit line in three languages, the 360 px layout, and the P0 key rules: the API key never reaches localStorage, sessionStorage, cookies, the case record, the exported file or the console; it is gone after a reload; a key saved by an older version is deleted on load; key entry is disabled when the app is framed.
+
+## Browser time-zone data
+
+The app takes UTC offsets from the browser's own time-zone database, so two browsers can give different charts for the same input when a government changes its clock rules. The first CI run (6 December 2026) found one: British Columbia moved to permanent UTC−07:00 in 2026 (IANA tzdata 2026a/2026b). The Chromium build bundled with Playwright 1.63 still applied −08:00 in winter, so the Vancouver birth on 10 January 2029 (case b192) came out one hour different, while Chrome for Testing 153 and Python's tzdata agreed on −07:00.
+
+Consequences:
+
+- CI now runs Google Chrome stable (`PW_CHANNEL=chrome`), and `run.cjs` prints a warning when the browser's time-zone probe differs from the one recorded in `expected/meta.json`.
+- For users, the same risk exists in any out-of-date browser. The app already prints the UTC offset it used in the audit list and the case record; users in recently changed zones should check it. A visible caution for such zones is proposed for approval, not implemented in P0.
