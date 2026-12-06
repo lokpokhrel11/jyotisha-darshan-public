@@ -100,6 +100,11 @@ async function generate(page) {
 // Everything the app calculates, read from the page. APP_VERSION is masked so that a version bump alone is not a difference.
 async function extract(page) {
   return page.evaluate(() => {
+    // Tables inside closed <details> have no rendered text; open them while reading, then restore.
+    const closed = [...document.querySelectorAll('#results details:not([open])')];
+    closed.forEach(d => { d.open = true; });
+    try { return read(); } finally { closed.forEach(d => { d.open = false; }); }
+    function read() {
     const txt = el => el ? el.innerText.replace(/\s+\n/g, '\n').trim() : null;
     const rows = id => { const b = document.getElementById(id); return b ? [...b.rows].map(r => [...r.cells].map(c => c.innerText.trim())) : null; };
     // Charts are drawn on canvas; their accessible description lists every house with its sign and planets.
@@ -120,6 +125,7 @@ async function extract(page) {
       audit: [...document.querySelectorAll('#audit li')].map(l => l.innerText.trim()),
       caseRecord: [...document.querySelectorAll('#caseRecord dt')].map(dt => [dt.innerText.trim(), mask(dt.nextElementSibling?.innerText.trim())]),
     };
+    }
   });
 }
 

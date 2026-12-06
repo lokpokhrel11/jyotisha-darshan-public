@@ -113,6 +113,45 @@ jobs:
           name: script-policy-report
           path: script-policy-report.json
 
+  independent-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: dev/kundali
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npx playwright install --with-deps chrome
+      - run: pip install skyfield==1.55 nepali-datetime==1.0.8.5 tzdata
+      - name: Fetch JPL DE421 and DE405 (reference only, not deployed)
+        run: |
+          mkdir -p "$RUNNER_TEMP/jpl"
+          for f in de421.bsp de405.bsp; do
+            curl -fsSL -o "$RUNNER_TEMP/jpl/$f" "https://raw.githubusercontent.com/skyfielders/python-skyfield/master/ci/$f"
+          done
+          echo "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc  $RUNNER_TEMP/jpl/de421.bsp" | sha256sum -c
+          echo "7ef3d1518e66402b923421cf4037ceeb537352234c7a76330768bf60ca918236  $RUNNER_TEMP/jpl/de405.bsp" | sha256sum -c
+      - name: App output for the 240 births
+        run: node tests/regression/run.cjs --only=births --lang=ne
+      - name: Independent reference (Skyfield + JPL, no shared code)
+        run: python3 tests/independent/validate.py "$RUNNER_TEMP/jpl/de421.bsp,$RUNNER_TEMP/jpl/de405.bsp"
+      - name: Every BS day 2000-2090 against nepali-datetime
+        run: |
+          node tests/independent/bs_app_dump.mjs > "$RUNNER_TEMP/app_bs.txt"
+          python3 tests/independent/bs_calendar.py "$RUNNER_TEMP/app_bs.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-validation-output
+          path: dev/kundali/tests/independent/*last-run.json
+
   reference-validation:
     runs-on: ubuntu-latest
     timeout-minutes: 30

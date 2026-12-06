@@ -134,88 +134,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Sagittarius",
+    "Jupiter",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Capricorn",
+    "Saturn",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Aquarius",
+    "Saturn",
+    "3",
+    "Moon, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Pisces",
+    "Jupiter",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Aries",
+    "Mars",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Taurus",
+    "Venus",
+    "8",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Gemini",
+    "Mercury",
+    "9",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Cancer",
+    "Moon",
+    "3",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Leo",
+    "Sun",
+    "9",
+    "Sun, Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Virgo",
+    "Mercury",
+    "9",
+    "Mars, Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Libra",
+    "Venus",
+    "8",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Scorpio",
+    "Mars",
+    "10",
+    "Rāhu"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -268,267 +268,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Mars · balance at birth",
+    "0 y 3 m 1 d",
+    "AD 1993-12-02 (BS 2050-08-17) · age 0 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2005-12-02 (BS 2062-08-17) · age 12 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2016-08-02 (BS 2073-04-18) · age 22 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2029-04-02 (BS 2085-12-19) · age 35 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2040-08-02 · age 46 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2045-04-02 · age 51 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2058-08-02 · age 64 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2062-08-02 · age 68 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 2069-04-02 · age 75 y 7 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun · balance at birth",
+    "0 y 1 m 9 d",
+    "AD 1993-10-10 (BS 2050-06-24) · age 0 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 1996-10-10 (BS 2053-06-24) · age 3 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 2000-10-10 (BS 2057-06-24) · age 7 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 2005-10-10 (BS 2062-06-24) · age 12 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 2011-10-10 (BS 2068-06-23) · age 18 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 2018-10-10 (BS 2075-06-24) · age 25 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 2026-10-10 (BS 2083-06-24) · age 33 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 2027-10-10 (BS 2084-06-24) · age 34 y 1 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Sagittarius 9°02′52″",
+    "Jupiter",
+    "Ketu",
+    "Jupiter",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Capricorn 13°16′54″",
+    "Saturn",
+    "Moon",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Aquarius 20°01′57″",
+    "Saturn",
+    "Jupiter",
+    "Jupiter",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Pisces 23°48′20″",
+    "Jupiter",
+    "Mercury",
+    "Mars",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Aries 21°55′14″",
+    "Mars",
+    "Venus",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Taurus 15°58′29″",
+    "Venus",
+    "Moon",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Gemini 9°02′52″",
+    "Mercury",
+    "Rāhu",
+    "Jupiter",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Cancer 13°16′54″",
+    "Moon",
+    "Saturn",
+    "Rāhu",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Leo 20°01′57″",
+    "Sun",
+    "Venus",
+    "Rāhu",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Virgo 23°48′20″",
+    "Mercury",
+    "Mars",
+    "Mars",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Libra 21°55′14″",
+    "Venus",
+    "Jupiter",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Scorpio 15°58′29″",
+    "Mars",
+    "Saturn",
+    "Jupiter",
+    "Venus"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Leo 14°17′05″",
+    "Sun",
+    "Venus",
+    "Venus",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Aquarius 6°02′29″",
+    "Saturn",
+    "Mars",
+    "Moon",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Virgo 18°39′19″",
+    "Mercury",
+    "Moon",
+    "Mercury",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Leo 16°14′26″",
+    "Sun",
+    "Venus",
+    "Moon",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Virgo 21°20′19″",
+    "Mercury",
+    "Moon",
+    "Venus",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Cancer 10°43′49″",
+    "Moon",
+    "Saturn",
+    "Sun",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Aquarius 2°25′41″",
+    "Saturn",
+    "Mars",
+    "Ketu",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Scorpio 13°54′54″",
+    "Mars",
+    "Saturn",
+    "Rāhu",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Taurus 13°54′54″",
+    "Venus",
+    "Moon",
+    "Jupiter",
+    "Jupiter"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Sagittarius: empty; House 2 Capricorn: empty; House 3 Aquarius: Moon, Saturn; House 4 Pisces: empty; House 5 Aries: empty; House 6 Taurus: Ketu; House 7 Gemini: empty; House 8 Cancer: Venus; House 9 Leo: Sun, Mercury; House 10 Virgo: Mars, Jupiter; House 11 Libra: empty; House 12 Scorpio: Rāhu.",
@@ -724,88 +724,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Sagittarius",
+    "Jupiter",
+    "5",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Capricorn",
+    "Saturn",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Aquarius",
+    "Saturn",
+    "3",
+    "Mars, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Pisces",
+    "Jupiter",
+    "5",
+    "Sun, Mercury, Venus, Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Aries",
+    "Mars",
+    "3",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Taurus",
+    "Venus",
+    "4",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Gemini",
+    "Mercury",
+    "4",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Cancer",
+    "Moon",
+    "6",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Leo",
+    "Sun",
+    "4",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Virgo",
+    "Mercury",
+    "4",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Libra",
+    "Venus",
+    "4",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Scorpio",
+    "Mars",
+    "3",
+    "—"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -858,267 +858,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Moon · balance at birth",
+    "0 y 3 m 23 d",
+    "AD 2024-08-05 (BS 2081-04-21) · age 0 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 2029-04-05 (BS 2085-12-22) · age 4 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2041-04-05 · age 16 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2051-12-05 · age 27 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2064-08-05 · age 40 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2075-12-05 · age 51 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2080-08-05 · age 56 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2093-12-05 · age 69 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2097-12-05 · age 73 y 7 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus · balance at birth",
+    "0 y 3 m 28 d",
+    "AD 2024-08-11 (BS 2081-04-27) · age 0 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 2032-08-11 (BS 2089-04-27) · age 8 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 2033-08-11 (BS 2090-04-27) · age 9 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 2035-08-11 · age 11 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 2038-08-11 · age 14 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 2042-08-11 · age 18 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 2047-08-11 · age 23 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 2053-08-11 · age 29 y 3 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Sagittarius 11°20′23″",
+    "Jupiter",
+    "Ketu",
+    "Saturn",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Capricorn 16°11′45″",
+    "Saturn",
+    "Moon",
+    "Saturn",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Aquarius 23°17′45″",
+    "Saturn",
+    "Jupiter",
+    "Saturn",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Pisces 26°47′27″",
+    "Jupiter",
+    "Mercury",
+    "Jupiter",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Aries 24°26′37″",
+    "Mars",
+    "Venus",
+    "Mercury",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Taurus 18°13′07″",
+    "Venus",
+    "Moon",
+    "Mercury",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Gemini 11°20′23″",
+    "Mercury",
+    "Rāhu",
+    "Saturn",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Cancer 16°11′45″",
+    "Moon",
+    "Saturn",
+    "Jupiter",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Leo 23°17′45″",
+    "Sun",
+    "Venus",
+    "Saturn",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Virgo 26°47′27″",
+    "Mercury",
+    "Mars",
+    "Jupiter",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Libra 24°26′37″",
+    "Venus",
+    "Jupiter",
+    "Mercury",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Scorpio 18°13′07″",
+    "Mars",
+    "Mercury",
+    "Mercury",
+    "Jupiter"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Pisces 29°13′34″",
+    "Jupiter",
+    "Mercury",
+    "Saturn",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Taurus 22°48′48″",
+    "Venus",
+    "Moon",
+    "Sun",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Aquarius 22°03′32″",
+    "Saturn",
+    "Jupiter",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Pisces 27°50′15″",
+    "Jupiter",
+    "Mercury",
+    "Jupiter",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Aries 25°50′19″",
+    "Mars",
+    "Venus",
+    "Mercury",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Pisces 15°16′57″",
+    "Jupiter",
+    "Saturn",
+    "Jupiter",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Aquarius 20°46′53″",
+    "Saturn",
+    "Jupiter",
+    "Jupiter",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Pisces 21°20′15″",
+    "Jupiter",
+    "Mercury",
+    "Venus",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Virgo 21°20′15″",
+    "Mercury",
+    "Moon",
+    "Venus",
+    "Rāhu"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Sagittarius: empty; House 2 Capricorn: empty; House 3 Aquarius: Mars, Saturn; House 4 Pisces: Sun, Mercury, Venus, Rāhu; House 5 Aries: Jupiter; House 6 Taurus: Moon; House 7 Gemini: empty; House 8 Cancer: empty; House 9 Leo: empty; House 10 Virgo: Ketu; House 11 Libra: empty; House 12 Scorpio: empty.",
@@ -1314,88 +1314,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo",
+    "Mercury",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra",
+    "Venus",
+    "4",
+    "Mars, Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio",
+    "Mars",
+    "2",
+    "Mercury, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius",
+    "Jupiter",
+    "5",
+    "Sun, Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn",
+    "Saturn",
+    "3",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius",
+    "Saturn",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces",
+    "Jupiter",
+    "5",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries",
+    "Mars",
+    "2",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus",
+    "Venus",
+    "4",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini",
+    "Mercury",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer",
+    "Moon",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo",
+    "Sun",
+    "4",
+    "Moon"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -1448,267 +1448,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Ketu · balance at birth",
+    "1 y 8 m 30 d",
+    "AD 1987-10-01 · age 1 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2001-01-30 · age 15 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2005-01-30 · age 19 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 2011-10-01 · age 25 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 2016-06-01 · age 30 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2028-06-01 · age 42 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2039-01-31 · age 53 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2051-10-01 · age 65 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2063-01-31 · age 77 y 0 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury · balance at birth",
+    "1 y 10 m 15 d",
+    "AD 1987-11-16 · age 1 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 1993-11-15 · age 7 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 2000-11-15 · age 14 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 2008-11-15 · age 22 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 2009-11-15 · age 23 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 2011-11-16 · age 25 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 2014-11-16 · age 28 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 2018-11-16 · age 32 y 10 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo 15°42′02″",
+    "Mercury",
+    "Moon",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra 14°11′11″",
+    "Venus",
+    "Rāhu",
+    "Mercury",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio 14°37′06″",
+    "Mars",
+    "Saturn",
+    "Rāhu",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius 16°02′04″",
+    "Jupiter",
+    "Venus",
+    "Sun",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn 17°35′16″",
+    "Saturn",
+    "Moon",
+    "Saturn",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius 17°59′48″",
+    "Saturn",
+    "Rāhu",
+    "Sun",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces 15°42′02″",
+    "Jupiter",
+    "Saturn",
+    "Jupiter",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries 14°11′11″",
+    "Mars",
+    "Venus",
+    "Venus",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus 14°37′06″",
+    "Venus",
+    "Moon",
+    "Jupiter",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini 16°02′04″",
+    "Mercury",
+    "Rāhu",
+    "Venus",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer 17°35′16″",
+    "Moon",
+    "Mercury",
+    "Mercury",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo 17°59′48″",
+    "Sun",
+    "Venus",
+    "Mars",
+    "Venus"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Sagittarius 16°27′48″",
+    "Jupiter",
+    "Venus",
+    "Moon",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Leo 8°24′31″",
+    "Sun",
+    "Ketu",
+    "Jupiter",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Libra 16°51′52″",
+    "Venus",
+    "Rāhu",
+    "Venus",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Scorpio 28°58′44″",
+    "Mars",
+    "Mercury",
+    "Saturn",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Capricorn 24°38′32″",
+    "Saturn",
+    "Mars",
+    "Rāhu",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Sagittarius 11°56′43″",
+    "Jupiter",
+    "Ketu",
+    "Mercury",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Scorpio 11°34′24″",
+    "Mars",
+    "Saturn",
+    "Moon",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Aries 12°16′17″",
+    "Mars",
+    "Ketu",
+    "Mercury",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Libra 12°16′17″",
+    "Venus",
+    "Rāhu",
+    "Saturn",
+    "Rāhu"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Virgo: empty; House 2 Libra: Mars, Ketu; House 3 Scorpio: Mercury, Saturn; House 4 Sagittarius: Sun, Venus; House 5 Capricorn: Jupiter; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: Rāhu; House 9 Taurus: empty; House 10 Gemini: empty; House 11 Cancer: empty; House 12 Leo: Moon.",
@@ -1896,88 +1896,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo",
+    "Mercury",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra",
+    "Venus",
+    "4",
+    "Mars, Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio",
+    "Mars",
+    "2",
+    "Mercury, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius",
+    "Jupiter",
+    "5",
+    "Sun, Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn",
+    "Saturn",
+    "3",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius",
+    "Saturn",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces",
+    "Jupiter",
+    "5",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries",
+    "Mars",
+    "2",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus",
+    "Venus",
+    "4",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini",
+    "Mercury",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer",
+    "Moon",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo",
+    "Sun",
+    "4",
+    "Moon"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -2030,267 +2030,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Ketu · balance at birth",
+    "1 y 8 m 12 d",
+    "AD 1987-09-14 · age 1 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2001-01-13 · age 15 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2005-01-13 · age 19 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 2011-09-14 · age 25 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 2016-05-14 · age 30 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2028-05-14 · age 42 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2039-01-13 · age 53 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2051-09-14 · age 65 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2063-01-13 · age 77 y 0 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury · balance at birth",
+    "1 y 9 m 26 d",
+    "AD 1987-10-28 · age 1 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 1993-10-28 · age 7 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 2000-10-28 · age 14 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 2008-10-28 · age 22 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 2009-10-28 · age 23 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 2011-10-28 · age 25 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 2014-10-28 · age 28 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 2018-10-28 · age 32 y 9 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo 19°01′43″",
+    "Mercury",
+    "Moon",
+    "Mercury",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra 17°36′17″",
+    "Venus",
+    "Rāhu",
+    "Sun",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio 18°02′47″",
+    "Mars",
+    "Mercury",
+    "Mercury",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius 19°30′35″",
+    "Jupiter",
+    "Venus",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn 21°08′38″",
+    "Saturn",
+    "Moon",
+    "Venus",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius 21°31′27″",
+    "Saturn",
+    "Jupiter",
+    "Jupiter",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces 19°01′43″",
+    "Jupiter",
+    "Mercury",
+    "Ketu",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries 17°36′17″",
+    "Mars",
+    "Venus",
+    "Mars",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus 18°02′47″",
+    "Venus",
+    "Moon",
+    "Mercury",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini 19°30′35″",
+    "Mercury",
+    "Rāhu",
+    "Mars",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer 21°08′38″",
+    "Moon",
+    "Mercury",
+    "Venus",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo 21°31′27″",
+    "Sun",
+    "Venus",
+    "Jupiter",
+    "Mars"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Sagittarius 16°28′27″",
+    "Jupiter",
+    "Venus",
+    "Moon",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Leo 8°32′43″",
+    "Sun",
+    "Ketu",
+    "Jupiter",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Libra 16°52′15″",
+    "Venus",
+    "Rāhu",
+    "Venus",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Scorpio 28°59′38″",
+    "Mars",
+    "Mercury",
+    "Saturn",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Capricorn 24°38′40″",
+    "Saturn",
+    "Mars",
+    "Rāhu",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Sagittarius 11°57′31″",
+    "Jupiter",
+    "Ketu",
+    "Mercury",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Scorpio 11°34′27″",
+    "Mars",
+    "Saturn",
+    "Moon",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Aries 12°16′15″",
+    "Mars",
+    "Ketu",
+    "Mercury",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Libra 12°16′15″",
+    "Venus",
+    "Rāhu",
+    "Saturn",
+    "Rāhu"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Virgo: empty; House 2 Libra: Mars, Ketu; House 3 Scorpio: Mercury, Saturn; House 4 Sagittarius: Sun, Venus; House 5 Capricorn: Jupiter; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: Rāhu; House 9 Taurus: empty; House 10 Gemini: empty; House 11 Cancer: empty; House 12 Leo: Moon.",
@@ -2485,88 +2485,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Leo",
+    "Sun",
+    "11",
+    "Mars, Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Virgo",
+    "Mercury",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Libra",
+    "Venus",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Scorpio",
+    "Mars",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Sagittarius",
+    "Jupiter",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Capricorn",
+    "Saturn",
+    "11",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Aquarius",
+    "Saturn",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Pisces",
+    "Jupiter",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Aries",
+    "Mars",
+    "1",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Taurus",
+    "Venus",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Gemini",
+    "Mercury",
+    "12",
+    "Sun, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Cancer",
+    "Moon",
+    "9",
+    "Mercury, Venus, Rāhu"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -2619,267 +2619,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Sun · balance at birth",
+    "3 y 2 m 20 d",
+    "AD 1947-10-05 · age 3 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 1954-06-05 · age 9 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 1959-02-03 · age 14 y 6 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 1971-02-03 · age 26 y 6 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 1981-10-04 · age 37 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 1994-06-05 · age 49 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2005-10-04 · age 61 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2010-06-05 · age 65 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2023-10-05 · age 79 y 2 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn · balance at birth",
+    "4 y 9 m 30 d",
+    "AD 1949-05-15 · age 4 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 1956-05-15 · age 11 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 1964-05-15 · age 19 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 1965-05-15 · age 20 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 1967-05-16 · age 22 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 1970-05-15 · age 25 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 1974-05-15 · age 29 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 1979-05-16 · age 34 y 9 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Leo 26°06′41″",
+    "Sun",
+    "Venus",
+    "Ketu",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Virgo 23°33′17″",
+    "Mercury",
+    "Mars",
+    "Mars",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Libra 23°55′16″",
+    "Venus",
+    "Jupiter",
+    "Mercury",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Scorpio 25°37′37″",
+    "Mars",
+    "Mercury",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Sagittarius 27°12′31″",
+    "Jupiter",
+    "Sun",
+    "Sun",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Capricorn 27°41′03″",
+    "Saturn",
+    "Mars",
+    "Jupiter",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Aquarius 26°06′41″",
+    "Saturn",
+    "Jupiter",
+    "Ketu",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Pisces 23°33′17″",
+    "Jupiter",
+    "Mercury",
+    "Mars",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Aries 23°55′16″",
+    "Mars",
+    "Venus",
+    "Saturn",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Taurus 25°37′37″",
+    "Venus",
+    "Mars",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Gemini 27°12′31″",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Cancer 27°41′03″",
+    "Moon",
+    "Mercury",
+    "Jupiter",
+    "Rāhu"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Gemini 29°33′46″",
+    "Mercury",
+    "Jupiter",
+    "Moon",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Aries 29°22′35″",
+    "Mars",
+    "Sun",
+    "Rāhu",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Leo 8°53′38″",
+    "Sun",
+    "Ketu",
+    "Jupiter",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Cancer 14°24′19″",
+    "Moon",
+    "Saturn",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Leo 4°50′49″",
+    "Sun",
+    "Ketu",
+    "Mars",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Cancer 4°32′33″",
+    "Moon",
+    "Saturn",
+    "Saturn",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Gemini 10°12′59″",
+    "Mercury",
+    "Rāhu",
+    "Jupiter",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Cancer 4°48′49″",
+    "Moon",
+    "Saturn",
+    "Saturn",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Capricorn 4°48′49″",
+    "Saturn",
+    "Sun",
+    "Saturn",
+    "Rāhu"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Leo: Mars, Jupiter; House 2 Virgo: empty; House 3 Libra: empty; House 4 Scorpio: empty; House 5 Sagittarius: empty; House 6 Capricorn: Ketu; House 7 Aquarius: empty; House 8 Pisces: empty; House 9 Aries: Moon; House 10 Taurus: empty; House 11 Gemini: Sun, Saturn; House 12 Cancer: Mercury, Venus, Rāhu.",
@@ -3076,88 +3076,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo",
+    "Mercury",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra",
+    "Venus",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio",
+    "Mars",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius",
+    "Jupiter",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn",
+    "Saturn",
+    "10",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius",
+    "Saturn",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces",
+    "Jupiter",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries",
+    "Mars",
+    "12",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus",
+    "Venus",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini",
+    "Mercury",
+    "11",
+    "Sun, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer",
+    "Moon",
+    "8",
+    "Mercury, Venus, Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo",
+    "Sun",
+    "10",
+    "Mars, Jupiter"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -3210,267 +3210,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Sun · balance at birth",
+    "3 y 1 m 29 d",
+    "AD 1947-09-13 · age 3 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 1954-05-14 · age 9 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 1959-01-13 · age 14 y 5 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 1971-01-13 · age 26 y 5 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 1981-09-13 · age 37 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 1994-05-14 · age 49 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2005-09-13 · age 61 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2010-05-14 · age 65 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2023-09-13 · age 79 y 1 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn · balance at birth",
+    "4 y 8 m 28 d",
+    "AD 1949-04-13 · age 4 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 1956-04-13 · age 11 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 1964-04-13 · age 19 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 1965-04-13 · age 20 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 1967-04-13 · age 22 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 1970-04-13 · age 25 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 1974-04-13 · age 29 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 1979-04-13 · age 34 y 8 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo 0°46′47″",
+    "Mercury",
+    "Sun",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Virgo 28°29′46″",
+    "Mercury",
+    "Mars",
+    "Saturn",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Libra 28°54′17″",
+    "Venus",
+    "Jupiter",
+    "Sun",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius 0°31′04″",
+    "Jupiter",
+    "Ketu",
+    "Ketu",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn 2°03′03″",
+    "Saturn",
+    "Sun",
+    "Jupiter",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius 2°30′20″",
+    "Saturn",
+    "Mars",
+    "Ketu",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces 0°46′47″",
+    "Jupiter",
+    "Jupiter",
+    "Mars",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Pisces 28°29′46″",
+    "Jupiter",
+    "Mercury",
+    "Saturn",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Aries 28°54′17″",
+    "Mars",
+    "Sun",
+    "Mars",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini 0°31′04″",
+    "Mercury",
+    "Mars",
+    "Mercury",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer 2°03′03″",
+    "Moon",
+    "Jupiter",
+    "Rāhu",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo 2°30′20″",
+    "Sun",
+    "Ketu",
+    "Venus",
+    "Saturn"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Gemini 29°34′36″",
+    "Mercury",
+    "Jupiter",
+    "Moon",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Aries 29°34′28″",
+    "Mars",
+    "Sun",
+    "Rāhu",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Leo 8°54′10″",
+    "Sun",
+    "Ketu",
+    "Jupiter",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Cancer 14°25′57″",
+    "Moon",
+    "Saturn",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Leo 4°50′59″",
+    "Sun",
+    "Ketu",
+    "Mars",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Cancer 4°33′38″",
+    "Moon",
+    "Saturn",
+    "Saturn",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Gemini 10°13′06″",
+    "Mercury",
+    "Rāhu",
+    "Jupiter",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Cancer 4°48′46″",
+    "Moon",
+    "Saturn",
+    "Saturn",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Capricorn 4°48′46″",
+    "Saturn",
+    "Sun",
+    "Saturn",
+    "Rāhu"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Virgo: empty; House 2 Libra: empty; House 3 Scorpio: empty; House 4 Sagittarius: empty; House 5 Capricorn: Ketu; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: Moon; House 9 Taurus: empty; House 10 Gemini: Sun, Saturn; House 11 Cancer: Mercury, Venus, Rāhu; House 12 Leo: Mars, Jupiter.",
@@ -3667,88 +3667,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Pisces",
+    "Jupiter",
+    "4",
+    "Sun, Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Aries",
+    "Mars",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Taurus",
+    "Venus",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Gemini",
+    "Mercury",
+    "1",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Cancer",
+    "Moon",
+    "10",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Leo",
+    "Sun",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Virgo",
+    "Mercury",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Libra",
+    "Venus",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Scorpio",
+    "Mars",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Sagittarius",
+    "Jupiter",
+    "4",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Capricorn",
+    "Saturn",
+    "11",
+    "Mars, Venus, Saturn, Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Aquarius",
+    "Saturn",
+    "11",
+    "—"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -3801,267 +3801,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Venus · balance at birth",
+    "4 y 2 m 9 d",
+    "AD 1994-05-29 · age 4 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 1998-05-29 · age 8 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 2005-01-27 · age 14 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 2009-09-28 · age 19 y 6 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2021-09-28 · age 31 y 6 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2032-05-29 · age 42 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2045-01-27 · age 54 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2056-05-29 · age 66 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2061-01-27 · age 70 y 10 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus · balance at birth",
+    "2 y 2 m 12 d",
+    "AD 1992-06-01 · age 2 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 2000-06-01 · age 10 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 2001-06-02 · age 11 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 2003-06-02 · age 13 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 2006-06-02 · age 16 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 2010-06-02 · age 20 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 2015-06-02 · age 25 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 2021-06-02 · age 31 y 2 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Pisces 5°22′45″",
+    "Jupiter",
+    "Saturn",
+    "Saturn",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Aries 12°35′03″",
+    "Mars",
+    "Ketu",
+    "Mercury",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Taurus 11°17′53″",
+    "Venus",
+    "Moon",
+    "Mars",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Gemini 5°43′01″",
+    "Mercury",
+    "Mars",
+    "Moon",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Cancer 0°02′55″",
+    "Moon",
+    "Jupiter",
+    "Moon",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Cancer 28°29′38″",
+    "Moon",
+    "Mercury",
+    "Saturn",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Virgo 5°22′45″",
+    "Mercury",
+    "Sun",
+    "Mercury",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Libra 12°35′03″",
+    "Venus",
+    "Rāhu",
+    "Mercury",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Scorpio 11°17′53″",
+    "Mars",
+    "Saturn",
+    "Moon",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Sagittarius 5°43′01″",
+    "Jupiter",
+    "Ketu",
+    "Rāhu",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Capricorn 0°02′55″",
+    "Saturn",
+    "Sun",
+    "Rāhu",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Capricorn 28°29′38″",
+    "Saturn",
+    "Mars",
+    "Saturn",
+    "Mercury"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Pisces 6°29′39″",
+    "Jupiter",
+    "Saturn",
+    "Mercury",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Sagittarius 22°26′12″",
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Capricorn 13°18′15″",
+    "Saturn",
+    "Moon",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Pisces 8°22′48″",
+    "Jupiter",
+    "Saturn",
+    "Venus",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Gemini 8°07′39″",
+    "Mercury",
+    "Rāhu",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Capricorn 20°23′43″",
+    "Saturn",
+    "Moon",
+    "Ketu",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Capricorn 0°06′27″",
+    "Saturn",
+    "Sun",
+    "Rāhu",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Capricorn 20°39′03″",
+    "Saturn",
+    "Moon",
+    "Venus",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Cancer 20°39′03″",
+    "Moon",
+    "Mercury",
+    "Venus",
+    "Jupiter"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Pisces: Sun, Mercury; House 2 Aries: empty; House 3 Taurus: empty; House 4 Gemini: Jupiter; House 5 Cancer: Ketu; House 6 Leo: empty; House 7 Virgo: empty; House 8 Libra: empty; House 9 Scorpio: empty; House 10 Sagittarius: Moon; House 11 Capricorn: Mars, Venus, Saturn, Rāhu; House 12 Aquarius: empty.",
@@ -4257,88 +4257,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo",
+    "Mercury",
+    "1",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra",
+    "Venus",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio",
+    "Mars",
+    "4",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius",
+    "Jupiter",
+    "10",
+    "Mars, Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn",
+    "Saturn",
+    "9",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius",
+    "Saturn",
+    "9",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces",
+    "Jupiter",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries",
+    "Mars",
+    "4",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus",
+    "Venus",
+    "11",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini",
+    "Mercury",
+    "1",
+    "Moon, Jupiter, Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer",
+    "Moon",
+    "10",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo",
+    "Sun",
+    "12",
+    "Sun"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -4391,267 +4391,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Mars · balance at birth",
+    "0 y 4 m 7 d",
+    "AD 2002-01-17 · age 0 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2014-01-17 · age 12 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2024-09-17 · age 23 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2037-05-19 · age 35 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2048-09-17 · age 47 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2053-05-19 · age 51 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2066-09-18 · age 65 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2070-09-18 · age 69 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 2077-05-19 · age 75 y 8 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu · balance at birth",
+    "0 y 7 m 7 d",
+    "AD 2002-04-19 · age 0 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 2003-04-19 · age 1 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 2005-04-19 · age 3 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 2008-04-19 · age 6 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 2012-04-19 · age 10 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 2017-04-19 · age 15 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 2023-04-19 · age 21 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 2030-04-19 · age 28 y 7 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo 20°34′09″",
+    "Mercury",
+    "Moon",
+    "Venus",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra 17°41′27″",
+    "Venus",
+    "Rāhu",
+    "Sun",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio 18°52′43″",
+    "Mars",
+    "Mercury",
+    "Ketu",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius 22°54′41″",
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn 26°17′21″",
+    "Saturn",
+    "Mars",
+    "Jupiter",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius 25°50′29″",
+    "Saturn",
+    "Jupiter",
+    "Ketu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces 20°34′09″",
+    "Jupiter",
+    "Mercury",
+    "Venus",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries 17°41′27″",
+    "Mars",
+    "Venus",
+    "Mars",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus 18°52′43″",
+    "Venus",
+    "Moon",
+    "Mercury",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini 22°54′41″",
+    "Mercury",
+    "Jupiter",
+    "Saturn",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer 26°17′21″",
+    "Moon",
+    "Mercury",
+    "Jupiter",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo 25°50′29″",
+    "Sun",
+    "Venus",
+    "Mercury",
+    "Saturn"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Leo 25°04′00″",
+    "Sun",
+    "Venus",
+    "Mercury",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Gemini 4°17′56″",
+    "Mercury",
+    "Mars",
+    "Venus",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Sagittarius 7°39′49″",
+    "Jupiter",
+    "Ketu",
+    "Jupiter",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Virgo 20°30′32″",
+    "Mercury",
+    "Moon",
+    "Venus",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Gemini 17°48′37″",
+    "Mercury",
+    "Rāhu",
+    "Sun",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Cancer 24°37′20″",
+    "Moon",
+    "Mercury",
+    "Rāhu",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Taurus 20°58′20″",
+    "Venus",
+    "Moon",
+    "Venus",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Gemini 9°19′19″",
+    "Mercury",
+    "Rāhu",
+    "Jupiter",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Sagittarius 9°19′19″",
+    "Jupiter",
+    "Ketu",
+    "Jupiter",
+    "Rāhu"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Virgo: Mercury; House 2 Libra: empty; House 3 Scorpio: empty; House 4 Sagittarius: Mars, Ketu; House 5 Capricorn: empty; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: empty; House 9 Taurus: Saturn; House 10 Gemini: Moon, Jupiter, Rāhu; House 11 Cancer: Venus; House 12 Leo: Sun.",
@@ -4839,88 +4839,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo",
+    "Mercury",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra",
+    "Venus",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio",
+    "Mars",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius",
+    "Jupiter",
+    "9",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn",
+    "Saturn",
+    "9",
+    "Moon, Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius",
+    "Saturn",
+    "9",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces",
+    "Jupiter",
+    "9",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries",
+    "Mars",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus",
+    "Venus",
+    "10",
+    "Jupiter, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini",
+    "Mercury",
+    "10",
+    "Sun, Mars, Mercury, Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer",
+    "Moon",
+    "5",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo",
+    "Sun",
+    "10",
+    "—"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -4973,168 +4973,168 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Mars · balance at birth",
+    "4 y 0 m 3 d",
+    "AD 2004-06-25 · age 4 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2016-06-25 · age 16 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2027-02-24 · age 26 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2039-10-25 · age 39 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2051-02-24 · age 50 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2055-10-25 · age 55 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2069-02-23 · age 68 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2073-02-23 · age 72 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 2079-10-25 · age 79 y 4 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun · balance at birth",
+    "1 y 8 m 19 d",
+    "AD 2002-03-11 · age 1 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 2005-03-10 · age 4 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 2009-03-10 · age 8 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 2014-03-11 · age 13 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 2020-03-10 · age 19 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 2027-03-11 · age 26 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 2035-03-11 · age 34 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 2036-03-10 · age 35 y 8 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Gemini 6°33′49″",
+    "Mercury",
+    "Mars",
+    "Moon",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Capricorn 25°17′45″",
+    "Saturn",
+    "Mars",
+    "Rāhu",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Gemini 9°31′01″",
+    "Mercury",
+    "Rāhu",
+    "Jupiter",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Gemini 26°03′22″",
+    "Mercury",
+    "Jupiter",
+    "Ketu",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Taurus 4°20′15″",
+    "Venus",
+    "Sun",
+    "Saturn",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Gemini 9°17′46″",
+    "Mercury",
+    "Rāhu",
+    "Jupiter",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Taurus 1°49′31″",
+    "Venus",
+    "Sun",
+    "Jupiter",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Cancer 2°10′27″",
+    "Moon",
+    "Jupiter",
+    "Rāhu",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Capricorn 2°10′27″",
+    "Saturn",
+    "Sun",
+    "Jupiter",
+    "Venus"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Virgo: empty; House 2 Libra: empty; House 3 Scorpio: empty; House 4 Sagittarius: empty; House 5 Capricorn: Moon, Ketu; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: empty; House 9 Taurus: Jupiter, Saturn; House 10 Gemini: Sun, Mars, Mercury, Venus; House 11 Cancer: Rāhu; House 12 Leo: empty.",
@@ -5321,88 +5321,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Aquarius",
+    "Saturn",
+    "4",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Pisces",
+    "Jupiter",
+    "4",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Aries",
+    "Mars",
+    "9",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Taurus",
+    "Venus",
+    "12",
+    "Jupiter, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Gemini",
+    "Mercury",
+    "11",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Cancer",
+    "Moon",
+    "9",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Leo",
+    "Sun",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Virgo",
+    "Mercury",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Libra",
+    "Venus",
+    "12",
+    "Moon, Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Scorpio",
+    "Mars",
+    "9",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Sagittarius",
+    "Jupiter",
+    "4",
+    "Sun, Mercury, Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Capricorn",
+    "Saturn",
+    "4",
+    "Venus"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -5455,168 +5455,168 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Rāhu · balance at birth",
+    "1 y 11 m 25 d",
+    "AD 2002-12-16 · age 1 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2013-08-16 · age 12 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2026-04-17 · age 25 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2037-08-16 · age 36 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2042-04-17 · age 41 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2055-08-17 · age 54 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2059-08-17 · age 58 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 2066-04-17 · age 65 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 2070-12-16 · age 69 y 11 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun · balance at birth",
+    "0 y 3 m 29 d",
+    "AD 2001-04-21 · age 0 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 2004-04-21 · age 3 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 2008-04-21 · age 7 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 2013-04-21 · age 12 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 2019-04-21 · age 18 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 2026-04-21 · age 25 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 2034-04-21 · age 33 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 2035-04-21 · age 34 y 3 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Sagittarius 6°07′10″",
+    "Jupiter",
+    "Ketu",
+    "Rāhu",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Libra 17°54′32″",
+    "Venus",
+    "Rāhu",
+    "Sun",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Libra 4°57′22″",
+    "Venus",
+    "Mars",
+    "Sun",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Sagittarius 3°39′41″",
+    "Jupiter",
+    "Ketu",
+    "Sun",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Taurus 9°25′15″",
+    "Venus",
+    "Sun",
+    "Venus",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Capricorn 21°21′18″",
+    "Saturn",
+    "Moon",
+    "Venus",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Taurus 1°21′47″",
+    "Venus",
+    "Sun",
+    "Jupiter",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Gemini 22°28′28″",
+    "Mercury",
+    "Jupiter",
+    "Saturn",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Sagittarius 22°28′28″",
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "Mercury"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Aquarius: empty; House 2 Pisces: empty; House 3 Aries: empty; House 4 Taurus: Jupiter, Saturn; House 5 Gemini: Rāhu; House 6 Cancer: empty; House 7 Leo: empty; House 8 Virgo: empty; House 9 Libra: Moon, Mars; House 10 Scorpio: empty; House 11 Sagittarius: Sun, Mercury, Ketu; House 12 Capricorn: Venus.",
@@ -5811,88 +5811,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Cancer",
+    "Moon",
+    "9",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Leo",
+    "Sun",
+    "8",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Virgo",
+    "Mercury",
+    "7",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Libra",
+    "Venus",
+    "8",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Scorpio",
+    "Mars",
+    "6",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Sagittarius",
+    "Jupiter",
+    "8",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Capricorn",
+    "Saturn",
+    "12",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aquarius",
+    "Saturn",
+    "12",
+    "Sun, Jupiter, Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Pisces",
+    "Jupiter",
+    "8",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Aries",
+    "Mars",
+    "6",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Taurus",
+    "Venus",
+    "8",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Gemini",
+    "Mercury",
+    "7",
+    "Saturn"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -5945,267 +5945,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Saturn · balance at birth",
+    "10 y 8 m 26 d",
+    "AD 1985-11-11 · age 10 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 1997-03-13 · age 22 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2001-11-11 · age 26 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2015-03-13 · age 40 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2019-03-13 · age 44 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 2025-11-11 · age 50 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 2030-07-13 · age 55 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2042-07-13 · age 67 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2053-03-13 · age 78 y 0 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury · balance at birth",
+    "4 y 2 m 26 d",
+    "AD 1979-05-13 · age 4 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 1985-05-12 · age 10 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 1992-05-12 · age 17 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 2000-05-12 · age 25 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 2001-05-12 · age 26 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 2003-05-13 · age 28 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 2006-05-13 · age 31 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 2010-05-13 · age 35 y 2 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Cancer 18°25′25″",
+    "Moon",
+    "Mercury",
+    "Mercury",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Virgo 1°36′51″",
+    "Mercury",
+    "Sun",
+    "Jupiter",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Libra 7°45′11″",
+    "Venus",
+    "Rāhu",
+    "Rāhu",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Scorpio 5°08′39″",
+    "Mars",
+    "Saturn",
+    "Saturn",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Scorpio 28°05′34″",
+    "Mars",
+    "Mercury",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Sagittarius 20°49′28″",
+    "Jupiter",
+    "Venus",
+    "Jupiter",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Capricorn 18°25′25″",
+    "Saturn",
+    "Moon",
+    "Mercury",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Pisces 1°36′51″",
+    "Jupiter",
+    "Jupiter",
+    "Rāhu",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Aries 7°45′11″",
+    "Mars",
+    "Ketu",
+    "Jupiter",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Taurus 5°08′39″",
+    "Venus",
+    "Sun",
+    "Mercury",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Taurus 28°05′34″",
+    "Venus",
+    "Mars",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Gemini 20°49′28″",
+    "Mercury",
+    "Jupiter",
+    "Jupiter",
+    "Ketu"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Aquarius 1°35′14″",
+    "Saturn",
+    "Mars",
+    "Mercury",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Pisces 5°27′10″",
+    "Jupiter",
+    "Saturn",
+    "Mercury",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Sagittarius 23°56′50″",
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Capricorn 19°08′29″",
+    "Saturn",
+    "Moon",
+    "Mercury",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Aquarius 28°53′43″",
+    "Saturn",
+    "Jupiter",
+    "Sun",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Aquarius 25°21′03″",
+    "Saturn",
+    "Jupiter",
+    "Mercury",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Gemini 19°14′22″",
+    "Mercury",
+    "Rāhu",
+    "Mars",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Scorpio 12°49′53″",
+    "Mars",
+    "Saturn",
+    "Mars",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Taurus 12°49′53″",
+    "Venus",
+    "Moon",
+    "Rāhu",
+    "Mercury"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Cancer: empty; House 2 Leo: empty; House 3 Virgo: empty; House 4 Libra: empty; House 5 Scorpio: Rāhu; House 6 Sagittarius: Mars; House 7 Capricorn: Mercury; House 8 Aquarius: Sun, Jupiter, Venus; House 9 Pisces: Moon; House 10 Aries: empty; House 11 Taurus: Ketu; House 12 Gemini: Saturn.",
@@ -7581,88 +7581,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Leo",
+    "Sun",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Virgo",
+    "Mercury",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Libra",
+    "Venus",
+    "5",
+    "Sun, Mars, Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Scorpio",
+    "Mars",
+    "3",
+    "Moon, Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Sagittarius",
+    "Jupiter",
+    "6",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Capricorn",
+    "Saturn",
+    "6",
+    "Jupiter, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Aquarius",
+    "Saturn",
+    "6",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Pisces",
+    "Jupiter",
+    "6",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Aries",
+    "Mars",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Taurus",
+    "Venus",
+    "5",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Gemini",
+    "Mercury",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Cancer",
+    "Moon",
+    "4",
+    "—"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -7715,267 +7715,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Mercury · balance at birth",
+    "3 y 8 m 27 d",
+    "AD 2025-08-04 · age 3 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2030-04-04 · age 8 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2043-08-04 · age 21 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2047-08-04 · age 25 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 2054-04-04 · age 32 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 2058-12-04 · age 37 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2070-12-04 · age 49 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2081-08-04 · age 59 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2094-04-04 · age 72 y 4 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury · balance at birth",
+    "1 y 7 m 24 d",
+    "AD 2023-07-02 · age 1 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 2029-07-02 · age 7 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 2036-07-02 · age 14 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 2044-07-02 · age 22 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 2045-07-02 · age 23 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 2047-07-02 · age 25 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 2050-07-02 · age 28 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 2054-07-02 · age 32 y 7 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Leo 7°52′21″",
+    "Sun",
+    "Ketu",
+    "Jupiter",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Leo 28°42′57″",
+    "Sun",
+    "Sun",
+    "Mars",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Virgo 25°35′11″",
+    "Mercury",
+    "Mars",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Libra 29°28′06″",
+    "Venus",
+    "Jupiter",
+    "Moon",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Sagittarius 7°03′40″",
+    "Jupiter",
+    "Ketu",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Capricorn 10°33′52″",
+    "Saturn",
+    "Moon",
+    "Moon",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Aquarius 7°52′21″",
+    "Saturn",
+    "Rāhu",
+    "Rāhu",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aquarius 28°42′57″",
+    "Saturn",
+    "Jupiter",
+    "Venus",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Pisces 25°35′11″",
+    "Jupiter",
+    "Mercury",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Aries 29°28′06″",
+    "Mars",
+    "Sun",
+    "Rāhu",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Gemini 7°03′40″",
+    "Mercury",
+    "Rāhu",
+    "Rāhu",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Cancer 10°33′52″",
+    "Moon",
+    "Saturn",
+    "Sun",
+    "Jupiter"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Libra 21°05′11″",
+    "Venus",
+    "Jupiter",
+    "Jupiter",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Scorpio 25°42′46″",
+    "Mars",
+    "Mercury",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Libra 11°09′46″",
+    "Venus",
+    "Rāhu",
+    "Saturn",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Libra 8°11′33″",
+    "Venus",
+    "Rāhu",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Capricorn 28°56′26″",
+    "Saturn",
+    "Mars",
+    "Saturn",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Sagittarius 7°44′18″",
+    "Jupiter",
+    "Ketu",
+    "Jupiter",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Capricorn 13°26′12″",
+    "Saturn",
+    "Moon",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Taurus 8°21′46″",
+    "Venus",
+    "Sun",
+    "Venus",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Scorpio 8°21′46″",
+    "Mars",
+    "Saturn",
+    "Venus",
+    "Venus"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Leo: empty; House 2 Virgo: empty; House 3 Libra: Sun, Mars, Mercury; House 4 Scorpio: Moon, Ketu; House 5 Sagittarius: Venus; House 6 Capricorn: Jupiter, Saturn; House 7 Aquarius: empty; House 8 Pisces: empty; House 9 Aries: empty; House 10 Taurus: Rāhu; House 11 Gemini: empty; House 12 Cancer: empty.",
@@ -8171,88 +8171,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Pisces",
+    "Jupiter",
+    "9",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Aries",
+    "Mars",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Taurus",
+    "Venus",
+    "11",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Gemini",
+    "Mercury",
+    "9",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Cancer",
+    "Moon",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Leo",
+    "Sun",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Virgo",
+    "Mercury",
+    "9",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Libra",
+    "Venus",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Scorpio",
+    "Mars",
+    "10",
+    "Mercury, Jupiter, Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Sagittarius",
+    "Jupiter",
+    "9",
+    "Sun, Moon, Mars, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Capricorn",
+    "Saturn",
+    "10",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Aquarius",
+    "Saturn",
+    "10",
+    "—"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -8305,267 +8305,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Venus · balance at birth",
+    "12 y 8 m 23 d",
+    "AD 1912-09-25 · age 12 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 1916-09-25 · age 16 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 1923-05-27 · age 23 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 1928-01-26 · age 28 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 1940-01-26 · age 40 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 1950-09-26 · age 50 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 1963-05-27 · age 63 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 1974-09-26 · age 74 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 1979-05-27 · age 79 y 4 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus · balance at birth",
+    "6 y 8 m 6 d",
+    "AD 1906-09-08 · age 6 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 1914-09-08 · age 14 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 1915-09-09 · age 15 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 1917-09-08 · age 17 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 1920-09-08 · age 20 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 1924-09-08 · age 24 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 1929-09-08 · age 29 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 1935-09-09 · age 35 y 8 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Pisces 25°30′21″",
+    "Jupiter",
+    "Mercury",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Aries 29°09′01″",
+    "Mars",
+    "Sun",
+    "Mars",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Taurus 25°39′44″",
+    "Venus",
+    "Mars",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Gemini 19°43′21″",
+    "Mercury",
+    "Rāhu",
+    "Mars",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Cancer 15°21′08″",
+    "Moon",
+    "Saturn",
+    "Jupiter",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Leo 16°33′18″",
+    "Sun",
+    "Venus",
+    "Moon",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Virgo 25°30′21″",
+    "Mercury",
+    "Mars",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Libra 29°09′01″",
+    "Venus",
+    "Jupiter",
+    "Sun",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Scorpio 25°39′44″",
+    "Mars",
+    "Mercury",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Sagittarius 19°43′21″",
+    "Jupiter",
+    "Venus",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Capricorn 15°21′08″",
+    "Saturn",
+    "Moon",
+    "Jupiter",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Aquarius 16°33′18″",
+    "Saturn",
+    "Rāhu",
+    "Venus",
+    "Jupiter"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Sagittarius 18°04′02″",
+    "Jupiter",
+    "Venus",
+    "Mars",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Sagittarius 14°01′37″",
+    "Jupiter",
+    "Venus",
+    "Venus",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Sagittarius 21°42′45″",
+    "Jupiter",
+    "Venus",
+    "Jupiter",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Scorpio 26°59′02″",
+    "Mars",
+    "Mercury",
+    "Jupiter",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Scorpio 8°49′17″",
+    "Mars",
+    "Saturn",
+    "Venus",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Capricorn 14°21′01″",
+    "Saturn",
+    "Moon",
+    "Jupiter",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Sagittarius 5°22′50″",
+    "Jupiter",
+    "Ketu",
+    "Mars",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Scorpio 26°46′41″",
+    "Mars",
+    "Mercury",
+    "Jupiter",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Taurus 26°46′41″",
+    "Venus",
+    "Mars",
+    "Jupiter",
+    "Mercury"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Pisces: empty; House 2 Aries: empty; House 3 Taurus: Ketu; House 4 Gemini: empty; House 5 Cancer: empty; House 6 Leo: empty; House 7 Virgo: empty; House 8 Libra: empty; House 9 Scorpio: Mercury, Jupiter, Rāhu; House 10 Sagittarius: Sun, Moon, Mars, Saturn; House 11 Capricorn: Venus; House 12 Aquarius: empty.",
@@ -8762,88 +8762,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Pisces",
+    "Jupiter",
+    "11",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Aries",
+    "Mars",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Taurus",
+    "Venus",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Gemini",
+    "Mercury",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Cancer",
+    "Moon",
+    "6",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Leo",
+    "Sun",
+    "10",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Virgo",
+    "Mercury",
+    "11",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Libra",
+    "Venus",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Scorpio",
+    "Mars",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Sagittarius",
+    "Jupiter",
+    "11",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Capricorn",
+    "Saturn",
+    "11",
+    "Mercury, Jupiter, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Aquarius",
+    "Saturn",
+    "11",
+    "Mars, Venus"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -8896,267 +8896,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Venus · balance at birth",
+    "8 y 4 m 24 d",
+    "AD 2089-05-26 · age 8 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2093-05-26 · age 12 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 2100-01-25 · age 19 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 2104-09-26 · age 23 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2116-09-26 · age 35 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2127-05-28 · age 46 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2140-01-26 · age 59 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2151-05-28 · age 70 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2156-01-26 · age 75 y 0 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn · balance at birth",
+    "3 y 9 m 11 d",
+    "AD 2084-10-12 · age 3 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 2091-10-12 · age 10 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 2099-10-12 · age 18 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 2100-10-13 · age 19 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 2102-10-13 · age 21 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 2105-10-13 · age 24 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 2109-10-13 · age 28 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 2114-10-13 · age 33 y 9 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Pisces 18°41′31″",
+    "Jupiter",
+    "Mercury",
+    "Ketu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Aries 23°31′16″",
+    "Mars",
+    "Venus",
+    "Saturn",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Taurus 20°15′47″",
+    "Venus",
+    "Moon",
+    "Ketu",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Gemini 13°59′56″",
+    "Mercury",
+    "Rāhu",
+    "Mercury",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Cancer 8°56′10″",
+    "Moon",
+    "Saturn",
+    "Venus",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Leo 9°23′12″",
+    "Sun",
+    "Ketu",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Virgo 18°41′31″",
+    "Mercury",
+    "Moon",
+    "Mercury",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Libra 23°31′16″",
+    "Venus",
+    "Jupiter",
+    "Saturn",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Scorpio 20°15′47″",
+    "Mars",
+    "Mercury",
+    "Venus",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Sagittarius 13°59′56″",
+    "Jupiter",
+    "Venus",
+    "Venus",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Capricorn 8°56′10″",
+    "Saturn",
+    "Sun",
+    "Venus",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Aquarius 9°23′12″",
+    "Saturn",
+    "Rāhu",
+    "Jupiter",
+    "Mercury"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Sagittarius 15°34′36″",
+    "Jupiter",
+    "Venus",
+    "Sun",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Leo 18°23′52″",
+    "Sun",
+    "Venus",
+    "Rāhu",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Aquarius 23°17′42″",
+    "Saturn",
+    "Jupiter",
+    "Saturn",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Capricorn 1°16′20″",
+    "Saturn",
+    "Sun",
+    "Jupiter",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Capricorn 27°19′21″",
+    "Saturn",
+    "Mars",
+    "Jupiter",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Aquarius 2°40′50″",
+    "Saturn",
+    "Mars",
+    "Venus",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Capricorn 18°54′02″",
+    "Saturn",
+    "Moon",
+    "Mercury",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Pisces 3°31′46″",
+    "Jupiter",
+    "Saturn",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Virgo 3°31′46″",
+    "Mercury",
+    "Sun",
+    "Saturn",
+    "Mercury"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Pisces: Rāhu; House 2 Aries: empty; House 3 Taurus: empty; House 4 Gemini: empty; House 5 Cancer: empty; House 6 Leo: Moon; House 7 Virgo: Ketu; House 8 Libra: empty; House 9 Scorpio: empty; House 10 Sagittarius: Sun; House 11 Capricorn: Mercury, Jupiter, Saturn; House 12 Aquarius: Mars, Venus.",
@@ -9352,88 +9352,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Leo",
+    "Sun",
+    "10",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Virgo",
+    "Mercury",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Libra",
+    "Venus",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Scorpio",
+    "Mars",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Sagittarius",
+    "Jupiter",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Capricorn",
+    "Saturn",
+    "8",
+    "Moon, Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Aquarius",
+    "Saturn",
+    "8",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Pisces",
+    "Jupiter",
+    "1",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Aries",
+    "Mars",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Taurus",
+    "Venus",
+    "11",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Gemini",
+    "Mercury",
+    "11",
+    "Mercury, Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Cancer",
+    "Moon",
+    "6",
+    "Mars, Rāhu"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -9486,267 +9486,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Mars · balance at birth",
+    "3 y 1 m 18 d",
+    "AD 1853-07-19 · age 3 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 1865-07-19 · age 15 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 1876-03-19 · age 25 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 1888-11-18 · age 38 y 5 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 1900-03-20 · age 49 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 1904-11-19 · age 54 y 5 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 1918-03-21 · age 67 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 1922-03-21 · age 71 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 1928-11-19 · age 78 y 5 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun · balance at birth",
+    "1 y 4 m 3 d",
+    "AD 1851-10-04 · age 1 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 1854-10-04 · age 4 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 1858-10-04 · age 8 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 1863-10-04 · age 13 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 1869-10-04 · age 19 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 1876-10-04 · age 26 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 1884-10-04 · age 34 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 1885-10-04 · age 35 y 4 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Leo 20°05′07″",
+    "Sun",
+    "Venus",
+    "Rāhu",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Virgo 17°12′30″",
+    "Mercury",
+    "Moon",
+    "Saturn",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Libra 17°30′07″",
+    "Venus",
+    "Rāhu",
+    "Sun",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Scorpio 19°17′46″",
+    "Mars",
+    "Mercury",
+    "Ketu",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Sagittarius 20°53′44″",
+    "Jupiter",
+    "Venus",
+    "Jupiter",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Capricorn 21°22′44″",
+    "Saturn",
+    "Moon",
+    "Venus",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Aquarius 20°05′07″",
+    "Saturn",
+    "Jupiter",
+    "Jupiter",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Pisces 17°12′30″",
+    "Jupiter",
+    "Mercury",
+    "Mercury",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Aries 17°30′07″",
+    "Mars",
+    "Venus",
+    "Mars",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Taurus 19°17′46″",
+    "Venus",
+    "Moon",
+    "Mercury",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Gemini 20°53′44″",
+    "Mercury",
+    "Jupiter",
+    "Jupiter",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Cancer 21°22′44″",
+    "Moon",
+    "Mercury",
+    "Venus",
+    "Mercury"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Taurus 18°40′37″",
+    "Venus",
+    "Moon",
+    "Mercury",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Capricorn 27°48′00″",
+    "Saturn",
+    "Mars",
+    "Jupiter",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Cancer 17°52′33″",
+    "Moon",
+    "Mercury",
+    "Mercury",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Gemini 1°19′27″",
+    "Mercury",
+    "Mars",
+    "Mercury",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Leo 22°09′32″",
+    "Sun",
+    "Venus",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Gemini 11°43′44″",
+    "Mercury",
+    "Rāhu",
+    "Saturn",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Pisces 26°12′43″",
+    "Jupiter",
+    "Mercury",
+    "Jupiter",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Cancer 26°31′10″",
+    "Moon",
+    "Mercury",
+    "Jupiter",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Capricorn 26°31′10″",
+    "Saturn",
+    "Mars",
+    "Jupiter",
+    "Saturn"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Leo: Jupiter; House 2 Virgo: empty; House 3 Libra: empty; House 4 Scorpio: empty; House 5 Sagittarius: empty; House 6 Capricorn: Moon, Ketu; House 7 Aquarius: empty; House 8 Pisces: Saturn; House 9 Aries: empty; House 10 Taurus: Sun; House 11 Gemini: Mercury, Venus; House 12 Cancer: Mars, Rāhu.",
@@ -9947,88 +9947,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Leo",
+    "Sun",
+    "10",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Virgo",
+    "Mercury",
+    "9",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Libra",
+    "Venus",
+    "10",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Scorpio",
+    "Mars",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Sagittarius",
+    "Jupiter",
+    "8",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Capricorn",
+    "Saturn",
+    "7",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Aquarius",
+    "Saturn",
+    "7",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Pisces",
+    "Jupiter",
+    "8",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Aries",
+    "Mars",
+    "1",
+    "Mercury, Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Taurus",
+    "Venus",
+    "10",
+    "Sun, Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Gemini",
+    "Mercury",
+    "9",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Cancer",
+    "Moon",
+    "5",
+    "—"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -10081,267 +10081,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Venus · balance at birth",
+    "7 y 7 m 16 d",
+    "AD 2208-01-17 · age 7 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2212-01-17 · age 11 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 2218-09-17 · age 18 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 2223-05-18 · age 22 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2235-05-18 · age 34 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2246-01-16 · age 45 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2258-09-17 · age 58 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2270-01-16 · age 69 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2274-09-17 · age 74 y 3 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus · balance at birth",
+    "4 y 0 m 2 d",
+    "AD 2204-06-03 · age 4 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 2212-06-03 · age 12 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 2213-06-03 · age 13 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 2215-06-03 · age 15 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 2218-06-03 · age 18 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 2222-06-03 · age 22 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 2227-06-03 · age 27 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 2233-06-03 · age 33 y 0 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Leo 14°34′22″",
+    "Sun",
+    "Venus",
+    "Venus",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Virgo 11°39′09″",
+    "Mercury",
+    "Moon",
+    "Mars",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Libra 11°55′45″",
+    "Venus",
+    "Rāhu",
+    "Saturn",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Scorpio 13°44′23″",
+    "Mars",
+    "Saturn",
+    "Rāhu",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Sagittarius 15°21′37″",
+    "Jupiter",
+    "Venus",
+    "Venus",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Capricorn 15°51′10″",
+    "Saturn",
+    "Moon",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Aquarius 14°34′22″",
+    "Saturn",
+    "Rāhu",
+    "Ketu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Pisces 11°39′09″",
+    "Jupiter",
+    "Saturn",
+    "Moon",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Aries 11°55′45″",
+    "Mars",
+    "Ketu",
+    "Mercury",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Taurus 13°44′23″",
+    "Venus",
+    "Moon",
+    "Rāhu",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Gemini 15°21′37″",
+    "Mercury",
+    "Rāhu",
+    "Venus",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Cancer 15°51′10″",
+    "Moon",
+    "Saturn",
+    "Jupiter",
+    "Venus"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Taurus 14°10′21″",
+    "Venus",
+    "Moon",
+    "Jupiter",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Sagittarius 19°07′53″",
+    "Jupiter",
+    "Venus",
+    "Rāhu",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Leo 7°00′50″",
+    "Sun",
+    "Ketu",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Aries 23°08′21″",
+    "Mars",
+    "Venus",
+    "Saturn",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Pisces 11°12′10″",
+    "Jupiter",
+    "Saturn",
+    "Moon",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Taurus 26°12′36″",
+    "Venus",
+    "Mars",
+    "Jupiter",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Aquarius 16°29′26″",
+    "Saturn",
+    "Rāhu",
+    "Venus",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Libra 2°17′20″",
+    "Venus",
+    "Mars",
+    "Ketu",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Aries 2°17′20″",
+    "Mars",
+    "Ketu",
+    "Venus",
+    "Saturn"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Leo: Mars; House 2 Virgo: empty; House 3 Libra: Rāhu; House 4 Scorpio: empty; House 5 Sagittarius: Moon; House 6 Capricorn: empty; House 7 Aquarius: Saturn; House 8 Pisces: Jupiter; House 9 Aries: Mercury, Ketu; House 10 Taurus: Sun, Venus; House 11 Gemini: empty; House 12 Cancer: empty.",
@@ -10542,88 +10542,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo",
+    "Mercury",
+    "11",
+    "Moon, Mars, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra",
+    "Venus",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio",
+    "Mars",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius",
+    "Jupiter",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn",
+    "Saturn",
+    "1",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius",
+    "Saturn",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces",
+    "Jupiter",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries",
+    "Mars",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus",
+    "Venus",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini",
+    "Mercury",
+    "11",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer",
+    "Moon",
+    "1",
+    "Sun, Mercury, Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo",
+    "Sun",
+    "11",
+    "Jupiter"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -10676,267 +10676,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Moon · balance at birth",
+    "2 y 9 m 1 d",
+    "AD 1983-05-17 · age 2 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 1988-01-15 · age 7 y 5 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2000-01-15 · age 19 y 5 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2010-09-15 · age 30 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2023-05-17 · age 42 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2034-09-15 · age 54 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2039-05-17 · age 58 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2052-09-15 · age 72 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2056-09-15 · age 76 y 1 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu · balance at birth",
+    "3 y 3 m 19 d",
+    "AD 1983-12-04 · age 3 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 1984-12-03 · age 4 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 1986-12-04 · age 6 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 1989-12-03 · age 9 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 1993-12-03 · age 13 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 1998-12-04 · age 18 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 2004-12-03 · age 24 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 2011-12-04 · age 31 y 3 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo 28°04′51″",
+    "Mercury",
+    "Mars",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra 26°49′42″",
+    "Venus",
+    "Jupiter",
+    "Venus",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio 27°23′06″",
+    "Mars",
+    "Mercury",
+    "Jupiter",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius 29°09′27″",
+    "Jupiter",
+    "Sun",
+    "Mars",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Aquarius 1°05′10″",
+    "Saturn",
+    "Mars",
+    "Mercury",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Pisces 1°16′25″",
+    "Jupiter",
+    "Jupiter",
+    "Mars",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces 28°04′51″",
+    "Jupiter",
+    "Mercury",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries 26°49′42″",
+    "Mars",
+    "Sun",
+    "Sun",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus 27°23′06″",
+    "Venus",
+    "Mars",
+    "Jupiter",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini 29°09′27″",
+    "Mercury",
+    "Jupiter",
+    "Sun",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Leo 1°05′10″",
+    "Sun",
+    "Ketu",
+    "Venus",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Virgo 1°16′25″",
+    "Mercury",
+    "Sun",
+    "Jupiter",
+    "Jupiter"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Cancer 29°00′43″",
+    "Moon",
+    "Mercury",
+    "Saturn",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Virgo 17°56′02″",
+    "Mercury",
+    "Moon",
+    "Mercury",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Virgo 27°32′54″",
+    "Mercury",
+    "Mars",
+    "Jupiter",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Cancer 17°22′21″",
+    "Moon",
+    "Mercury",
+    "Mercury",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Leo 21°01′38″",
+    "Sun",
+    "Venus",
+    "Jupiter",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Gemini 13°37′56″",
+    "Mercury",
+    "Rāhu",
+    "Mercury",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Virgo 2°03′43″",
+    "Mercury",
+    "Sun",
+    "Jupiter",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Cancer 26°22′41″",
+    "Moon",
+    "Mercury",
+    "Jupiter",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Capricorn 26°22′41″",
+    "Saturn",
+    "Mars",
+    "Jupiter",
+    "Saturn"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Virgo: Moon, Mars, Saturn; House 2 Libra: empty; House 3 Scorpio: empty; House 4 Sagittarius: empty; House 5 Capricorn: Ketu; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: empty; House 9 Taurus: empty; House 10 Gemini: Venus; House 11 Cancer: Sun, Mercury, Rāhu; House 12 Leo: Jupiter.",
@@ -11133,88 +11133,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Gemini",
+    "Mercury",
+    "2",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Cancer",
+    "Moon",
+    "4",
+    "Sun, Mercury, Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Leo",
+    "Sun",
+    "2",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Virgo",
+    "Mercury",
+    "2",
+    "Moon, Mars, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Libra",
+    "Venus",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Scorpio",
+    "Mars",
+    "4",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Sagittarius",
+    "Jupiter",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Capricorn",
+    "Saturn",
+    "4",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Aquarius",
+    "Saturn",
+    "4",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Pisces",
+    "Jupiter",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Aries",
+    "Mars",
+    "4",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Taurus",
+    "Venus",
+    "1",
+    "—"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -11267,267 +11267,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Mars · balance at birth",
+    "3 y 10 m 26 d",
+    "AD 1984-07-12 · age 3 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 1996-07-12 · age 15 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2007-03-13 · age 26 y 6 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2019-11-11 · age 39 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2031-03-13 · age 50 y 6 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2035-11-11 · age 55 y 2 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2049-03-12 · age 68 y 6 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2053-03-12 · age 72 y 6 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 2059-11-11 · age 79 y 2 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon · balance at birth",
+    "0 y 10 m 1 d",
+    "AD 1981-06-17 · age 0 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 1983-06-18 · age 2 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 1986-06-17 · age 5 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 1990-06-17 · age 9 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 1995-06-18 · age 14 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 2001-06-17 · age 20 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 2008-06-17 · age 27 y 10 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 2016-06-17 · age 35 y 10 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Gemini 8°02′56″",
+    "Mercury",
+    "Rāhu",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Cancer 0°53′49″",
+    "Moon",
+    "Jupiter",
+    "Mars",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Cancer 25°11′07″",
+    "Moon",
+    "Mercury",
+    "Rāhu",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Leo 23°49′06″",
+    "Sun",
+    "Venus",
+    "Saturn",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Virgo 27°57′36″",
+    "Mercury",
+    "Mars",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Scorpio 4°25′38″",
+    "Mars",
+    "Saturn",
+    "Saturn",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Sagittarius 8°02′56″",
+    "Jupiter",
+    "Ketu",
+    "Jupiter",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Capricorn 0°53′49″",
+    "Saturn",
+    "Sun",
+    "Rāhu",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Capricorn 25°11′07″",
+    "Saturn",
+    "Mars",
+    "Rāhu",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Aquarius 23°49′06″",
+    "Saturn",
+    "Jupiter",
+    "Saturn",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Pisces 27°57′36″",
+    "Jupiter",
+    "Mercury",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Taurus 4°25′38″",
+    "Venus",
+    "Sun",
+    "Saturn",
+    "Mars"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Cancer 29°38′05″",
+    "Moon",
+    "Mercury",
+    "Saturn",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Virgo 25°36′23″",
+    "Mercury",
+    "Mars",
+    "Rāhu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Virgo 27°57′17″",
+    "Mercury",
+    "Mars",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Cancer 18°37′50″",
+    "Moon",
+    "Mercury",
+    "Ketu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Leo 21°09′43″",
+    "Sun",
+    "Venus",
+    "Jupiter",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Gemini 14°12′08″",
+    "Mercury",
+    "Rāhu",
+    "Mercury",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Virgo 2°08′02″",
+    "Mercury",
+    "Sun",
+    "Jupiter",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Cancer 26°20′38″",
+    "Moon",
+    "Mercury",
+    "Jupiter",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Capricorn 26°20′38″",
+    "Saturn",
+    "Mars",
+    "Jupiter",
+    "Jupiter"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Gemini: Venus; House 2 Cancer: Sun, Mercury, Rāhu; House 3 Leo: Jupiter; House 4 Virgo: Moon, Mars, Saturn; House 5 Libra: empty; House 6 Scorpio: empty; House 7 Sagittarius: empty; House 8 Capricorn: Ketu; House 9 Aquarius: empty; House 10 Pisces: empty; House 11 Aries: empty; House 12 Taurus: empty.",
@@ -11724,88 +11724,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo",
+    "Mercury",
+    "11",
+    "Moon, Mars, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra",
+    "Venus",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio",
+    "Mars",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius",
+    "Jupiter",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn",
+    "Saturn",
+    "1",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius",
+    "Saturn",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces",
+    "Jupiter",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries",
+    "Mars",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus",
+    "Venus",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini",
+    "Mercury",
+    "11",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer",
+    "Moon",
+    "1",
+    "Sun, Mercury, Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo",
+    "Sun",
+    "11",
+    "Jupiter"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -11858,267 +11858,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Moon · balance at birth",
+    "2 y 9 m 10 d",
+    "AD 1983-05-26 · age 2 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 1988-01-25 · age 7 y 5 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2000-01-25 · age 19 y 5 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2010-09-25 · age 30 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2023-05-26 · age 42 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2034-09-25 · age 54 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2039-05-26 · age 58 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2052-09-24 · age 72 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2056-09-24 · age 76 y 1 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu · balance at birth",
+    "3 y 3 m 30 d",
+    "AD 1983-12-15 · age 3 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 1984-12-14 · age 4 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 1986-12-15 · age 6 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 1989-12-15 · age 9 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 1993-12-15 · age 13 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 1998-12-15 · age 18 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 2004-12-14 · age 24 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 2011-12-15 · age 31 y 3 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo 26°41′48″",
+    "Mercury",
+    "Mars",
+    "Jupiter",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra 25°24′55″",
+    "Venus",
+    "Jupiter",
+    "Mercury",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio 25°56′57″",
+    "Mars",
+    "Mercury",
+    "Rāhu",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius 27°40′14″",
+    "Jupiter",
+    "Sun",
+    "Moon",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn 29°33′30″",
+    "Saturn",
+    "Mars",
+    "Saturn",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius 29°47′01″",
+    "Saturn",
+    "Jupiter",
+    "Moon",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces 26°41′48″",
+    "Jupiter",
+    "Mercury",
+    "Jupiter",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries 25°24′55″",
+    "Mars",
+    "Venus",
+    "Mercury",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus 25°56′57″",
+    "Venus",
+    "Mars",
+    "Rāhu",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini 27°40′14″",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer 29°33′30″",
+    "Moon",
+    "Mercury",
+    "Saturn",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo 29°47′01″",
+    "Sun",
+    "Sun",
+    "Rāhu",
+    "Jupiter"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Cancer 29°00′27″",
+    "Moon",
+    "Mercury",
+    "Saturn",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Virgo 17°52′55″",
+    "Mercury",
+    "Moon",
+    "Mercury",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Virgo 27°32′44″",
+    "Mercury",
+    "Mars",
+    "Jupiter",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Cancer 17°21′50″",
+    "Moon",
+    "Mercury",
+    "Mercury",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Leo 21°01′35″",
+    "Sun",
+    "Venus",
+    "Jupiter",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Gemini 13°37′43″",
+    "Mercury",
+    "Rāhu",
+    "Mercury",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Virgo 2°03′41″",
+    "Mercury",
+    "Sun",
+    "Jupiter",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Cancer 26°22′42″",
+    "Moon",
+    "Mercury",
+    "Jupiter",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Capricorn 26°22′42″",
+    "Saturn",
+    "Mars",
+    "Jupiter",
+    "Saturn"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Virgo: Moon, Mars, Saturn; House 2 Libra: empty; House 3 Scorpio: empty; House 4 Sagittarius: empty; House 5 Capricorn: Ketu; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: empty; House 9 Taurus: empty; House 10 Gemini: Venus; House 11 Cancer: Sun, Mercury, Rāhu; House 12 Leo: Jupiter.",
@@ -12307,88 +12307,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo",
+    "Mercury",
+    "11",
+    "Moon, Mars, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra",
+    "Venus",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio",
+    "Mars",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius",
+    "Jupiter",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn",
+    "Saturn",
+    "1",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius",
+    "Saturn",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces",
+    "Jupiter",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries",
+    "Mars",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus",
+    "Venus",
+    "10",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini",
+    "Mercury",
+    "11",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer",
+    "Moon",
+    "1",
+    "Sun, Mercury, Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo",
+    "Sun",
+    "11",
+    "Jupiter"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -12441,267 +12441,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Moon · balance at birth",
+    "2 y 9 m 10 d",
+    "AD 1983-05-26 · age 2 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 1988-01-25 · age 7 y 5 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2000-01-25 · age 19 y 5 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2010-09-25 · age 30 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2023-05-26 · age 42 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2034-09-25 · age 54 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2039-05-26 · age 58 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2052-09-24 · age 72 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2056-09-24 · age 76 y 1 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu · balance at birth",
+    "3 y 3 m 30 d",
+    "AD 1983-12-15 · age 3 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 1984-12-15 · age 4 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 1986-12-15 · age 6 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 1989-12-15 · age 9 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 1993-12-15 · age 13 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 1998-12-15 · age 18 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 2004-12-15 · age 24 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 2011-12-15 · age 31 y 3 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo 26°40′56″",
+    "Mercury",
+    "Mars",
+    "Jupiter",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra 25°24′01″",
+    "Venus",
+    "Jupiter",
+    "Mercury",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio 25°56′02″",
+    "Mars",
+    "Mercury",
+    "Rāhu",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius 27°39′18″",
+    "Jupiter",
+    "Sun",
+    "Moon",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn 29°32′32″",
+    "Saturn",
+    "Mars",
+    "Saturn",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius 29°46′04″",
+    "Saturn",
+    "Jupiter",
+    "Moon",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces 26°40′56″",
+    "Jupiter",
+    "Mercury",
+    "Jupiter",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries 25°24′01″",
+    "Mars",
+    "Venus",
+    "Mercury",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus 25°56′02″",
+    "Venus",
+    "Mars",
+    "Rāhu",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini 27°39′18″",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer 29°32′32″",
+    "Moon",
+    "Mercury",
+    "Saturn",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo 29°46′04″",
+    "Sun",
+    "Sun",
+    "Rāhu",
+    "Jupiter"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Cancer 29°00′27″",
+    "Moon",
+    "Mercury",
+    "Saturn",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Virgo 17°52′53″",
+    "Mercury",
+    "Moon",
+    "Mercury",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Virgo 27°32′44″",
+    "Mercury",
+    "Mars",
+    "Jupiter",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Cancer 17°21′50″",
+    "Moon",
+    "Mercury",
+    "Mercury",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Leo 21°01′35″",
+    "Sun",
+    "Venus",
+    "Jupiter",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Gemini 13°37′42″",
+    "Mercury",
+    "Rāhu",
+    "Mercury",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Virgo 2°03′41″",
+    "Mercury",
+    "Sun",
+    "Jupiter",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Cancer 26°22′42″",
+    "Moon",
+    "Mercury",
+    "Jupiter",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Capricorn 26°22′42″",
+    "Saturn",
+    "Mars",
+    "Jupiter",
+    "Saturn"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Virgo: Moon, Mars, Saturn; House 2 Libra: empty; House 3 Scorpio: empty; House 4 Sagittarius: empty; House 5 Capricorn: Ketu; House 6 Aquarius: empty; House 7 Pisces: empty; House 8 Aries: empty; House 9 Taurus: empty; House 10 Gemini: Venus; House 11 Cancer: Sun, Mercury, Rāhu; House 12 Leo: Jupiter.",
@@ -12883,88 +12883,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Leo",
+    "Sun",
+    "4",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Virgo",
+    "Mercury",
+    "1",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Libra",
+    "Venus",
+    "4",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Scorpio",
+    "Mars",
+    "12",
+    "Sun, Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Sagittarius",
+    "Jupiter",
+    "5",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Capricorn",
+    "Saturn",
+    "6",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Aquarius",
+    "Saturn",
+    "6",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Pisces",
+    "Jupiter",
+    "5",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Aries",
+    "Mars",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Taurus",
+    "Venus",
+    "4",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Gemini",
+    "Mercury",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Cancer",
+    "Moon",
+    "12",
+    "Moon, Mars"
    ]
   ],
   "dashaBasis": "Angular estimate from the Moon's longitude. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -13017,91 +13017,91 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Saturn · balance at birth",
+    "1 y 7 m 0 d",
+    "AD 2028-06-24 (BS 2085-03-10) · age 1 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2039-10-25 · age 12 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2044-06-24 · age 17 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2057-10-24 · age 30 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2061-10-24 · age 34 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 2068-06-24 · age 41 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 2073-02-23 · age 46 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2085-02-23 · age 58 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2095-10-25 · age 68 y 11 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter · balance at birth",
+    "0 y 4 m 15 d",
+    "AD 2027-04-10 (BS 2083-12-27) · age 0 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 2031-04-10 (BS 2087-12-26) · age 4 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 2036-04-09 · age 9 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 2042-04-09 · age 15 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 2049-04-09 · age 22 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 2057-04-09 · age 30 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 2058-04-09 · age 31 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 2060-04-09 · age 33 y 4 m"
    ]
   ],
   "kp": null,
@@ -13273,88 +13273,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Leo",
+    "Sun",
+    "4",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Virgo",
+    "Mercury",
+    "1",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Libra",
+    "Venus",
+    "4",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Scorpio",
+    "Mars",
+    "12",
+    "Sun, Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Sagittarius",
+    "Jupiter",
+    "5",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Capricorn",
+    "Saturn",
+    "6",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Aquarius",
+    "Saturn",
+    "6",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Pisces",
+    "Jupiter",
+    "5",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Aries",
+    "Mars",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Taurus",
+    "Venus",
+    "4",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Gemini",
+    "Mercury",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Cancer",
+    "Moon",
+    "10",
+    "Mars"
    ]
   ],
   "dashaBasis": "Bhayāta–bhabhoga entered from an almanac. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -13407,91 +13407,91 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Moon · balance at birth",
+    "4 y 11 m 1 d",
+    "AD 2031-10-26 (BS 2088-07-09) · age 4 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 2036-06-25 · age 9 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2048-06-25 · age 21 y 7 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2059-02-24 · age 32 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2071-10-26 · age 44 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2083-02-24 · age 56 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 2087-10-26 · age 60 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2101-02-25 · age 74 y 3 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2105-02-25 · age 78 y 3 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus · balance at birth",
+    "5 y 1 m 30 d",
+    "AD 2032-01-23 (BS 2088-10-09) · age 5 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 2040-01-23 · age 13 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 2041-01-23 · age 14 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 2043-01-23 · age 16 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 2046-01-23 · age 19 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 2050-01-23 · age 23 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury",
+    "5 y 0 m 0 d",
+    "AD 2055-01-23 · age 28 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 2061-01-23 · age 34 y 1 m"
    ]
   ],
   "kp": null,
@@ -13664,88 +13664,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo",
+    "Mercury",
+    "3",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra",
+    "Venus",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio",
+    "Mars",
+    "4",
+    "Mercury, Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius",
+    "Jupiter",
+    "8",
+    "Sun, Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn",
+    "Saturn",
+    "6",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius",
+    "Saturn",
+    "6",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces",
+    "Jupiter",
+    "8",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries",
+    "Mars",
+    "4",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus",
+    "Venus",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini",
+    "Mercury",
+    "3",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer",
+    "Moon",
+    "12",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo",
+    "Sun",
+    "4",
+    "Moon"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -13798,267 +13798,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Ketu · balance at birth",
+    "1 y 0 m 21 d",
+    "AD 2025-01-21 · age 1 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 2038-05-23 · age 14 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 2042-05-23 · age 18 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 2049-01-21 · age 25 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 2053-09-22 · age 29 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2065-09-22 · age 41 y 8 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2076-05-23 · age 52 y 4 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2089-01-21 · age 65 y 0 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mercury",
+    "11 y 4 m 0 d",
+    "AD 2100-05-24 · age 76 y 4 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury · balance at birth",
+    "1 y 1 m 19 d",
+    "AD 2025-02-18 · age 1 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 2031-02-18 · age 7 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 2038-02-18 · age 14 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 2046-02-18 · age 22 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 2047-02-18 · age 23 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 2049-02-18 · age 25 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 2052-02-19 · age 28 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 2056-02-19 · age 32 y 1 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Virgo 20°51′23″",
+    "Mercury",
+    "Moon",
+    "Venus",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Libra 19°44′11″",
+    "Venus",
+    "Rāhu",
+    "Mars",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Scorpio 20°02′58″",
+    "Mars",
+    "Mercury",
+    "Venus",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Sagittarius 21°09′54″",
+    "Jupiter",
+    "Venus",
+    "Jupiter",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Capricorn 22°34′43″",
+    "Saturn",
+    "Moon",
+    "Venus",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aquarius 23°02′23″",
+    "Saturn",
+    "Jupiter",
+    "Saturn",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Pisces 20°51′23″",
+    "Jupiter",
+    "Mercury",
+    "Venus",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Aries 19°44′11″",
+    "Mars",
+    "Venus",
+    "Rāhu",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Taurus 20°02′58″",
+    "Venus",
+    "Moon",
+    "Ketu",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Gemini 21°09′54″",
+    "Mercury",
+    "Jupiter",
+    "Jupiter",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Cancer 22°34′43″",
+    "Moon",
+    "Mercury",
+    "Moon",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Leo 23°02′23″",
+    "Sun",
+    "Venus",
+    "Saturn",
+    "Sun"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Sagittarius 15°49′03″",
+    "Jupiter",
+    "Venus",
+    "Sun",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Leo 10°24′58″",
+    "Sun",
+    "Ketu",
+    "Saturn",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Sagittarius 3°07′18″",
+    "Jupiter",
+    "Ketu",
+    "Sun",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Scorpio 28°12′41″",
+    "Mars",
+    "Mercury",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Aries 11°29′17″",
+    "Mars",
+    "Ketu",
+    "Mercury",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Scorpio 8°21′59″",
+    "Mars",
+    "Saturn",
+    "Venus",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Aquarius 9°08′19″",
+    "Saturn",
+    "Rāhu",
+    "Jupiter",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Pisces 26°47′22″",
+    "Jupiter",
+    "Mercury",
+    "Jupiter",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Virgo 26°47′22″",
+    "Mercury",
+    "Mars",
+    "Jupiter",
+    "Mercury"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Virgo: Ketu; House 2 Libra: empty; House 3 Scorpio: Mercury, Venus; House 4 Sagittarius: Sun, Mars; House 5 Capricorn: empty; House 6 Aquarius: Saturn; House 7 Pisces: Rāhu; House 8 Aries: Jupiter; House 9 Taurus: empty; House 10 Gemini: empty; House 11 Cancer: empty; House 12 Leo: Moon.",
@@ -14252,88 +14252,88 @@
   ],
   "houses": [
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Scorpio",
+    "Mars",
+    "5",
+    "Moon, Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Sagittarius",
+    "Jupiter",
+    "11",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Capricorn",
+    "Saturn",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Aquarius",
+    "Saturn",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Pisces",
+    "Jupiter",
+    "11",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aries",
+    "Mars",
+    "5",
+    "Ketu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Taurus",
+    "Venus",
+    "7",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Gemini",
+    "Mercury",
+    "8",
+    "Sun, Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Cancer",
+    "Moon",
+    "1",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Leo",
+    "Sun",
+    "8",
+    "—"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Virgo",
+    "Mercury",
+    "8",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Libra",
+    "Venus",
+    "7",
+    "Rāhu"
    ]
   ],
   "dashaBasis": "Moon's nakṣatra boundaries · automatic. Balance at birth = full period × (bhabhoga − bhayāta) ÷ bhabhoga. Lengths are in years/months/days (12 months of 30 days); end dates and ages count 365.25-day years from the moment of birth. Calendars and traditions can differ by a few days.",
@@ -14386,267 +14386,267 @@
   ],
   "tribhagi": [
    [
-    "",
-    "",
-    ""
+    "Mercury · balance at birth",
+    "4 y 5 m 4 d",
+    "AD 1962-12-02 · age 4 y 5 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ketu",
+    "4 y 8 m 0 d",
+    "AD 1967-08-03 · age 9 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Venus",
+    "13 y 4 m 0 d",
+    "AD 1980-12-02 · age 22 y 5 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Sun",
+    "4 y 0 m 0 d",
+    "AD 1984-12-02 · age 26 y 5 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Moon",
+    "6 y 8 m 0 d",
+    "AD 1991-08-03 · age 33 y 1 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Mars",
+    "4 y 8 m 0 d",
+    "AD 1996-04-02 · age 37 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Rāhu",
+    "12 y 0 m 0 d",
+    "AD 2008-04-02 · age 49 y 9 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Jupiter",
+    "10 y 8 m 0 d",
+    "AD 2018-12-02 · age 60 y 5 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saturn",
+    "12 y 8 m 0 d",
+    "AD 2031-08-03 · age 73 y 1 m"
    ]
   ],
   "yogini": [
    [
-    "",
-    "",
-    ""
+    "Bhadrikā · Mercury · balance at birth",
+    "1 y 11 m 13 d",
+    "AD 1960-06-12 · age 1 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Ulkā · Saturn",
+    "6 y 0 m 0 d",
+    "AD 1966-06-12 · age 7 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Siddhā · Venus",
+    "7 y 0 m 0 d",
+    "AD 1973-06-12 · age 14 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Saṅkaṭā · Rāhu",
+    "8 y 0 m 0 d",
+    "AD 1981-06-12 · age 22 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Maṅgalā · Moon",
+    "1 y 0 m 0 d",
+    "AD 1982-06-12 · age 23 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Piṅgalā · Sun",
+    "2 y 0 m 0 d",
+    "AD 1984-06-12 · age 25 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Dhānyā · Jupiter",
+    "3 y 0 m 0 d",
+    "AD 1987-06-12 · age 28 y 11 m"
    ],
    [
-    "",
-    "",
-    ""
+    "Bhrāmarī · Mars",
+    "4 y 0 m 0 d",
+    "AD 1991-06-12 · age 32 y 11 m"
    ]
   ],
   "kp": [
    [
-    ""
+    "Cusps (Placidus)"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "Scorpio 9°00′33″",
+    "Mars",
+    "Saturn",
+    "Venus",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "2",
+    "Sagittarius 4°55′19″",
+    "Jupiter",
+    "Ketu",
+    "Mars",
+    "Rāhu"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "3",
+    "Sagittarius 29°01′39″",
+    "Jupiter",
+    "Sun",
+    "Mars",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "Capricorn 25°03′22″",
+    "Saturn",
+    "Mars",
+    "Rāhu",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "5",
+    "Aquarius 25°59′43″",
+    "Saturn",
+    "Jupiter",
+    "Ketu",
+    "Moon"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "6",
+    "Aries 2°14′38″",
+    "Mars",
+    "Ketu",
+    "Venus",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "7",
+    "Taurus 9°00′33″",
+    "Venus",
+    "Sun",
+    "Venus",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "8",
+    "Gemini 4°55′19″",
+    "Mercury",
+    "Mars",
+    "Sun",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "9",
+    "Gemini 29°01′39″",
+    "Mercury",
+    "Jupiter",
+    "Sun",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "10",
+    "Cancer 25°03′22″",
+    "Moon",
+    "Mercury",
+    "Rāhu",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "11",
+    "Leo 25°59′43″",
+    "Sun",
+    "Venus",
+    "Ketu",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "12",
+    "Libra 2°14′38″",
+    "Venus",
+    "Mars",
+    "Ketu",
+    "Rāhu"
    ],
    [
-    ""
+    "Planets"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Sun",
+    "Gemini 14°17′22″",
+    "Mercury",
+    "Rāhu",
+    "Mercury",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Moon",
+    "Scorpio 24°54′21″",
+    "Mars",
+    "Mercury",
+    "Rāhu",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mars",
+    "Pisces 22°34′46″",
+    "Jupiter",
+    "Mercury",
+    "Moon",
+    "Jupiter"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Mercury",
+    "Gemini 27°00′47″",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Sun"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Jupiter",
+    "Virgo 28°44′35″",
+    "Mercury",
+    "Mars",
+    "Saturn",
+    "Venus"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Venus",
+    "Taurus 10°05′51″",
+    "Venus",
+    "Moon",
+    "Moon",
+    "Mars"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Saturn",
+    "Scorpio 28°05′49″",
+    "Mars",
+    "Mercury",
+    "Saturn",
+    "Saturn"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Rāhu",
+    "Libra 4°41′00″",
+    "Venus",
+    "Mars",
+    "Venus",
+    "Mercury"
    ],
    [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "Ketu",
+    "Aries 4°41′00″",
+    "Mars",
+    "Ketu",
+    "Moon",
+    "Venus"
    ]
   ],
   "chart": "Lagna chart (North Indian). House 1 Scorpio: Moon, Saturn; House 2 Sagittarius: empty; House 3 Capricorn: empty; House 4 Aquarius: empty; House 5 Pisces: Mars; House 6 Aries: Ketu; House 7 Taurus: Venus; House 8 Gemini: Sun, Mercury; House 9 Cancer: empty; House 10 Leo: empty; House 11 Virgo: Jupiter; House 12 Libra: Rāhu.",
