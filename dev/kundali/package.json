@@ -1,0 +1,21 @@
+{
+  "name": "kundali-kaksha-dev",
+  "private": true,
+  "description": "Tests and build tools for \u0915\u0941\u0923\u094d\u0921\u0932\u0940 \u0915\u0915\u094d\u0937 (not deployed code)",
+  "scripts": {
+    "test": "npm run test:regression && npm run test:traditional && npm run test:ui && npm run test:update && npm run test:a11y && npm run test:upgrade",
+    "test:regression": "node tests/regression/run.cjs",
+    "test:traditional": "node tests/traditional/run.cjs",
+    "test:ui": "node tests/ui/run.cjs",
+    "test:reference": "node tests/regression/run.cjs --only=births --lang=ne && python3 tests/reference/validate.py \"$SE_EPHE_PATH\"",
+    "test:update": "node tests/ui/update.cjs",
+    "build": "ESBUILD=node_modules/.bin/esbuild python3 tools/build_release.py ../.. ../../_site",
+    "perf": "node tests/perf/measure.cjs",
+    "test:a11y": "node tests/ui/a11y.cjs",
+    "test:upgrade": "node tests/ui/upgrade.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "esbuild": "0.24.2"
+  }
+}

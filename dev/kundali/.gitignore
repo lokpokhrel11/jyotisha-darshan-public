@@ -1,0 +1,6 @@
+node_modules/
+tests/regression/out/
+tests/*/last-*.json
+tests/ui/a11y-out/
+tests/independent/*last-run.json
+tests/china/last-run.json

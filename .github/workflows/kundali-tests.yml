@@ -1,0 +1,194 @@
+name: Kundali Kaksha tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  # Google Chrome stable, so the browser's time-zone data is current (see TESTING.md, time-zone data).
+  PW_CHANNEL: chrome
+concurrency:
+  group: kundali-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: dev/kundali
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the upgrade test builds the pre-P0 baseline from history
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright install --with-deps chrome
+      - name: Regression (zero unintended differences)
+        run: node tests/regression/run.cjs
+      - name: Traditional methodological validation
+        if: always()
+        run: node tests/traditional/run.cjs
+      - name: Interface, security and privacy checks
+        if: always()
+        run: node tests/ui/run.cjs
+      - name: Update, cache invalidation, rollback and offline behaviour
+        if: always()
+        run: node tests/ui/update.cjs
+      - name: चिना जाँच diagnosis with planted slips
+        if: always()
+        run: node tests/china/planted.cjs
+      - name: Upgrade from the pre-P0 baseline with a stored key
+        if: always()
+        run: node tests/ui/upgrade.cjs
+      - name: Accessibility and basic usability
+        if: always()
+        run: node tests/ui/a11y.cjs
+      - name: Course tithi calculator agrees with the app (240 births, both editions)
+        if: always()
+        run: node tests/quality/tithi_consistency.cjs
+      - name: Course quiz answer keys
+        if: always()
+        run: node tests/quality/quiz_keys.cjs
+      - name: Error handling, app network isolation and site links
+        if: always()
+        run: node tests/quality/audit.cjs
+      - name: Offline single-file edition
+        if: always()
+        env:
+          ESBUILD: node_modules/.bin/esbuild
+        run: |
+          python3 tools/build_release.py ../.. "$RUNNER_TEMP/site"
+          node tests/ui/single.cjs "$RUNNER_TEMP/site/kundali/Jyotisha-Private.html"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kundali-test-output
+          path: |
+            dev/kundali/tests/regression/out/
+            dev/kundali/tests/*/last-*.json
+            dev/kundali/tests/quality/*-last-run.json
+            dev/kundali/tests/ui/a11y-out/
+          retention-days: 14
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+        working-directory: dev/kundali
+      - name: Build the site twice and require identical output
+        env:
+          ESBUILD: dev/kundali/node_modules/.bin/esbuild
+        run: |
+          python3 dev/kundali/tools/build_release.py . "$RUNNER_TEMP/site-a"
+          python3 dev/kundali/tools/build_release.py . "$RUNNER_TEMP/site-b"
+          diff -r "$RUNNER_TEMP/site-a" "$RUNNER_TEMP/site-b"
+          echo "Reproducible: two builds of $GITHUB_SHA are identical"
+          cp -r "$RUNNER_TEMP/site-a" _site
+      - name: Preview site (download from this run's artifacts; not deployed)
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-site-${{ github.sha }}
+          path: _site
+          retention-days: 30
+
+  script-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: public
+      - uses: actions/checkout@v4
+        with:
+          repository: lokpokhrel11/jyotisha-darshan
+          path: course
+      - uses: actions/checkout@v4
+        with:
+          repository: lokpokhrel11/jyotisha-darshan-master
+          path: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: No cross-origin script on any covered same-origin page
+        run: node public/dev/kundali/tools/check_script_policy.cjs public course master
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: script-policy-report
+          path: script-policy-report.json
+
+  independent-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: dev/kundali
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npx playwright install --with-deps chrome
+      - run: pip install skyfield==1.55 nepali-datetime==1.0.8.5 tzdata
+      - name: Fetch JPL DE421 and DE405 (reference only, not deployed)
+        run: |
+          mkdir -p "$RUNNER_TEMP/jpl"
+          for f in de421.bsp de405.bsp; do
+            curl -fsSL -o "$RUNNER_TEMP/jpl/$f" "https://raw.githubusercontent.com/skyfielders/python-skyfield/master/ci/$f"
+          done
+          echo "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc  $RUNNER_TEMP/jpl/de421.bsp" | sha256sum -c
+          echo "7ef3d1518e66402b923421cf4037ceeb537352234c7a76330768bf60ca918236  $RUNNER_TEMP/jpl/de405.bsp" | sha256sum -c
+      - name: App output for the 240 births
+        run: node tests/regression/run.cjs --only=births --lang=ne
+      - name: Independent reference (Skyfield + JPL, no shared code)
+        run: python3 tests/independent/validate.py "$RUNNER_TEMP/jpl/de421.bsp,$RUNNER_TEMP/jpl/de405.bsp"
+      - name: Every BS day 2000-2090 against nepali-datetime
+        run: |
+          node tests/independent/bs_app_dump.mjs > "$RUNNER_TEMP/app_bs.txt"
+          python3 tests/independent/bs_calendar.py "$RUNNER_TEMP/app_bs.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-validation-output
+          path: dev/kundali/tests/independent/*last-run.json
+
+  reference-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: dev/kundali
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npx playwright install --with-deps chrome
+      - run: pip install pyswisseph==2.10.3.2 tzdata
+      - name: Fetch JPL-based Swiss Ephemeris files (reference only, not deployed)
+        run: |
+          mkdir -p "$RUNNER_TEMP/ephe"
+          for f in sepl_18.se1 semo_18.se1; do
+            curl -fsSL -o "$RUNNER_TEMP/ephe/$f" "https://raw.githubusercontent.com/aloistr/swisseph/master/ephe/$f"
+          done
+      - name: Independent astronomical reference validation
+        run: |
+          node tests/regression/run.cjs --only=births --lang=ne
+          python3 tests/reference/validate.py "$RUNNER_TEMP/ephe"
