@@ -36,7 +36,9 @@ open(os.path.join(T, 'entry.js'), 'w').write("""import './app.js';
 document.getElementById('calculationStatus').textContent = '';
 for (const id of ['generate','sample','import']) document.getElementById(id).disabled = false;
 """)
-esbuild = os.environ.get('ESBUILD') or shutil.which('esbuild') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'node_modules', '.bin', 'esbuild')
+esbuild = (os.environ.get('ESBUILD') or shutil.which('esbuild')
+           or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'node_modules', '.bin', 'esbuild'))
+if os.sep in esbuild: esbuild = os.path.abspath(esbuild)   # the bundler runs from the temporary folder
 bundle = os.path.join(tmp, 'bundle.js')
 subprocess.run([esbuild, os.path.join('v2', 'entry.js'), '--bundle', '--format=esm', '--platform=browser', '--log-level=warning',
                 '--loader:.json=json', '--target=es2022', '--outfile=bundle.js'], check=True, cwd=tmp)

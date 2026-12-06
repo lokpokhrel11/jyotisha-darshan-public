@@ -39,6 +39,13 @@ jobs:
       - name: Accessibility and basic usability
         if: always()
         run: node tests/ui/a11y.cjs
+      - name: Offline single-file edition
+        if: always()
+        env:
+          ESBUILD: node_modules/.bin/esbuild
+        run: |
+          python3 tools/build_release.py ../.. "$RUNNER_TEMP/site"
+          node tests/ui/single.cjs "$RUNNER_TEMP/site/kundali/Jyotisha-Private.html"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
