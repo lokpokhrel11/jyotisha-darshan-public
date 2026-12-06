@@ -1,16 +1,16 @@
 # कुण्डली कक्ष · Kundali Maker source
 
-This is the editable source for the private Kundali Maker, including the mobile chart generation update. It includes the app, styles, birthplace data, date converter, and the Swiss Ephemeris browser runtime. All calculations run in the browser.
+This is the editable source for Kundali Kaksha, the browser-based Jyotisha Darshan chart application. It includes the app, styles, birthplace data, date converter, and the Swiss Ephemeris browser runtime. All calculations run in the browser.
 
 ## Run locally
 
-Unzip the source archive and open the `Kundali-Maker-Source` directory in Terminal. Run:
+Unzip the release site archive and open its site root (the directory containing `kundali/`) in Terminal. Run:
 
 ```sh
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8765/ in Safari or Chrome. The local server lets the browser load the JavaScript modules, place data and ephemeris files over HTTP. No external service is needed for chart generation. To try the single-file edition, unzip the included `Jyotisha-Kundali-Maker.zip` and open `Jyotisha-Private.html` directly.
+Open http://127.0.0.1:8765/kundali/ in Safari or Chrome. The local server lets the browser load the JavaScript modules, place data and ephemeris files over HTTP. No external service is needed for chart generation. To try the single-file edition, unzip the included `Jyotisha-Kundali-Maker.zip` and open `Jyotisha-Private.html` directly.
 
 ## Files
 
@@ -35,7 +35,7 @@ Charts can be drawn in North Indian (houses fixed), South Indian (signs fixed, A
 - Phones: every table becomes labelled cards, so no column is hidden off-screen. Desktop: D1 and D9 sit side by side above the facts, and the birth form stays in view beside the results.
 - Positions read as राशि अंश°कला′विकला″; daśā lengths as years/months/days with the end date (AD, with BS in brackets inside the BS table) and the age. The birth time is a 24-hour field that accepts 1420, 14.20 or 14:20:00 in either script. Chart labels stay at least about 12 px on small screens. The nakṣatra card labels the नामाक्षर.
 - Print: page 1 carries the name, birth details, place, offset, lagna, Moon sign and nakṣatra, current mahādaśā, method, both charts and the key facts, with the record code, app version and print date. Planets and houses follow, then daśā; KP and the calculation notes come last. The check sheet no longer cuts off columns.
-- Accessibility: 44 px touch targets, 14 px labels, keyboard-reachable table regions with names, a named logo link, and a text description of each chart for screen readers. Photo reading puts the privacy note before the button and offers a jump to the filled values.
+- Accessibility: mobile buttons and menus target 44 px; compact desktop controls and inline links may be smaller, 14 px labels, keyboard-reachable table regions with names, a named logo link, and a text description of each chart for screen readers. Photo reading puts the privacy note before the button and offers a jump to the filled values.
 - Wording: स्पष्ट for planetary positions (देशान्तर kept for the birthplace), एपको गणना instead of यो गणक, जन्म विवरणको फरक, माथिको फरकको असर, भोग्य दशा, गणनाको अभिलेख, वार (सूर्योदयअनुसार / मध्यरातअनुसार), भावारम्भ and उप-नक्षत्र स्वामी for KP, चान्द्र वि.सं. for the lunar year, थप विकल्प, and clearer labels for the header buttons and nakṣatra day fields.
 
 ## Practice cases
@@ -62,21 +62,21 @@ After a chart is made in automatic mode, the चिना जाँच panel tak
 
 ### Reading a चिना photo (optional)
 
-The चिना जाँच panel can take or attach a photo and send it to Claude (Anthropic API, model `claude-sonnet-5-5`, set in `assets/v2/photo.js`) with the user's own API key, only when the user presses the read button. The image is reduced to at most 1600 px before sending. Each value returned is checked against the same formats as typed input before it fills a field, and filled fields are outlined in yellow until edited. The key is kept on the device only if the user ticks the box. Apart from this button the app makes no outside connections; the Content Security Policy allows `https://api.anthropic.com` for this purpose only.
+The चिना जाँच panel can take or attach a photo and send it to Claude (Anthropic API, model `claude-sonnet-5-5`, set in `assets/v2/photo.js`) with the user's own API key, only when the user presses the read button. The image is reduced to at most 1600 px before sending. Each value returned is checked against the same formats as typed input before it fills a field, and filled fields are outlined in yellow until edited. Explicit consent is required before sending the image to Anthropic. The API key is held only for the active page session, is cleared on page exit, and is not saved in browser storage or chart exports. Legacy stored keys are removed on startup. Photo reading is disabled when framed. The Content Security Policy permits connections to `https://api.anthropic.com` for this optional feature. Chart calculation does not require an external API. Review every returned value against the original photo; real handwriting accuracy has not been validated.
 
 ## Install on iPhone or Android
 
-Upload this folder to the site as it is (keep `sw.js` and `manifest.webmanifest` at the top level, next to `index.html`). Then open the site once in Safari on the iPhone, tap Share, then Add to Home Screen. The app saves all its files on the phone during that first visit (about 10 MB), so afterwards it opens from the home-screen icon without internet. On Android, open the site in Chrome and choose Install app or Add to Home screen.
+Use the built release on an HTTPS site (keep `sw.js` and `manifest.webmanifest` next to the app's `index.html`). Open the app in Safari on the iPhone, tap Share, then Add to Home Screen. Allow the initial app resources to cache and perform a birthplace search online at least once to cache the lazy-loaded place list. Verify offline operation before relying on it; browser storage can be evicted. The reported compressed online transfer is about 0.6 MB initially and 2.11 MB including the place list. The separate self-contained HTML is about 12.2 MB uncompressed. On Android, open the site in Chrome and choose Install app or Add to Home screen.
 
-After changing any app file, run `python3 tools/make_sw.py` so phones pick up the new version.
+Build the complete release from the repository root using the command below; it regenerates the service worker and version metadata.
 
 ## Rebuilding the single-file edition
 
-After changing the source, rebuild `Jyotisha-Kundali-Maker.zip` with `python3 tools/build_single.py . Jyotisha-Kundali-Maker.zip` (needs [esbuild](https://esbuild.github.io/) on the PATH or in `ESBUILD`).
+From the repository root, install the pinned development dependencies with `npm --prefix dev/kundali ci`, then run `ESBUILD="$PWD/dev/kundali/node_modules/.bin/esbuild" python3 dev/kundali/tools/build_release.py . /tmp/kundali-release`. This creates the deployable site, offline HTML and ZIP, version metadata and checksums. Use a clean checkout for reproducible release builds.
 
 ## Verification
 
-See `VERIFICATION.md` for the November 2026 check against an independent high-precision ephemeris.
+See `VERIFICATION.md` for the current reproducible reference results and earlier checks, including tolerances, historical time-zone exclusions and calendar limitations. The 240 synthetic birth fixtures are samples, not exhaustive validation of 1900–2080. The automatic calculation supports AD 1800–2399; the BS table covers 2000–2090. Automated Chrome checks do not establish physical-device or screen-reader compatibility.
 
 ## Calculation and data sources
 
