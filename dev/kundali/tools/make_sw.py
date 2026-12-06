@@ -3,13 +3,17 @@ import hashlib, os, sys
 # App folder: first argument, or the repository's kundali/ folder.
 ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'kundali')
 ROOT = os.path.normpath(ROOT)
+# Large files fetched only when needed (P0.7): not precached at install, cached on first use.
+ON_DEMAND = ['assets/v2/vendor/birthplaces.json']
 files = ['./', 'index.html', 'manifest.webmanifest']
-for base, _, names in os.walk(os.path.join(ROOT, 'assets')):
+for base, dirs, names in os.walk(os.path.join(ROOT, 'assets')):
+    dirs.sort()
     for n in sorted(names):
         if n.startswith('LICENSE') or n.endswith('.txt'): continue
         files.append(os.path.relpath(os.path.join(base, n), ROOT).replace(os.sep, '/'))
+files = [f for f in files if f not in ON_DEMAND]
 h = hashlib.sha256()
-for f in files[1:]:
+for f in files[1:] + ON_DEMAND:   # on-demand files still count, so changing them renews the cache
     h.update(f.encode()); h.update(open(os.path.join(ROOT, f), 'rb').read())
 version = h.hexdigest()[:12]
 lines = ',\n  '.join(repr(f) for f in files)
@@ -18,6 +22,8 @@ const CACHE = 'kundali-{version}';
 const FILES = [
   {lines}
 ];
+// Fetched on first use and then kept for offline use.
+const ON_DEMAND = {ON_DEMAND!r};
 self.addEventListener('install', event => {{
   event.waitUntil(caches.open(CACHE)
     .then(cache => cache.addAll(FILES.map(file => new Request(file, {{cache: 'reload'}}))))
@@ -31,8 +37,11 @@ self.addEventListener('activate', event => {{
 self.addEventListener('fetch', event => {{
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(caches.match(request, {{ignoreSearch: true}}).then(hit => hit || fetch(request).catch(() =>
-    request.mode === 'navigate' ? caches.match('index.html') : Response.error())));
+  const onDemand = ON_DEMAND.some(file => new URL(file, self.registration.scope).pathname === new URL(request.url).pathname);
+  event.respondWith(caches.match(request, {{ignoreSearch: true}}).then(hit => hit || fetch(request).then(response => {{
+    if (onDemand && response.ok) {{ const copy = response.clone(); event.waitUntil(caches.open(CACHE).then(cache => cache.put(request, copy))); }}
+    return response;
+  }}).catch(() => request.mode === 'navigate' ? caches.match('index.html') : Response.error())));
 }});
 """)
-print('sw.js', version, len(files), 'files')
+print('sw.js', version, len(files), 'files precached,', len(ON_DEMAND), 'on demand')

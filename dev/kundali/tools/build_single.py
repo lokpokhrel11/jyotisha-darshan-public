@@ -1,8 +1,16 @@
-"""Build the single-file offline edition (Jyotisha-Private.html) from the source folder."""
-import base64, os, re, shutil, subprocess, sys, tempfile, zipfile
+"""Build the single-file offline edition (Jyotisha-Private.html) and its zip from the app folder.
 
-SRC = sys.argv[1]            # Kundali-Maker-Source folder
+Reproducible: the bundle is built from a relative path (no temporary directory names in the output) and zip
+entries get a fixed timestamp from SOURCE_DATE_EPOCH (default: 2026-01-01), so the same source gives the same bytes.
+
+Usage: build_single.py <app folder> <zip to write> [README for the zip] [also write the HTML here]
+"""
+import base64, os, re, shutil, subprocess, sys, tempfile, time, zipfile
+
+SRC = sys.argv[1]            # app folder (the repository's kundali/)
 OUT_ZIP = sys.argv[2]        # path of Jyotisha-Kundali-Maker.zip to write
+EPOCH = int(os.environ.get('SOURCE_DATE_EPOCH', '1767225600'))
+STAMP = time.gmtime(max(EPOCH, 315532800))[:6]
 A = os.path.join(SRC, 'assets', 'v2')
 tmp = tempfile.mkdtemp()
 shutil.copytree(A, os.path.join(tmp, 'v2'))
@@ -30,8 +38,8 @@ for (const id of ['generate','sample','import']) document.getElementById(id).dis
 """)
 esbuild = os.environ.get('ESBUILD') or shutil.which('esbuild') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'node_modules', '.bin', 'esbuild')
 bundle = os.path.join(tmp, 'bundle.js')
-subprocess.run([esbuild, os.path.join(T, 'entry.js'), '--bundle', '--format=esm', '--platform=browser',
-                '--loader:.json=json', '--target=es2022', '--outfile=' + bundle], check=True)
+subprocess.run([esbuild, os.path.join('v2', 'entry.js'), '--bundle', '--format=esm', '--platform=browser', '--log-level=warning',
+                '--loader:.json=json', '--target=es2022', '--outfile=bundle.js'], check=True, cwd=tmp)
 js = open(bundle).read()
 
 # 4. styles with fonts embedded
@@ -61,12 +69,17 @@ assert 'assets/v2' not in html, re.findall(r'.{40}assets/v2.{40}', html)[:3]
 outdir = tempfile.mkdtemp()
 open(os.path.join(outdir, 'Jyotisha-Private.html'), 'w').write(html)
 
-readme_src = os.path.join(sys.argv[3]) if len(sys.argv) > 3 else None
-with zipfile.ZipFile(OUT_ZIP, 'w', zipfile.ZIP_DEFLATED) as z:
-    z.write(os.path.join(outdir, 'Jyotisha-Private.html'), 'Jyotisha-Private.html')
-    if readme_src: z.write(readme_src, 'README.md')
+readme_src = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] else None
+def add(z, name, data):
+    info = zipfile.ZipInfo(name, date_time=STAMP); info.compress_type = zipfile.ZIP_DEFLATED; info.external_attr = 0o644 << 16
+    z.writestr(info, data)
+with zipfile.ZipFile(OUT_ZIP, 'w') as z:
+    add(z, 'Jyotisha-Private.html', html.encode())
+    if readme_src: add(z, 'README.md', open(readme_src, 'rb').read())
     for lic in ('LICENSE-nepali-date.txt', 'LICENSE-sweph.txt'):
-        z.write(os.path.join(A, 'vendor', lic), lic)
+        add(z, lic, open(os.path.join(A, 'vendor', lic), 'rb').read())
     for lic in sorted(os.listdir(os.path.join(A, 'fonts'))):
-        if lic.startswith('LICENSE'): z.write(os.path.join(A, 'fonts', lic), 'fonts-' + lic)
+        if lic.startswith('LICENSE'): add(z, 'fonts-' + lic, open(os.path.join(A, 'fonts', lic), 'rb').read())
+if len(sys.argv) > 4: open(sys.argv[4], 'w').write(html)
+shutil.rmtree(tmp, ignore_errors=True); shutil.rmtree(outdir, ignore_errors=True)
 print('single file', round(len(html) / 1e6, 2), 'MB ->', OUT_ZIP)

@@ -1,0 +1,61 @@
+{
+ "label": "p0-dev",
+ "profiles": {
+  "4 Mbps, 100 ms": {
+   "readyToCalculate": {
+    "ms": 1686,
+    "bytes": 523178
+   },
+   "offlineReady": {
+    "ms": 5413,
+    "bytes": 2109245
+   },
+   "largest": [
+    [
+     "/assets/v2/vendor/wasm/swisseph.wasm",
+     584227
+    ],
+    [
+     "/assets/v2/fonts/eb-garamond-latin-ext-600-normal.woff2",
+     64132
+    ],
+    [
+     "/assets/v2/fonts/eb-garamond-latin-ext-500-normal.woff2",
+     64076
+    ],
+    [
+     "/assets/v2/fonts/eb-garamond-latin-ext-400-normal.woff2",
+     56964
+    ]
+   ]
+  },
+  "1.6 Mbps, 150 ms (slow 3G-like)": {
+   "readyToCalculate": {
+    "ms": 3617,
+    "bytes": 596983
+   },
+   "offlineReady": {
+    "ms": 11884,
+    "bytes": 2109245
+   },
+   "largest": [
+    [
+     "/assets/v2/vendor/wasm/swisseph.wasm",
+     584227
+    ],
+    [
+     "/assets/v2/fonts/eb-garamond-latin-ext-600-normal.woff2",
+     64132
+    ],
+    [
+     "/assets/v2/fonts/eb-garamond-latin-ext-500-normal.woff2",
+     64076
+    ],
+    [
+     "/assets/v2/fonts/eb-garamond-latin-ext-400-normal.woff2",
+     56964
+    ]
+   ]
+  }
+ }
+}

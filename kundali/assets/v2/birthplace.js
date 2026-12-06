@@ -1,3 +1,4 @@
+import {L} from './i18n.js';
 const gazetteerUrl = new URL('./vendor/birthplaces.json', import.meta.url);
 const normalize = value => value.toLowerCase().normalize('NFD')
   .replace(/\p{Script=Latin}\p{M}+/gu, letter => letter[0])
@@ -38,6 +39,9 @@ async function loadPlaceIndex() {
 export async function findBirthplaces(query) {
   placeIndexPromise ??= loadPlaceIndex().catch(() => {
     placeIndexPromise = undefined;
+    if (navigator.onLine === false) throw Error(L('इन्टरनेट नभएकाले जन्मस्थानको सूची खुलेन। सूची एक पटक इन्टरनेट हुँदा लिइन्छ र त्यसपछि अफलाइन पनि चल्छ। अहिलेलाई थप विकल्पमा अक्षांश, देशान्तर र समयक्षेत्र आफैँ राख्नुहोस्।',
+      'The birthplace list could not be loaded because there is no internet connection. The list is downloaded once while online and then works offline. For now, enter the latitude, longitude and time zone yourself under More settings.',
+      'इंटरनेट न होने से जन्मस्थान सूची नहीं खुली। सूची एक बार ऑनलाइन रहते ली जाती है, फिर ऑफ़लाइन भी चलती है। अभी के लिए अधिक विकल्प में अक्षांश, देशांतर और समय क्षेत्र स्वयं डालें।'));
     throw Error('जन्मस्थानको सूची खुल्न सकेन। फेरि कुण्डली बनाउने प्रयास गर्नुहोस्। / Could not load the birthplace list. Please try again.');
   });
   const {countries, placeIndex} = await placeIndexPromise;

@@ -19,17 +19,34 @@ const TYPES = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs'
   '.json':'application/json','.wasm':'application/wasm','.png':'image/png','.svg':'image/svg+xml','.webmanifest':'application/manifest+json',
   '.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf','.txt':'text/plain'};
 
-function serve(dir = APP_DIR) {
+// gzip: compress text types the way a static host typically does (GitHub Pages compresses text; this is an approximation).
+function serve(dir = APP_DIR, {gzip = false, bytesPerSec = 0, latencyMs = 0} = {}) {
   const stats = {bytes: 0, requests: []};
+  // Optional throttle shared by all connections: one link of bytesPerSec, plus latencyMs before each response.
+  let linkFreeAt = 0;
+  const send = async (res, body) => {
+    if (latencyMs) await new Promise(r => setTimeout(r, latencyMs));
+    if (!bytesPerSec) return res.end(body);
+    for (let i = 0; i < body.length; i += 16384) {
+      const chunk = body.subarray(i, i + 16384), now = Date.now();
+      linkFreeAt = Math.max(linkFreeAt, now) + chunk.length / bytesPerSec * 1000;
+      await new Promise(r => setTimeout(r, Math.max(0, linkFreeAt - now)));
+      res.write(chunk);
+    }
+    res.end();
+  };
   const server = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (p.endsWith('/')) p += 'index.html';
     const file = path.join(dir, p);
     if (!file.startsWith(dir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
-    const body = fs.readFileSync(file);
+    let body = fs.readFileSync(file);
+    const type = TYPES[path.extname(file)] || 'application/octet-stream';
+    const headers = {'Content-Type': type, 'Cache-Control': 'no-store'};
+    if (gzip && /text|javascript|json|svg|manifest/.test(type) && /gzip/.test(req.headers['accept-encoding'] || '')) { body = require('zlib').gzipSync(body, {level: 6}); headers['Content-Encoding'] = 'gzip'; }
     stats.bytes += body.length; stats.requests.push([p, body.length]);
-    res.writeHead(200, {'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store'});
-    res.end(body);
+    res.writeHead(200, headers);
+    send(res, body);
   });
   return new Promise(r => server.listen(0, '127.0.0.1', () => r({server, stats, url: `http://127.0.0.1:${server.address().port}/`, close: () => new Promise(c => server.close(c))})));
 }

@@ -1,0 +1,61 @@
+{
+ "label": "baseline-9f44a65",
+ "profiles": {
+  "4 Mbps, 100 ms": {
+   "readyToCalculate": {
+    "ms": 1678,
+    "bytes": 553374
+   },
+   "offlineReady": {
+    "ms": 9317,
+    "bytes": 3974289
+   },
+   "largest": [
+    [
+     "/assets/v2/vendor/birthplaces.json",
+     1871340
+    ],
+    [
+     "/assets/v2/vendor/wasm/swisseph.wasm",
+     584227
+    ],
+    [
+     "/assets/v2/fonts/eb-garamond-latin-ext-600-normal.woff2",
+     64132
+    ],
+    [
+     "/assets/v2/fonts/eb-garamond-latin-ext-500-normal.woff2",
+     64076
+    ]
+   ]
+  },
+  "1.6 Mbps, 150 ms (slow 3G-like)": {
+   "readyToCalculate": {
+    "ms": 3602,
+    "bytes": 591257
+   },
+   "offlineReady": {
+    "ms": 21424,
+    "bytes": 3974289
+   },
+   "largest": [
+    [
+     "/assets/v2/vendor/birthplaces.json",
+     1871340
+    ],
+    [
+     "/assets/v2/vendor/wasm/swisseph.wasm",
+     584227
+    ],
+    [
+     "/assets/v2/fonts/eb-garamond-latin-ext-600-normal.woff2",
+     64132
+    ],
+    [
+     "/assets/v2/fonts/eb-garamond-latin-ext-500-normal.woff2",
+     64076
+    ]
+   ]
+  }
+ }
+}

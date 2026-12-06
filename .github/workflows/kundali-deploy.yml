@@ -1,0 +1,55 @@
+# Production deployment for GitHub Pages through Actions (P0.6). Prepared, not active.
+#
+# It runs only when started by hand from the Actions tab, only from the main branch, and only after
+# the repository's Pages source is set to "GitHub Actions" (Settings > Pages). Until then the site
+# keeps deploying from the main branch as before, and this workflow fails at configure-pages without
+# changing anything. Add a required reviewer to the github-pages environment so every deployment
+# waits for the owner's approval.
+name: Deploy site (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type DEPLOY to publish this commit to lokpokhrel11.github.io
+        required: true
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == 'DEPLOY'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      PW_CHANNEL: chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npx playwright install --with-deps chrome
+        working-directory: dev/kundali
+      - name: Full test suite must pass before deployment
+        working-directory: dev/kundali
+        run: |
+          node tests/regression/run.cjs
+          node tests/traditional/run.cjs
+          node tests/ui/run.cjs
+          node tests/ui/update.cjs
+      - name: Build
+        env:
+          ESBUILD: dev/kundali/node_modules/.bin/esbuild
+        run: python3 dev/kundali/tools/build_release.py . _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -33,6 +33,9 @@ jobs:
       - name: Interface, security and privacy checks
         if: always()
         run: node tests/ui/run.cjs
+      - name: Update, cache invalidation, rollback and offline behaviour
+        if: always()
+        run: node tests/ui/update.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -41,6 +44,32 @@ jobs:
             dev/kundali/tests/regression/out/
             dev/kundali/tests/*/last-run.json
           retention-days: 14
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+        working-directory: dev/kundali
+      - name: Build the site twice and require identical output
+        env:
+          ESBUILD: dev/kundali/node_modules/.bin/esbuild
+        run: |
+          python3 dev/kundali/tools/build_release.py . "$RUNNER_TEMP/site-a"
+          python3 dev/kundali/tools/build_release.py . "$RUNNER_TEMP/site-b"
+          diff -r "$RUNNER_TEMP/site-a" "$RUNNER_TEMP/site-b"
+          echo "Reproducible: two builds of $GITHUB_SHA are identical"
+          cp -r "$RUNNER_TEMP/site-a" _site
+      - name: Preview site (download from this run's artifacts; not deployed)
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-site-${{ github.sha }}
+          path: _site
+          retention-days: 30
 
   script-policy:
     runs-on: ubuntu-latest

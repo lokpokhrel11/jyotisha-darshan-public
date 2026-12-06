@@ -29,5 +29,13 @@ import(chartScript.href).then(() => {
 
 // Installable on phones: keep every app file on the device so it opens without internet.
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  // When a newer version takes over this page, offer a reload so the page and its files come from one version.
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) return;
+    const note = document.getElementById('updateNote');
+    if (note) note.hidden = false;
+  });
+  document.getElementById('updateReload')?.addEventListener('click', () => location.reload());
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
