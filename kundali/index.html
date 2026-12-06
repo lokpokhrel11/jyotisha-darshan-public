@@ -24,7 +24,7 @@
 <header><a href="./" class="brand" aria-label="कुण्डली कक्ष"><span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 4 L36 20 L20 36 L4 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="20" r="3.2" fill="currentColor"/></svg></span><span class="brand-text"><strong>कुण्डली कक्ष</strong><small>ज्योतिष दर्शन · लोक पोखरेल</small></span></a><div class="header-actions"><select id="langSelect" class="lang-select" aria-label="भाषा · Language · भाषा" data-no-i18n><option value="ne" lang="ne">नेपाली</option><option value="en" lang="en">English</option><option value="hi" lang="hi">हिन्दी</option></select><label class="import">फाइल खोल्नुहोस्<input type="file" id="import" accept=".json,application/json" disabled></label><a class="dl" download href="Jyotisha-Kundali-Maker.zip">अफलाइन संस्करण</a><button type="button" id="themeToggle" class="theme-toggle" aria-label="अँध्यारो / उज्यालो रूप" aria-pressed="false">☾</button></div></header>
 <nav id="sectionNav" class="section-nav" aria-label="यस पृष्ठमा" hidden><a href="#chartForm">जन्म विवरण</a><a href="#resultTitle">कुण्डली</a><a href="#secPlanets">ग्रह</a><a href="#secDasha">दशा</a><a href="#check" id="navCheck">चिना जाँच</a><a href="#secRecord">अभिलेख</a></nav>
 <main>
-  <div class="intro"><p class="kicker">निजी कुण्डली गणक</p><h1>जन्मकुण्डली निर्माण</h1><p class="byline">प्रस्तोता: <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html">लोक पोखरेल</a><span class="sep"> · </span><span class="pilot">प्रारम्भिक संस्करण</span></p><p>जन्म विवरणबाट लग्न, नवांश, पञ्चाङ्ग र महादशाको चार्ट तयार गर्नुहोस्। गणना यही ब्राउजरमा हुन्छ। फाइल बचत तपाईंले रोजेपछि मात्र हुन्छ।</p><p><strong>चिना जाँच:</strong> कुण्डली बनेपछि तल पुरानो चिना, विद्यार्थीको अभ्यास वा पञ्चाङ्गका मान राखेर फरक कहाँबाट सुरु भयो भनेर चरणअनुसार हेर्न सकिन्छ।</p><p class="practice-links" id="practiceLinks"><strong>चिना जाँच अभ्यास:</strong></p></div>
+  <div class="intro"><p class="kicker">निजी कुण्डली गणक</p><h1>जन्मकुण्डली निर्माण</h1><p class="byline">प्रस्तोता: <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html">लोक पोखरेल</a><span class="sep"> · </span><span class="pilot">प्रारम्भिक संस्करण</span></p><p>जन्म विवरणबाट लग्न, नवांश, पञ्चाङ्ग र महादशाको चार्ट तयार गर्नुहोस्। सबै गणना तपाईंकै ब्राउजरमा हुन्छ; तपाईंले रोजेपछि मात्र फाइल बचत हुन्छ।</p><p><strong>चिना जाँच:</strong> कुण्डली बनेपछि तल पुरानो चिना, विद्यार्थीको अभ्यास वा पञ्चाङ्गका मान राखेर फरक कहाँबाट सुरु भयो भनेर चरणअनुसार हेर्न सकिन्छ।</p><p class="practice-links" id="practiceLinks"><strong>चिना जाँच अभ्यास:</strong></p></div>
   <div class="layout">
   <form id="chartForm" class="panel">
     <h2>जन्म विवरण</h2>
@@ -50,7 +50,7 @@
     </div>
     <hr>
     <h2>गणना विधि</h2>
-    <label>ग्रहस्थितिको स्रोत<select name="mode" id="mode"><option value="auto">स्वचालित निरयण गणना</option><option value="manual">सूर्य पञ्चाङ्ग वा प्रमाणित ग्रहस्थिति</option></select></label>
+    <label>ग्रहस्थितिको स्रोत<select name="mode" id="mode"><option value="auto">स्वचालित खगोलीय गणना (निरयण)</option><option value="manual">सूर्य पञ्चाङ्ग वा प्रमाणित ग्रहस्थिति</option></select></label>
     <div id="manual">
       <label>पात्रो / संस्करण / गणना स्रोत<input name="source" maxlength="180" placeholder="पात्रो, वर्ष, पृष्ठ र लागू गणना पद्धति"></label>
       <p class="hint">जन्मक्षणका निरयण ग्रहस्पष्ट राख्नुहोस्। दशमलव अंश वा राशि/अंश/कला/विकला लेख्न सकिन्छ। राशि अङ्क मेष = ०, मीन = ११। दिनको सुरुको ग्रहस्पष्ट मात्र उपलब्ध भए जन्मक्षणको मान छुट्टै निकाल्नुहोस्।</p>
@@ -80,7 +80,7 @@
     </details>
     <details id="manualNakshatra">
       <summary>पात्रोको भयात र भभोग <small>३ विधिमध्ये एउटा</small></summary>
-      <p class="hint">घडी/पला/विपला लेख्नुहोस् वा नक्षत्र सुरु र समाप्त हुने स्थानीय मिति तथा समय राख्नुहोस्। समय विधिका लागि माथि समयक्षेत्र वा UTC फरक पनि चाहिन्छ। सूर्य पञ्चाङ्गको घडी–पला राख्दा इष्टकालको आधार सूर्योदय भएको दिनलाई ० मान्नुहोस्। अघिल्लो दिन −१ र भोलिपल्ट +१।</p>
+      <p class="hint">घडी/पला/विपला लेख्नुहोस् वा नक्षत्र सुरु र समाप्त हुने स्थानीय मिति तथा समय राख्नुहोस्। समय विधिका लागि माथिको समयक्षेत्र वा UTC फरक पनि चाहिन्छ। सूर्य पञ्चाङ्गको घडी–पला राख्दा इष्टकालको आधार सूर्योदय भएको दिनलाई ० मान्नुहोस्। अघिल्लो दिन −१ र भोलिपल्ट +१।</p>
       <div class="fields">
         <label>भयात<input name="bhayat" placeholder="१४/४०"></label>
         <label>भभोग<input name="bhavog" placeholder="५५/५८"></label>
@@ -217,7 +217,7 @@
      <li>तुलनात्मक खगोलीय गणना, निरयण मोड र लग्न। <a href="https://www.astro.com/swisseph/swephprg.htm" target="_blank" rel="noreferrer">Swiss Ephemeris · §§३, १२, १५</a></li>
    </ul>
    <p>जन्मस्थानको अक्षांश, देशान्तर र समयक्षेत्र समाविष्ट स्थान सूचीबाट स्वतः लिइन्छ। <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> · <a href="https://www.openstreetmap.org/node/9695203425" target="_blank" rel="noreferrer">OpenStreetMap · घोडागाउँ</a></p>
-   <p>वि.सं. रूपान्तरण २०००–२०९० सालको समाविष्ट क्यालेन्डर तालिकाबाट। भविष्यका वा फरक संस्करणका मिति आधिकारिक पात्रोसँग रुजु गर्नुहोस्। <a href="https://npns.gov.np/pages/panchanga-of-the-year-2083-5/" target="_blank" rel="noreferrer">समितिको २०८३ पञ्चाङ्ग</a> · <a href="https://www.ashesh.com.np/nepali-calendar/?year=2070&amp;month=Baishakh" target="_blank" rel="noreferrer">Ashesh नेपाली पात्रो · मिति रुजु</a></p>
+   <p>वि.सं. रूपान्तरण २०००–२०९० सालको समाविष्ट पात्रो तालिकाबाट। भविष्यका वा फरक संस्करणका मिति आधिकारिक पात्रोसँग रुजु गर्नुहोस्। <a href="https://npns.gov.np/pages/panchanga-of-the-year-2083-5/" target="_blank" rel="noreferrer">समितिको २०८३ पञ्चाङ्ग</a> · <a href="https://www.ashesh.com.np/nepali-calendar/?year=2070&amp;month=Baishakh" target="_blank" rel="noreferrer">Ashesh नेपाली पात्रो · मिति रुजु</a></p>
    <p class="hint">सूर्य पञ्चाङ्गको प्रामाणिक गणनासँग मिलाउन सोही संस्करणका ग्रहस्पष्ट, लग्न र नक्षत्रका मान प्रविष्ट गर्नुहोस्। स्वचालित विधि गुरुजीको पात्रो वा समितिको गणना पद्धतिसँग प्रमाणित गर्न बाँकी छ। फाइल बचत गर्दा जन्म विवरण समावेश हुन्छ।</p>
    
   </details>

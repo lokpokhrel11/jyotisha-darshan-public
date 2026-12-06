@@ -22,7 +22,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.05-ishta1';
+const APP_VERSION = '2026.12.06-ui6';
 let current = null;
 let reopening = null;
 let ephemeris;
