@@ -23,6 +23,16 @@ const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit =>
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
 const APP_VERSION = '2026.12.06-ui6';
+// Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
+// against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
+const TESTED_FROM = 1900, TESTED_TO = 2080;
+const rangeCaution = ad => {
+  const y = Number(String(ad).slice(0,4));
+  if (!(y < TESTED_FROM || y > TESTED_TO)) return null;
+  return L('सावधानी: यो मिति परीक्षण गरिएको दायरा (ई.सं. १९००–२०८०) बाहिर छ। गणना हुन्छ, तर यस मितिका नतिजा स्वतन्त्र रूपमा जाँचिएका छैनन्।',
+    'Caution: this date is outside the tested range (AD 1900–2080). It is calculated, but results for it have not been independently checked.',
+    'सावधानी: यह तिथि परीक्षित दायरा (ई. 1900–2080) से बाहर है। गणना होती है, पर इस तिथि के नतीजों की स्वतंत्र जाँच नहीं हुई है।');
+};
 let current = null;
 let reopening = null;
 let ephemeris;
@@ -686,6 +696,8 @@ function display(record, dates, position, rise, period, metadata, relabel=false)
     notes.push(L('भारतीय राष्ट्रिय पात्रो: ','Indian national calendar: ','भारतीय राष्ट्रीय पंचांग: ')+nep(nat.day)+' '+n.lunarMonths[nat.month]+L(' शाके ',' Śaka ',' शक ')+nep(nat.year)+L('।','.','।'));
   }
   notes.push(L('नवांशमा प्रत्येक राशिका नौ समान भाग छन्। चरबाट सोही राशि, स्थिरबाट नवौँ र द्विस्वभावबाट पाँचौँ राशि सुरु हुन्छ।','Navāṃśa divides each sign into nine equal parts. Movable signs start from the same sign, fixed signs from the ninth, dual signs from the fifth.','नवांश में प्रत्येक राशि के नौ समान भाग हैं। चर से वही राशि, स्थिर से नवीं और द्विस्वभाव से पाँचवीं राशि शुरू होती है।'));
+  const caution = rangeCaution(dates.ad);
+  if (caution) notes.unshift(caution);
   for (const note of notes) addText(audit,'li',note);
   byId('empty').hidden = true;
   byId('results').hidden = false;
@@ -695,6 +707,7 @@ function display(record, dates, position, rise, period, metadata, relabel=false)
   labelTables(byId('results'));
   const previous = relabel ? current : null;
   current = {format:'jyotisha-private-chart',version:2,inputs:record,dates:{ad:dates.ad,bs:dates.bs},positionsMas:position,astronomy:metadata,sunrise:rise,nakshatraTiming:period};
+  current.testedRange = {from:TESTED_FROM, to:TESTED_TO, inside:!caution, note:caution||undefined};
   if (previous?.reopened) current.reopened = previous.reopened;
   if (!relabel && reopening) {
     const most = Math.max(0, ...position.map((value,i) => Math.abs(mod(value-(reopening.positions?.[i] ?? value)+cycle/2,cycle)-cycle/2)));
@@ -807,7 +820,7 @@ form.addEventListener('submit',async event=>{
     const chart = await computeChart(calc, birthplace?.label);
     if (!isCurrent()) return;
     display(calc,chart.dates,chart.position,chart.rise,chart.period,chart.metadata);
-    calculationStatus.textContent = L('कुण्डली तयार भयो।','Chart ready.','कुंडली तैयार है।');
+    calculationStatus.textContent = L('कुण्डली तयार भयो।','Chart ready.','कुंडली तैयार है।') + (rangeCaution(chart.dates.ad) ? ' ' + rangeCaution(chart.dates.ad) : '');
     if (!practiceLanding) {
       const resultHeading = byId('resultTitle');
       resultHeading.focus({preventScroll:true});
@@ -991,6 +1004,8 @@ function renderPrintSummary(record, dates, position, periods, metadata) {
   const running = list.find(p => p.end > now);
   if (running) row(L('हालको महादशा','Current mahādaśā','वर्तमान महादशा'), running.name+L(' · ',' · until ',' · ')+running.endText+L(' सम्म','',' तक'));
   if (metadata) row(L('गणना','Calculation','गणना'), ayanNames[record.ayan]+' · '+(record.node==='mean'?L('मध्यम राहु','mean Rāhu','मध्यम राहु'):L('स्पष्ट राहु','true Rāhu','स्पष्ट राहु')));
+  const caution = rangeCaution(dates.ad);
+  if (caution) row(L('परीक्षण दायरा','Tested range','परीक्षित दायरा'), caution);
   box.append(dl);
   addText(box, 'p', L('अभिलेख सङ्केत ','Record code ','अभिलेख कोड ')+caseCode(record)+' · '+L('कुण्डली कक्ष ','Kundali Kaksha ','कुंडली कक्ष ')+APP_VERSION+' · '+L('प्रिन्ट मिति ','printed ','प्रिंट तिथि ')+nep(new Date().toISOString().slice(0,10))).className = 'print-foot';
 }
@@ -1026,6 +1041,8 @@ function caseLines(extra=[]) {
   } else lines.push([L('ग्रहस्पष्टको स्रोत','Source of longitudes','भोगांश का स्रोत'), r.source || '—']);
   lines.push([L('सूर्योदय','Sunrise','सूर्योदय'), r.riseMode==='auto'?L('स्वचालित हिन्दू सूर्योदय: बिम्बको केन्द्र, अपवर्तनबिना, समुद्र सतह','Automatic Hindu sunrise: centre of the disc, no refraction, sea level','स्वचालित हिंदू सूर्योदय: बिंब का केंद्र, अपवर्तन बिना, समुद्र तल'):r.riseMode?L('प्रविष्ट ','Entered ','प्रविष्ट ')+ascii(r.rise)+(r.riseMode==='ktm'?L(' (काठमाडौँ + वेलान्तर)',' (Kathmandu + longitude correction)',' (काठमांडू + वेलांतर)'):''):L('प्रयोग नगरिएको','Not used','उपयोग नहीं')]);
   if (c.nakshatraTiming) lines.push([L('भयात–भभोग','Bhayāta–bhabhoga','भयात–भभोग'), sourceText(c.nakshatraTiming.source)]);
+  const caution = rangeCaution(c.dates.ad);
+  if (caution) lines.push([L('परीक्षण दायरा','Tested range','परीक्षित दायरा'), caution]);
   lines.push(...extra);
   if (c.reopened) {
     const o = c.reopened;

@@ -49,6 +49,25 @@ const want = g => !only.length || only.includes(g);
     }
   }
 
+  if (want('range')) {
+    // P0.5: the tested-range caution appears on screen, in the audit, the case record, the print summary and the saved file.
+    for (const [date, expectCaution] of [['1850-06-01', true], ['2200-06-01', true], ['1950-06-01', false], ['2080-12-31', false]]) {
+      const {ctx, page} = await H.openApp(browser, srv.url, 'en');
+      await H.fillForm(page, {calendar: 'ad', date, time: '12:00:00', place: 'Kathmandu', zone: 'Asia/Kathmandu', lat: '27.7172', lon: '85.324'});
+      await H.generate(page);
+      const v = await page.evaluate(() => ({status: document.getElementById('calculationStatus').textContent, audit: document.getElementById('audit').innerText,
+        record: document.getElementById('caseRecord').innerText, print: document.getElementById('printSummary').innerText}));
+      const dl = page.waitForEvent('download', {timeout: 5000}).catch(() => null);
+      await page.click('#save').catch(() => {});
+      const f = await dl; const saved = f ? JSON.parse(fs.readFileSync(await f.path(), 'utf8')) : null;
+      const has = t => /outside the tested range/.test(t);
+      // screen status, audit, case record, print summary, then the saved file's testedRange field
+      const all = [has(v.status), has(v.audit), has(v.record), has(v.print), !!(saved && saved.testedRange && saved.testedRange.inside === !expectCaution && (!!saved.testedRange.note === expectCaution))];
+      check(`tested-range caution ${date} ${expectCaution ? 'shown' : 'absent'} everywhere`, all.slice(0, 4).every(x => x === expectCaution) && all[4], JSON.stringify(all));
+      await ctx.close();
+    }
+  }
+
   if (want('security')) {
     // Key must never reach persistent browser storage, the case record, the export, or the console.
     const KEY = 'sk-ant-test-0000000000000000000000000000';

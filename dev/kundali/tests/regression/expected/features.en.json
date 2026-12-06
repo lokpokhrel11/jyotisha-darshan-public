@@ -9219,7 +9219,7 @@
  },
  "f16-before-range": {
   "error": "",
-  "status": "Chart ready.",
+  "status": "Chart ready. Caution: this date is outside the tested range (AD 1900–2080). It is calculated, but results for it have not been independently checked.",
   "resultsShown": true,
   "record": "Kathmandu · AD 1850-06-01 · 12:00:00",
   "metrics": [
@@ -9752,6 +9752,7 @@
   "chart": [],
   "navamsa": [],
   "audit": [
+   "Caution: this date is outside the tested range (AD 1900–2080). It is calculated, but results for it have not been independently checked.",
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 1850-06-01T06:18:44Z · Asia/Kathmandu (+05:41:16) · JD 2396909.76300926",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
    "Tithi from the Sun–Moon angle; nakṣatra and pāda from the Moon's sidereal longitude. A new division begins exactly at its boundary.",
@@ -9804,12 +9805,16 @@
    [
     "Bhayāta–bhabhoga",
     "Moon's nakṣatra boundaries · automatic"
+   ],
+   [
+    "Tested range",
+    "Caution: this date is outside the tested range (AD 1900–2080). It is calculated, but results for it have not been independently checked."
    ]
   ]
  },
  "f17-after-range": {
   "error": "",
-  "status": "Chart ready.",
+  "status": "Chart ready. Caution: this date is outside the tested range (AD 1900–2080). It is calculated, but results for it have not been independently checked.",
   "resultsShown": true,
   "record": "Kathmandu · AD 2200-06-01 · 12:00:00",
   "metrics": [
@@ -10342,6 +10347,7 @@
   "chart": [],
   "navamsa": [],
   "audit": [
+   "Caution: this date is outside the tested range (AD 1900–2080). It is calculated, but results for it have not been independently checked.",
    "Comparative calculation · Moshier / Swiss Ephemeris · Lahiri · mean Rāhu · UTC 2200-06-01T06:15:00Z · Asia/Kathmandu (+05:45) · JD 2524744.76041667",
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
    "Tithi from the Sun–Moon angle; nakṣatra and pāda from the Moon's sidereal longitude. A new division begins exactly at its boundary.",
@@ -10394,6 +10400,10 @@
    [
     "Bhayāta–bhabhoga",
     "Moon's nakṣatra boundaries · automatic"
+   ],
+   [
+    "Tested range",
+    "Caution: this date is outside the tested range (AD 1900–2080). It is calculated, but results for it have not been independently checked."
    ]
   ]
  },
