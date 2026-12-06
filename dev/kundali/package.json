@@ -1,0 +1,15 @@
+{
+  "name": "kundali-kaksha-dev",
+  "private": true,
+  "description": "Tests and build tools for कुण्डली कक्ष (not deployed code)",
+  "scripts": {
+    "test": "npm run test:regression && npm run test:traditional && npm run test:ui",
+    "test:regression": "node tests/regression/run.cjs",
+    "test:traditional": "node tests/traditional/run.cjs",
+    "test:ui": "node tests/ui/run.cjs",
+    "test:reference": "node tests/regression/run.cjs --only=births --lang=ne && python3 tests/reference/validate.py \"$SE_EPHE_PATH\""
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

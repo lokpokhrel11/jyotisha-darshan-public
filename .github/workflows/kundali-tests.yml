@@ -1,0 +1,68 @@
+name: Kundali Kaksha tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kundali-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: dev/kundali
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Regression (zero unintended differences)
+        run: node tests/regression/run.cjs
+      - name: Traditional methodological validation
+        if: always()
+        run: node tests/traditional/run.cjs
+      - name: Interface, security and privacy checks
+        if: always()
+        run: node tests/ui/run.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kundali-test-output
+          path: |
+            dev/kundali/tests/regression/out/
+            dev/kundali/tests/*/last-run.json
+          retention-days: 14
+
+  reference-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: dev/kundali
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: pip install pyswisseph==2.10.3.2 tzdata
+      - name: Fetch JPL-based Swiss Ephemeris files (reference only, not deployed)
+        run: |
+          mkdir -p "$RUNNER_TEMP/ephe"
+          for f in sepl_18.se1 semo_18.se1; do
+            curl -fsSL -o "$RUNNER_TEMP/ephe/$f" "https://raw.githubusercontent.com/aloistr/swisseph/master/ephe/$f"
+          done
+      - name: Independent astronomical reference validation
+        run: |
+          node tests/regression/run.cjs --only=births --lang=ne || true
+          python3 tests/reference/validate.py "$RUNNER_TEMP/ephe"

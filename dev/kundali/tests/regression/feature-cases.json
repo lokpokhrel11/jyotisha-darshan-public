@@ -1,0 +1,379 @@
+[
+ {
+  "id": "f01-bs-kathmandu",
+  "note": "BS date input, Kathmandu, Lahiri",
+  "fields": {
+   "calendar": "bs",
+   "bsDate": "2050-05-15",
+   "time": "14:30:00",
+   "place": "Kathmandu",
+   "zone": "Asia/Kathmandu",
+   "lat": "27.7172",
+   "lon": "85.324"
+  }
+ },
+ {
+  "id": "f02-bs-new-year",
+  "note": "BS new year day",
+  "fields": {
+   "calendar": "bs",
+   "bsDate": "2081-01-01",
+   "time": "00:00:30",
+   "place": "Pokhara",
+   "zone": "Asia/Kathmandu",
+   "lat": "28.2096",
+   "lon": "83.9856"
+  }
+ },
+ {
+  "id": "f03-ktm-offset-1985",
+  "note": "Nepal used +05:30 before 1986",
+  "fields": {
+   "calendar": "ad",
+   "date": "1985-12-31",
+   "time": "23:50:00",
+   "place": "Kathmandu",
+   "zone": "Asia/Kathmandu",
+   "lat": "27.7172",
+   "lon": "85.324"
+  }
+ },
+ {
+  "id": "f04-ktm-offset-1986",
+  "note": "Nepal +05:45 from 1986",
+  "fields": {
+   "calendar": "ad",
+   "date": "1986-01-01",
+   "time": "00:20:00",
+   "place": "Kathmandu",
+   "zone": "Asia/Kathmandu",
+   "lat": "27.7172",
+   "lon": "85.324"
+  }
+ },
+ {
+  "id": "f05-offset-override",
+  "note": "Entered UTC offset overrides the zone (zone left empty, so the offset is used)",
+  "fields": {
+   "calendar": "ad",
+   "date": "1944-07-15",
+   "time": "10:00:00",
+   "place": "Delhi",
+   "zone": "",
+   "offset": "+05:30",
+   "lat": "28.6139",
+   "lon": "77.209"
+  }
+ },
+ {
+  "id": "f06-lmt-offset",
+  "note": "Local mean time entered as offset (zone left empty, so the offset is used)",
+  "fields": {
+   "calendar": "ad",
+   "date": "1944-07-15",
+   "time": "10:00:00",
+   "place": "Delhi",
+   "zone": "",
+   "offset": "+05:08:50",
+   "lat": "28.6139",
+   "lon": "77.209"
+  }
+ },
+ {
+  "id": "f07-krishnamurti-kp",
+  "note": "KP ayanamsa shows KP cusps",
+  "fields": {
+   "calendar": "ad",
+   "date": "1990-03-21",
+   "time": "06:00:00",
+   "place": "Biratnagar",
+   "zone": "Asia/Kathmandu",
+   "lat": "26.4525",
+   "lon": "87.2718",
+   "ayan": "krishnamurti"
+  }
+ },
+ {
+  "id": "f08-raman-true-node",
+  "note": "Raman ayanamsa, true node",
+  "fields": {
+   "calendar": "ad",
+   "date": "2001-09-11",
+   "time": "08:46:00",
+   "place": "New York",
+   "zone": "America/New_York",
+   "lat": "40.7128",
+   "lon": "-74.006",
+   "ayan": "raman",
+   "node": "true"
+  }
+ },
+ {
+  "id": "f09-high-latitude",
+  "note": "Tromso midsummer, no sunset",
+  "fields": {
+   "calendar": "ad",
+   "date": "2000-06-21",
+   "time": "12:00:00",
+   "place": "Tromso",
+   "zone": "Europe/Oslo",
+   "lat": "69.6492",
+   "lon": "18.9553"
+  }
+ },
+ {
+  "id": "f10-polar-night",
+  "note": "Tromso midwinter, no sunrise",
+  "fields": {
+   "calendar": "ad",
+   "date": "2000-12-21",
+   "time": "12:00:00",
+   "place": "Tromso",
+   "zone": "Europe/Oslo",
+   "lat": "69.6492",
+   "lon": "18.9553"
+  }
+ },
+ {
+  "id": "f11-southern",
+  "note": "Southern hemisphere",
+  "fields": {
+   "calendar": "ad",
+   "date": "1975-02-14",
+   "time": "19:05:33",
+   "place": "Sydney",
+   "zone": "Australia/Sydney",
+   "lat": "-33.8688",
+   "lon": "151.2093"
+  }
+ },
+ {
+  "id": "f12-dst-gap",
+  "note": "Clock time inside a daylight-saving gap",
+  "fields": {
+   "calendar": "ad",
+   "date": "2021-03-14",
+   "time": "02:30:00",
+   "place": "New York",
+   "zone": "America/New_York",
+   "lat": "40.7128",
+   "lon": "-74.006"
+  }
+ },
+ {
+  "id": "f13-dst-overlap",
+  "note": "Clock time repeated at the end of daylight saving",
+  "fields": {
+   "calendar": "ad",
+   "date": "2021-11-07",
+   "time": "01:30:00",
+   "place": "Vancouver",
+   "zone": "America/Vancouver",
+   "lat": "49.2827",
+   "lon": "-123.1207"
+  }
+ },
+ {
+  "id": "f13b-dst-overlap-resolved",
+  "note": "Repeated clock time resolved by entering the offset",
+  "fields": {
+   "calendar": "ad",
+   "date": "2021-11-07",
+   "time": "01:30:00",
+   "place": "Vancouver",
+   "zone": "America/Vancouver",
+   "offset": "-07:00",
+   "lat": "49.2827",
+   "lon": "-123.1207"
+  }
+ },
+ {
+  "id": "f14-range-start",
+  "note": "First day of the verified range",
+  "fields": {
+   "calendar": "ad",
+   "date": "1900-01-01",
+   "time": "12:00:00",
+   "place": "Varanasi",
+   "zone": "Asia/Kolkata",
+   "lat": "25.3176",
+   "lon": "82.9739"
+  }
+ },
+ {
+  "id": "f15-range-end",
+  "note": "Last day of the verified range",
+  "fields": {
+   "calendar": "ad",
+   "date": "2080-12-31",
+   "time": "12:00:00",
+   "place": "Kathmandu",
+   "zone": "Asia/Kathmandu",
+   "lat": "27.7172",
+   "lon": "85.324"
+  }
+ },
+ {
+  "id": "f16-before-range",
+  "note": "Accepted by the app but outside the verified range",
+  "fields": {
+   "calendar": "ad",
+   "date": "1850-06-01",
+   "time": "12:00:00",
+   "place": "Kathmandu",
+   "zone": "Asia/Kathmandu",
+   "lat": "27.7172",
+   "lon": "85.324"
+  }
+ },
+ {
+  "id": "f17-after-range",
+  "note": "Accepted by the app but outside the verified range",
+  "fields": {
+   "calendar": "ad",
+   "date": "2200-06-01",
+   "time": "12:00:00",
+   "place": "Kathmandu",
+   "zone": "Asia/Kathmandu",
+   "lat": "27.7172",
+   "lon": "85.324"
+  }
+ },
+ {
+  "id": "f18-ishta-day",
+  "note": "Birth time entered as ishtakala (ghati:pala:vipala)",
+  "fields": {
+   "calendar": "ad",
+   "date": "1980-08-15",
+   "timeMode": "ishta",
+   "ishta": "11:12:40",
+   "place": "Nepalgunj",
+   "zone": "Asia/Kathmandu",
+   "lat": "28.05",
+   "lon": "81.6167"
+  }
+ },
+ {
+  "id": "f19-ishta-after-midnight",
+  "note": "Ishtakala past local midnight moves to the next civil date",
+  "fields": {
+   "calendar": "ad",
+   "date": "1980-08-15",
+   "timeMode": "ishta",
+   "ishta": "50:05:00",
+   "place": "Nepalgunj",
+   "zone": "Asia/Kathmandu",
+   "lat": "28.05",
+   "lon": "81.6167"
+  }
+ },
+ {
+  "id": "f20-ishta-manual-rise",
+  "note": "Ishtakala with a sunrise entered by hand",
+  "fields": {
+   "calendar": "ad",
+   "date": "1980-08-15",
+   "timeMode": "ishta",
+   "ishta": "11:12:40",
+   "advanced": true,
+   "riseMode": "local",
+   "rise": "05:31:00",
+   "place": "Nepalgunj",
+   "zone": "Asia/Kathmandu",
+   "lat": "28.05",
+   "lon": "81.6167"
+  }
+ },
+ {
+  "id": "f21-no-sunrise",
+  "note": "Sunrise not used",
+  "fields": {
+   "calendar": "ad",
+   "date": "1980-08-15",
+   "time": "10:00:00",
+   "advanced": true,
+   "riseMode": "",
+   "place": "Nepalgunj",
+   "zone": "Asia/Kathmandu",
+   "lat": "28.05",
+   "lon": "81.6167"
+  }
+ },
+ {
+  "id": "f22-manual-longitudes",
+  "note": "Manual mode with entered longitudes (practice sample values)",
+  "fields": {
+   "mode": "manual",
+   "calendar": "bs",
+   "bsDate": "2083-08-08",
+   "time": "05:00:00",
+   "place": "Kathmandu",
+   "source": "Invented longitudes for testing",
+   "asc": "120",
+   "sun": "210",
+   "moon": "3/15/0",
+   "mars": "90",
+   "mercury": "120",
+   "jupiter": "240",
+   "venus": "210",
+   "saturn": "270",
+   "rahu": "359",
+   "riseMode": "local",
+   "rise": "06:00:00",
+   "priorRise": "06:00:00"
+  }
+ },
+ {
+  "id": "f23-manual-bhayat",
+  "note": "Worked example from the study notes: bhayat 14/40, bhabhoga 55/58 in Rohini",
+  "fields": {
+   "mode": "manual",
+   "calendar": "bs",
+   "bsDate": "2083-08-08",
+   "time": "05:00:00",
+   "place": "Kathmandu",
+   "source": "Notes worked example",
+   "asc": "120",
+   "sun": "210",
+   "moon": "1/15/0",
+   "mars": "90",
+   "mercury": "120",
+   "jupiter": "240",
+   "venus": "210",
+   "saturn": "270",
+   "rahu": "359",
+   "riseMode": "local",
+   "rise": "06:00:00",
+   "priorRise": "06:00:00",
+   "manualNakshatra": true,
+   "bhayat": "14/40",
+   "bhavog": "55/58"
+  }
+ },
+ {
+  "id": "f24-midnight",
+  "note": "Exactly midnight",
+  "fields": {
+   "calendar": "ad",
+   "date": "2024-01-01",
+   "time": "00:00:00",
+   "place": "Doha",
+   "zone": "Asia/Qatar",
+   "lat": "25.2854",
+   "lon": "51.531"
+  }
+ },
+ {
+  "id": "f25-west-longitude",
+  "note": "Western hemisphere, southern latitude",
+  "fields": {
+   "calendar": "ad",
+   "date": "1958-06-29",
+   "time": "15:00:00",
+   "place": "Sao Paulo",
+   "zone": "America/Sao_Paulo",
+   "lat": "-23.5505",
+   "lon": "-46.6333"
+  }
+ }
+]

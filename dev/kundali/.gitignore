@@ -1,0 +1,3 @@
+node_modules/
+tests/regression/out/
+tests/*/last-run.json

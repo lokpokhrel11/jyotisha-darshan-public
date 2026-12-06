@@ -1,0 +1,116 @@
+#!/usr/bin/env node
+// Interface checks: input controls, credits, languages, layout width, and the security and privacy rules from P0.
+'use strict';
+const fs = require('fs');
+const H = require('../lib/harness.cjs');
+const results = [];
+const check = (id, ok, detail) => { results.push({id, ok: !!ok, detail}); console.log(`${ok ? 'PASS' : 'FAIL'} ${id}  ${detail ?? ''}`); };
+const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
+const want = g => !only.length || only.includes(g);
+
+(async () => {
+  const srv = await H.serve();
+  const browser = await H.launch();
+
+  if (want('inputs')) {
+    const {ctx, page, errors} = await H.openApp(browser, srv.url, 'ne');
+    const tl = page.locator('input[name=time]').locator('xpath=..');
+    await tl.locator('.tp-h').selectOption('2'); await tl.locator('.tp-m').selectOption('20'); await tl.locator('.tp-s').selectOption('15'); await tl.locator('.tp-p').selectOption('pm');
+    const v1 = await page.evaluate(() => document.getElementById('chartForm').elements.time.value);
+    await tl.locator('.tp-p').selectOption('am'); await tl.locator('.tp-h').selectOption('12');
+    const v2 = await page.evaluate(() => document.getElementById('chartForm').elements.time.value);
+    check('time-picker 12h to 24h', v1 === '14:20:15' && v2 === '00:20:15', `${v1}, ${v2}`);
+    await page.evaluate(() => { document.getElementById('chartForm').elements.time.value = '23:05:09'; });
+    const shown = await tl.locator('.tp-row').evaluate(r => [...r.querySelectorAll('select')].map(s => s.value).join(' '));
+    check('time-picker value to selects', shown === '11 05 09 pm', shown);
+    await page.click('#sample'); await page.waitForTimeout(2500);
+    check('sample chart renders', await page.evaluate(() => !document.getElementById('results').hidden), '');
+    check('no page errors (inputs)', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+
+  if (want('credits')) {
+    for (const [lang, re] of [['ne', /प्रस्तोता: लोक पोखरेल/], ['en', /developed by Lok Pokhrel/], ['hi', /लोक पोखरेल/]]) {
+      const {ctx, page} = await H.openApp(browser, srv.url, lang);
+      await page.click('#sample'); await page.waitForTimeout(2500);
+      const calc = await page.evaluate(() => [...document.querySelectorAll('#caseRecord dd')].map(d => d.innerText).join(' | '));
+      check(`credit line [${lang}]`, re.test(calc), calc.slice(0, 120));
+      await ctx.close();
+    }
+  }
+
+  if (want('layout')) {
+    for (const lang of ['ne', 'en']) {
+      const {ctx, page} = await H.openApp(browser, srv.url, lang, {viewport: {width: 360, height: 800}});
+      await page.click('#sample'); await page.waitForTimeout(2500);
+      const w = await page.evaluate(() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth}));
+      check(`no horizontal overflow at 360px [${lang}]`, w.sw <= w.iw, `scrollWidth ${w.sw}, viewport ${w.iw}`);
+      await ctx.close();
+    }
+  }
+
+  if (want('security')) {
+    // Key must never reach persistent browser storage, the case record, the export, or the console.
+    const KEY = 'sk-ant-test-0000000000000000000000000000';
+    const {ctx, page, errors} = await H.openApp(browser, srv.url, 'en');
+    const consoleLines = []; page.on('console', m => consoleLines.push(m.text()));
+    const hasKeyUi = await page.locator('#cApiKey').count();
+    if (hasKeyUi) {
+      // Enter the key the way a person does (type, tick "remember" if offered, leave the field).
+      await page.evaluate(k => {
+        const key = document.getElementById('cApiKey'), rem = document.getElementById('cApiRemember');
+        key.value = k; key.dispatchEvent(new Event('input', {bubbles: true}));
+        if (rem && !rem.disabled) { rem.checked = true; rem.dispatchEvent(new Event('change', {bubbles: true})); }
+        key.dispatchEvent(new Event('change', {bubbles: true})); key.dispatchEvent(new Event('blur'));
+      }, KEY);
+      check('key usable during the visit', await page.evaluate(() => document.getElementById('cApiKey').value.length > 0), '');
+    }
+    await page.click('#sample'); await page.waitForTimeout(2000);
+    const dump = async () => page.evaluate(async () => {
+      const ls = JSON.stringify({...localStorage}), ss = JSON.stringify({...sessionStorage});
+      let idb = '';
+      try { const dbs = await indexedDB.databases(); idb = JSON.stringify(dbs); } catch (_) {}
+      return {ls, ss, idb, cookie: document.cookie, record: document.getElementById('caseRecord').innerText};
+    });
+    let d = await dump();
+    check('key not in localStorage', !d.ls.includes(KEY), '');
+    check('key not in sessionStorage', !d.ss.includes(KEY), '');
+    check('key not in cookies', !d.cookie.includes(KEY), '');
+    check('key not in case record', !d.record.includes(KEY), '');
+    const dl = page.waitForEvent('download', {timeout: 5000}).catch(() => null);
+    await page.click('#save').catch(() => {});
+    const file = await dl; let exported = '';
+    if (file) { const p = await file.path(); exported = p ? fs.readFileSync(p, 'utf8') : ''; }
+    check('key not in exported case file', file && !exported.includes(KEY), file ? `${exported.length} bytes` : 'no download');
+    await page.reload({waitUntil: 'networkidle'});
+    d = await dump();
+    const keyField = await page.evaluate(() => document.getElementById('cApiKey')?.value || '');
+    check('key gone after reload', !d.ls.includes(KEY) && !d.ss.includes(KEY) && keyField !== KEY, `field "${keyField.slice(0, 8)}"`);
+    check('key not in console output', !consoleLines.join('\n').includes(KEY), `${consoleLines.length} lines`);
+    check('no page errors (security)', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+
+    // A key saved by an older version is removed on first load.
+    const c2 = await browser.newContext({serviceWorkers: 'block'}); const p2 = await c2.newPage();
+    await p2.addInitScript(k => { if (!sessionStorage.getItem('__seeded')) { sessionStorage.setItem('__seeded', '1'); for (const n of ['jyotisha-kundali-anthropic-key']) localStorage.setItem(n, k); } }, KEY);
+    await p2.goto(srv.url, {waitUntil: 'networkidle'}); await p2.waitForTimeout(500);
+    const left = await p2.evaluate(k => Object.entries(localStorage).filter(([, v]) => v.includes(k)).map(([n]) => n), KEY);
+    check('legacy stored key removed on load', left.length === 0, left.join(', ') || 'none left');
+    await c2.close();
+
+    // Framed: key entry disabled.
+    const c3 = await browser.newContext({serviceWorkers: 'block'}); const p3 = await c3.newPage();
+    await p3.setContent(`<iframe id="f" src="${srv.url}" width="1200" height="900"></iframe>`);
+    await p3.waitForTimeout(3000);
+    const fr = p3.frames().find(f => f.url().startsWith(srv.url));
+    const framed = fr ? await fr.evaluate(() => { const k = document.getElementById('cApiKey'); return k ? {disabled: k.disabled, readOnly: k.readOnly} : null; }) : null;
+    check('key entry disabled when framed', framed && (framed.disabled || framed.readOnly), JSON.stringify(framed));
+    await c3.close();
+  }
+
+  await browser.close(); await srv.close();
+  fs.writeFileSync(__dirname + '/last-run.json', JSON.stringify(results, null, 1));
+  const fails = results.filter(r => !r.ok).length;
+  console.log(fails ? `FAIL: ${fails} of ${results.length}` : `PASS: ${results.length} of ${results.length}`);
+  process.exit(fails ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(2); });
