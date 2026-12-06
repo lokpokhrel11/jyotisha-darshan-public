@@ -66,7 +66,7 @@ The चिना जाँच panel can take or attach a photo and send it to Cl
 
 ## Install on iPhone or Android
 
-Use the built release on an HTTPS site (keep `sw.js` and `manifest.webmanifest` next to the app's `index.html`). Open the app in Safari on the iPhone, tap Share, then Add to Home Screen. Allow the initial app resources to cache and perform a birthplace search online at least once to cache the lazy-loaded place list. Verify offline operation before relying on it; browser storage can be evicted. The reported compressed online transfer is about 0.6 MB initially and 2.11 MB including the place list. The separate self-contained HTML is about 12.2 MB uncompressed. On Android, open the site in Chrome and choose Install app or Add to Home screen.
+Use the built release on an HTTPS site (keep `sw.js` and `manifest.webmanifest` next to the app's `index.html`). Open the app in Safari on the iPhone, tap Share, then Add to Home Screen. Allow the initial app resources to cache and perform a birthplace search online at least once to cache the lazy-loaded place list. Verify offline operation before relying on it; browser storage can be evicted. The measured compressed online transfer is about 0.6 MB before the first chart and 2.11 MB for full offline use without the place list; the place list adds about 1.87 MB at the first birthplace search. The separate self-contained HTML is about 12.2 MB uncompressed. On Android, open the site in Chrome and choose Install app or Add to Home screen.
 
 Build the complete release from the repository root using the command below; it regenerates the service worker and version metadata.
 
