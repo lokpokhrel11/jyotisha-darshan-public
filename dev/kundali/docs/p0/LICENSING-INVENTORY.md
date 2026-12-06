@@ -66,3 +66,43 @@ Alternatives considered:
 3. Decide when to ask Guruji for permission, and what credit he wants, before any further publication of his name or teaching.
 4. Confirm the photographer of `lok-pokhrel.jpg`.
 5. Confirm whether any other repository of the account (for example Sattva-Intelligence.ai) is published with GitHub Pages; this matters for both licensing scope and the shared-origin assessment.
+
+## 5. Final recommendation, with the long-term commercial plans in view (6 December 2026)
+
+Plans considered: paid educational access after the pilot, courses and teaching material, consultations and professional services, institutional or white-label builds, phone-store apps, and a possible multi-practitioner online platform.
+
+### Track 1, now: AGPL-3.0-or-later for the app code only
+
+- Scope: `kundali/` and `dev/kundali/`. A root `LICENSE.md` names these folders and says everything else stays under the copyright page.
+- Add `kundali/THIRD-PARTY-NOTICES.md` (Swiss Ephemeris, sweph-wasm, nepali-date-converter, GeoNames, OpenStreetMap, the four fonts), keep every existing licence file, add the CC BY 4.0 name and "filtered" to the GeoNames credit, and add a "Source code" link in the app and inside the offline zip.
+- Copyright line: © 2026 Lok Pokhrel. You hold the copyright in the app's own code, which is what lets you choose its licence and, later, offer it under other terms too.
+
+What this allows commercially: consultations, courses, printed or paid teaching material, institutional training, support contracts and certification are unaffected, because they are not distribution of the software. Charging for the app itself is allowed, but every recipient may share it onward free, so the app is a weak thing to sell on its own. A hosted service built on modified AGPL code must offer its users the source of that modified version.
+
+### Track 2, only when a closed product is planned
+
+Triggers: an iPhone App Store build (GPL-family licences are widely held to conflict with the store's terms, and Apple removed GPL apps such as VLC in 2011), a proprietary online platform, or a white-label build for an institution that will not accept open source.
+
+Steps, in order:
+
+1. Buy the Swiss Ephemeris Professional licence (CHF 700, unlimited projects, contract edition September 2026) after reading the full contract.
+2. Replace sweph-wasm. It is licensed AGPL by its own author; Astrodienst's Professional licence does not relicense someone else's wrapper. Compile the Swiss Ephemeris C sources to WebAssembly directly, or obtain the wrapper author's permission.
+3. Offer the closed build under your own commercial terms, beside the public AGPL version (dual licensing). Versions already released under AGPL stay available under AGPL to whoever has them.
+4. Have a lawyer review the store or platform terms before release.
+
+To keep Track 2 open: accept code from other people only under a contributor agreement that lets you relicense it. Without that, their contributions would bind you to AGPL.
+
+### Obligations that apply on either track
+
+| Component | Obligation | Commercial use |
+|---|---|---|
+| Swiss Ephemeris | AGPL whole-project condition, or the Professional contract | Allowed on either track |
+| sweph-wasm | AGPL; replace for a closed build | Allowed under AGPL |
+| nepali-date-converter | Keep the MIT notice | Allowed |
+| Fonts (OFL 1.1) | Keep licence files; fonts not sold on their own | Allowed |
+| GeoNames | Credit, licence name, note of changes | Allowed |
+| OpenStreetMap | "© OpenStreetMap contributors" | Allowed |
+
+### Content we cannot license
+
+Guruji's own words and notes; the CTEVT curriculum; modern editions and translations of classical texts; tables copied from a printed Sūrya Pañcāṅga; the university materials linked from the course. None of these may be placed under AGPL, a Creative Commons licence or a commercial licence by us. Course text written by you stays all rights reserved under the copyright page; a Creative Commons licence for selected teaching material can be decided separately later.

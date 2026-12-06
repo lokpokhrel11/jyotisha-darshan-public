@@ -35,7 +35,10 @@ const AUDIT = () => {
     await page.click('#sample'); await page.waitForTimeout(2500);
     await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; });
     const of = await page.evaluate(() => { const sw = document.documentElement.scrollWidth, iw = window.innerWidth; const wide = [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.right > iw + 1 && !e.closest('.table') && getComputedStyle(e).position !== 'fixed'; }).slice(0, 5).map(e => (e.id || e.className || e.tagName) + ':' + Math.round(e.getBoundingClientRect().right)); return {sw, iw, wide}; });
-    check(`no page-level horizontal overflow ${w}px [${lang}], all sections open`, of.sw <= of.iw, of);
+    // A phone browser widens its layout viewport to fit content that is too wide, so innerWidth must equal the device width.
+    check(`no page-level horizontal overflow ${w}px [${lang}], all sections open`, of.sw <= of.iw && of.iw === w, of);
+    const small = await page.evaluate(() => { const c = {}; for (const e of document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea')) { const r = e.getBoundingClientRect(); if (r.width && parseFloat(getComputedStyle(e).fontSize) < 16) c[e.id || e.name || e.className] = getComputedStyle(e).fontSize; } return c; });
+    if (w < 500) check(`form text at least 16 px on phones (no iPhone zoom on focus) ${w}px [${lang}]`, Object.keys(small).length === 0, Object.keys(small).length ? small : 'all fields');
     if (w === 360 || w === 1280) {
       const a = await page.evaluate(AUDIT);
       report[`${w}-${lang}`] = a;

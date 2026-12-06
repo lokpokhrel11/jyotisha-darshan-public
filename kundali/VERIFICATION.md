@@ -1,12 +1,50 @@
-# Verification report · 30 November 2026
+# Verification report
+
+## Current results · 6 December 2026
+
+These results are reproducible from this repository. Commands, tolerances and the test inputs are in `dev/kundali/TESTING.md`; CI runs them on every push.
+
+| Item | Value |
+|---|---|
+| App | 2026.12.06-p0 (same calculation code as 2026.12.06-ui6) |
+| Reference | pyswisseph 2.10.3.2 (Swiss Ephemeris 2.10.03) with the JPL-based files `sepl_18.se1` and `semo_18.se1`; Python `zoneinfo` |
+| App engine | Swiss Ephemeris 2.10.03 in WebAssembly (sweph-wasm 2.6.9), Moshier mode; browser time-zone data |
+| Browsers | Chrome for Testing 153 (local) and Google Chrome 158 (CI) |
+| Sample | The same 240 random births, 1900–2080, 17 places; 237 checked, 3 excluded (time-zone limitation below) |
+
+What is compared: the values the app shows on the page, which are rounded to whole arcseconds, whole seconds of time and whole days. About 0.5″ (or 0.5 s, or half a day) of each figure below is that rounding.
+
+| Quantity | Largest difference | Median | Tolerance |
+|---|---|---|---|
+| Sun, Mars, Mercury, Jupiter, Venus, Saturn | 1.5″ (Mars); the others at most 0.9″ | 0.2″ | 2″ |
+| Moon | 2.6″ | 0.5″ | 5″ |
+| Mean Rāhu | 0.5″ | 0.3″ | 1″ |
+| True Rāhu | 31″ | 4.8″ | 60″ |
+| Ascendant | 0.5″ | 0.3″ | 1″ |
+| Bhayāt | 4.1 s | 0.8 s | 6 s |
+| Bhabhoga | 1.9 s | 0.5 s | 6 s |
+| Vimśottarī balance at birth | 0.7 day | 0.3 day | 1 day |
+| Local sunrise | 0.5 s | 0.3 s | 2 s |
+
+Every sign, navāṃśa, D9 lagna, retrograde flag, tithi, yoga, karaṇa and UTC offset matched.
+
+Also verified on 6 December 2026: the study notes' worked example (bhayāt 14/40, bhabhoga 55/58 in Rohiṇī gives 7 y 4 m 17 d), the iṣṭakāla units, the navāṃśa rule, whole-sign houses, and the three चिना जाँच practice cases (`tests/traditional`).
+
+Scope: 237 sampled births are a sample, not a check of every date and place between 1900 and 2080. Dates outside 1900–2080 are calculated but untested, and the app shows a caution for them.
+
+Browser time-zone data: the app takes UTC offsets from the browser. An outdated browser can give a wrong offset where clock rules have changed. Found on 6 December 2026: British Columbia moved to permanent UTC−07:00 in 2026, and an older Chromium build still applied −08:00 in winter. Check the UTC offset the app prints for births in such zones.
+
+## Earlier report · 30 November 2026
+
+The figures in this section came from the first validation run. They were measured with an earlier harness that was not kept in the repository, so they cannot be reproduced exactly; the current results above replace them. Both runs found every categorical value in agreement.
 
 The automatic calculation was checked against an independent high-precision reference. The reference used the JPL-based Swiss Ephemeris data files (`sepl_18.se1`, `semo_18.se1`, valid 1800–2400) through pyswisseph 2.10, with Python's `zoneinfo` (tzdata 2026e) for time zones. The app itself uses the analytical Moshier ephemeris compiled to WebAssembly, so the two calculations are independent in their ephemeris and time-zone handling.
 
-## Test set
+### Test set
 
 240 births drawn at random from 1900–2080, at 17 places: Kathmandu, Pokhara, Biratnagar, Nepalgunj, Ghodagaun, Delhi, Varanasi, Vancouver, New York, London, Sydney, Doha, Tokyo, Reykjavik, Tromsø, São Paulo and Cape Town. Lahiri, Raman and Krishnamurti ayanāṃśa and mean and true Rahu were mixed. Each chart was produced by the app in Chrome and read from the page.
 
-## Results (237 charts; 3 excluded for the time-zone issue below)
+### Results (237 charts; 3 excluded for the time-zone issue below)
 
 | Quantity | Largest difference | Typical difference |
 |---|---|---|

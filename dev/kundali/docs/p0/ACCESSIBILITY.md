@@ -1,11 +1,11 @@
 # Accessibility and basic usability (P0.9)
 
-Checked 6 December 2026 with `tests/ui/a11y.cjs` (Chrome 153, practice chart and all sections opened). Automated checks find some problems, not all; no screen-reader session with a real user has been done.
+Checked 6 December 2026 with `tests/ui/a11y.cjs` (Chrome 153 locally, Chrome 158 in CI; phones emulated at 320, 360 and 390 px with touch; desktop 1280 px; practice chart and all sections opened). Physical iPhone and Android testing has not been done. Automated checks find some problems, not all; no screen-reader session with a real user has been done.
 
 | Area | Result | Detail |
 |---|---|---|
-| Horizontal overflow on phones | Pass | No page-level overflow at 320, 360 and 390 px in Nepali, English and Hindi, all sections open. Wide tables scroll inside their own box. The section bar (जन्म विवरण … चिना जाँच) scrolls sideways on narrow screens by design. |
-| Touch targets | Pass at the WCAG 2.2 minimum (24 px) | 1 of 90 controls on a 360 px phone and 17 of 91 on desktop are under the recommended 44 px; on desktop these are mostly the compact time-picker menus and inline links. |
+| Horizontal overflow on phones | Fixed | On a 320 px phone the time menus forced the page to 334 px (343 px with 16 px text), so the phone browser widened the page. The first check missed this because a phone browser widens its layout to fit; the test now requires the layout width to equal the screen width. Fixed: the menus may shrink, and on screens up to 380 px AM/PM moves to its own line. Now no overflow at 320, 360 and 390 px in Nepali, English and Hindi. Wide tables scroll inside their own box; the section bar scrolls sideways by design. |
+| Touch targets | Pass at the WCAG 2.2 minimum (24 px) | On phones every button and menu is at least 44 px tall. The only smaller targets are links inside sentences (about 20 px), which WCAG exempts. On desktop 17 of 91 controls are under 44 px, mostly compact menus and inline links. |
 | Keyboard | Pass | The first 60 Tab presses reach 58 controls in order, each with a visible focus ring; Enter on the generate button submits. |
 | Form labels | Pass | All 90 visible controls have an accessible name. |
 | Devanagari | Pass | Noto Sans and Noto Serif Devanagari load from the app (no reliance on system fonts); conjuncts render. |
@@ -15,6 +15,9 @@ Checked 6 December 2026 with `tests/ui/a11y.cjs` (Chrome 153, practice chart and
 | Offline errors | Fixed | Looking up a birthplace offline before the list was ever downloaded now says so and tells the user to enter latitude, longitude and time zone (previously a generic "try again"). |
 
 ## Corrected in P0
+
+- Form fields used 14.9 px text on phones, which makes iPhone Safari zoom into the page whenever a field is tapped. Fields now use 16 px on screens up to 760 px wide and on touch screens.
+- The 320 px overflow described above.
 
 - The tested-range caution is shown directly under the result heading, not only in the status line above the form, which is out of view once the results scroll into place.
 - The offline birthplace message above.

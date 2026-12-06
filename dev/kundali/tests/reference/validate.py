@@ -45,6 +45,8 @@ def ghadi(s):
 cases = {'b%03d' % c['id']: c for c in json.load(open(CASES))}
 app = json.load(open(OUT))
 stats = {k: [] for k in TOL}
+BODIES = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu']
+per_body = {b: [] for b in BODIES}
 fails, checked, excluded = [], 0, []
 for cid, r in app.items():
     c = cases[cid]
@@ -64,7 +66,7 @@ for cid, r in app.items():
         row = r['planets'][i]
         e = abs(angdiff(deg(row[1]) + SIGNS.index(row[2]) * 30, ref)) * 3600
         key = 'moon' if i == 1 else ('true_node' if c['node'] == 'true' else 'mean_node') if i >= 7 else 'planet'
-        stats[key].append(e)
+        stats[key].append(e); per_body[BODIES[i]].append(e)
         if e > TOL[key]: fails.append((cid, key, i, round(e, 2)))
         if SIGNS[int(ref // 30)] != row[2]: fails.append((cid, 'sign', i))
         if ('वक्री' in row[0]) != (2 <= i <= 6 and P[i][3] < 0): fails.append((cid, 'retrograde', i))
@@ -111,6 +113,7 @@ for cid, r in app.items():
 report = {'engine_reference': f'pyswisseph {swe.version}, JPL files sepl_18/semo_18, tzdata via zoneinfo',
           'checked': checked, 'excluded_known_tz': sorted(excluded), 'tolerances': TOL,
           'stats': {k: {'n': len(v), 'max': round(max(v), 4), 'median': round(sorted(v)[len(v) // 2], 4)} for k, v in stats.items() if v},
+          'per_body_max_arcsec': {b: round(max(v), 4) for b, v in per_body.items() if v},
           'failures': fails}
 json.dump(report, open(os.path.join(HERE, 'last-run.json'), 'w'), ensure_ascii=False, indent=1)
 print(f"checked {checked}, excluded {len(excluded)} (known historical time-zone cases)")

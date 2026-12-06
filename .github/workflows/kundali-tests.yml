@@ -138,5 +138,5 @@ jobs:
           done
       - name: Independent astronomical reference validation
         run: |
-          node tests/regression/run.cjs --only=births --lang=ne || true
+          node tests/regression/run.cjs --only=births --lang=ne
           python3 tests/reference/validate.py "$RUNNER_TEMP/ephe"

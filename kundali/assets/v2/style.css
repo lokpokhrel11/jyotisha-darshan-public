@@ -240,3 +240,8 @@ label small,.check-table td small,.field-hint{font-size:.875rem}
 .tp-row .tp-p{flex:1.9 1 0}
 .tp-sep{color:var(--muted);font-weight:600}
 .tp-dt .tp-date{margin:0 0 6px}
+/* iPhone Safari zooms into any form field whose text is smaller than 16 px; keep fields at 16 px on phones and touch screens. */
+@media (max-width:760px),(pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea,.lang-select{font-size:16px}}
+/* Narrow phones: keep the time menus inside the screen; AM/PM moves to its own line. */
+.fields > *, .tp, .tp-row{min-width:0}
+@media (max-width:380px){.tp-row{flex-wrap:wrap;row-gap:6px}.tp-row .tp-p{flex:1 1 100%}}
