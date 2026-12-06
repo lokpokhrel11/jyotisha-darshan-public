@@ -1123,6 +1123,65 @@ function loadPractice(id) {
 window.addEventListener('langchange', () => { renderPracticeLinks(); renderPracticeBanner(); });
 renderPracticeLinks();
 
+// Stage 1: lesson examples (invented births) opened from the course with ?example=<id>,
+// and links from the results to the course lessons that explain each value.
+const COURSE = 'https://lokpokhrel11.github.io/jyotisha-darshan/';
+const lessonUrl = (chapter, anchor) => COURSE + (lang === 'en' ? 'en/' : '') + 'index.html?chapter=' + chapter + '#' + anchor;
+const KTM = {place:'Kathmandu', zone:'Asia/Kathmandu', lat:'27.7172', lon:'85.324'};
+const EXAMPLES = {
+  lagna: {chapter:2, anchor:'chapter2', focus:'resultTitle', inputs:{calendar:'ad', date:'1988-11-30', time:'07:20:00', ...KTM},
+    title:['अध्याय २ को उदाहरण: लग्न र भाव', 'Chapter 2 example: lagna and houses', 'अध्याय 2 का उदाहरण: लग्न और भाव']},
+  istakala: {chapter:4, anchor:'istakala', focus:'resultTitle', inputs:{calendar:'ad', date:'2001-02-17', time:'05:10:00', place:'Pokhara', zone:'Asia/Kathmandu', lat:'28.2096', lon:'83.9856'},
+    title:['अध्याय ४ को उदाहरण: सूर्योदयअघिको जन्मको इष्टकाल', 'Chapter 4 example: iṣṭakāla for a birth before sunrise', 'अध्याय 4 का उदाहरण: सूर्योदय से पहले जन्म का इष्टकाल']},
+  dasha: {chapter:5, anchor:'dashaBalance', focus:'secDasha', inputs:{calendar:'ad', date:'1995-07-12', time:'14:20:00', ...KTM},
+    title:['अध्याय ५–६ को उदाहरण: भयात, भभोग र दशा शेष', 'Chapters 5–6 example: bhayāta, bhabhoga and the daśā balance', 'अध्याय 5–6 का उदाहरण: भयात, भभोग और दशा शेष']},
+};
+const LESSONS = [
+  [1, 'chapter1Expanded', ['तिथि, वार, योग र करण', 'Tithi, weekday, yoga and karaṇa', 'तिथि, वार, योग और करण']],
+  [1, 'nakshatraTable', ['नक्षत्र, पाउ र नामाक्षर', 'Nakṣatra, pāda and name syllable', 'नक्षत्र, पाद और नामाक्षर']],
+  [2, 'chapter2', ['लग्न, राशि र भाव', 'Lagna, signs and houses', 'लग्न, राशि और भाव']],
+  [3, 'chapter3', ['ग्रह र तिनको स्थिति', 'The planets and their condition', 'ग्रह और उनकी स्थिति']],
+  [4, 'istakala', ['इष्टकाल', 'Iṣṭakāla', 'इष्टकाल']],
+  [4, 'localSunrise', ['स्थानीय सूर्योदय', 'Local sunrise', 'स्थानीय सूर्योदय']],
+  [5, 'chapter5', ['भयात र भभोग', 'Bhayāta and bhabhoga', 'भयात और भभोग']],
+  [5, 'dashaBalance', ['विंशोत्तरी दशा शेष', 'Viṃśottarī daśā balance', 'विंशोत्तरी दशा शेष']],
+  [6, 'antardasha', ['अन्तर्दशा', 'Antardaśā', 'अंतर्दशा']],
+  [6, 'tribhagi', ['त्रिभागी दशा', 'Tribhāgī daśā', 'त्रिभागी दशा']],
+  [6, 'yogini', ['योगिनी दशा', 'Yoginī daśā', 'योगिनी दशा']],
+];
+let lessonExample = null;
+function renderLessons() {
+  const box = byId('secLessons'); if (!box) return;
+  box.querySelector('summary').textContent = L('सम्बन्धित पाठ', 'Related lessons', 'संबंधित पाठ');
+  box.querySelector('p').textContent = L('यी मान कसरी निकालिन्छन् भन्ने कुरा ज्योतिष दर्शनका पाठमा छ।', 'How these values are worked out is taught in the Jyotisha Darshan course.', 'ये मान कैसे निकाले जाते हैं, यह ज्योतिष दर्शन के पाठों में है।');
+  const ul = byId('lessonLinks'); ul.replaceChildren();
+  for (const [chapter, anchor, label] of LESSONS) {
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.href = lessonUrl(chapter, anchor); a.textContent = pick(label); a.rel = 'noopener';
+    li.append(a, ' · ' + L('अध्याय ', 'chapter ', 'अध्याय ') + nep(chapter)); ul.append(li);
+  }
+  const banner = byId('lessonBanner'), e = lessonExample && EXAMPLES[lessonExample];
+  banner.hidden = !e; banner.replaceChildren(); if (!e) return;
+  const strong = document.createElement('strong'); strong.textContent = pick(e.title);
+  const back = document.createElement('a'); back.href = lessonUrl(e.chapter, e.anchor); back.textContent = L('पाठमा फर्कनुहोस्', 'Back to the lesson', 'पाठ पर लौटें');
+  banner.append(strong, ' · ' + L('काल्पनिक जन्म; कुनै व्यक्तिको विवरण होइन।', 'An invented birth, not a real person.', 'काल्पनिक जन्म; किसी व्यक्ति का विवरण नहीं।'), back);
+}
+function loadExample(id) {
+  const e = EXAMPLES[id]; if (!e) return;
+  if (generate.disabled) { setTimeout(() => loadExample(id), 60); return; }
+  lessonExample = id;
+  clearBirthplaceChoice();
+  form.reset();
+  for (const [key, value] of Object.entries({mode:'auto', name:pick(e.title), ...e.inputs})) { const control = form.elements.namedItem(key); if (control && 'value' in control) control.value = value; }
+  syncMode(); previewDate();
+  const done = () => { if (!byId('results').hidden) { renderLessons(); byId(e.focus)?.scrollIntoView({block:'start'}); } else setTimeout(done, 100); };
+  generate.click(); setTimeout(done, 100);
+}
+for (const type of ['input', 'change']) form.addEventListener(type, event => { if (lessonExample && event.isTrusted) { lessonExample = null; renderLessons(); } });   // the user's own entry ends the example
+window.addEventListener('langchange', renderLessons);
+renderLessons();
+{ const id = new URLSearchParams(location.search).get('example'); if (id && EXAMPLES[id]) setTimeout(() => loadExample(id), 0); }
+
 import {initCheck} from './check.js';
 async function sweReady() {
   if (!ephemeris) ephemeris = import('./vendor/ephemeris.mjs').then(module => module.default.init()).catch(error => { ephemeris = null; throw error; });

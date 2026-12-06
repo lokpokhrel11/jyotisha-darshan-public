@@ -116,3 +116,12 @@ Branches: `stage0/shared-core` (this repository, 2ce5d22) and `stage0/privacy-fo
 - `docs/CHART-FILE-FORMAT.md` documents format 2; `tests/quality/chart_file.cjs` checks it and a reopen.
 - Course site: fonts self-hosted, the Kundali privacy section added (same text as the preview), service worker cache v84, search index rebuilt. Course tests pass locally and in CI.
 - Not done, waiting for the owner: which course repository is canonical, and one site or two.
+
+## 2026-12-06 · Session 4 · Stage 1 (no cost, not deployed)
+
+Branches: `stage1/links` (this repository) and `stage1/lesson-links` (`jyotisha-darshan`, built on `stage0/privacy-fonts`).
+- App: `?example=lagna|istakala|dasha` opens an invented chart for a lesson, with a banner that names the lesson, says the birth is invented and links back; the banner goes away when the user edits the form. A "Related lessons" section under the results links eleven values to the course chapter that teaches them, in the user's language. Neither is printed.
+- Course: chapters 2, 4 and 5 (both editions) link to the matching example.
+- The चिना जाँच practice cases already linked from the course to the app (`?case=`); unchanged.
+- New test `tests/quality/lessons.cjs` (in CI, with the course site checked out): examples open, banner text, 11 links per language, every linked lesson anchor opens visibly.
+- Regression zero differences; UI 34/34; accessibility 30 checks; audit, chart file contract and planted 19/19 pass.

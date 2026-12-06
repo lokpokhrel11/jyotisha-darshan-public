@@ -245,3 +245,5 @@ label small,.check-table td small,.field-hint{font-size:.875rem}
 /* Narrow phones: keep the time menus inside the screen; AM/PM moves to its own line. */
 .fields > *, .tp, .tp-row{min-width:0}
 @media (max-width:380px){.tp-row{flex-wrap:wrap;row-gap:6px}.tp-row .tp-p{flex:1 1 100%}}
+.lesson-banner{margin:0 0 1rem;padding:.7rem .9rem;border:1px solid var(--border);border-radius:8px;background:var(--panel)}.lesson-banner a{margin-left:.4em}#lessonLinks{columns:2 16rem;padding-left:1.1rem}#lessonLinks li{break-inside:avoid;margin:.2rem 0}
+@media print{#lessonBanner,#secLessons{display:none!important}}
