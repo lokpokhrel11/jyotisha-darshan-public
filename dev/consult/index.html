@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>परामर्श फाइल · Consultation desk</title>
+<!-- Stage 2: the practitioner's side of a consultation, with no server. Opens the client's intake copy (.txt from
+     the course site's intake form) and saved chart file (.json from Kundali Kaksha), checks that they describe the
+     same birth, and keeps notes in a file on this device. Nothing is sent or stored by the page. Not deployed:
+     it lives under dev/ and is opened from a local copy of the repository. -->
+<style>
+:root{--bg:#F7F2E8;--panel:#fffdf8;--ink:#1d2230;--muted:#5b6070;--line:#ddd3c2;--accent:#8E2C1F;--ok:#2f6b45;--warn:#9a5b00;--bad:#9b1c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#16181f;--panel:#1e2029;--ink:#ece8df;--muted:#a8acb8;--line:#3a3d48;--accent:#e08b7c;--ok:#7cc59a;--warn:#e0b060;--bad:#f08a8a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Devanagari","Inter",system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:1.5rem 1rem 4rem}h1{font-size:1.6rem;margin:.2rem 0}h2{font-size:1.15rem;margin:0 0 .6rem}
+.lead{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem}.files label{display:block;font-weight:600}.files input{display:block;margin-top:.35rem;max-width:100%}
+dl{display:grid;grid-template-columns:minmax(9rem,max-content) 1fr;gap:.25rem 1rem;margin:0}dt{color:var(--muted)}dd{margin:0;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+.ok{color:var(--ok);font-weight:600}.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}
+textarea{width:100%;min-height:12rem;font:inherit;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{font:inherit;padding:.5rem .9rem;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}button.secondary{background:transparent;color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}.note{font-size:.9rem;color:var(--muted)}[hidden]{display:none!important}
+.error{color:var(--bad)}
+@media print{.files,.actions,.no-print{display:none}body{background:#fff;color:#000}.panel{border:0}}
+</style>
+</head>
+<body>
+<main>
+<p class="lead">ज्योतिष दर्शन · Consultation desk</p>
+<h1>परामर्श फाइल</h1>
+<p class="lead">जातकले पठाएको विवरण (.txt) र कुण्डली कक्षबाट बचत गरिएको चार्ट फाइल (.json) यहाँ खोल्नुहोस्। पानाले केही पनि पठाउँदैन वा सुरक्षित राख्दैन; टिपोट तपाईंकै उपकरणमा फाइलका रूपमा बचत हुन्छ।</p>
+
+<section class="panel files no-print" aria-label="फाइल खोल्नुहोस्">
+  <label>जातक विवरण (.txt)<input type="file" id="intakeFile" accept=".txt,text/plain"></label>
+  <label>चार्ट फाइल (.json)<input type="file" id="chartFile" accept=".json,application/json"></label>
+  <label>पहिलेको टिपोट फाइल (.json)<input type="file" id="notesFile" accept=".json,application/json"></label>
+</section>
+<p id="error" class="error" role="alert"></p>
+
+<section class="panel" id="clientPanel" hidden><h2>जातक विवरण</h2><dl id="client"></dl></section>
+<section class="panel" id="chartPanel" hidden><h2>चार्ट</h2><dl id="chart"></dl><p class="note" id="chartNote"></p></section>
+<section class="panel" id="matchPanel" hidden><h2>विवरण मिल्छ कि मिल्दैन</h2>
+  <table><thead><tr><th>विषय</th><th>जातक विवरण</th><th>चार्ट फाइल</th><th>स्थिति</th></tr></thead><tbody id="match"></tbody></table>
+  <p class="note">फरक देखिए जातकसँग सोध्नुहोस्; चार्ट फाइल कुण्डली कक्षमा खोलेर विवरण मिलाउन सकिन्छ।</p></section>
+<section class="panel" id="notesPanel" hidden><h2>टिपोट</h2>
+  <textarea id="notes" aria-label="टिपोट"></textarea>
+  <div class="actions"><button type="button" id="saveNotes">टिपोट फाइल बचत गर्नुहोस्</button><button type="button" class="secondary" id="print">प्रिन्ट</button><button type="button" class="secondary" id="clear">सबै हटाउनुहोस्</button></div>
+  <p class="note">टिपोट फाइलमा जातक विवरण, चार्ट र टिपोट सबै हुन्छ। यो संवेदनशील व्यक्तिगत विवरण हो; गोपनीयता नीतिअनुसार राख्नुहोस् र १२ महिनापछि मेटाउनुहोस्।</p>
+  <p class="note" id="status" role="status"></p></section>
+</main>
+<script src="../../nakshatra-data.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const DEV = '०१२३४५६७८९', ascii = s => String(s ?? '').replace(/[०-९]/g, d => DEV.indexOf(d));
+const nep = s => String(s).replace(/\d/g, d => DEV[d]);
+const NAK = window.JyotishaNakshatra;
+const SIGNS = NAK ? NAK.signs : ['मेष','वृष','मिथुन','कर्कट','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुम्भ','मीन'];
+
+// Field labels written by the intake form (course site), Nepali and English editions.
+const LABELS = {
+  name: ['पूरा नाम', 'Full name'], chart_name: ['चिनाको नाम', 'Name on chart'], gender: ['लिङ्ग', 'Gender'], calendar: ['पात्रो', 'Calendar'],
+  birth_date: ['जन्म मिति', 'Date of birth'], birth_time: ['जन्म समय', 'Time of birth'], time_source: ['समयको स्रोत', 'Source of birth time'],
+  birthplace: ['जन्मस्थान', 'Place of birth'], residence: ['बसोबासको देश', 'Country of residence'], service: ['सेवा', 'Service'],
+  question: ['मुख्य प्रश्न', 'Main question'], events: ['घटना र मिति', 'Events and dates'],
+  partner_name: ['अर्को व्यक्तिको नाम', 'Other person: name'], partner_calendar: ['अर्को व्यक्तिको पात्रो', 'Other person: calendar'],
+  partner_date: ['अर्को व्यक्तिको जन्म मिति', 'Other person: date of birth'], partner_time: ['अर्को व्यक्तिको जन्म समय', 'Other person: time of birth'],
+  partner_place: ['अर्को व्यक्तिको जन्मस्थान', 'Other person: place of birth'], partner_consent: ['अर्को व्यक्तिको सहमति', 'Other person: consent'],
+  contact: ['सम्पर्क', 'Contact'], session: ['सत्रको माध्यम', 'Session format'], availability: ['समय र समयक्षेत्र', 'Times and time zone'], consent: ['सहमति', 'Consent'],
+};
+const BY_LABEL = Object.fromEntries(Object.entries(LABELS).flatMap(([k, [ne, en]]) => [[ne, k], [en, k]]));
+const LABEL_LIST = Object.keys(BY_LABEL).sort((x, y) => y.length - x.length);   // longest first: "Other person: name" before "Name"
+
+function parseIntake(text) {
+  const lines = text.replace(/\r/g, '').split('\n');
+  if (!/जातक विवरण|Client details/.test(lines[0] || '')) throw Error('यो ज्योतिष दर्शनको जातक विवरण फाइल जस्तो देखिँदैन।');
+  const out = {}; let last = null;
+  for (const line of lines.slice(1)) {
+    // Nepali copies write "label — answer", English copies "label: answer".
+    const label = LABEL_LIST.find(l => line.startsWith(l + ' — ') || line.startsWith(l + ': ')), key = label && BY_LABEL[label];
+    if (key) { out[key] = line.slice(label.length).replace(/^( — |: )/, '').trim(); last = key; }
+    else if (last && line.trim() && (last === 'question' || last === 'events')) out[last] += '\n' + line.trim();   // a line break inside a long answer
+  }
+  if (!out.name || !out.birth_date) throw Error('जातक विवरणमा नाम वा जन्म मिति भेटिएन।');
+  return out;
+}
+
+function checkChart(c) {
+  if (c?.format !== 'jyotisha-private-chart' || ![1, 2].includes(c.version) || !c.inputs || !Array.isArray(c.positionsMas)) throw Error('यो कुण्डली कक्षबाट बचत गरिएको चार्ट फाइल होइन।');
+  return c;
+}
+
+const state = {intake: null, chart: null, notes: ''};
+const row = (dl, k, v) => { if (v === undefined || v === null || v === '') return; const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; dl.append(dt, dd); };
+function lonText(mas) { const d = mas / 3600000, s = Math.floor(d / 30), r = d - s * 30; const deg = Math.floor(r), min = Math.floor((r - deg) * 60); return `${SIGNS[s]} ${nep(deg)}°${nep(String(min).padStart(2, '0'))}′`; }
+function nakText(mas) {
+  if (!NAK) return '';
+  const d = mas / 3600000, n = Math.floor(d / (40 / 3)), p = Math.floor((d % (40 / 3)) / (10 / 3));
+  return `${NAK.data[n].name} · पाउ ${nep(p + 1)} · नामाक्षर ${NAK.data[n].syll[p]}`;
+}
+
+function render() {
+  const {intake: x, chart: c} = state;
+  $('clientPanel').hidden = !x; $('chartPanel').hidden = !c; $('notesPanel').hidden = !x && !c; $('matchPanel').hidden = !(x && c);
+  if (x) { const dl = $('client'); dl.replaceChildren(); for (const [k, [ne]] of Object.entries(LABELS)) row(dl, ne, x[k]); }
+  if (c) {
+    const dl = $('chart'); dl.replaceChildren(); const i = c.inputs, a = c.astronomy || {};
+    row(dl, 'नाम (फाइलमा)', i.name);
+    row(dl, 'मिति', `ई.सं. ${c.dates?.ad || i.date || ''}${c.dates?.bs ? ' · वि.सं. ' + nep(c.dates.bs) : ''}`);
+    row(dl, 'समय', i.timeMode === 'ishta' ? 'इष्टकाल ' + i.ishta : i.time);
+    row(dl, 'स्थान', [i.place, i.lat && i.lon ? `${i.lat}, ${i.lon}` : ''].filter(Boolean).join(' · '));
+    row(dl, 'समयक्षेत्र', [a.timezone || i.zone, a.offset || i.offset].filter(Boolean).join(' · '));
+    row(dl, 'विधि', i.mode === 'manual' ? 'हातले राखिएका भोगांश' : `स्वचालित · अयनांश ${({lahiri: 'लाहिरी', raman: 'रमन', krishnamurti: 'कृष्णमूर्ति (KP)'})[i.ayan] || i.ayan || ''} · राहु ${i.node === 'true' ? 'स्पष्ट' : 'मध्यम'}`);
+    row(dl, 'लग्न', lonText(c.positionsMas[0]));
+    row(dl, 'चन्द्र', lonText(c.positionsMas[2]));
+    row(dl, 'नक्षत्र', nakText(c.positionsMas[2]));
+    if (c.check?.result) { const counts = {}; for (const r of c.check.result) counts[r.st] = (counts[r.st] || 0) + 1; row(dl, 'चिना जाँच', Object.entries(counts).map(([s, n]) => `${s} ${nep(n)}`).join(' · ') + (c.check.fits?.length ? ' · ' + c.check.fits.join('; ') : '')); }
+    row(dl, 'एप संस्करण', [c.appVersion, c.savedAt && c.savedAt.slice(0, 10)].filter(Boolean).join(' · बचत ') );
+    $('chartNote').textContent = c.testedRange && c.testedRange.inside === false ? (c.testedRange.note || 'यो मिति प्रमाणित दायराबाहिर छ।') : 'पूरा कुण्डली हेर्न यही फाइल कुण्डली कक्षको "फाइल खोल्नुहोस्" बाट खोल्नुहोस्।';
+  }
+  if (x && c) renderMatch(x, c);
+  $('notes').value = state.notes;
+}
+
+// Compare the intake's birth details with the chart file's.
+function renderMatch(x, c) {
+  const tb = $('match'); tb.replaceChildren();
+  const add = (what, a, b, st) => { const tr = tb.insertRow(); [what, a, b].forEach(t => tr.insertCell().textContent = t || '—'); const td = tr.insertCell(); const s = document.createElement('span'); s.className = st[1]; s.textContent = st[0]; td.append(s); };
+  const OK = ['मिल्छ', 'ok'], DIFF = ['फरक', 'bad'], OPEN = ['जाँच्नुहोस्', 'warn'];
+  const bs = /वि\.?\s*सं|BS/i.test(x.calendar || ''), ad = /ई\.?\s*सं|AD/i.test(x.calendar || '');
+  const m = ascii(x.birth_date).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+  const given = m ? [m[1], m[2].padStart(2, '0'), m[3].padStart(2, '0')].join('-') : null;
+  const chartDate = bs ? c.dates?.bs : ad ? c.dates?.ad : null;
+  add('जन्म मिति', x.calendar ? `${x.calendar} ${x.birth_date}` : x.birth_date, bs ? 'वि.सं. ' + (c.dates?.bs || '—') : 'ई.सं. ' + (c.dates?.ad || '—'),
+    !given || !chartDate ? OPEN : given === chartDate ? OK : DIFF);
+  const t1 = ascii(x.birth_time).match(/^(\d{1,2}):(\d{2})/), t2 = ascii(c.inputs.time).match(/^(\d{1,2}):(\d{2})/);
+  add('जन्म समय', x.birth_time, c.inputs.timeMode === 'ishta' ? 'इष्टकाल ' + c.inputs.ishta : c.inputs.time,
+    !t1 || !t2 ? OPEN : Number(t1[1]) * 60 + Number(t1[2]) === Number(t2[1]) * 60 + Number(t2[2]) ? OK : DIFF);
+  const norm = s => ascii(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const p1 = norm(x.birthplace), p2 = norm(c.inputs.place), first = p1.split(' ')[0];
+  add('जन्मस्थान', x.birthplace, c.inputs.place, !p1 || !p2 ? OPEN : p2.includes(first) || p1.includes(p2.split(' ')[0]) ? OK : OPEN);
+  add('समयको स्रोत', x.time_source, '', /अनुमान|थाहा छैन|estimate|not known/i.test(x.time_source || '') ? OPEN : ['भरपर्दो', 'ok']);
+}
+
+async function readFile(input) { const f = input.files[0]; input.value = ''; if (!f) return null; if (f.size > 200000) throw Error('फाइल धेरै ठूलो छ।'); return f.text(); }
+function guard(fn) { return async e => { $('error').textContent = ''; try { await fn(e); render(); } catch (err) { $('error').textContent = err.message; } }; }
+$('intakeFile').addEventListener('change', guard(async e => { const t = await readFile(e.target); if (t) state.intake = parseIntake(t); }));
+$('chartFile').addEventListener('change', guard(async e => { const t = await readFile(e.target); if (t) state.chart = checkChart(JSON.parse(t)); }));
+$('notesFile').addEventListener('change', guard(async e => {
+  const t = await readFile(e.target); if (!t) return; const n = JSON.parse(t);
+  if (n?.format !== 'jyotisha-consult-notes' || n.version !== 1) throw Error('यो यस पानाबाट बचत गरिएको टिपोट फाइल होइन।');
+  state.intake = n.intake || null; state.chart = n.chart ? checkChart(n.chart) : null; state.notes = n.notes || '';
+}));
+$('notes').addEventListener('input', e => { state.notes = e.target.value; });
+$('saveNotes').addEventListener('click', () => {
+  const body = {format: 'jyotisha-consult-notes', version: 1, savedAt: new Date().toISOString(), intake: state.intake, chart: state.chart, notes: state.notes};
+  const who = (state.intake?.name || state.chart?.inputs?.name || 'case').replace(/[^\p{L}\p{N}]+/gu, '-').slice(0, 40);
+  const url = URL.createObjectURL(new Blob([JSON.stringify(body, null, 1)], {type: 'application/json'}));
+  const a = document.createElement('a'); a.href = url; a.download = `consult-${who}-${body.savedAt.slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $('status').textContent = 'टिपोट फाइल डाउनलोड भयो। पानाले केही सुरक्षित राखेको छैन।';
+});
+$('print').addEventListener('click', () => window.print());
+$('clear').addEventListener('click', () => { state.intake = state.chart = null; state.notes = ''; $('status').textContent = ''; render(); });
+window.addEventListener('beforeunload', e => { if (state.notes) { e.preventDefault(); e.returnValue = ''; } });
+render();
+</script>
+</body>
+</html>

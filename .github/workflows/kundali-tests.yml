@@ -69,6 +69,11 @@ jobs:
         env:
           COURSE_DIR: ${{ github.workspace }}/course-site
         run: node tests/quality/lessons.cjs
+      - name: Consultation desk (intake copy from the course form, chart file, notes)
+        if: always()
+        env:
+          COURSE_DIR: ${{ github.workspace }}/course-site
+        run: node tests/quality/consult.cjs
       - name: Offline single-file edition
         if: always()
         env:

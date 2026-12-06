@@ -125,3 +125,9 @@ Branches: `stage1/links` (this repository) and `stage1/lesson-links` (`jyotisha-
 - The चिना जाँच practice cases already linked from the course to the app (`?case=`); unchanged.
 - New test `tests/quality/lessons.cjs` (in CI, with the course site checked out): examples open, banner text, 11 links per language, every linked lesson anchor opens visibly.
 - Regression zero differences; UI 34/34; accessibility 30 checks; audit, chart file contract and planted 19/19 pass.
+
+## 2026-12-06 · Session 4 · Stage 2 (no cost, not deployed)
+
+Branch `stage2/consult` (on `stage1/links`). No change to the course site was needed: its intake form already downloads a local text copy.
+- `dev/consult/index.html`: the practitioner's desk. Opens the intake copy (Nepali or English) and a chart file, shows both, checks that date, time and place agree, and saves notes as a file holding intake, chart and notes, which reopens later. Sends nothing; stores nothing in the browser. Kept under `dev/` so it is not published.
+- `tests/quality/consult.cjs` (in CI): intake copies made by the course site's own form in both languages, a matching and a differing birth time, notes saved and reopened, no network requests, nothing stored.
