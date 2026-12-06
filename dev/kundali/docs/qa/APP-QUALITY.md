@@ -7,7 +7,7 @@ Branch `qa/app-quality`, 6 December 2026. Scope follows the development brief: m
 | Area | Method | Result |
 |---|---|---|
 | Error handling | `tests/quality/audit.cjs`: 12 bad inputs (impossible AD and BS dates, BS outside the table, time 25:61, empty time, no place, unknown place, latitude 95, unknown time zone, malformed offset, years 3500 and 0800) in Nepali and English | Every input gives a message in the chosen language, no chart is drawn, no script error. One message was misleading (below, fixed). |
-| Data privacy | Same script records every request while the app draws a chart and while 13 course pages load; outside hosts are blocked so nothing leaves the test machine | The Kundali app makes no outside request. Every course page asks `fonts.googleapis.com` for fonts; the privacy page already says so. Storage behaviour was already covered by `tests/ui/run.cjs` (no birth details stored; API key never stored). |
+| Data privacy | Same script records every request while the app draws a chart and while 13 course pages load; outside hosts are blocked so nothing leaves the test machine | At first review, the Kundali app made no outside request and every course page asked `fonts.googleapis.com` for fonts. After the change below, no page contacts any other host. Storage behaviour was already covered by `tests/ui/run.cjs` (no birth details stored; API key never stored). |
 | Storage faults on course pages | Course pages opened with browser storage blocked and with corrupted saved scores | Quizzes and the chapter 2 exam still load; no script error. |
 | Calculator consistency | `tests/quality/tithi_consistency.cjs`: the course tithi calculator (Nepali and English) is given the Sun and Moon longitudes the app printed for the 240 test births | 480 of 480 agree with the app's tithi. |
 | Quizzes | `tests/quality/quiz_keys.cjs`: 40 questions per edition | All keys point at an option; Nepali and English keys and order match; 18 computable questions (angles, counts, sign lords, house counting) recomputed from first principles, all correct. |
@@ -27,13 +27,13 @@ Branch `qa/app-quality`, 6 December 2026. Scope follows the development brief: m
 
 Regression (240 births and 26 feature cases, Nepali and English), traditional, UI and accessibility suites pass with zero differences after these changes.
 
-## Findings for decision (not changed)
+## Decisions taken (owner approval, 6 December 2026)
 
-1. Reference to Guruji in the app. The manual-entry note says the automatic method "has not yet been verified against Guruji's almanac or the committee's method" (गुरुजीको पात्रो वा समितिको गणना पद्धति). This names the teacher in public text and does not say which committee. A neutral version would be: "स्वचालित विधि परम्परागत पञ्चाङ्ग पद्धतिसँग अझै प्रमाणित भएको छैन।"
-2. Google Fonts on the course pages. Every course page contacts Google for fonts. The privacy page discloses this. The fonts could be served from the site instead, as the Kundali app already does, with the same typefaces and no visible change. This removes the only third-party request.
-3. Amāvasyā and Amāvāsyā. The course writes Amāvasyā, the app Amāvāsyā. Both spellings are attested; one should be chosen for both.
-4. Privacy page and the Kundali app. The privacy page does not describe the app, including the optional photo reading that sends a photo to Anthropic with the user's own key. This needs a section before the app is offered publicly again.
-5. Course and app are separate. The course pages do not link to the app (public access is withdrawn), and the app links to the rest of the site only at the fee page. How they should connect is part of the Phase 5 architecture work.
+1. Reference to Guruji in the app. The manual-entry note said the automatic method "has not yet been verified against Guruji's almanac or the committee's method". It now reads "स्वचालित विधि परम्परागत पञ्चाङ्ग पद्धतिसँग अझै प्रमाणित भएको छैन।" (English: "not yet verified against the traditional pañcāṅga method").
+2. Google Fonts. The course pages now load the same typefaces and weights from the site's own `fonts/` folder (from the @fontsource packages, SIL Open Font License). The audit now fails if any page contacts another host; none does.
+3. Amāvasyā. The app's English text now writes Amāvasyā, as the course does, matching the Devanagari अमावस्या.
+4. Privacy page. Both editions have a new section on Kundali Kaksha: calculation in the browser, what is remembered (language, theme, chart style), saved files stay on the user's device, and the optional photo reading that sends the photo to Anthropic with the user's own key. The note about Google Fonts was replaced.
+5. Course and app are still separate; how they connect is part of the Phase 5 architecture work.
 
 ## Touch targets at 360 px
 

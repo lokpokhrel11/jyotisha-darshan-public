@@ -90,3 +90,10 @@ Found (for decision)
 
 Next
 - Owner decisions above; then Phase 5 architecture notes (no monetization).
+
+Owner decisions (6 December, same session): approved the wording fixes, the privacy section, a git history rewrite to remove the real birth, and merging to `main` to restore public access.
+- Manual-entry note reworded without Guruji's almanac or a committee.
+- Course fonts self-hosted in `fonts/`; audit now fails on any third-party request (none).
+- English "Amāvasyā" in the app; regression expected files edited for that word only (recorded in CHANGES-OUTPUT.md).
+- Privacy page (ne, en): new Kundali Kaksha section; fonts note replaced.
+- Tests after the changes: regression zero differences; tithi 480/480; quizzes 0 problems; audit passes; UI 34/34; accessibility 30 checks; traditional 10/10; course calculators pass.

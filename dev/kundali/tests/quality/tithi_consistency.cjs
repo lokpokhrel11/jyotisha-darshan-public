@@ -34,8 +34,7 @@ function agree(lang, app, out) {
   if (lang === 'ne') return out.includes(app);
   const m = out.match(/therefore ([^,]+), lunar day \d+ of the (bright|dark) fortnight/);
   if (!m) return false;
-  // The course writes Amāvasyā, the app Amāvāsyā (both attested spellings; see the Phase 4 terminology notes).
-  const name = m[1].replace(/\s*\(.*\)\s*$/, '').trim().replace('Amāvasyā', 'Amāvāsyā');
+  const name = m[1].replace(/\s*\(.*\)\s*$/, '').trim();
   return app.includes(name) && app.includes(m[2] === 'bright' ? 'Śukla' : 'Kṛṣṇa');
 }
 const norm = s => s.normalize('NFC').replace(/\s+/g, ' ').trim();

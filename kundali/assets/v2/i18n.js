@@ -40,7 +40,7 @@ const N = {
     short: ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'],
     weekdays: 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' '),
     tithis: 'Pratipadā Dvitīyā Tṛtīyā Caturthī Pañcamī Ṣaṣṭhī Saptamī Aṣṭamī Navamī Daśamī Ekādaśī Dvādaśī Trayodaśī Caturdaśī'.split(' '),
-    paksha: ['Śukla ', 'Kṛṣṇa '], purnima: 'Pūrṇimā', amavasya: 'Amāvāsyā',
+    paksha: ['Śukla ', 'Kṛṣṇa '], purnima: 'Pūrṇimā', amavasya: 'Amāvasyā',
     yogas: ['Viṣkumbha', 'Prīti', 'Āyuṣmān', 'Saubhāgya', 'Śobhana', 'Atigaṇḍa', 'Sukarmā', 'Dhṛti', 'Śūla', 'Gaṇḍa', 'Vṛddhi', 'Dhruva', 'Vyāghāta', 'Harṣaṇa', 'Vajra', 'Siddhi', 'Vyatīpāta', 'Varīyān', 'Parigha', 'Śiva', 'Siddha', 'Sādhya', 'Śubha', 'Śukla', 'Brahma', 'Indra', 'Vaidhṛti'],
     karanas: ['Bava', 'Bālava', 'Kaulava', 'Taitila', 'Gara', 'Vaṇija', 'Viṣṭi'], fixedKaranas: ['Kiṃstughna', 'Śakuni', 'Catuṣpada', 'Nāga'],
     yoginis: ['Maṅgalā', 'Piṅgalā', 'Dhānyā', 'Bhrāmarī', 'Bhadrikā', 'Ulkā', 'Siddhā', 'Saṅkaṭā'],

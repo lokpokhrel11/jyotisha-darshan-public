@@ -159,9 +159,9 @@ async function textSection(browser, url) {
   }
   if (!only || only === 'errors') { const bs = findings.errors.find(e => e.name === 'impossible BS date' && e.lang === 'en');
     if (bs && !/month is 1–12/.test(bs.message)) fail.push('errors: an impossible BS month is reported as out of range'); }
-  if ((!only || only === 'network') && Object.keys(findings.network['kundali/'] || {}).length) fail.push('network: the Kundali app contacted ' + Object.keys(findings.network['kundali/']).join(', '));
+  if (!only || only === 'network') for (const [pg, hosts] of Object.entries(findings.network)) if (Object.keys(hosts).length) fail.push(`network: ${pg} contacted ` + Object.keys(hosts).join(', '));
   if (!only || only === 'links') for (const l of findings.links) fail.push(`links: ${l.page} → ${l.link} (${l.problem})`);
   fail.forEach(f => console.log('FAIL ' + f));
-  console.log(fail.length ? `FAIL: ${fail.length}` : 'PASS: error handling, app network isolation and links');
+  console.log(fail.length ? `FAIL: ${fail.length}` : 'PASS: error handling, no third-party requests, links');
   process.exit(fail.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });
