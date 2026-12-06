@@ -1,6 +1,6 @@
 import NepaliDate from './vendor/nepali-date.mjs';
 import {findBirthplaces} from './birthplace.js';
-import {initTimePickers} from './timepick.js';
+import {initTimePickers, initIshtaPicker} from './timepick.js';
 import {L, lang, num, names, names as nameLists, nakName, syllable, translateDOM, setLang} from './i18n.js';
 const byId = id => document.getElementById(id);
 const form = byId('chartForm');
@@ -22,7 +22,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.01-ui5';
+const APP_VERSION = '2026.12.05-ishta1';
 let current = null;
 let reopening = null;
 let ephemeris;
@@ -97,8 +97,13 @@ function syncMode() {
   byId('riseLongitude').hidden = form.elements.riseMode.value !== 'ktm';
   const manualRise = ['ktm','local'].includes(form.elements.riseMode.value);
   for (const key of ['rise','priorRise']) form.elements[key].closest('label').hidden = !manualRise;
+  const ishta = form.elements.timeMode.value === 'ishta';
+  byId('clockField').hidden = ishta;
+  byId('ishtaField').hidden = !ishta;
+  for (const s of byId('clockField').querySelectorAll('.tp-h,.tp-p')) s.required = !ishta;
+  for (const s of byId('ishtaField').querySelectorAll('.tp-ig')) s.required = ishta;
 }
-for (const name of ['mode','riseMode','calendar']) form.elements[name].addEventListener('change', syncMode);
+for (const name of ['mode','riseMode','calendar','timeMode']) form.elements[name].addEventListener('change', syncMode);
 form.elements.preset.addEventListener('change',()=>{
   const place = locations[form.elements.preset.value];
   if (!place) return;
@@ -380,15 +385,7 @@ async function autoLongitudes(values, dates, birth) {
   const timezone=timeZone(values);
   const wall=dates.day+birth*1000, utc=timezone.birthUtc(wall);
   if (!Object.hasOwn(ayanNames, values.ayan) || !['mean','true'].includes(values.node)) throw Error(L('अयनांश र राहु विकल्प दुवै छान्नुहोस्।','Choose both the ayanāṃśa and the Rāhu option.','अयनांश और राहु विकल्प दोनों चुनें।'));
-  if (!ephemeris) {
-    ephemeris = import('./vendor/ephemeris.mjs').then(module => module.default.init()).catch(error => {
-      ephemeris = null;
-      throw error;
-    });
-  }
-  let swe;
-  try { swe = await ephemeris; }
-  catch (_) { throw Error(L('खगोलीय गणना खुल्न सकेन। पृष्ठ फेरि खोलेर प्रयास गर्नुहोस्।','Could not load the astronomical calculation. Reload the page and try again.','खगोलीय गणना नहीं खुली। पृष्ठ फिर खोलकर प्रयास करें।')); }
+  const swe = await loadEphemeris();
   const modes = {lahiri:swe.SE_SIDM_LAHIRI, raman:swe.SE_SIDM_RAMAN, krishnamurti:swe.SE_SIDM_KRISHNAMURTI};
   const codes = [swe.SE_SUN,swe.SE_MOON,swe.SE_MARS,swe.SE_MERCURY,swe.SE_JUPITER,swe.SE_VENUS,swe.SE_SATURN,values.node==='true'?swe.SE_TRUE_NODE:swe.SE_MEAN_NODE];
   const jd=jdUnix+utc/dayMs, flags=swe.SEFLG_MOSEPH|swe.SEFLG_SIDEREAL|swe.SEFLG_SPEED;
@@ -665,6 +662,11 @@ function display(record, dates, position, rise, period, metadata, relabel=false)
   if (metadata && /Kolkata|Calcutta/.test(metadata.timezone) && Number(dates.ad.slice(0,4))<1956) {
     notes.push(L('सावधानी: बम्बईमा सन् १९५५ सम्म बम्बई समय (+०४:५१) र कलकत्तामा १९४८ सम्म कलकत्ता समय (+०५:५३:२०) चल्थ्यो। ती सहरका पुराना जन्म-विवरण कुन घडीमा लेखिएका हुन् रुजु गर्नुहोस्; चिना जाँचले दुवै परीक्षण गर्छ।','Caution: Bombay kept Bombay Time (+04:51) until 1955 and Calcutta kept Calcutta Time (+05:53:20) until 1948. For old records from those cities, check which clock the time was written in; the chart check tests both.','सावधानी: बंबई में 1955 तक बंबई समय (+04:51) और कलकत्ता में 1948 तक कलकत्ता समय (+05:53:20) चलता था। उन शहरों के पुराने जन्म विवरण किस घड़ी में लिखे गए, यह मिलाएँ; कुंडली जाँच दोनों परखती है।'));
   }
+  if (record.timeMode==='ishta') {
+    const units=[L(' घडी',' ghaṭī',' घड़ी'),L(' पला',' pala',' पल'),L(' विपला',' vipala',' विपल')];
+    const shifted = record.ishtaDay && record.ishtaDay !== (record.calendar==='bs'?record.bsDate:record.date);
+    notes.push(L('जन्म समय इष्टकालबाट निकालिएको: ','Birth time worked out from the iṣṭakāla: ','जन्म समय इष्टकाल से निकाला गया: ')+nep(ascii(record.ishtaDay||''))+L(' को सूर्योदय ',' sunrise ',' का सूर्योदय ')+nep(record.ishtaRise||'')+' + '+ascii(record.ishta).split(':').map((x,i)=>nep(x)+units[i]).join(' ')+' = '+nep(record.time)+(shifted?L(' (मध्यरातपछि, अर्को मिति)',' (after midnight, next date)',' (मध्यरात्रि के बाद, अगली तिथि)'):'')+L('।','.','।'));
+  }
   if (rise) {
     notes.push(L('जन्मदिनको स्थानीय सूर्योदय ','Local sunrise on the birth day ','जन्म दिन का स्थानीय सूर्योदय ')+formatClock(rise.local)+(rise.automatic?L(' · Swiss Ephemeris को हिन्दू सूर्योदय, समुद्र सतह।',' · Hindu sunrise from the Swiss Ephemeris, at sea level.',' · Swiss Ephemeris का हिंदू सूर्योदय, समुद्र तल।'):rise.shifted?L(' · काठमाडौँ सन्दर्भ ८५°१९′ पूर्व, संशोधन '+nep(rise.offset)+' सेकेन्ड घटाइयो।',' · Kathmandu reference 85°19′ E; '+rise.offset+' seconds subtracted.',' · काठमांडू संदर्भ 85°19′ पूर्व, संशोधन '+rise.offset+' सेकंड घटाया।'):L(' · प्रविष्ट स्थानीय समय।',' · local time as entered.',' · प्रविष्ट स्थानीय समय।')));
     notes.push(L('इष्टकाल ','Iṣṭakāla ','इष्टकाल ')+duration(rise.elapsed)+L(' · आधार सूर्योदय ',' · from sunrise at ',' · आधार सूर्योदय ')+formatClock(rise.reference)+(rise.previous?L(' · अघिल्लो दिन।',' on the previous day.',' · पिछला दिन।'):L(' · सोही दिन।',' on the same day.',' · उसी दिन।')));
@@ -701,6 +703,54 @@ function display(record, dates, position, rise, period, metadata, relabel=false)
   }
   renderCase(byId('caseRecord'));
   window.dispatchEvent(new CustomEvent('chartready',{detail:{relabel}}));
+}
+
+// Iṣṭakāla → clock time: birth = sunrise of the entered day + iṣṭakāla (1 ghaṭī = 24 min, 1 pala = 24 s, 1 vipala = 0.4 s).
+// A result past midnight moves to the next civil date; the entered day is kept in ishtaDay.
+async function loadEphemeris() {
+  if (!ephemeris) {
+    ephemeris = import('./vendor/ephemeris.mjs').then(module => module.default.init()).catch(error => { ephemeris = null; throw error; });
+  }
+  try { return await ephemeris; }
+  catch (_) { throw Error(L('खगोलीय गणना खुल्न सकेन। पृष्ठ फेरि खोलेर प्रयास गर्नुहोस्।','Could not load the astronomical calculation. Reload the page and try again.','खगोलीय गणना नहीं खुली। पृष्ठ फिर खोलकर प्रयास करें।')); }
+}
+const formatClockAscii = s => [Math.floor(s/3600), Math.floor(s/60)%60, Math.round(s)%60].map(n => String(n).padStart(2,'0')).join(':');
+async function timeFromIshta(record) {
+  const m = /^(\d{1,2}):(\d{1,2}):(\d{1,2})$/.exec(ascii(record.ishta || ''));
+  if (!m || +m[1] > 59 || +m[2] > 59 || +m[3] > 59) throw Error(L('इष्टकालको घडी, पला र विपला छान्नुहोस्।','Choose the ghaṭī, pala and vipala of the iṣṭakāla.','इष्टकाल की घड़ी, पल और विपल चुनें।'));
+  const ishta = (+m[1]) * 1440 + (+m[2]) * 24 + (+m[3]) * 0.4;
+  const dates = calendars(record);
+  let rise, next = null;
+  if (record.riseMode === 'auto') {
+    const swe = await loadEphemeris();
+    const latitude = numeric(record.lat,-89.9,89.9,L('अक्षांश','Latitude','अक्षांश'));
+    const longitude = numeric(record.lon,-180,180,L('देशान्तर','Longitude','देशांतर'));
+    const timezone = timeZone(record);
+    const today = sunriseForDay(swe,dates.day,timezone,latitude,longitude);
+    if (!today) throw Error(L('यस स्थान र मितिमा सूर्योदय भेटिएन। इष्टकाल प्रयोग गर्न पात्रोको स्थानीय सूर्योदय राख्नुहोस्।','No sunrise was found for this place and date. Enter the local sunrise from an almanac to use iṣṭakāla.','इस स्थान और तिथि पर सूर्योदय नहीं मिला। इष्टकाल के लिए पंचांग का स्थानीय सूर्योदय लिखें।'));
+    rise = today.seconds;
+    next = sunriseForDay(swe,dates.day+dayMs,timezone,latitude,longitude);
+  } else if (['local','ktm'].includes(record.riseMode)) {
+    const offset = record.riseMode === 'ktm' ? Math.round((numeric(record.riseLon,-180,180,L('सूर्योदयको देशान्तर','Sunrise longitude','सूर्योदय का देशांतर')) - (85 + 19/60))*240) : 0;
+    rise = clock(record.rise, L('जन्मदिनको सूर्योदय','Sunrise on the birth day','जन्म दिन का सूर्योदय')) - offset;
+  } else {
+    throw Error(L('इष्टकालबाट जन्म समय निकाल्न सूर्योदय चाहिन्छ। "थप विकल्प" मा सूर्योदय स्रोत छान्नुहोस्।','Iṣṭakāla needs a sunrise. Choose the sunrise source under "More settings".','इष्टकाल से जन्म समय निकालने के लिए सूर्योदय चाहिए। "अधिक विकल्प" में सूर्योदय स्रोत चुनें।'));
+  }
+  let t = Math.round(rise + ishta);
+  if (next && t >= 86400 + next.seconds) throw Error(L('यो इष्टकाल अर्को दिनको सूर्योदयपछि पर्छ। मिति र इष्टकाल जाँच्नुहोस्।','This iṣṭakāla falls after the next sunrise. Check the date and the iṣṭakāla.','यह इष्टकाल अगले सूर्योदय के बाद पड़ता है। तिथि और इष्टकाल जाँचें।'));
+  const bs = (record.calendar || 'ad') === 'bs';
+  const out = {ishtaDay: bs ? record.bsDate : record.date, ishtaRise: formatClockAscii(rise)};
+  if (t >= 86400) {
+    t -= 86400;
+    const d = new Date(dates.day + dayMs);
+    if (bs) {
+      const p = new NepaliDate(new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),12));
+      out.bsDate = joinDate([p.getYear(),p.getMonth()+1,p.getDate()]);
+    } else out.date = d.toISOString().slice(0,10);
+    if (['local','ktm'].includes(record.riseMode)) out.priorRise = record.rise;
+  }
+  out.time = formatClockAscii(t);
+  return out;
 }
 
 async function computeChart(record, birthplaceLabel) {
@@ -744,17 +794,19 @@ form.addEventListener('submit',async event=>{
   importField.disabled = true;
   calculationStatus.textContent = L('कुण्डली गणना हुँदै छ…','Calculating the chart…','कुंडली की गणना हो रही है…');
   try {
-    const dates = calendars(record);
-    const birth = clock(record.time,L('जन्म','Birth','जन्म'));
+    calendars(record);
+    if (record.timeMode !== 'ishta') clock(record.time,L('जन्म','Birth','जन्म'));
     if (!record.place.trim()) throw Error(L('जन्मस्थान लेख्नुहोस्।','Enter the birthplace.','जन्मस्थान लिखें।'));
     const birthplace = record.mode === 'auto' ? await resolveBirthplace(record, isCurrent) : null;
     if (!isCurrent()) return;
     if (birthplace) {
       Object.assign(record, {lat:String(birthplace.latitude),lon:String(birthplace.longitude),zone:ascii(record.offset)?'':birthplace.zone});
     }
-    const chart = await computeChart(record, birthplace?.label);
+    const calc = record.timeMode === 'ishta' ? {...record, ...await timeFromIshta(record)} : record;
     if (!isCurrent()) return;
-    display(record,chart.dates,chart.position,chart.rise,chart.period,chart.metadata);
+    const chart = await computeChart(calc, birthplace?.label);
+    if (!isCurrent()) return;
+    display(calc,chart.dates,chart.position,chart.rise,chart.period,chart.metadata);
     calculationStatus.textContent = L('कुण्डली तयार भयो।','Chart ready.','कुंडली तैयार है।');
     if (!practiceLanding) {
       const resultHeading = byId('resultTitle');
@@ -821,6 +873,7 @@ importField.addEventListener('change',async event=>{
       if (control instanceof HTMLElement && 'value' in control && typeof value==='string') control.value=value.slice(0,180);
     }
     if (record.version===1) form.elements.calendar.value='ad';
+    if (record.inputs.timeMode==='ishta' && record.inputs.ishtaDay) form.elements[record.inputs.calendar==='bs'?'bsDate':'date'].value=record.inputs.ishtaDay;
     syncMode();
     reopening = {appVersion:record.appVersion||null, savedAt:record.savedAt||null, positions:record.positionsMas, checkResult:record.check?.result||null};
     window.dispatchEvent(new CustomEvent('checkrestore',{detail:record.check?.values||null}));
@@ -867,6 +920,8 @@ initTimePickers([
   [form.elements.nakStart,{withDate:true}],[form.elements.nakEnd,{withDate:true}],
   [document.querySelector('[name=cRise]'),{}],[document.querySelector('[name=cFrom]'),{seconds:false}],[document.querySelector('[name=cTo]'),{seconds:false}]
 ]);
+initIshtaPicker(form.elements.ishta);
+syncMode();
 
 // ── 24-hour birth time: accept 1420, 14.20, 14:20 or 14:20:00 in either script ──
 function normalizeTime(value) {
@@ -962,7 +1017,7 @@ function caseLines(extra=[]) {
   lines.push([L('अभिलेख सङ्केत','Record code','अभिलेख कोड'), caseCode(r)]);
   lines.push([L('गणक','Calculator','गणक'), L('कुण्डली कक्ष (प्रस्तोता: लोक पोखरेल) ','Kundali Kaksha (developed by Lok Pokhrel) ','कुंडली कक्ष (प्रस्तुतकर्ता: लोक पोखरेल) ')+APP_VERSION+(a?' · Swiss Ephemeris (Moshier), WebAssembly':L(' · प्रयोगकर्ताका ग्रहस्पष्ट',' · user-entered longitudes',' · उपयोगकर्ता के भोगांश'))]);
   lines.push([L('मिति जसरी प्रविष्ट','Date as entered','तिथि जैसी डाली गई'), (r.calendar==='bs'?'BS '+ascii(r.bsDate):'AD '+r.date)+' → AD '+c.dates.ad+(c.dates.bs?' · BS '+c.dates.bs:'')+(r.calendar==='bs'?L(' (समाविष्ट २०००–२०९० तालिका)',' (included 2000–2090 table)',' (शामिल 2000–2090 तालिका)'):'')]);
-  lines.push([L('जन्म समय जसरी प्रविष्ट','Birth time as entered','जन्म समय जैसा डाला गया'), ascii(r.time)]);
+  lines.push([L('जन्म समय जसरी प्रविष्ट','Birth time as entered','जन्म समय जैसा डाला गया'), r.timeMode==='ishta' ? L('इष्टकाल ','Iṣṭakāla ','इष्टकाल ')+ascii(r.ishta)+' → '+ascii(r.time) : ascii(r.time)]);
   if (a) {
     lines.push([L('स्थान','Place','स्थान'), (a.birthplace||r.place)+' · '+r.lat+'°, '+r.lon+'°']);
     lines.push([L('UTC फरक र स्रोत','UTC offset and its source','UTC अंतर और स्रोत'), a.offset+' · '+offsetSourceText(r,c)]);

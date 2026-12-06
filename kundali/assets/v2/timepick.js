@@ -108,3 +108,49 @@ function build(src, {seconds = true, withDate = false, required = false} = {}) {
 export function initTimePickers(specs) {
   for (const [el, opts] of specs) if (el && !el.dataset.tp) { el.dataset.tp = '1'; build(el, opts); }
 }
+
+// Iṣṭakāla as three menus: ghaṭī : pala : vipala (each 0–59). Hidden field holds "G:P:V".
+export function initIshtaPicker(src) {
+  if (!src || src.dataset.tp) return;
+  src.dataset.tp = '1';
+  const label = src.closest('label');
+  const name = (label?.firstChild?.nodeType === 3 ? label.firstChild.textContent : '').trim();
+  const desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  const describedBy = src.getAttribute('aria-describedby');
+  src.type = 'hidden'; src.removeAttribute('aria-describedby');
+  const box = document.createElement('span'); box.className = 'tp tp-ishta'; box.setAttribute('data-no-i18n', '');
+  const row = document.createElement('span'); row.className = 'tp-row';
+  const parts = ['g', 'p', 'v'].map(k => { const s = document.createElement('select'); s.className = 'tp-i' + k; return s; });
+  const [g, p, v] = parts;
+  if (describedBy) g.setAttribute('aria-describedby', describedBy);
+  const sep = () => { const s = document.createElement('span'); s.className = 'tp-sep'; s.textContent = ':'; s.setAttribute('aria-hidden', 'true'); return s; };
+  row.append(g, sep(), p, sep(), v); box.append(row); src.after(box);
+  const words = () => [L('घडी', 'Ghaṭī', 'घड़ी'), L('पला', 'Pala', 'पल'), L('विपला', 'Vipala', 'विपल')];
+  const fill = () => {
+    const keep = parts.map(s => s.value); const w = words();
+    parts.forEach((s, i) => {
+      s.replaceChildren(); option(s, '', w[i]);
+      for (let n = 0; n < 60; n++) option(s, String(n), digits(n) + ' ' + w[i]);
+      s.value = keep[i];
+      s.setAttribute('aria-label', (name ? name + ': ' : '') + w[i]);
+    });
+  };
+  const show = value => {
+    const m = /^(\d{1,2}):(\d{1,2}):(\d{1,2})$/.exec(toAscii(value).trim());
+    if (!m || +m[1] > 59 || +m[2] > 59 || +m[3] > 59) { parts.forEach(s => { s.value = ''; }); return; }
+    parts.forEach((s, i) => { s.value = String(+m[i + 1]); });
+  };
+  const compose = () => {
+    if (!parts.some(s => s.value)) return '';
+    if (!g.value) return INCOMPLETE;
+    if (!p.value) p.value = '0';
+    if (!v.value) v.value = '0';
+    return parts.map(s => s.value).join(':');
+  };
+  Object.defineProperty(src, 'value', { configurable: true, get() { return desc.get.call(this); }, set(x) { desc.set.call(this, x); show(x); } });
+  src.form?.addEventListener('reset', () => { src.value = ''; });
+  const update = () => { desc.set.call(src, compose()); src.dispatchEvent(new Event('input', { bubbles: true })); src.dispatchEvent(new Event('change', { bubbles: true })); };
+  parts.forEach(s => s.addEventListener('change', update));
+  fill(); show(desc.get.call(src));
+  window.addEventListener('langchange', fill);
+}

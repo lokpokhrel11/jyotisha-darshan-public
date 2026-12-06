@@ -35,7 +35,9 @@
       <p id="datePreview" class="hint date-preview" aria-live="polite"></p>
       <label>नाम वा केस सङ्केत <small>वैकल्पिक</small><input name="name" maxlength="80" placeholder="जस्तै केस ०१"></label>
       <label>जन्मस्थान<input name="place" required maxlength="120" placeholder="Ghodagaun, Rolpa वा घोडागाउँ, रोल्पा"></label>
-      <label>स्थानीय जन्म समय<input name="time" required inputmode="numeric" autocomplete="off" maxlength="8" placeholder="१४:२०:००" aria-describedby="timeHint"><small id="timeHint" class="field-hint">पूर्वाह्न = AM, अपराह्न = PM · रातको १२ बजे = पूर्वाह्न १२</small></label>
+      <label>जन्म समय दिने तरिका<select name="timeMode"><option value="clock">घडी समय (घण्टा, मिनेट)</option><option value="ishta">इष्टकाल (घडी, पला)</option></select></label>
+      <label id="clockField">स्थानीय जन्म समय<input name="time" required inputmode="numeric" autocomplete="off" maxlength="8" placeholder="१४:२०:००" aria-describedby="timeHint"><small id="timeHint" class="field-hint">पूर्वाह्न = AM, अपराह्न = PM · रातको १२ बजे = पूर्वाह्न १२</small></label>
+      <label id="ishtaField" hidden>इष्टकाल (सूर्योदयदेखि)<input name="ishta" autocomplete="off" aria-describedby="ishtaHint"><small id="ishtaHint" class="field-hint">जन्मदिनको सूर्योदयदेखि गनिन्छ। रातको जन्म (अर्को सूर्योदयअघि) भए पनि सोही दिनको मिति राख्नुहोस्। सूर्योदय स्रोत "थप विकल्प" मा छ।</small></label>
     </div>
     <label id="birthplaceChoice" hidden>ठ्याक्कै जन्मस्थान छान्नुहोस्
       <select id="birthplaceMatches"></select>
@@ -133,7 +135,7 @@
       <summary>चिनाको फोटोबाट भर्नुहोस् <small>वैकल्पिक</small></summary>
       <div class="photo-grid">
         <div>
-          <label>फोटो खिच्नुहोस् वा छान्नुहोस्<input type="file" id="cPhoto" accept="image/*" capture="environment"></label>
+          <label>फोटो खिच्नुहोस् वा छान्नुहोस्<input type="file" id="cPhoto" accept="image/*"></label>
           <label>Claude API key <small>तपाईंको आफ्नै</small><input type="password" id="cApiKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
           <label class="inline"><input type="checkbox" id="cApiRemember"> यो उपकरणमा key सम्झनुहोस्</label>
           <p class="hint">यो बटन थिच्दा मात्र फोटो Anthropic को Claude मा पढ्न पठाइन्छ; अरू बेला यो एपले केही पठाउँदैन। पढिएका मान पहेँलो किनारामा देखिन्छन्; चिनासँग रुजु गरेर मात्र जाँच गर्नुहोस्। ग्राहकको चिना भए पठाउनुअघि उहाँको सहमति लिनुहोस्।</p>
