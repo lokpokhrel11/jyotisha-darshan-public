@@ -90,6 +90,57 @@ const want = g => !only.length || only.includes(g);
     check('no page errors (security)', errors.length === 0, errors.join(' | '));
     await ctx.close();
 
+    // Explicit consent before transmission, and only the photo and the reading instructions are sent.
+    {
+      const {ctx, page, errors} = await H.openApp(browser, srv.url, 'en');
+      const sent = [];
+      await page.route('https://api.anthropic.com/**', async route => {
+        const req = route.request(); sent.push({headers: req.headers(), body: req.postData() || ''});
+        const status = sent.length === 1 ? 401 : 200;
+        await route.fulfill({status, contentType: 'application/json', body: status === 401 ? '{"error":{"type":"authentication_error"}}' : JSON.stringify({content: [{type: 'text', text: '{"pada": 2}'}]})});
+      });
+      await page.click('#sample'); await page.waitForTimeout(2000);
+      const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==', 'base64');
+      await page.setInputFiles('#cPhoto', {name: 'china.png', mimeType: 'image/png', buffer: png});
+      await page.evaluate(k => { const el = document.getElementById('cApiKey'); el.value = k; el.dispatchEvent(new Event('input', {bubbles: true})); }, KEY);
+      await page.waitForTimeout(500);
+      const before = await page.evaluate(() => document.getElementById('cPhotoRead').disabled);
+      check('read disabled until consent is given', before === true, `disabled ${before}`);
+      await page.evaluate(() => { const c = document.getElementById('cConsent'); c.checked = true; c.dispatchEvent(new Event('change', {bubbles: true})); });
+      const after = await page.evaluate(() => document.getElementById('cPhotoRead').disabled);
+      check('read enabled after consent', after === false, `disabled ${after}`);
+      await page.evaluate(() => document.getElementById('cPhotoRead').click()); await page.waitForTimeout(1500);
+      const msg401 = await page.evaluate(() => document.getElementById('cPhotoMsg').textContent);
+      check('rejected key message does not show the key', !msg401.includes(KEY) && /not accepted/i.test(msg401), msg401.slice(0, 80));
+      await page.evaluate(() => document.getElementById('cPhotoRead').click()); await page.waitForTimeout(1500);
+      const body = sent[0] ? JSON.parse(sent[0].body) : null;
+      const parts = body ? body.messages[0].content.map(c => c.type) : [];
+      const birth = await page.evaluate(() => { const f = document.getElementById('chartForm'); return [f.elements.bsDate.value, f.elements.place.value, f.elements.time.value]; });
+      const leaks = birth.filter(v => v && sent.some(x => x.body.includes(v)));
+      check('request holds only the photo and the instructions', body && parts.join(',') === 'image,text' && Object.keys(body).sort().join(',') === 'max_tokens,messages,model', parts.join(','));
+      check('no birth details in the request', leaks.length === 0, leaks.join(', ') || 'none');
+      check('key sent only in the x-api-key header', sent.every(x => x.headers['x-api-key'] === KEY && !x.body.includes(KEY)), `${sent.length} requests`);
+      check('no page errors (photo)', errors.length === 0, errors.join(' | '));
+      await ctx.close();
+    }
+
+    // No birth information is kept in browser storage.
+    {
+      const {ctx, page} = await H.openApp(browser, srv.url, 'en');
+      await H.fillForm(page, {calendar: 'ad', date: '1977-03-09', time: '04:31:17', place: 'Pokhara', zone: 'Asia/Kathmandu', lat: '28.2096', lon: '83.9856'});
+      await H.generate(page);
+      await page.click('#checkRun').catch(() => {}); await page.waitForTimeout(1500);
+      const store = await page.evaluate(async () => {
+        const caches_ = 'caches' in window ? await caches.keys() : [];
+        let idb = []; try { idb = await indexedDB.databases(); } catch (_) {}
+        return {ls: Object.entries(localStorage), ss: Object.entries(sessionStorage), caches: caches_, idb, cookie: document.cookie};
+      });
+      const text = JSON.stringify(store);
+      check('no birth details in browser storage', !/1977|04:31|Pokhara/.test(text), JSON.stringify(store.ls.map(([k]) => k)));
+      check('no IndexedDB, cookies or app caches with service worker blocked', !store.idb.length && !store.cookie && !store.caches.length, text.slice(0, 120));
+      await ctx.close();
+    }
+
     // A key saved by an older version is removed on first load.
     const c2 = await browser.newContext({serviceWorkers: 'block'}); const p2 = await c2.newPage();
     await p2.addInitScript(k => { if (!sessionStorage.getItem('__seeded')) { sessionStorage.setItem('__seeded', '1'); for (const n of ['jyotisha-kundali-anthropic-key']) localStorage.setItem(n, k); } }, KEY);

@@ -1,7 +1,8 @@
 // चिना जाँच: optional reading of a चिना photo with Claude (Anthropic API), using the user's own key.
 // Nothing is sent anywhere unless the user presses the read button.
 import {L} from './i18n.js';
-const KEY = 'jyotisha-kundali-anthropic-key';
+// Older versions could save the key in localStorage under this name; it is now removed on load and never written.
+const LEGACY_KEY = 'jyotisha-kundali-anthropic-key';
 const MODEL = 'claude-sonnet-5-5';
 
 const PROMPT = `You are reading a photo of a Nepali Jyotiṣa birth chart record (चिना), a student's worksheet, or a page of a पञ्चाङ्ग.
@@ -26,19 +27,28 @@ Return ONLY a JSON object, no other text, with any of these keys (leave a key ou
 export function initPhoto(E) {
   const {byId} = E;
   const file = byId('cPhoto'), preview = byId('cPhotoPreview'), read = byId('cPhotoRead'), msg = byId('cPhotoMsg');
-  const keyInput = byId('cApiKey'), remember = byId('cApiRemember'), form = byId('checkForm');
+  const keyInput = byId('cApiKey'), consent = byId('cConsent'), form = byId('checkForm');
+  // The key lives only in this input while the page is open: never in storage, the case record, exports or logs.
+  try { localStorage.removeItem(LEGACY_KEY); sessionStorage.removeItem(LEGACY_KEY); } catch (_) {}
+  keyInput.value = '';
+  addEventListener('pagehide', () => { keyInput.value = ''; });
+  let framed = true;
+  try { framed = window.self !== window.parent; } catch (_) {}
   if (!file) return;
   const jump = byId('cPhotoJump');
   jump?.addEventListener('click', () => { const first = form.querySelector('.from-photo'); if (first) { first.scrollIntoView({block: 'center'}); first.focus({preventScroll: true}); } });
   let image = null; // {data, media}
-  try { const saved = localStorage.getItem(KEY); if (saved) { keyInput.value = saved; remember.checked = true; } } catch (_) {}
-  const sync = () => { read.disabled = !(image && keyInput.value.trim()); };
+  if (framed) {
+    keyInput.disabled = true; consent.disabled = true; read.disabled = true;
+    msg.textContent = L('यो एप अर्को पानाभित्र खुलेको छ। सुरक्षाका लागि यहाँ API key राख्न मिल्दैन; एपलाई आफ्नै ट्याबमा खोल्नुहोस्।', 'This app is open inside another page. For safety, an API key cannot be entered here; open the app in its own tab.', 'यह ऐप किसी दूसरे पेज के भीतर खुला है। सुरक्षा के लिए यहाँ API key नहीं डाली जा सकती; ऐप को अलग टैब में खोलें।');
+  }
+  const sync = () => { read.disabled = framed || !(image && keyInput.value.trim() && consent.checked); };
   keyInput.addEventListener('input', sync);
-  remember.addEventListener('change', () => { try { remember.checked && keyInput.value.trim() ? localStorage.setItem(KEY, keyInput.value.trim()) : localStorage.removeItem(KEY); } catch (_) {} });
-  keyInput.addEventListener('change', () => { if (remember.checked) try { localStorage.setItem(KEY, keyInput.value.trim()); } catch (_) {} });
+  consent.addEventListener('change', sync);
 
   file.addEventListener('change', async () => {
-    msg.textContent = ''; image = null; preview.hidden = true; if (jump) jump.hidden = true;
+    if (framed) return;
+    msg.textContent = ''; image = null; preview.hidden = true; consent.checked = false; if (jump) jump.hidden = true;
     const f = file.files[0]; if (!f) { sync(); return; }
     try {
       const bitmap = await createImageBitmap(f);
@@ -55,7 +65,7 @@ export function initPhoto(E) {
   });
 
   read.addEventListener('click', async () => {
-    if (!image) return;
+    if (!image || framed || !consent.checked) return;
     const key = keyInput.value.trim();
     read.disabled = true; msg.textContent = L('फोटो पढ्दै… (Claude मा पठाइयो)', 'Reading the photo… (sent to Claude)', 'फ़ोटो पढ़ रहे हैं… (Claude को भेजी गई)');
     try {

@@ -39,6 +39,32 @@ jobs:
             dev/kundali/tests/*/last-run.json
           retention-days: 14
 
+  script-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: public
+      - uses: actions/checkout@v4
+        with:
+          repository: lokpokhrel11/jyotisha-darshan
+          path: course
+      - uses: actions/checkout@v4
+        with:
+          repository: lokpokhrel11/jyotisha-darshan-master
+          path: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: No cross-origin script on any covered same-origin page
+        run: node public/dev/kundali/tools/check_script_policy.cjs public course master
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: script-policy-report
+          path: script-policy-report.json
+
   reference-validation:
     runs-on: ubuntu-latest
     timeout-minutes: 30

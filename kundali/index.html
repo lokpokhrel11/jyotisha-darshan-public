@@ -137,7 +137,8 @@
         <div>
           <label>फोटो खिच्नुहोस् वा छान्नुहोस्<input type="file" id="cPhoto" accept="image/*"></label>
           <label>Claude API key <small>तपाईंको आफ्नै</small><input type="password" id="cApiKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
-          <label class="inline"><input type="checkbox" id="cApiRemember"> यो उपकरणमा key सम्झनुहोस्</label>
+          <p class="hint" id="cKeyNote">Key यो पाना खुला रहँदासम्म मात्र राखिन्छ। पाना बन्द गर्दा वा फेरि खोल्दा हट्छ; यो एपले key कतै सुरक्षित गर्दैन।</p>
+          <label class="inline"><input type="checkbox" id="cConsent"> यो फोटो मेरो key प्रयोग गरी Anthropic को Claude मा पठाउन म सहमत छु</label>
           <p class="hint">यो बटन थिच्दा मात्र फोटो Anthropic को Claude मा पढ्न पठाइन्छ; अरू बेला यो एपले केही पठाउँदैन। पढिएका मान पहेँलो किनारामा देखिन्छन्; चिनासँग रुजु गरेर मात्र जाँच गर्नुहोस्। ग्राहकको चिना भए पठाउनुअघि उहाँको सहमति लिनुहोस्।</p>
           <button type="button" id="cPhotoRead" disabled>फोटोबाट मान पढ्नुहोस्</button>
           <p id="cPhotoMsg" class="hint" role="status"></p>
