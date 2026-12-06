@@ -5,7 +5,7 @@
 | Item | Value |
 |---|---|
 | App | कुण्डली कक्ष `2026.12.06-ui6` |
-| Repository | lokpokhrel11/jyotisha-darshan-public, `main` at `9f44a65a3c92cb4421eed3eb1a79fd333bcd86aa` |
+| Repository | lokpokhrel11/jyotisha-darshan-public, `main` at `db30764e67f775bb9a2c6776bd80c8469ccb711a` |
 | Course site | lokpokhrel11/jyotisha-darshan, `main` at `a139cb35259b5bf9d7ca7268fcfafeff6850ae39` |
 | Course master | lokpokhrel11/jyotisha-darshan-master, `main` at `59c807acfb7f1b3e2ab03a0426f93eb8590b38c6` (one untracked folder, `test-results/`) |
 | Service worker cache | `kundali-655f0814572c` |
@@ -15,7 +15,7 @@
 
 ## Recoverable baseline
 
-- Remote branches `baseline-p0-2026-12-06` in jyotisha-darshan-public (at 9f44a65) and jyotisha-darshan (at a139cb3). Tag pushes are refused by this environment's proxy, so branches are used instead.
+- Remote branches `baseline-p0-2026-12-06` in jyotisha-darshan-public (at db30764) and jyotisha-darshan (at a139cb3). Tag pushes are refused by this environment's proxy, so branches are used instead.
 - `main` is untouched. All P0 work is on branch `p0-dev`.
 - Off-repository copies (git bundles of all three repositories and a tarball of the unversioned source folder with its build tools) were made in the working environment with SHA-256 checksums. They are not in the repository.
 

@@ -1,6 +1,6 @@
 # Independent computational validation (Phase 2, increment 1)
 
-Branch `qa/independent-reference`, from `p0-dev` at `eae35a5`. 6 December 2026.
+Branch `qa/independent-reference`, from `p0-dev` at `8f5dad2`. 6 December 2026.
 
 ## Why a second reference
 
@@ -48,7 +48,7 @@ BS calendar: 33,238 days compared. They agree except in two documented places: B
 
 - The app agreed with the independent reference everywhere it was checked.
 - My reference had four errors that the comparison exposed, all on the reference side: Skyfield treats pre-1972 civil time as UTC with a fixed leap-second offset (about 19 s wrong in 1921; the app, like Swiss Ephemeris, treats clock time as UT); the closed ascendant formula returned the western horizon point at Tromsø in midsummer (the app had the eastern one); the topocentric sunrise differed from the geocentric convention by up to 3.6 s at high latitude; and a weekday rule that ignored the app's documented midnight rule when there is no sunrise.
-- The regression suite had been reading the houses, tribhāgī, yoginī and KP tables as empty, because they sit in closed sections. Fixed; the values were taken from the baseline app (9f44a65) and the current app matches them.
+- The regression suite had been reading the houses, tribhāgī, yoginī and KP tables as empty, because they sit in closed sections. Fixed; the values were taken from the baseline app (db30764) and the current app matches them.
 - Nāmākṣara: the app follows the study notes' Sūrya Pañcāṅga table, which writes short u (वु, रु, यु, भु…). Other common tables write long ū in some of these; that is a convention for expert confirmation, not an error.
 
 ## Not covered here

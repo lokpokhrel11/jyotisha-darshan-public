@@ -8,15 +8,15 @@ as validated prediction; no invented results or expert approval.
 ## 2026-12-06 · Session 1 · Baseline recovery and independent reference
 
 Baseline
-- Public repository: `main` at `ab05455` (public app withdrawn on 6 December, backup branch `backup-before-kundali-withdrawal` at `9f44a65`); `p0-dev` at `eae35a5` (P0 complete, release candidate not merged).
+- Public repository: `main` at `236c6a1` (public app withdrawn on 6 December, backup branch `backup-before-kundali-withdrawal` at `db30764`); `p0-dev` at `8f5dad2` (P0 complete, release candidate not merged).
 - Course repository `jyotisha-darshan`: `main` at `a139cb3`; branches `staging/public-chapters-1-2`, `dev/public-chapters-1-2-release`, `retirement/pages-cache-cleanup` date from 22 November, before P0.
 - Master repository: `main` at `59c807a`; branch `private-chart-download` dates from 24–28 November.
 - No P1 commits, branches or records exist in any repository. P1A has not started.
-- Existing suites reproduced at `eae35a5` before any change (CI run on `eae35a5` and local run): regression zero differences.
+- Existing suites reproduced at `8f5dad2` before any change (CI run on `8f5dad2` and local run): regression zero differences.
 
 Increment
 - New branch `qa/independent-reference`.
-- Regression harness: tables inside closed sections (houses, tribhāgī, yoginī, KP) were read as empty. Fixed; values taken from the baseline app (9f44a65), current app matches.
+- Regression harness: tables inside closed sections (houses, tribhāgī, yoginī, KP) were read as empty. Fixed; values taken from the baseline app (db30764), current app matches.
 - `tests/independent/validate.py`: reference sharing no code with the app or Swiss Ephemeris (see `docs/qa/INDEPENDENT-VALIDATION.md`).
 - `tests/independent/bs_app_dump.mjs`, `bs_calendar.py`: every BS day 2000–2090 against nepali-datetime.
 - CI job `independent-validation`.
@@ -37,7 +37,7 @@ Next
 
 ## 2026-12-06 · Session 2 · चिना जाँच diagnosis with planted slips
 
-Baseline: `qa/independent-reference` at `fbf4064`, all CI jobs passing (run 47705362090).
+Baseline: `qa/independent-reference` at `fe1b58a`, all CI jobs passing (run 47705362090).
 
 Increment
 - `tests/china/planted.cjs`: 16 scenarios. Each "चिना" is calculated under one changed assumption (the planted cause), then the true birth details are entered and the चिना values given to the check. Births are invented. The planted values come from the app's own engine, so this tests the diagnosis logic only; astronomy is covered by the reference suites.
@@ -63,7 +63,7 @@ Next
 
 ## 2026-12-06 · Session 3 · Phase 4 application quality
 
-Baseline: `qa/independent-reference` at `904828f`, all CI jobs passing (run 47706208194). New branch `qa/app-quality`. The release candidate was approved by the owner on 6 December; merging to `main` is held because `main` serves the public site and a merge would restore the withdrawn Kundali access. No licence applied.
+Baseline: `qa/independent-reference` at `653457c`, all CI jobs passing (run 47706208194). New branch `qa/app-quality`. The release candidate was approved by the owner on 6 December; merging to `main` is held because `main` serves the public site and a merge would restore the withdrawn Kundali access. No licence applied.
 
 Increment
 - Real birth details removed from the चिना form placeholders, the photo-reading example and `kundali/VERIFICATION.md`; replaced with an invented chart. The removed hand-run cases were re-run with invented births as three new scenarios in `tests/china/planted.cjs` (now 19).
@@ -97,3 +97,8 @@ Owner decisions (6 December, same session): approved the wording fixes, the priv
 - English "Amāvasyā" in the app; regression expected files edited for that word only (recorded in CHANGES-OUTPUT.md).
 - Privacy page (ne, en): new Kundali Kaksha section; fonts note replaced.
 - Tests after the changes: regression zero differences; tithi 480/480; quizzes 0 problems; audit passes; UI 34/34; accessibility 30 checks; traditional 10/10; course calculators pass.
+
+## 2026-12-06 · Session 3 (continued) · public release and history rewrite
+
+- `qa/app-quality` merged into `main` with the owner's approval; this restores the public Kundali Kaksha app withdrawn earlier the same day. The merged tree is identical to `qa/app-quality`.
+- With the owner's approval, the real birth was removed from the whole history with `git filter-repo` (all branches, including the committed ZIP files). Commit IDs from the app's first commit onward changed; `docs/HISTORY-REWRITE.md` maps old IDs to new ones, and the IDs in these notes were updated.

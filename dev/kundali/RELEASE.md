@@ -33,7 +33,7 @@ Rolling back is publishing the earlier files again. Because the cache name is a 
 
 - Current branch deployment (Pages serves `main`): `git revert <bad commit>` on `main` and push. Do not force-push or rewrite history.
 - After a switch to Actions deployment: run "Deploy site (manual)" on the last good commit, or revert on `main` and deploy.
-- Emergency: the baseline before P0 is kept on branch `baseline-p0-2026-12-06` (commit 9f44a65).
+- Emergency: the baseline before P0 is kept on branch `baseline-p0-2026-12-06` (commit db30764).
 
 A user whose browser is offline keeps the version they have until they next open the app online.
 
