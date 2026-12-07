@@ -74,6 +74,9 @@ jobs:
         env:
           COURSE_DIR: ${{ github.workspace }}/course-site
         run: node tests/quality/consult.cjs
+      - name: Quote builder (fee list from shared/offerings.json)
+        if: always()
+        run: node tests/quality/quote.cjs
       - name: Offline single-file edition
         if: always()
         env:
@@ -162,7 +165,9 @@ jobs:
           python-version: '3.12'
       - run: npm ci
       - run: npx playwright install --with-deps chrome
-      - run: pip install skyfield==1.55 nepali-datetime==1.0.8.5 tzdata
+      - run: pip install skyfield==1.55 nepali-datetime==1.0.8.5 tzdata markdown==3.7
+      - name: Stage 3 and 4 structures stay dormant (offerings flags, directory, modules)
+        run: python3 tests/quality/dormant_check.py
       - name: Fetch JPL DE421 and DE405 (reference only, not deployed)
         run: |
           mkdir -p "$RUNNER_TEMP/jpl"

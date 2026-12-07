@@ -48,6 +48,31 @@ for path, rel, lang in targets:
     else:
         open(path, 'w', encoding='utf8').write(want)
         print('wrote', rel)
+
+# shared/offerings.js: the same data for pages opened from disk (file:// cannot fetch JSON).
+_off_js = '/* Generated from shared/offerings.json by tools/sync_shared.py. Do not edit. */\nwindow.JD_OFFERINGS = ' + json.dumps(json.load(open(os.path.join(ROOT, 'shared', 'offerings.json'), encoding='utf8')), ensure_ascii=False) + ';\n'
+_off_path = os.path.join(ROOT, 'shared', 'offerings.js')
+if (open(_off_path, encoding='utf8').read() if os.path.exists(_off_path) else None) != _off_js:
+    if check: bad.append('shared/offerings.js')
+    else: open(_off_path, 'w', encoding='utf8').write(_off_js); print('wrote shared/offerings.js')
+
+# Fee lists: the services array on each fee page must match shared/offerings.json (checked, never rewritten).
+import re
+def fee_list(path):
+    t = open(path, encoding='utf8').read()
+    i = t.index('const services = ['); j = t.index('];', i)
+    items = re.findall(r"\{id:'([^']+)',\s*name:'([^']*)',\s*what:'([^']*)',\s*np:'([^']*)',\s*gulf:'([^']*)',\s*west:'([^']*)',\s*cad:'([^']*)'", t[i:j])
+    return [list(x) for x in items]
+off = json.load(open(os.path.join(ROOT, 'shared', 'offerings.json'), encoding='utf8'))
+def want(lang):
+    return [[s['id'], s['name'][lang], s['what'][lang], s['price']['np'] if lang == 'ne' else s['priceEn']['np'], s['price']['gulf'], s['price']['west'], s['price']['cad']] for s in off['services']]
+pages = [(os.path.join(ROOT, 'services.html'), 'services.html', 'ne'), (os.path.join(ROOT, 'en/services.html'), 'en/services.html', 'en')]
+if '--course' in sys.argv:
+    pages += [(os.path.join(course, 'services.html'), 'course:services.html', 'ne'), (os.path.join(course, 'en/services.html'), 'course:en/services.html', 'en')]
+for path, rel, lang in pages:
+    if os.path.exists(path) and (fee_list(path) != want(lang) or len(want(lang)) < 1):
+        bad.append(rel + ' (fees differ from shared/offerings.json)')
+
 if check:
     print('shared reference copies: ' + ('differ: ' + ', '.join(bad) if bad else 'all match shared/reference.json'))
     sys.exit(1 if bad else 0)

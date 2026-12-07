@@ -1,0 +1,13 @@
+{
+ "format": "jyotisha-module",
+ "version": 1,
+ "id": "example-module",
+ "status": "draft",
+ "edition": "members",
+ "title": {"ne": "उदाहरण मोड्युल (काल्पनिक)", "en": "Example module (invented)"},
+ "summary": {"ne": "यो टेम्प्लेट हो: पाठ कसरी लेख्ने र जाँच्ने देखाउँछ।", "en": "A template that shows how lessons are written and checked."},
+ "method": "paramparagata-panchanga",
+ "lessons": ["lesson-01.md"],
+ "sources": ["Bṛhatparāśarahorāśāstra", "Class notes (teacher's permission recorded before publishing)"],
+ "permissions": {"teacherMaterial": false, "note": "Set to true only once written permission to use the teacher's material is on file."}
+}

@@ -131,3 +131,14 @@ Branches: `stage1/links` (this repository) and `stage1/lesson-links` (`jyotisha-
 Branch `stage2/consult` (on `stage1/links`). No change to the course site was needed: its intake form already downloads a local text copy.
 - `dev/consult/index.html`: the practitioner's desk. Opens the intake copy (Nepali or English) and a chart file, shows both, checks that date, time and place agree, and saves notes as a file holding intake, chart and notes, which reopens later. Sends nothing; stores nothing in the browser. Kept under `dev/` so it is not published.
 - `tests/quality/consult.cjs` (in CI): intake copies made by the course site's own form in both languages, a matching and a differing birth time, notes saved and reopened, no network requests, nothing stored.
+
+## 2026-12-07 · Session 5 · Stage 3 and 4 structures, dormant
+
+Owner: build the structure for paid courses, payments and a practitioner directory, but pay for nothing and switch nothing on until real enquiries arrive. Branch `dormant/stage3-4`; nothing deployed.
+- `shared/offerings.json`: one source for the nine services and their fees (checked against both sites' fee pages in CI), regions, course editions, and four flags (payments, members edition, directory, marketplace), all false. `shared/offerings.js` is generated from it.
+- Consultation desk: a quote builder from the same fee list (region, NPR/USD/CAD, discount, Nepali or English text, copy and print), saved in and restored from the notes file.
+- `dev/modules/` and `tools/build_module.py`: lesson format, template, checks (fields, glossary, tradition note on interpretive lessons, teacher permission before a module citing class notes leaves draft); builds self-contained lesson pages and a ZIP for a course platform; refuses to write into the public site.
+- `dev/directory/practitioners.json` and `tools/build_directory.py`: directory pages in the fee page's style, consented and listed practitioners only; writes nothing while the flag is off; `--preview` for review.
+- Outside the repository: Enquiry and quote tracker (Sheet with launch triggers) and a Docs draft of the refund policy, client terms, code of conduct, vetting checklist, practitioner agreement outline, privacy additions and launch playbook.
+- Tests: `tests/quality/quote.cjs`, `tests/quality/dormant_check.py`.
+- Correction: GitHub Pages builds this site from the branch with Jekyll, so files under `dev/` (including the consultation desk) were reachable by direct address since Stage 2, though not linked, not indexed, and holding no data. `_config.yml` now excludes `dev/` and `dist-preview/` from the site; this takes effect when the branch is merged.

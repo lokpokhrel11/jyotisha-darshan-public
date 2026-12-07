@@ -9,4 +9,4 @@ A page for the practitioner's side of a consultation, with no server and no acco
 
 The page sends nothing and stores nothing in the browser. Every file it produces holds personal details: keep it in your private storage and delete it after 12 months, as the privacy page says.
 
-It is kept under `dev/` so that it is not published on the website. Tested by `dev/kundali/tests/quality/consult.cjs`, which uses the course site's own intake form to make the input files.
+It is kept under `dev/`, which `_config.yml` keeps off the website (before 7 December 2026 the page could be opened at its web address, though it was not linked or indexed and holds no data). Tested by `dev/kundali/tests/quality/consult.cjs`, which uses the course site's own intake form to make the input files.

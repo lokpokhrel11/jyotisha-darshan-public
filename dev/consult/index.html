@@ -23,6 +23,11 @@ textarea{width:100%;min-height:12rem;font:inherit;padding:.6rem;border:1px solid
 button{font:inherit;padding:.5rem .9rem;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}button.secondary{background:transparent;color:var(--accent)}
 .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}.note{font-size:.9rem;color:var(--muted)}[hidden]{display:none!important}
 .error{color:var(--bad)}
+.quote-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem 1rem;align-items:end}.quote-form label{display:flex;flex-direction:column;gap:.25rem;font-weight:600}
+.quote-form input,.quote-form select{font:inherit;padding:.35rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}.quote-form .wide{grid-column:1/-1}
+#qServices{grid-column:1/-1;border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.3rem 1rem}#qServices label{flex-direction:row;font-weight:400;align-items:center}
+.quote{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}.quote table td:last-child,.quote table th:last-child{text-align:right;white-space:nowrap}.quote .total td{font-weight:700}
+body.print-quote main>*:not(#quotePanel){display:none!important}body.print-quote #quotePanel .no-print{display:none!important}
 @media print{.files,.actions,.no-print{display:none}body{background:#fff;color:#000}.panel{border:0}}
 </style>
 </head>
@@ -44,6 +49,22 @@ button{font:inherit;padding:.5rem .9rem;border-radius:8px;border:1px solid var(-
 <section class="panel" id="matchPanel" hidden><h2>विवरण मिल्छ कि मिल्दैन</h2>
   <table><thead><tr><th>विषय</th><th>जातक विवरण</th><th>चार्ट फाइल</th><th>स्थिति</th></tr></thead><tbody id="match"></tbody></table>
   <p class="note">फरक देखिए जातकसँग सोध्नुहोस्; चार्ट फाइल कुण्डली कक्षमा खोलेर विवरण मिलाउन सकिन्छ।</p></section>
+<section class="panel" id="quotePanel"><h2>मूल्य प्रस्ताव (Quote)</h2>
+  <p class="note no-print">सेवा र शुल्क <code>shared/offerings.json</code> बाट आउँछन्, जुन वेबसाइटको सेवा र शुल्क पानासँग मिलाइएको छ। प्रस्ताव तपाईंकै उपकरणमा बन्छ; केही पठाइँदैन।</p>
+  <div class="quote-form no-print">
+    <label>क्षेत्र <select id="qRegion"></select></label>
+    <label>मुद्रा <select id="qCurrency"></select></label>
+    <label>भाषा <select id="qLang"><option value="ne">नेपाली</option><option value="en">English</option></select></label>
+    <label>छुट (%) <input id="qDiscount" type="number" min="0" max="100" step="1" value="0" inputmode="numeric"></label>
+    <label>जातकको नाम <input id="qName" type="text"></label>
+    <fieldset id="qServices"><legend>सेवा</legend></fieldset>
+    <label class="wide">थप टिपोट (प्रस्तावमा देखिन्छ) <input id="qNote" type="text"></label>
+  </div>
+  <div id="quote" class="quote" aria-live="polite"></div>
+  <div class="actions no-print"><button type="button" id="qCopy">पाठ प्रतिलिपि गर्नुहोस्</button><button type="button" class="secondary" id="qPrint">प्रस्ताव प्रिन्ट</button></div>
+  <textarea id="qText" class="no-print" aria-label="प्रस्तावको पाठ" readonly hidden></textarea>
+  <p class="note no-print" id="qStatus" role="status"></p>
+</section>
 <section class="panel" id="notesPanel" hidden><h2>टिपोट</h2>
   <textarea id="notes" aria-label="टिपोट"></textarea>
   <div class="actions"><button type="button" id="saveNotes">टिपोट फाइल बचत गर्नुहोस्</button><button type="button" class="secondary" id="print">प्रिन्ट</button><button type="button" class="secondary" id="clear">सबै हटाउनुहोस्</button></div>
@@ -51,6 +72,7 @@ button{font:inherit;padding:.5rem .9rem;border-radius:8px;border:1px solid var(-
   <p class="note" id="status" role="status"></p></section>
 </main>
 <script src="../../nakshatra-data.js"></script>
+<script src="../../shared/offerings.js"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -103,7 +125,7 @@ function nakText(mas) {
 
 function render() {
   const {intake: x, chart: c} = state;
-  $('clientPanel').hidden = !x; $('chartPanel').hidden = !c; $('notesPanel').hidden = !x && !c; $('matchPanel').hidden = !(x && c);
+  $('clientPanel').hidden = !x; $('chartPanel').hidden = !c; $('notesPanel').hidden = false; $('matchPanel').hidden = !(x && c);
   if (x) { const dl = $('client'); dl.replaceChildren(); for (const [k, [ne]] of Object.entries(LABELS)) row(dl, ne, x[k]); }
   if (c) {
     const dl = $('chart'); dl.replaceChildren(); const i = c.inputs, a = c.astronomy || {};
@@ -146,16 +168,18 @@ function renderMatch(x, c) {
 
 async function readFile(input) { const f = input.files[0]; input.value = ''; if (!f) return null; if (f.size > 200000) throw Error('फाइल धेरै ठूलो छ।'); return f.text(); }
 function guard(fn) { return async e => { $('error').textContent = ''; try { await fn(e); render(); } catch (err) { $('error').textContent = err.message; } }; }
-$('intakeFile').addEventListener('change', guard(async e => { const t = await readFile(e.target); if (t) state.intake = parseIntake(t); }));
+$('intakeFile').addEventListener('change', guard(async e => { const t = await readFile(e.target); if (t) { state.intake = parseIntake(t); if (OFF && !$('qName').value) { $('qName').value = state.intake.name; $('qName').dispatchEvent(new Event('input')); } } }));
 $('chartFile').addEventListener('change', guard(async e => { const t = await readFile(e.target); if (t) state.chart = checkChart(JSON.parse(t)); }));
 $('notesFile').addEventListener('change', guard(async e => {
   const t = await readFile(e.target); if (!t) return; const n = JSON.parse(t);
   if (n?.format !== 'jyotisha-consult-notes' || n.version !== 1) throw Error('यो यस पानाबाट बचत गरिएको टिपोट फाइल होइन।');
   state.intake = n.intake || null; state.chart = n.chart ? checkChart(n.chart) : null; state.notes = n.notes || '';
+  if (n.quote && OFF) { Object.assign(q, n.quote); $('qRegion').value = q.region; $('qLang').value = q.lang; $('qDiscount').value = q.discount; $('qName').value = q.name; $('qNote').value = q.note;
+    $('qRegion').dispatchEvent(new Event('input')); $('qCurrency').value = n.quote.currency; $('qServices').querySelectorAll('input').forEach(c => { c.checked = n.quote.items.includes(c.value); }); q.number = n.quote.number; q.date = n.quote.date; $('qCurrency').dispatchEvent(new Event('input')); }
 }));
 $('notes').addEventListener('input', e => { state.notes = e.target.value; });
 $('saveNotes').addEventListener('click', () => {
-  const body = {format: 'jyotisha-consult-notes', version: 1, savedAt: new Date().toISOString(), intake: state.intake, chart: state.chart, notes: state.notes};
+  const body = {format: 'jyotisha-consult-notes', version: 1, savedAt: new Date().toISOString(), intake: state.intake, chart: state.chart, notes: state.notes, quote: q.items.length ? {...q, text: $('qText').value} : null};
   const who = (state.intake?.name || state.chart?.inputs?.name || 'case').replace(/[^\p{L}\p{N}]+/gu, '-').slice(0, 40);
   const url = URL.createObjectURL(new Blob([JSON.stringify(body, null, 1)], {type: 'application/json'}));
   const a = document.createElement('a'); a.href = url; a.download = `consult-${who}-${body.savedAt.slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -163,6 +187,76 @@ $('saveNotes').addEventListener('click', () => {
 });
 $('print').addEventListener('click', () => window.print());
 $('clear').addEventListener('click', () => { state.intake = state.chart = null; state.notes = ''; $('status').textContent = ''; render(); });
+// Quote: services and fees from shared/offerings.json (the same list as the website's fee page).
+const OFF = window.JD_OFFERINGS;
+const q = {region: 'west', currency: 'USD', lang: 'ne', discount: 0, name: '', note: '', items: [], number: '', date: ''};
+const amount = s => Number(ascii(String(s)).replace(/[^\d.]/g, ''));
+function priceOf(svc) {
+  const p = svc.price; if (q.region === 'np') return {cur: 'NPR', n: amount(p.np)};
+  if (q.region === 'west' && q.currency === 'CAD') return {cur: 'CAD', n: amount(p.cad)};
+  return {cur: 'USD', n: amount(q.region === 'gulf' ? p.gulf : p.west)};
+}
+const QT = {
+  ne: {title: 'मूल्य प्रस्ताव', no: 'प्रस्ताव नं.', date: 'मिति', valid: 'मान्य', days: '३० दिनसम्म', to: 'जातक', svc: 'सेवा', amt: 'रकम', sub: 'जम्मा', disc: 'छुट', total: 'तिर्नुपर्ने', pay: 'भुक्तानी',
+    payText: {np: 'eSewa, Khalti वा बैङ्क (QR र विवरण छुट्टै पठाइनेछ)। टिप्पणीमा नाम र प्रस्ताव नं. लेख्नुहोस्।', gulf: 'कार्ड वा PayPal (सुरक्षित भुक्तानी लिङ्क छुट्टै पठाइनेछ)।', west: 'कार्ड वा PayPal (सुरक्षित भुक्तानी लिङ्क छुट्टै पठाइनेछ); क्यानाडामा Interac e-Transfer पनि।'},
+    terms: 'रद्द र फिर्ता: सत्र २४ घण्टाअघि भने समय सार्न निःशुल्क। लिखित काम सुरु भएपछि शुल्क फिर्ता हुँदैन। ज्योतिषले परम्परागत मार्गदर्शन दिन्छ; स्वास्थ्य, कानुन र लगानीका निर्णयमा सम्बन्धित विज्ञको सल्लाह पनि लिनुहोस्।', from: 'लोक पोखरेल · ज्योतिष दर्शन'},
+  en: {title: 'Quote', no: 'Quote no.', date: 'Date', valid: 'Valid', days: 'for 30 days', to: 'For', svc: 'Service', amt: 'Amount', sub: 'Subtotal', disc: 'Discount', total: 'Total due', pay: 'Payment',
+    payText: {np: 'eSewa, Khalti or bank transfer (QR and details sent separately). Please write your name and the quote number in the remarks.', gulf: 'Card or PayPal (a secure payment link will be sent separately).', west: 'Card or PayPal (a secure payment link will be sent separately); in Canada, Interac e-Transfer as well.'},
+    terms: 'Cancellation and refunds: a session can be moved free of charge up to 24 hours before. Written work is not refundable once it has begun. Jyotiṣa offers traditional guidance; for health, legal and investment decisions, please also consult a qualified professional.', from: 'Lok Pokhrel · Jyotisha Darshan'}};
+const fmt = (cur, n) => (q.lang === 'ne' && cur === 'NPR' ? 'रु ' + nep(n.toLocaleString('en-IN')) : cur + ' ' + n.toLocaleString('en-US', {maximumFractionDigits: 2}));
+function quoteNumber() { const d = new Date(), r = Math.random().toString(36).slice(2, 6).toUpperCase(); return `Q-${d.toISOString().slice(0, 10).replace(/-/g, '')}-${r}`; }
+function setupQuote() {
+  if (!OFF) { $('quotePanel').hidden = true; return; }
+  $('qRegion').replaceChildren(...Object.entries(OFF.regions).map(([k, r]) => new Option(r.ne, k)));
+  $('qServices').replaceChildren(Object.assign(document.createElement('legend'), {textContent: 'सेवा'}),
+    ...OFF.services.map(svc => { const l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.value = svc.id; l.append(c, ' ' + svc.name.ne); return l; }));
+  const sync = () => {
+    q.region = $('qRegion').value; const cur = $('qCurrency').value;
+    $('qCurrency').replaceChildren(...(q.region === 'np' ? ['NPR'] : q.region === 'west' ? ['USD', 'CAD'] : ['USD']).map(c => new Option(c, c)));
+    $('qCurrency').value = [...$('qCurrency').options].some(o => o.value === cur) ? cur : $('qCurrency').options[0].value;
+    q.currency = $('qCurrency').value; q.lang = $('qLang').value; q.discount = Math.min(100, Math.max(0, Number($('qDiscount').value) || 0));
+    q.name = $('qName').value.trim(); q.note = $('qNote').value.trim();
+    q.items = [...$('qServices').querySelectorAll('input:checked')].map(c => c.value);
+    if (q.items.length && !q.number) { q.number = quoteNumber(); q.date = new Date().toISOString().slice(0, 10); }
+    renderQuote();
+  };
+  for (const id of ['qRegion', 'qCurrency', 'qLang', 'qDiscount', 'qName', 'qNote']) $(id).addEventListener('input', sync);
+  $('qServices').addEventListener('change', sync); $('qRegion').addEventListener('change', sync); $('qCurrency').addEventListener('change', sync); $('qLang').addEventListener('change', sync);
+  $('qRegion').value = 'west'; sync();
+}
+function quoteLines() {
+  const T = QT[q.lang], svcs = q.items.map(id => OFF.services.find(s => s.id === id)).filter(Boolean);
+  const rows = svcs.map(s => { const p = priceOf(s); return {name: s.name[q.lang], cur: p.cur, n: p.n}; });
+  const cur = rows[0]?.cur || (q.region === 'np' ? 'NPR' : q.currency), sub = rows.reduce((a, r) => a + r.n, 0), disc = Math.round(sub * q.discount) / 100;
+  return {T, rows, cur, sub, disc, total: Math.round((sub - disc) * 100) / 100};
+}
+function renderQuote() {
+  const box = $('quote'); box.replaceChildren();
+  if (!q.items.length) { $('qText').value = ''; return; }
+  const {T, rows, cur, sub, disc, total} = quoteLines();
+  const h = document.createElement('h3'); h.textContent = T.title; box.append(h);
+  const dl = document.createElement('dl'); row(dl, T.no, q.number); row(dl, T.date, q.lang === 'ne' ? nep(q.date) : q.date); row(dl, T.valid, T.days); row(dl, T.to, q.name || state.intake?.name || ''); box.append(dl);
+  const t = document.createElement('table'); t.innerHTML = `<thead><tr><th></th><th></th></tr></thead><tbody></tbody>`;
+  t.tHead.rows[0].cells[0].textContent = T.svc; t.tHead.rows[0].cells[1].textContent = T.amt;
+  const add = (a, b, cls) => { const tr = t.tBodies[0].insertRow(); if (cls) tr.className = cls; tr.insertCell().textContent = a; tr.insertCell().textContent = b; };
+  rows.forEach(r => add(r.name, fmt(r.cur, r.n)));
+  if (disc) { add(T.sub, fmt(cur, sub)); add(`${T.disc} (${q.lang === 'ne' ? nep(q.discount) : q.discount}%)`, '− ' + fmt(cur, disc)); }
+  add(T.total, fmt(cur, total), 'total'); box.append(t);
+  const pay = document.createElement('p'); pay.innerHTML = '<strong></strong> '; pay.firstChild.textContent = T.pay + ':'; pay.append(T.payText[q.region]); box.append(pay);
+  if (q.note) { const n = document.createElement('p'); n.textContent = q.note; box.append(n); }
+  const terms = document.createElement('p'); terms.className = 'note'; terms.textContent = T.terms; box.append(terms);
+  const from = document.createElement('p'); from.className = 'note'; from.textContent = T.from; box.append(from);
+  $('qText').value = [T.title + ' · ' + q.number, `${T.date}: ${q.lang === 'ne' ? nep(q.date) : q.date} · ${T.valid}: ${T.days}`, q.name || state.intake?.name ? `${T.to}: ${q.name || state.intake.name}` : '', '',
+    ...rows.map(r => `${r.name}: ${fmt(r.cur, r.n)}`), ...(disc ? [`${T.sub}: ${fmt(cur, sub)}`, `${T.disc} (${q.discount}%): − ${fmt(cur, disc)}`] : []), `${T.total}: ${fmt(cur, total)}`, '',
+    `${T.pay}: ${T.payText[q.region]}`, ...(q.note ? [q.note] : []), '', T.terms, '', T.from].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n');
+}
+$('qCopy').addEventListener('click', async () => {
+  if (!q.items.length) { $('qStatus').textContent = 'पहिले सेवा छान्नुहोस्।'; return; }
+  try { await navigator.clipboard.writeText($('qText').value); $('qStatus').textContent = 'प्रस्तावको पाठ प्रतिलिपि भयो; इमेल वा WhatsApp मा टाँस्नुहोस्।'; }
+  catch (_) { $('qText').hidden = false; $('qText').select(); $('qStatus').textContent = 'तलको पाठ छानिएको छ; Ctrl/⌘+C थिच्नुहोस्।'; }
+});
+$('qPrint').addEventListener('click', () => { if (!q.items.length) return; document.body.classList.add('print-quote'); window.print(); setTimeout(() => document.body.classList.remove('print-quote'), 500); });
+setupQuote();
 window.addEventListener('beforeunload', e => { if (state.notes) { e.preventDefault(); e.returnValue = ''; } });
 render();
 </script>

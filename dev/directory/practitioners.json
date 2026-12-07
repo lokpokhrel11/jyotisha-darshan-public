@@ -1,0 +1,34 @@
+{
+ "_comment": "Practitioner directory (Stage 4, option 1). Dormant: tools/build_directory.py publishes nothing unless shared/offerings.json has flags.directory = true, and lists only entries with status 'listed' and written consent on file. Each practitioner takes their own bookings and payments. Never list anyone without their written consent; never use Guruji's name or teaching without his permission.",
+ "version": 1,
+ "practitioners": [
+  {
+   "id": "lok-pokhrel",
+   "status": "listed",
+   "consent": {"onFile": true, "date": "2026-12-06", "note": "Owner of the site."},
+   "name": {"ne": "लोक पोखरेल", "en": "Lok Pokhrel"},
+   "location": {"ne": "सरे, बि.सी., क्यानाडा", "en": "Surrey, BC, Canada"},
+   "languages": ["ne", "en", "hi"],
+   "method": "paramparagata-panchanga",
+   "services": ["chart", "match", "report", "s1", "s2", "pack", "followup"],
+   "sessionFormats": ["zoom", "in-person"],
+   "about": {"ne": "शास्त्रीय ग्रन्थहरूको स्वतन्त्र अध्येता; परम्परागत गुरु–शिष्य पद्धतिमा ज्योतिष अध्ययनरत।", "en": "Independent scholar of classical texts, studying Jyotiṣa in the traditional teacher–student way."},
+   "booking": {"kind": "site", "url": "services.html"},
+   "vetting": {"checkedOn": null, "checkedBy": null, "notes": ""}
+  },
+  {
+   "id": "example-practitioner",
+   "status": "example",
+   "consent": {"onFile": false, "date": null, "note": "Invented entry that shows the fields. Never published."},
+   "name": {"ne": "उदाहरण अभ्यासकर्ता (काल्पनिक)", "en": "Example Practitioner (invented)"},
+   "location": {"ne": "काठमाडौँ", "en": "Kathmandu"},
+   "languages": ["ne"],
+   "method": "drik-ganana",
+   "services": ["chart", "s1"],
+   "sessionFormats": ["zoom"],
+   "about": {"ne": "यो काल्पनिक नमुना हो।", "en": "This is an invented sample."},
+   "booking": {"kind": "email", "url": "mailto:practitioner@example.invalid"},
+   "vetting": {"checkedOn": null, "checkedBy": null, "notes": ""}
+  }
+ ]
+}

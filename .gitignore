@@ -2,3 +2,4 @@ _site/
 dev/kundali/tests/*/last-run.json
 dev/kundali/tests/*/last-*.json
 dev/kundali/tests/quality/*-last-run.json
+dist-preview/
