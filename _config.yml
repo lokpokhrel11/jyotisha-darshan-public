@@ -1,0 +1,8 @@
+# GitHub Pages (Jekyll) settings. Only this exclusion is set: development files, tests and previews stay in the
+# repository but are not served on the website. The consultation desk (dev/consult) is used from a local copy.
+exclude:
+  - dev/
+  - dist-preview/
+  - node_modules/
+  - Gemfile
+  - Gemfile.lock
