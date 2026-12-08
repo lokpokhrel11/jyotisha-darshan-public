@@ -24,6 +24,7 @@ CI runs the same commands on every push (`.github/workflows/kundali-tests.yml`).
 | `tests/quality/lessons.cjs` | Do lesson examples open from a link, and do the results link to course lessons that exist and open? | A broken example or a lesson link that no longer opens. |
 | `tests/quality/consult.cjs` | Does the consultation desk read the course intake copy (both editions) and a chart file, flag a differing birth time, and save and reopen notes, with no network or storage use? | The intake format or the desk changed, or the desk leaks data. |
 | `tests/quality/panchanga_consistency.py` | Does the daily pañcāṅga post give the same tithi, yoga, karaṇa and sunrise as the app? | The post and the app disagree. |
+| `tests/quality/namakshara_consistency.py` | Does the nāmākṣara tool give the app's nakṣatra, pāda and syllable, find the pāda start and end to the second, and report the neighbouring syllable only when the birth time's stated uncertainty reaches a boundary? | The tool and the app disagree, or a boundary or the uncertainty rule is wrong. |
 | `tests/quality/chart_file.cjs` | Does the saved chart file keep the documented contract, and reopen? | The file format changed without a new version; see `docs/CHART-FILE-FORMAT.md`. |
 
 A regression pass does not show that a value is right; it shows that it has not changed since the expected files were written. The reference and traditional suites are the ones that say something about correctness, and each covers only what it names.

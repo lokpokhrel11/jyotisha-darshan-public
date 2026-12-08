@@ -214,3 +214,5 @@ jobs:
           python3 tests/reference/validate.py "$RUNNER_TEMP/ephe"
       - name: Daily pañcāṅga generator agrees with the app
         run: python3 tests/quality/panchanga_consistency.py
+      - name: Nāmākṣara tool agrees with the app and finds pāda boundaries
+        run: python3 tests/quality/namakshara_consistency.py
