@@ -201,7 +201,7 @@ jobs:
           python-version: '3.12'
       - run: npm ci
       - run: npx playwright install --with-deps chrome
-      - run: pip install pyswisseph==2.10.3.2 tzdata
+      - run: pip install pyswisseph==2.10.3.2 tzdata nepali-datetime==1.0.8.5
       - name: Fetch JPL-based Swiss Ephemeris files (reference only, not deployed)
         run: |
           mkdir -p "$RUNNER_TEMP/ephe"
@@ -212,3 +212,5 @@ jobs:
         run: |
           node tests/regression/run.cjs --only=births --lang=ne
           python3 tests/reference/validate.py "$RUNNER_TEMP/ephe"
+      - name: Daily pañcāṅga generator agrees with the app
+        run: python3 tests/quality/panchanga_consistency.py
