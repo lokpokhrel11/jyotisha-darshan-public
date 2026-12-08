@@ -44,7 +44,7 @@ The calculation infrastructure stays public; education and personal services are
 
 | Material | Status | Before any paid use |
 |---|---|---|
-| Guruji's teaching, notes and wording | The course chapters are built on the study notes; 9 files in the course repository refer to Guruji (no personal name). No written permission is on record | Ask Guruji for written permission covering the course, and how he wants to be credited, before charging for any course built on his notes. Facts and methods are free; his expression is his |
+| Classical Jyotiṣa texts and tradition (the basis of the course rules) | Methods, rules and facts; not owned by anyone | Record the text or edition behind each rule and verse so every lesson can cite it. The course's own wording, examples and exercises are Lok's |
 | Sūrya Pañcāṅga avakahaḍā table | Transcribed as a syllable list (facts), not an image | Keep it as a list with citation; do not reproduce the printed page. Finish the letter-by-letter check |
 | CTEVT curriculum, university materials | Linked only | Keep to links |
 | Classical texts | Public domain in the original | Record which edition each verse comes from. Use pre-1929 translations (Burgess, Sūrya Siddhānta, 1860) or your own |
@@ -54,6 +54,6 @@ The calculation infrastructure stays public; education and personal services are
 ## 5. Decisions for Lok (nothing done without approval)
 
 1. Approve AGPL-3.0-or-later for `kundali/`, `dev/kundali/` and `tools/` only, with a root `LICENSE.md` that keeps all other content under the copyright page.
-2. Decide when to ask Guruji for written permission, and what to ask for (use in free course, use in paid course, credit).
+2. Record the classical text or edition behind each rule and verse used in the course.
 3. Keep the Professional licence on hold until a closed product (App Store build, white-label for an institution) is actually planned.
 4. Ask the Hindi reviewer, when found, for written agreement on use of their corrections.
