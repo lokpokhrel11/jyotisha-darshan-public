@@ -53,7 +53,7 @@
 <main class="svc-page" id="main-content" tabindex="-1">
 <h1>Services and fees</h1>
 <p class="svc-lead">Introductory rates for course membership, the 12-week Gurukula cohort and personal birth-chart services.</p>
-<p class="svc-notice"><strong>Introductory rates, effective 1 January 2027.</strong> Membership, bookings and payments open on that date. Rates may be reviewed after the first year.</p>
+<p class="svc-notice"><strong>Introductory rates.</strong> Membership, bookings and payments are not open yet. Each service opens once enough people have asked for it; to register your interest, write to the contact address below. Rates may be reviewed after the first year.</p>
 <div aria-label="Sections of this page" class="svc-jump" role="navigation"><a href="#about">About</a><a href="#pricing">Fees</a><a href="#methods">Payment methods</a><a href="#how">How to book</a></div>
 <div aria-labelledby="about-h" class="svc-sec" id="about" role="region">
 <h2 id="about-h">About</h2><img class="svc-photo" src="../lok-pokhrel.jpg" alt="Portrait of Lok Pokhrel" width="200" height="200">
@@ -155,8 +155,8 @@
   }
   document.querySelectorAll('.svc-region button').forEach(b => b.addEventListener('click', () => render(b.dataset.r)));
   if (LINKS.qr) { const q = document.getElementById('svc-qr'); q.src = /^(https?:|\/)/.test(LINKS.qr) ? LINKS.qr : '../' + LINKS.qr; q.hidden = false; }
-  document.getElementById('svc-npr-btn').innerHTML = btn(LINKS.form, 'Send the form and proof of payment', true) || `<p class="note">The client details form opens on 1 January 2027.</p>`;
-  document.getElementById('svc-form-btn').innerHTML = btn(LINKS.form, 'Fill in the client details form', true) || `<p class="note">The client details form opens on 1 January 2027.</p>`;
+  document.getElementById('svc-npr-btn').innerHTML = btn(LINKS.form, 'Send the form and proof of payment', true) || `<p class="note">The client details form opens when bookings open.</p>`;
+  document.getElementById('svc-form-btn').innerHTML = btn(LINKS.form, 'Fill in the client details form', true) || `<p class="note">The client details form opens when bookings open.</p>`;
   let start = 'west';
   try { start = localStorage.getItem('jd-region') || 'west'; } catch (e) {}
   render(['np', 'gulf', 'west'].includes(start) ? start : 'west');

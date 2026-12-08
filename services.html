@@ -52,7 +52,7 @@
 <main id="main-content" class="svc-page" tabindex="-1">
 <h1>सेवा र शुल्क</h1>
 <p class="svc-lead">पाठ्यक्रम सदस्यता, १२ हप्ताको गुरुकुल समूह र व्यक्तिगत कुण्डली सेवाका सुरुवाती दर।</p>
-<p class="svc-notice"><strong>१ जनवरी २०२७ देखि लागू हुने सुरुवाती दर।</strong> सदस्यता, सेवा बुकिङ र भुक्तानी यही मितिदेखि सुरु हुनेछन्। पहिलो वर्षको अनुभवका आधारमा दर पुनरावलोकन गर्न सकिन्छ।</p>
+<p class="svc-notice"><strong>सुरुवाती दर।</strong> सदस्यता, सेवा बुकिङ र भुक्तानी अझै खुलेका छैनन्। पर्याप्त चासो आएपछि प्रत्येक सेवा खुल्नेछ; चासो जनाउन तलको सम्पर्क ठेगानामा लेख्नुहोस्। पहिलो वर्षको अनुभवका आधारमा दर पुनरावलोकन गर्न सकिन्छ।</p>
 <div class="svc-jump" role="navigation" aria-label="यस पृष्ठका खण्ड"><a href="#about">परिचय</a><a href="#pricing">शुल्क</a><a href="#methods">भुक्तानीका माध्यम</a><a href="#how">कसरी बुक गर्ने</a></div>
 
 <div class="svc-sec" role="region" id="about" aria-labelledby="about-h">
@@ -158,8 +158,8 @@
   }
   document.querySelectorAll('.svc-region button').forEach(b => b.addEventListener('click', () => render(b.dataset.r)));
   if (LINKS.qr) { const q = document.getElementById('svc-qr'); q.src = LINKS.qr; q.hidden = false; }
-  document.getElementById('svc-npr-btn').innerHTML = btn(LINKS.form, 'फारम र भुक्तानी प्रमाण पठाउनुहोस्', true) || `<p class="note">जातक विवरण फारम १ जनवरी २०२७ देखि खुल्छ।</p>`;
-  document.getElementById('svc-form-btn').innerHTML = btn(LINKS.form, 'जातक विवरण फारम भर्नुहोस्', true) || `<p class="note">जातक विवरण फारम १ जनवरी २०२७ देखि खुल्छ।</p>`;
+  document.getElementById('svc-npr-btn').innerHTML = btn(LINKS.form, 'फारम र भुक्तानी प्रमाण पठाउनुहोस्', true) || `<p class="note">जातक विवरण फारम बुकिङ खुलेपछि उपलब्ध हुन्छ।</p>`;
+  document.getElementById('svc-form-btn').innerHTML = btn(LINKS.form, 'जातक विवरण फारम भर्नुहोस्', true) || `<p class="note">जातक विवरण फारम बुकिङ खुलेपछि उपलब्ध हुन्छ।</p>`;
   let start = 'west';
   try { start = localStorage.getItem('jd-region') || 'west'; } catch (e) {}
   render(['np', 'gulf', 'west'].includes(start) ? start : 'west');
