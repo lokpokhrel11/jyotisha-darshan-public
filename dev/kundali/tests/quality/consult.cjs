@@ -50,6 +50,8 @@ async function intakeFromCourse(browser, lang, time) {
     p.on('pageerror', e => errors.push(e.message)); p.on('request', r => { if (!r.url().startsWith('file:') && !r.url().startsWith('blob:') && !r.url().startsWith('data:')) net.push(r.url()); });
     await p.goto(DESK, {waitUntil: 'load'});
     await p.setInputFiles('#intakeFile', file); await p.setInputFiles('#chartFile', chart);
+    // Files are read asynchronously: wait until the chart summary and the comparison table are filled.
+    await p.waitForFunction(() => document.getElementById('error').textContent || (document.getElementById('chart').innerText.trim() && document.querySelectorAll('#match tr').length >= 4), null, {timeout: 15000}).catch(() => {});
     const r = await p.evaluate(() => ({err: document.getElementById('error').textContent, chart: document.getElementById('chart').innerText, client: document.getElementById('client').innerText,
       match: [...document.querySelectorAll('#match tr')].map(tr => [tr.cells[0].innerText, tr.cells[3].innerText])}));
     const st = k => (r.match.find(m => m[0] === k) || [])[1];
@@ -65,6 +67,7 @@ async function intakeFromCourse(browser, lang, time) {
     const n = JSON.parse(fs.readFileSync(notes, 'utf8'));
     need(n.format === 'jyotisha-consult-notes' && n.version === 1 && n.notes === 'टिपोट: परीक्षण।' && n.chart?.format === 'jyotisha-private-chart' && n.intake?.birth_date, `${lang} ${what}: notes file holds intake, chart and notes`);
     const p3 = await c2.newPage(); await p3.goto(DESK, {waitUntil: 'load'}); await p3.setInputFiles('#notesFile', notes);
+    await p3.waitForFunction(() => document.getElementById('notes').value && document.getElementById('match').rows.length >= 4, null, {timeout: 15000}).catch(() => {});
     const back = await p3.evaluate(() => ({notes: document.getElementById('notes').value, match: document.getElementById('match').rows.length}));
     need(back.notes === 'टिपोट: परीक्षण।' && back.match === 4, `${lang} ${what}: notes file reopens`);
     need(!errors.length, `${lang} ${what}: no script errors (${errors[0] || ''})`);

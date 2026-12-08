@@ -98,7 +98,8 @@ def day_panchanga(day, city):
             'karanaEnds': time_of(next_crossing(elong, rise, 0.25, 6), zone)}
 
 def observances(day, zone='Asia/Kathmandu', days=30):
-    """Next Ekādaśī (each fortnight), Pūrṇimā, Amāvasyā and Saṅkrānti, by the tithi at Kathmandu sunrise."""
+    """Next Ekādaśī (each fortnight), Pūrṇimā, Amāvasyā and Saṅkrānti, by the tithi at Kathmandu sunrise.
+    Today's tithi is already in the post, so tithi observances start from tomorrow; a saṅkrānti later today is kept."""
     out, seen = [], set()
     for k in range(days):
         d = day + dt.timedelta(days=k)
@@ -106,7 +107,7 @@ def observances(day, zone='Asia/Kathmandu', days=30):
         t = at_moment(r)['tithi']
         for key, hit in (('ekadashi', t in (10, 25)), ('purnima', t == 14), ('amavasya', t == 29)):
             tag = (key, t)
-            if hit and tag not in seen: seen.add(tag); out.append((d, key, t))
+            if hit and k > 0 and tag not in seen: seen.add(tag); out.append((d, key, t))
         r2, _ = rise_set(d + dt.timedelta(days=1), zone, 27.7172, 85.3240)
         if int(sun(r) // 30) != int(sun(r2) // 30) and ('sankranti', d) not in seen:
             seen.add(('sankranti', d)); out.append((d, 'sankranti', int(sun(r2) // 30)))
