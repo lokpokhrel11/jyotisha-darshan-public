@@ -44,7 +44,7 @@
 .svc-steps li::before{content:counter(s,devanagari);position:absolute;left:0;top:.3rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--gold);color:#FFF8EE;font-weight:700;display:grid;place-items:center;font-size:.9rem}
 .svc-page a:focus-visible,.svc-region button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:600px){.svc-page table thead{display:none}.svc-page table tr{display:grid;padding:.5rem 0;border-bottom:1px solid var(--line)}.svc-page table td{border:0;padding:.15rem 0}.svc-page table td::before{content:attr(data-l) ": ";color:var(--muted);font-weight:600}.svc-npr img{float:none;display:block;margin:0 0 .8rem}}
-.svc-donate{margin-top:1.4rem;padding:1.1rem 1.2rem;border:2px solid var(--gold);border-radius:12px;background:var(--soft)}
+.svc-donate{scroll-margin-top:6rem;margin-top:1.4rem;padding:1.1rem 1.2rem;border:2px solid var(--gold);border-radius:12px;background:var(--soft)}
 .svc-donate h2{margin:0 0 .4rem}
 .svc-donate .svc-btns{margin-top:.6rem}
 .svc-donate img{width:10rem;height:10rem;background:#fff;border-radius:8px;display:block;margin:.8rem 0 .3rem}
@@ -62,6 +62,7 @@
 <h2 id="donate-h">परियोजनालाई स्वैच्छिक सहयोग</h2>
 <p>कुण्डली कक्ष र निःशुल्क पाठहरू सबैका लागि निःशुल्क छन् र निःशुल्क नै रहनेछन्। यो काम उपयोगी लागेमा, यसलाई चलाइराख्न र अझ राम्रो बनाउन तपाईं इच्छाअनुसार जति पनि रकम सहयोग गर्न सक्नुहुन्छ। सहयोग पूर्ण रूपमा स्वैच्छिक हो: सहयोग गरे पनि नगरे पनि सबै कुरा उस्तै चल्छ।</p>
 <div class="svc-btns" id="donate-btns"></div>
+<div id="donate-ppqr" hidden><img alt="PayPal बाट सहयोगका लागि QR कोड" src=""/><p class="note">कम्प्युटरमा हुनुहुन्छ भने फोनको क्यामेरा वा PayPal एपले यो QR स्क्यान गरी PayPal बाट जति इच्छा उति रकम पठाउन सक्नुहुन्छ।</p></div>
 <div id="donate-qr" hidden><img alt="नेपालभित्र सहयोगका लागि QR कोड" src=""/><p class="note">नेपालबाट: eSewa / Khalti / बैंकबाट QR स्क्यान गरी जति इच्छा उति रकम पठाउनुहोस्। कैफियतमा "सहयोग" लेख्नुहोस्।</p></div>
 <p class="note" id="donate-crypto" hidden>Crypto: नेपालमा क्रिप्टो कारोबार गैरकानुनी भएकाले नेपालबासीबाट क्रिप्टो सहयोग लिइँदैन।</p>
 <p class="note" id="donate-none" hidden>सहयोगका माध्यम मिलाउँदै छु। अहिले नै सहयोग गर्न चाहनुहुन्छ भने lokpokhrel11+jyotisha [at] gmail.com मा लेख्नुहोस्।</p>
@@ -189,6 +190,7 @@
   const html = b(D.card, 'कार्डबाट सहयोग (जति इच्छा)', true) + b(D.paypal, 'PayPal बाट सहयोग', true) + b(D.crypto, 'Crypto (नेपालबाहिर मात्र)', false);
   document.getElementById('donate-btns').innerHTML = html;
   if (nepalQr) { const box = document.getElementById('donate-qr'); box.querySelector('img').src = /^(https?:|\/)/.test(nepalQr) ? nepalQr : '' + nepalQr; box.hidden = false; }
+  if (D.paypalQr) { const box = document.getElementById('donate-ppqr'); box.querySelector('img').src = /^(https?:|\/)/.test(D.paypalQr) ? D.paypalQr : '' + D.paypalQr; box.hidden = false; }
   document.getElementById('donate-crypto').hidden = !safe(D.crypto);
   document.getElementById('donate-none').hidden = !!(html || nepalQr);
 }
