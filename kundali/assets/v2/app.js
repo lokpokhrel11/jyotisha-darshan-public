@@ -929,6 +929,14 @@ window.addEventListener('langchange', () => {
     if (keep) current.check = keep;
   }
 });
+// Voluntary donation links open the website's donation section in the reader's language.
+function syncDonateLinks() {
+  const url = lang === 'ne' ? 'https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate'
+    : 'https://lokpokhrel11.github.io/jyotisha-darshan-public/en/services.html#donate';
+  for (const el of document.querySelectorAll('a[data-donate]')) el.href = url;
+}
+window.addEventListener('langchange', syncDonateLinks);
+syncDonateLinks();
 translateDOM();
 initTimePickers([
   [form.elements.time,{required:true}],[form.elements.rise,{}],[form.elements.priorRise,{}],

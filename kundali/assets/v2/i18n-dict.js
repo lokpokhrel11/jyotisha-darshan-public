@@ -246,4 +246,13 @@ export const DICT = {
   '© २०२६': ['© 2026', '© 2026'],
   '· कुण्डली कक्ष (प्रारम्भिक संस्करण)': ['· Kundali Kaksha (early version)', '· कुंडली कक्ष (प्रारंभिक संस्करण)'],
   'ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: OpenStreetMap योगदानकर्ता': ['Planetary calculation: Swiss Ephemeris (Astrodienst AG) · Places: OpenStreetMap contributors', 'ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: OpenStreetMap योगदानकर्ता'],
+  '♡ सहयोग': ['♡ Donate', '♡ सहयोग'],
+  'कुण्डली कक्षलाई सहयोग गर्नुहोस्': ['Support Kundali Kaksha', 'कुंडली कक्ष को सहयोग दें'],
+  'कुण्डली कक्ष सबैका लागि निःशुल्क छ र निःशुल्क नै रहनेछ। यो उपयोगी लागेमा, यसलाई चलाइराख्न र अझ राम्रो बनाउन तपाईं इच्छाअनुसार जति पनि रकम सहयोग गर्न सक्नुहुन्छ।': ['Kundali Kaksha is free for everyone and will stay free. If you find it useful, you can give any amount you like to help keep it running and improving.', 'कुंडली कक्ष सबके लिए निःशुल्क है और निःशुल्क ही रहेगा। यदि यह आपके काम का है, तो इसे चलाते रहने और बेहतर बनाने के लिए आप अपनी इच्छा से कोई भी राशि दे सकते हैं।'],
+  'सहयोग पूर्ण रूपमा स्वैच्छिक हो: सहयोग गरे पनि नगरे पनि सबै सुविधा उस्तै चल्छन्।': ['Giving is entirely voluntary: every feature works the same whether you give or not.', 'सहयोग पूरी तरह स्वैच्छिक है: आप दें या न दें, सभी सुविधाएँ एक जैसी चलती हैं।'],
+  'इच्छाअनुसार सहयोग गर्नुहोस् →': ['Donate any amount →', 'अपनी इच्छा से सहयोग दें →'],
+  'यो कुण्डली कक्ष निःशुल्क छ। उपयोगी लागेमा': ['Kundali Kaksha is free. If it helped you,', 'कुंडली कक्ष निःशुल्क है। यदि यह उपयोगी लगा, तो'],
+  'इच्छाअनुसार सहयोग गर्नुहोस्': ['donate any amount', 'अपनी इच्छा से सहयोग दें'],
+  '।': ['.', '।'],
+  'परियोजनालाई स्वैच्छिक सहयोग': ['Support the project (voluntary)', 'परियोजना को स्वैच्छिक सहयोग'],
 };

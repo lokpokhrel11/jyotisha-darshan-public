@@ -6,5 +6,13 @@ window.JD_LINKS = {
   form: '',                       /* Client details form (Tally / Google Forms) */
   qr: '',                         /* Nepal QR image, e.g. 'nepal-qr.png' (path from the site root) */
   card: { gulf: {}, west: {} },   /* Stripe Payment Link: card.west.chart = 'https://buy.stripe.com/...' */
-  crypto: { gulf: {}, west: {} }  /* NOWPayments invoice link: crypto.west.chart = 'https://nowpayments.io/payment/?iid=...' */
+  crypto: { gulf: {}, west: {} }, /* NOWPayments invoice link: crypto.west.chart = 'https://nowpayments.io/payment/?iid=...' */
+  /* Voluntary donations, any amount (shown on both services pages under #donate, which Kundali Kaksha links to).
+     स्वैच्छिक सहयोग: जुनसुकै रकम। Leave a link empty and its button is simply not shown. */
+  donate: {
+    card: '',    /* Stripe Payment Link set to "Let customers choose what to pay", e.g. 'https://buy.stripe.com/...' */
+    paypal: '',  /* PayPal.Me or PayPal donate link, e.g. 'https://paypal.me/...' */
+    crypto: '',  /* NOWPayments donation link (outside Nepal only) */
+    qr: ''       /* Nepal eSewa / Khalti / bank QR image for donations; empty = use the qr above */
+  }
 };
