@@ -45,6 +45,10 @@
 .svc-steps li::before{content:counter(s);position:absolute;left:0;top:.3rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--gold);color:#FFF8EE;font-weight:700;display:grid;place-items:center;font-size:.9rem}
 .svc-page a:focus-visible,.svc-region button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:600px){.svc-page table thead{display:none}.svc-page table tr{display:grid;padding:.5rem 0;border-bottom:1px solid var(--line)}.svc-page table td{border:0;padding:.15rem 0}.svc-page table td::before{content:attr(data-l) ": ";color:var(--muted);font-weight:600}.svc-npr img{float:none;display:block;margin:0 0 .8rem}}
+.svc-donate{margin-top:1.4rem;padding:1.1rem 1.2rem;border:2px solid var(--gold);border-radius:12px;background:var(--soft)}
+.svc-donate h2{margin:0 0 .4rem}
+.svc-donate .svc-btns{margin-top:.6rem}
+.svc-donate img{width:10rem;height:10rem;background:#fff;border-radius:8px;display:block;margin:.8rem 0 .3rem}
 </style>
 <link href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html" hreflang="ne" rel="alternate"/><link href="https://lokpokhrel11.github.io/jyotisha-darshan-public/en/services.html" hreflang="en" rel="alternate"/></head>
 <body>
@@ -54,7 +58,16 @@
 <h1>Services and fees</h1>
 <p class="svc-lead">Introductory rates for course membership, the 12-week Gurukula cohort and personal birth-chart services.</p>
 <p class="svc-notice"><strong>Introductory rates.</strong> Membership, bookings and payments are not open yet. Each service opens once enough people have asked for it; to register your interest, write to the contact address below. Rates may be reviewed after the first year.</p>
-<div aria-label="Sections of this page" class="svc-jump" role="navigation"><a href="#about">About</a><a href="#pricing">Fees</a><a href="#methods">Payment methods</a><a href="#how">How to book</a></div>
+<div aria-label="Sections of this page" class="svc-jump" role="navigation"><a href="#about">About</a><a href="#pricing">Fees</a><a href="#methods">Payment methods</a><a href="#how">How to book</a><a href="#donate">Donate</a></div>
+<div aria-labelledby="donate-h" class="svc-donate" id="donate" role="region">
+<h2 id="donate-h">Support the project</h2>
+<p>Kundali Kaksha and the free lessons are free for everyone and will stay free. If this work is useful to you, you can give any amount you like to help keep it running and improving. Giving is entirely voluntary: everything works the same whether you give or not.</p>
+<div class="svc-btns" id="donate-btns"></div>
+<div hidden="" id="donate-qr"><img alt="QR code for donations from within Nepal" src=""/><p class="note">From Nepal: scan the QR code with eSewa, Khalti or your bank and send any amount you wish. Please write "donation" in the remarks.</p></div>
+<p class="note" hidden="" id="donate-crypto">Crypto: crypto transactions are illegal in Nepal, so crypto donations are not accepted from residents of Nepal.</p>
+<p class="note" hidden="" id="donate-none">Donation options are being set up. If you would like to give now, please write to lokpokhrel11+jyotisha [at] gmail.com.</p>
+<p class="note">A donation is a gift, not a fee for any service, and it does not come with any service or promised outcome. It is not a tax-deductible charitable donation.</p>
+</div>
 <div aria-labelledby="about-h" class="svc-sec" id="about" role="region">
 <h2 id="about-h">About</h2><img class="svc-photo" src="../lok-pokhrel.jpg" alt="Portrait of Lok Pokhrel" width="200" height="200">
 <p>I am Lok Pokhrel. Born in Nepal and now living in the Vancouver area of Canada, I am an independent scholar of the classical texts. With more than 16 years of university teaching in the United States and Canada behind me, I am currently a Visiting Research Associate in the Department of Religion at Rutgers University in the United States. My work sits where communication theory meets Indic philosophy, and I read Sanskrit texts in the original. My long study of the <i>Śrīmad Bhāgavata</i> is published through <a href="https://lokpokhrel11.github.io/Sattva-Intelligence.ai/"><i>Sattva Intelligence</i></a> (<a href="https://lokpokhrel11.github.io/Sattva-Intelligence.ai/">lokpokhrel11.github.io/Sattva-Intelligence.ai</a>).</p><p>I am studying Jyotiṣa in the traditional teacher–student way (<i lang="sa-Latn">guru-śiṣya paramparā</i>). The lessons in this course are based on classroom study and on sources such as the <i lang="sa-Latn">Bṛhat Parāśara Horā Śāstra</i> and the <i lang="sa-Latn">Sūrya Pañcāṅga</i>. Rules of interpretation are presented as the classical texts and the tradition give them. Where a traditional rule and a mathematical calculation give different results, the difference is made clear. I make no definite claims about the future; I present Jyotiṣa only as traditional guidance for understanding life.</p>
@@ -160,6 +173,21 @@
   let start = 'west';
   try { start = localStorage.getItem('jd-region') || 'west'; } catch (e) {}
   render(['np', 'gulf', 'west'].includes(start) ? start : 'west');
+}
+</script>
+<script>
+{
+  /* Voluntary donations: links live in ../services-links.js under donate. */
+  const D = (window.JD_LINKS && window.JD_LINKS.donate) || {};
+  const nepalQr = D.qr || (window.JD_LINKS && window.JD_LINKS.qr) || '';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safe = u => /^https:\/\//.test(u || '');
+  const b = (u, label, main) => safe(u) ? `<a class="${main ? 'main' : 'alt'}" href="${esc(u)}" rel="noopener" target="_blank">${esc(label)}</a>` : '';
+  const html = b(D.card, 'Donate by card (any amount)', true) + b(D.paypal, 'Donate with PayPal', true) + b(D.crypto, 'Crypto (outside Nepal only)', false);
+  document.getElementById('donate-btns').innerHTML = html;
+  if (nepalQr) { const box = document.getElementById('donate-qr'); box.querySelector('img').src = /^(https?:|\/)/.test(nepalQr) ? nepalQr : '../' + nepalQr; box.hidden = false; }
+  document.getElementById('donate-crypto').hidden = !safe(D.crypto);
+  document.getElementById('donate-none').hidden = !!(html || nepalQr);
 }
 </script>
 <script src="../site-search.js?v=1" defer></script></body>
