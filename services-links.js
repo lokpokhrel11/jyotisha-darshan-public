@@ -12,7 +12,7 @@ window.JD_LINKS = {
   donate: {
     card: '',    /* Stripe Payment Link set to "Let customers choose what to pay", e.g. 'https://buy.stripe.com/...' */
     paypal: 'https://www.paypal.com/qrcodes/managed/076045b8-ec3f-4296-ba52-5d5ab527da40',  /* PayPal payment page (from Lok's PayPal QR code) */
-    paypalQr: 'donate-paypal-qr.png',  /* PayPal QR image for visitors on a computer to scan with their phone; empty = not shown */
+    paypalQr: '',  /* PayPal QR image for visitors on a computer to scan with their phone; empty = not shown */
     crypto: '',  /* NOWPayments donation link (outside Nepal only) */
     qr: ''       /* Nepal eSewa / Khalti / bank QR image for donations; empty = use the qr above */
   }
