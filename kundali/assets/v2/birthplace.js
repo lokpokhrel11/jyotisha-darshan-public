@@ -1,5 +1,7 @@
 import {L} from './i18n.js';
 const gazetteerUrl = new URL('./vendor/birthplaces.json', import.meta.url);
+// Towns of 1,000+ people outside Nepal (GeoNames Cities 1000), fetched only when the main list has no match.
+const worldUrl = new URL('./vendor/birthplaces-world.json', import.meta.url);
 const normalize = value => value.toLowerCase().normalize('NFD')
   .replace(/\p{Script=Latin}\p{M}+/gu, letter => letter[0])
   .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
@@ -14,10 +16,7 @@ const label = ([name, region, country], countries) => [name, region !== name ? r
 
 let placeIndexPromise;
 
-async function loadPlaceIndex() {
-  const response = await fetch(gazetteerUrl);
-  if (!response.ok) throw Error('Could not load birthplace data.');
-  const {countries, places} = await response.json();
+function indexPlaces(places, countries) {
   const placeIndex = new Map();
   for (const place of places) {
     const [name, region, country, , , , alternatives] = place;
@@ -33,7 +32,22 @@ async function loadPlaceIndex() {
       }
     }
   }
-  return {countries, placeIndex};
+  return placeIndex;
+}
+
+async function loadPlaceIndex() {
+  const response = await fetch(gazetteerUrl);
+  if (!response.ok) throw Error('Could not load birthplace data.');
+  const {countries, places} = await response.json();
+  return {countries, placeIndex: indexPlaces(places, countries)};
+}
+
+let worldIndexPromise;
+async function loadWorldIndex(countries) {
+  const response = await fetch(worldUrl);
+  if (!response.ok) throw Error('Could not load world place data.');
+  const {places} = await response.json();
+  return indexPlaces(places, countries);
 }
 
 export async function findBirthplaces(query) {
@@ -45,7 +59,13 @@ export async function findBirthplaces(query) {
     throw Error('जन्मस्थानको सूची खुल्न सकेन। फेरि कुण्डली बनाउने प्रयास गर्नुहोस्। / Could not load the birthplace list. Please try again.');
   });
   const {countries, placeIndex} = await placeIndexPromise;
-  return (placeIndex.get(compact(query)) || []).map(place => {
+  let found = placeIndex.get(compact(query)) || [];
+  if (!found.length) {
+    worldIndexPromise ??= loadWorldIndex(countries).catch(() => { worldIndexPromise = undefined; return null; });
+    const worldIndex = await worldIndexPromise;
+    if (worldIndex) found = worldIndex.get(compact(query)) || [];
+  }
+  return found.map(place => {
     const [, , , latitude, longitude, zone] = place;
     return {label:label(place, countries), latitude, longitude, zone};
   });
