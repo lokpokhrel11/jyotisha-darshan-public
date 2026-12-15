@@ -1003,7 +1003,7 @@ function renderPrintSummary(record, dates, position, periods, metadata) {
   const box = byId('printSummary'); if (!box) return;
   box.replaceChildren();
   const moon = position[2], step = Math.floor(moon/padaSize), asc = Math.floor(position[0]/signSize);
-  addText(box, 'p', L('कुण्डली कक्ष · जन्मकुण्डली · प्रस्तोता: लोक पोखरेल','Kundali Kaksha · birth chart · developed by Lok Pokhrel','कुंडली कक्ष · जन्मकुंडली · प्रस्तुतकर्ता: लोक पोखरेल')).className = 'kicker';
+  addText(box, 'p', L('कुण्डली कक्ष · जन्मकुण्डली · प्रस्तोता: लोक पोख्रेल','Kundali Kaksha · birth chart · developed by Lok Pokhrel','कुंडली कक्ष · जन्मकुंडली · प्रस्तुतकर्ता: लोक पोख्रेल')).className = 'kicker';
   addText(box, 'h2', record.name || L('जन्मकुण्डली','Birth chart','जन्मकुंडली'));
   const dl = document.createElement('dl'); dl.className = 'case-record';
   const row = (k, v) => { addText(dl,'dt',k); addText(dl,'dd',v); };
@@ -1042,7 +1042,7 @@ function caseLines(extra=[]) {
   const c = current; if (!c) return [];
   const r = c.inputs, a = c.astronomy, lines = [];
   lines.push([L('अभिलेख सङ्केत','Record code','अभिलेख कोड'), caseCode(r)]);
-  lines.push([L('गणक','Calculator','गणक'), L('कुण्डली कक्ष (प्रस्तोता: लोक पोखरेल) ','Kundali Kaksha (developed by Lok Pokhrel) ','कुंडली कक्ष (प्रस्तुतकर्ता: लोक पोखरेल) ')+APP_VERSION+(a?' · Swiss Ephemeris (Moshier), WebAssembly':L(' · प्रयोगकर्ताका ग्रहस्पष्ट',' · user-entered longitudes',' · उपयोगकर्ता के भोगांश'))]);
+  lines.push([L('गणक','Calculator','गणक'), L('कुण्डली कक्ष (प्रस्तोता: लोक पोख्रेल) ','Kundali Kaksha (developed by Lok Pokhrel) ','कुंडली कक्ष (प्रस्तुतकर्ता: लोक पोख्रेल) ')+APP_VERSION+(a?' · Swiss Ephemeris (Moshier), WebAssembly':L(' · प्रयोगकर्ताका ग्रहस्पष्ट',' · user-entered longitudes',' · उपयोगकर्ता के भोगांश'))]);
   lines.push([L('मिति जसरी प्रविष्ट','Date as entered','तिथि जैसी डाली गई'), (r.calendar==='bs'?'BS '+ascii(r.bsDate):'AD '+r.date)+' → AD '+c.dates.ad+(c.dates.bs?' · BS '+c.dates.bs:'')+(r.calendar==='bs'?L(' (समाविष्ट २०००–२०९० तालिका)',' (included 2000–2090 table)',' (शामिल 2000–2090 तालिका)'):'')]);
   lines.push([L('जन्म समय जसरी प्रविष्ट','Birth time as entered','जन्म समय जैसा डाला गया'), r.timeMode==='ishta' ? L('इष्टकाल ','Iṣṭakāla ','इष्टकाल ')+ascii(r.ishta)+' → '+ascii(r.time) : ascii(r.time)]);
   if (a) {
