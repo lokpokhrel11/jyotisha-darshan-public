@@ -120,13 +120,13 @@ export function initPatrika(E) {
   function signature() {
     const w = el('div', 'pj-sign');
     const ink = el('div', 'pj-sign-ink');
-    ink.append(el('span', 'pj-sign-name', L('लोकराज पोखरेल', 'Lok Raj Pokhrel', 'लोकराज पोखरेल')));
+    ink.append(el('span', 'pj-sign-name', L('लोकराज पोख्रेल', 'Lok Raj Pokhrel', 'लोकराज पोख्रेल')));
     // Pen stroke: a long underline that loops back under the name, as a hand-made signature ends.
     const flourish = svg('svg', {viewBox: '0 0 260 40', width: 260, height: 40, 'aria-hidden': 'true', class: 'pj-sign-stroke'});
     flourish.append(svg('path', {d: 'M6 22 C46 12 92 30 140 20 C178 12 214 10 246 14 C254 15 252 24 240 26 C200 32 150 30 118 34', fill: 'none', stroke: '#1E3466', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}));
     ink.append(flourish);
     // Under the signature: the full name in print, with the title, then the role.
-    w.append(ink, el('span', 'pj-sign-printed', L('ज्यो./प्रा. लोकराज पोखरेल', 'Jyo./Pro. Lok Raj Pokhrel', 'ज्यो./प्रा. लोकराज पोखरेल')), el('span', 'pj-sign-role', L('प्रस्तुतकर्ता · ज्योतिष दर्शन', 'Presented by · Jyotisha Darshan', 'प्रस्तुतकर्ता · ज्योतिष दर्शन')));
+    w.append(ink, el('span', 'pj-sign-printed', L('ज्यो./प्रा. लोकराज पोख्रेल', 'Jyo./Pro. Lok Raj Pokhrel', 'ज्यो./प्रा. लोकराज पोख्रेल')), el('span', 'pj-sign-role', L('प्रस्तुतकर्ता · ज्योतिष दर्शन', 'Presented by · Jyotisha Darshan', 'प्रस्तुतकर्ता · ज्योतिष दर्शन')));
     return w;
   }
 
