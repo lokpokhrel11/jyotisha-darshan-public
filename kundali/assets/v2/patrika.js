@@ -119,12 +119,14 @@ export function initPatrika(E) {
   // Lok Pokhrel's name as a signature mark (Jyo./Pro. = Jyotiṣī / Professor), with the role it stands for.
   function signature() {
     const w = el('div', 'pj-sign');
-    const name = el('span', 'pj-sign-name');
-    name.append(el('small', 'pj-sign-title', L('ज्यो./प्रा. ', 'Jyo./Pro. ', 'ज्यो./प्रा. ')), L('लोक पोखरेल', 'Lok Pokhrel', 'लोक पोखरेल'));
-    w.append(name);
-    const flourish = svg('svg', {viewBox: '0 0 220 24', width: 220, height: 24, 'aria-hidden': 'true'});
-    flourish.append(svg('path', {d: 'M4 14 C40 4 70 22 110 12 C150 2 180 20 216 8', fill: 'none', stroke: '#2B1D14', 'stroke-width': 1.6, 'stroke-linecap': 'round'}));
-    w.append(flourish, el('span', 'pj-sign-role', L('प्रस्तुतकर्ता · ज्योतिष दर्शन', 'Presented by · Jyotisha Darshan', 'प्रस्तुतकर्ता · ज्योतिष दर्शन')));
+    const ink = el('div', 'pj-sign-ink');
+    ink.append(el('span', 'pj-sign-name', L('लोकराज पोखरेल', 'Lok Raj Pokhrel', 'लोकराज पोखरेल')));
+    // Pen stroke: a long underline that loops back under the name, as a hand-made signature ends.
+    const flourish = svg('svg', {viewBox: '0 0 260 40', width: 260, height: 40, 'aria-hidden': 'true', class: 'pj-sign-stroke'});
+    flourish.append(svg('path', {d: 'M6 22 C46 12 92 30 140 20 C178 12 214 10 246 14 C254 15 252 24 240 26 C200 32 150 30 118 34', fill: 'none', stroke: '#1E3466', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}));
+    ink.append(flourish);
+    // Under the signature: the full name in print, with the title, then the role.
+    w.append(ink, el('span', 'pj-sign-printed', L('ज्यो./प्रा. लोकराज पोखरेल', 'Jyo./Pro. Lok Raj Pokhrel', 'ज्यो./प्रा. लोकराज पोखरेल')), el('span', 'pj-sign-role', L('प्रस्तुतकर्ता · ज्योतिष दर्शन', 'Presented by · Jyotisha Darshan', 'प्रस्तुतकर्ता · ज्योतिष दर्शन')));
     return w;
   }
 
@@ -235,7 +237,7 @@ export function initPatrika(E) {
     const root = build(d);
     document.body.append(root);
     document.documentElement.classList.add('pj-print');
-    try { if (document.fonts) await Promise.all(['400 40px Jaini', '400 24px "Tiro Devanagari Sanskrit"'].map(f => document.fonts.load(f, 'श्रीगणेशाय नमः'))); } catch (_) {}
+    try { if (document.fonts) await Promise.all(['400 40px Jaini', '400 24px "Tiro Devanagari Sanskrit"', '400 44px "PJ Signature"'].map(f => document.fonts.load(f, 'श्रीगणेशाय नमः Lok Raj Pokhrel'))); } catch (_) {}
     const done = () => { document.documentElement.classList.remove('pj-print'); root.remove(); window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
     window.print();
