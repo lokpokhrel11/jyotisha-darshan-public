@@ -305,7 +305,17 @@ export function initPatrika(E) {
     return c.slice(0, 4) + '-' + c.slice(4);
   }
   const unlocked = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { return {}; } };
-  const remember = (order, code) => { try { const u = unlocked(); u[order] = code; localStorage.setItem(KEY, JSON.stringify(u)); } catch (_) {} };
+  const remember = (order, code) => { try { const u = unlocked(); u[order] = code; localStorage.setItem(KEY, JSON.stringify(u)); } catch (_) {} applyLocks(); };
+  // Free view: D1, D9, planets, pañcāṅga and Viṃśottarī. Sections marked data-lock open for a chart whose PDF is unlocked.
+  let lockRun = 0;
+  async function applyLocks() {
+    const res = byId('results'), id = ++lockRun, d = getPatrika();
+    if (!res) return;
+    let ok = false;
+    if (d) { const order = await orderNumber(d), saved = unlocked()[order]; ok = !!saved && saved === await unlockCode(order); }
+    if (id === lockRun) res.classList.toggle('is-full', ok);
+  }
+  window.addEventListener('chartready', applyLocks);
 
   let dialog = null;
   function preview(d) {
@@ -329,9 +339,9 @@ export function initPatrika(E) {
     dialog = el('dialog', 'pj-dialog'); dialog.setAttribute('aria-labelledby', 'pjDialogTitle');
     const close = el('button', 'pj-close', '×'); close.type = 'button'; close.setAttribute('aria-label', L('बन्द गर्नुहोस्', 'Close', 'बंद करें')); close.onclick = () => dialog.close();
     const title = el('h2', null, L('जन्मपत्रिका PDF', 'Janmapatrikā PDF', 'जन्मपत्रिका PDF')); title.id = 'pjDialogTitle';
-    const intro = el('p', null, L('तपाईंको कुण्डलीबाट बनेको आठ पानाको परम्परागत जन्मपत्रिका: श्रीगणेश सहितको आवरण, जन्म विवरण, अवकहडा, ग्रह स्पष्ट, दश कुण्डली, विंशोत्तरी र योगिनी दशा, छाप र हस्ताक्षर। तल नमुना हेर्नुहोस्।',
-      'An eight-sheet traditional janmapatrikā made from your chart: Gaṇeśa cover, birth record, avakahaḍā, planet positions, ten charts, Viṃśottarī and Yoginī daśā, seal and signature. See the sample below.',
-      'आपकी कुंडली से बनी आठ पृष्ठ की पारंपरिक जन्मपत्रिका: श्रीगणेश सहित आवरण, जन्म विवरण, अवकहड़ा, ग्रह स्पष्ट, दस कुंडली, विंशोत्तरी और योगिनी दशा, मुहर और हस्ताक्षर। नीचे नमूना देखें।'));
+    const intro = el('p', null, L('तपाईंको कुण्डलीबाट बनेको आठ पानाको परम्परागत जन्मपत्रिका: श्रीगणेश सहितको आवरण, जन्म विवरण, अवकहडा, ग्रह स्पष्ट, दश कुण्डली, विंशोत्तरी र योगिनी दशा, छाप र हस्ताक्षर। यसले एपमा यस कुण्डलीको १२ भाव, त्रिभागी र योगिनी दशा र KP पनि खोल्छ। तल नमुना हेर्नुहोस्।',
+      'An eight-sheet traditional janmapatrikā made from your chart: Gaṇeśa cover, birth record, avakahaḍā, planet positions, ten charts, Viṃśottarī and Yoginī daśā, seal and signature. It also opens the 12 houses, Tribhāgī and Yoginī daśā and KP for this chart in the app. See the sample below.',
+      'आपकी कुंडली से बनी आठ पृष्ठ की पारंपरिक जन्मपत्रिका: श्रीगणेश सहित आवरण, जन्म विवरण, अवकहड़ा, ग्रह स्पष्ट, दस कुंडली, विंशोत्तरी और योगिनी दशा, मुहर और हस्ताक्षर। इससे ऐप में इस कुंडली के 12 भाव, त्रिभागी और योगिनी दशा और KP भी खुलते हैं। नीचे नमूना देखें।'));
     const body = el('div', 'pj-order');
     const where = el('label', 'pj-region'); where.append(L('तपाईं कहाँबाट तिर्दै हुनुहुन्छ? ', 'Where are you paying from? ', 'आप कहाँ से भुगतान कर रहे हैं? '));
     const sel = el('select'); for (const [v, t] of [['np', L('नेपाल (रु ५००)', 'Nepal (NPR 500)', 'नेपाल (नेपाली रु 500)')], ['in', L('भारत (भा.रु. ५००)', 'India (INR 500)', 'भारत (₹500)')], ['other', L('अन्य देश (CA$२०)', 'Other countries (CA$20)', 'अन्य देश (CA$20)')]]) { const o = el('option', null, t); o.value = v; sel.append(o); }

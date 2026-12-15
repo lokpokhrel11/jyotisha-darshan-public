@@ -167,6 +167,8 @@ export const DICT = {
   "रातो धागोले बाँधिएको सादा रोल": ["Plain roll tied with red thread", "लाल धागे से बँधा सादा रोल"],
   "प्रियजनको नाममा हातले लेखिएको जन्मपत्रिका, CA$८० देखि": ["A handwritten janmapatrikā in a loved one's name, from CA$80", "प्रियजन के नाम पर हाथ से लिखी जन्मपत्रिका, CA$80 से"],
   "हेर्नुहोस् ↓": ["See ↓", "देखें ↓"],
+  "यो विवरण जन्मपत्रिका PDF लिँदा यस कुण्डलीमा खुल्छ।": ["This detail opens for this chart when you get the janmapatrikā PDF.", "यह विवरण जन्मपत्रिका PDF लेने पर इस कुंडली के लिए खुलता है।"],
+  "होरा (D2), द्रेष्काण (D3), सप्तांश (D7), दशांश (D10), द्वादशांश (D12) र त्रिंशांश (D30) कुण्डली, चन्द्र कुण्डली र अवकहडा चक्र जन्मपत्रिका PDF मा छन्।": ["Horā (D2), Drekkāṇa (D3), Saptāṃśa (D7), Daśāṃśa (D10), Dvādaśāṃśa (D12) and Triṃśāṃśa (D30) charts, the Moon chart and the avakahaḍā chakra are in the janmapatrikā PDF.", "होरा (D2), द्रेष्काण (D3), सप्तांश (D7), दशांश (D10), द्वादशांश (D12) और त्रिंशांश (D30) कुंडली, चंद्र कुंडली और अवकहड़ा चक्र जन्मपत्रिका PDF में हैं।"],
   'जन्मपत्रिका PDF': ['Janmapatrikā PDF', 'जन्मपत्रिका PDF'],
   'चिना जाँच': ['Chart check', 'कुंडली जाँच'],
   'चिना र यो कुण्डली कहाँबाट फरक पर्‍यो?': ['Where does the old chart differ from this one?', 'पुरानी कुंडली और यह कुंडली कहाँ से अलग हुई?'],
