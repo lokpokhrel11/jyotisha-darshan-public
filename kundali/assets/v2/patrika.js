@@ -1,4 +1,4 @@
-// जन्मपत्रिका PDF: the chart already shown on screen, laid out as eight A4 sheets in the scroll design
+// जन्मपत्रिका PDF: the chart already shown on screen, laid out as ten A4 sheets in the scroll design
 // (Gaṇeśa cover, Jaini headings, maroon and gold border). Built on demand and printed with the browser's
 // print dialog, where "Save as PDF" gives the file. Nothing is calculated here that the app does not
 // already show: every value comes from the last display() through getPatrika().
@@ -6,7 +6,7 @@ import {L, lang, names} from './i18n.js';
 const GANESHA_URL = new URL('./patrika-ganesha.jpg', import.meta.url).href;
 const KALASH_URL = new URL('./patrika-kalash.png', import.meta.url).href;
 
-const SHEETS = 8;
+const SHEETS = 10;
 // Avakahaḍā data by nakṣatra (0 = Aśvinī … 26 = Revatī).
 const GANA = [0,1,2,1,0,1,0,0,2,2,1,1,0,2,0,2,0,2,2,1,1,0,2,2,1,1,0];          // 0 deva, 1 manuṣya, 2 rākṣasa
 const NADI = [0,1,2,2,1,0,0,1,2,2,1,0,0,1,2,2,1,0,0,1,2,2,1,0,0,1,2];          // 0 ādi, 1 madhya, 2 antya
@@ -14,7 +14,7 @@ const YONI = [0,1,2,3,3,4,5,2,5,6,6,7,8,9,8,9,10,10,4,11,12,11,13,0,13,7,1];
 const VARNA = [1,2,3,0,1,2,3,0,1,2,3,0];                                       // by Moon sign: 0 brāhmaṇa … 3 śūdra
 
 export function initPatrika(E) {
-  const {byId, nep, signs, planets, planetShort, nakshatras, dashaOrder, unit, cycle, signSize, padaSize, mod, inSign, duration, formatClock, ayanNames, getPatrika} = E;
+  const {byId, nep, signs, planets, planetShort, nakshatras, dashaOrder, unit, cycle, signSize, padaSize, mod, inSign, duration, formatClock, ayanNames, getPatrika, kpChain, dmsText} = E;
   const button = byId('patrikaBtn');
   if (!button) return;
   const sync = () => { button.hidden = !getPatrika(); };
@@ -75,8 +75,9 @@ export function initPatrika(E) {
     return box;
   }
 
+  // Sheets 7–9 carry long tables, so they use a tighter table style.
   function page(n, inner) {
-    const p = el('section', 'pj-page');
+    const p = el('section', 'pj-page' + (n >= 7 && n <= 9 ? ' pj-compact' : ''));
     p.append(el('div', 'pj-band pj-left'), el('div', 'pj-band pj-right'), el('div', 'pj-rule pj-left'), el('div', 'pj-rule pj-right'));
     if (n === 1) p.append(el('div', 'pj-cap pj-top'), el('div', 'pj-caprule pj-top'));
     if (n === SHEETS) p.append(el('div', 'pj-cap pj-bottom'), el('div', 'pj-caprule pj-bottom'));
@@ -131,7 +132,7 @@ export function initPatrika(E) {
   // Names for the cover, typed in the order window. Kept in memory only, never saved or sent.
   let extra = {name: '', father: '', mother: '', gotra: ''};
   function build(d) {
-    const n = names(), {record, dates, position, all, mansion, pada, moon, metadata, rise, period, lunar, saka, periods} = d;
+    const n = names(), {record, dates, position, all, houses, mansion, pada, moon, metadata, rise, period, lunar, saka, periods} = d;
     const moonSign = Math.floor(moon / signSize), moonDeg = (moon % signSize) / unit, nak = Math.floor(d.step / 4);
     const asc = Math.floor(position[0] / signSize);
     const bodies = vg => all.map(p => ({sign: varga(p.value, vg), label: planetShort[p.index]}));
@@ -220,13 +221,32 @@ export function initPatrika(E) {
       heading(L('योगिनी दशा', 'Yoginī daśā', 'योगिनी दशा')),
       table(dh(L('योगिनी', 'Yoginī', 'योगिनी')), dashaRows(periods?.yoginiRows), [18, 22, 30, 30])]));
 
-    // 8 · closing
+    // 8 · Tribhāgī daśā and the twelve houses
+    const bhava = (houses || []).map((h, i) => [nep(i + 1), signs[h.sign], planets[h.lord], nep(all[h.lord]?.house ?? ''), h.planets.map(q => planets[q.index]).join(', ') || '—']);
+    root.append(page(8, [heading(L('त्रिभागी दशा', 'Tribhāgī daśā', 'त्रिभागी दशा'), L('विंशोत्तरीको दुई तिहाइ अवधि, ८० वर्षको चक्र', 'Two thirds of each Viṃśottarī period, an 80-year cycle', 'विंशोत्तरी की दो तिहाई अवधि, 80 वर्ष का चक्र')),
+      table(dh(L('दशा', 'Daśā', 'दशा')), dashaRows(periods?.triRows), [18, 22, 30, 30]),
+      heading(L('द्वादश भाव र भावेश', 'The twelve houses and their lords', 'द्वादश भाव और भावेश'), L('लग्न राशिलाई पहिलो भाव मानेर', 'Whole-sign houses from the lagna', 'लग्न राशि को पहला भाव मानकर')),
+      table([L('भाव', 'House', 'भाव'), L('राशि', 'Sign', 'राशि'), L('भावेश', 'Lord', 'भावेश'), L('भावेश बसेको भाव', 'Lord in house', 'भावेश स्थित भाव'), L('ग्रह', 'Planets', 'ग्रह')], bhava, [10, 18, 18, 20, 34])]));
+
+    // 9 · KP: Placidus cusps and sub-lords (only when the chart was calculated, not entered by hand)
+    const kp = metadata?.kp, kpRows = [];
+    const kpLine = (label, deg) => [label, dmsText(deg), ...kpChain(deg).map(i => planets[i])];
+    const kpHead = [L('बिन्दु', 'Point', 'बिंदु'), L('स्पष्ट', 'Longitude', 'स्पष्ट'), L('राशि स्वामी', 'Sign lord', 'राशि स्वामी'), L('नक्षत्र स्वामी', 'Star lord', 'नक्षत्र स्वामी'), L('उप', 'Sub', 'उप'), L('उप-उप', 'Sub-sub', 'उप-उप')], kpW = [14, 26, 15, 15, 15, 15];
+    const p9 = [heading(L('KP · कृष्णमूर्ति पद्धति', 'KP · Krishnamurti system', 'KP · कृष्णमूर्ति पद्धति'), L('प्लेसिडस भावारम्भ र उप-नक्षत्र स्वामी', 'Placidus cusps and sub-lords', 'प्लेसिडस भावारंभ और उप-नक्षत्र स्वामी'))];
+    if (kp) {
+      if (kp.cusps) p9.push(el('h3', 'pj-sub', L('भावारम्भ (प्लेसिडस)', 'Cusps (Placidus)', 'भावारंभ (प्लेसिडस)')), table(kpHead, kp.cusps.map((deg, i) => kpLine(nep(i + 1), deg)), kpW));
+      p9.push(el('h3', 'pj-sub', L('ग्रह', 'Planets', 'ग्रह')), table(kpHead, kp.planets.map((deg, i) => kpLine(planets[i], deg)), kpW));
+      p9.push(el('p', 'pj-note', L('कृष्णमूर्ति अयनांशमा। नक्षत्र, उप र उप-उप स्वामी विंशोत्तरी अनुपातमा।', 'In the Krishnamurti ayanāṃśa. Star, sub and sub-sub lords follow Viṃśottarī proportions.', 'कृष्णमूर्ति अयनांश में। नक्षत्र, उप और उप-उप स्वामी विंशोत्तरी अनुपात में।') + (kp.cusps ? '' : L(' यस अक्षांशमा प्लेसिडस भावारम्भ परिभाषित हुँदैनन्।', ' Placidus cusps are not defined at this latitude.', ' इस अक्षांश पर प्लेसिडस भाव संधि परिभाषित नहीं होतीं।'))));
+    } else p9.push(el('p', 'pj-note', L('KP गणना जन्म मिति, समय र स्थानबाट स्वचालित गणना गर्दा मात्र बन्छ। यो कुण्डलीका ग्रहस्पष्ट हातले राखिएका छन्।', 'KP needs the automatic calculation from birth date, time and place; this chart\'s longitudes were entered by hand.', 'KP गणना जन्म तिथि, समय और स्थान से स्वचालित गणना करने पर ही बनती है। इस कुंडली के भोगांश हाथ से डाले गए हैं।')));
+    root.append(page(9, p9));
+
+    // 10 · closing
     const today = new Date();
     const calc = record.mode === 'auto'
       ? 'Moshier / Swiss Ephemeris · ' + ayanNames[record.ayan] + ' · ' + (record.node === 'mean' ? L('मध्यम राहु', 'mean Rāhu', 'मध्यम राहु') : L('स्पष्ट राहु', 'true Rāhu', 'स्पष्ट राहु'))
       : L('प्रविष्ट ग्रहस्पष्ट', 'Longitudes as entered', 'प्रविष्ट भोगांश');
     const foot = el('div', 'pj-foot'); foot.append(seal(), signature());
-    root.append(page(8, [heading(L('आशीर्वचन', 'Blessing', 'आशीर्वचन')),
+    root.append(page(10, [heading(L('आशीर्वचन', 'Blessing', 'आशीर्वचन')),
       (() => { const v = el('p', 'pj-verse pj-asis'); v.append('आदित्याद्या ग्रहाः सर्वे सनक्षत्राः सराशयः ।', el('br'), 'दीर्घमायुः प्रयच्छन्तु यस्यैषा जन्मपत्रिका ॥'); return v; })(),
       (() => { const t = el('div', 'pj-space pj-tippani'); t.append(el('span', 'pj-tippani-label', L('टिप्पणी', 'Notes', 'टिप्पणी'))); return t; })(),
       el('p', 'pj-blessing pj-big', '॥ शुभं भूयात् ॥ कल्याणमस्तु ॥'),
@@ -339,9 +359,9 @@ export function initPatrika(E) {
     dialog = el('dialog', 'pj-dialog'); dialog.setAttribute('aria-labelledby', 'pjDialogTitle');
     const close = el('button', 'pj-close', '×'); close.type = 'button'; close.setAttribute('aria-label', L('बन्द गर्नुहोस्', 'Close', 'बंद करें')); close.onclick = () => dialog.close();
     const title = el('h2', null, L('जन्मपत्रिका PDF', 'Janmapatrikā PDF', 'जन्मपत्रिका PDF')); title.id = 'pjDialogTitle';
-    const intro = el('p', null, L('तपाईंको कुण्डलीबाट बनेको आठ पानाको परम्परागत जन्मपत्रिका: श्रीगणेश सहितको आवरण, जन्म विवरण, अवकहडा, ग्रह स्पष्ट, दश कुण्डली, विंशोत्तरी र योगिनी दशा, छाप र हस्ताक्षर। यसले एपमा यस कुण्डलीको १२ भाव, त्रिभागी र योगिनी दशा र KP पनि खोल्छ। तल नमुना हेर्नुहोस्।',
-      'An eight-sheet traditional janmapatrikā made from your chart: Gaṇeśa cover, birth record, avakahaḍā, planet positions, ten charts, Viṃśottarī and Yoginī daśā, seal and signature. It also opens the 12 houses, Tribhāgī and Yoginī daśā and KP for this chart in the app. See the sample below.',
-      'आपकी कुंडली से बनी आठ पृष्ठ की पारंपरिक जन्मपत्रिका: श्रीगणेश सहित आवरण, जन्म विवरण, अवकहड़ा, ग्रह स्पष्ट, दस कुंडली, विंशोत्तरी और योगिनी दशा, मुहर और हस्ताक्षर। इससे ऐप में इस कुंडली के 12 भाव, त्रिभागी और योगिनी दशा और KP भी खुलते हैं। नीचे नमूना देखें।'));
+    const intro = el('p', null, L('तपाईंको कुण्डलीबाट बनेको दश पानाको परम्परागत जन्मपत्रिका: श्रीगणेश सहितको आवरण, जन्म विवरण, अवकहडा, ग्रह स्पष्ट, दश कुण्डली, विंशोत्तरी, योगिनी र त्रिभागी दशा, द्वादश भाव, KP, छाप र हस्ताक्षर। यसले एपमा पनि यस कुण्डलीका यी विवरण खोल्छ। तल नमुना हेर्नुहोस्।',
+      'A ten-sheet traditional janmapatrikā made from your chart: Gaṇeśa cover, birth record, avakahaḍā, planet positions, ten charts, Viṃśottarī, Yoginī and Tribhāgī daśā, the twelve houses, KP, seal and signature. It also opens these details for this chart in the app. See the sample below.',
+      'आपकी कुंडली से बनी दस पृष्ठ की पारंपरिक जन्मपत्रिका: श्रीगणेश सहित आवरण, जन्म विवरण, अवकहड़ा, ग्रह स्पष्ट, दस कुंडली, विंशोत्तरी, योगिनी और त्रिभागी दशा, द्वादश भाव, KP, मुहर और हस्ताक्षर। इससे ऐप में भी इस कुंडली के ये विवरण खुलते हैं। नीचे नमूना देखें।'));
     const body = el('div', 'pj-order');
     const where = el('label', 'pj-region'); where.append(L('तपाईं कहाँबाट तिर्दै हुनुहुन्छ? ', 'Where are you paying from? ', 'आप कहाँ से भुगतान कर रहे हैं? '));
     const sel = el('select'); for (const [v, t] of [['np', L('नेपाल (रु ५००)', 'Nepal (NPR 500)', 'नेपाल (नेपाली रु 500)')], ['in', L('भारत (भा.रु. ५००)', 'India (INR 500)', 'भारत (₹500)')], ['other', L('अन्य देश (CA$२०)', 'Other countries (CA$20)', 'अन्य देश (CA$20)')]]) { const o = el('option', null, t); o.value = v; sel.append(o); }
