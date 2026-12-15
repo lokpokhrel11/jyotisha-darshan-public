@@ -98,6 +98,34 @@ export function initPatrika(E) {
     return t;
   }
 
+  // Round vermilion seal: name around the ring, an eight-petal lotus in the centre.
+  function seal() {
+    const s = svg('svg', {viewBox: '0 0 160 160', width: 150, height: 150, role: 'img', 'aria-label': L('ज्योतिष दर्शनको छाप', 'Seal of Jyotisha Darshan', 'ज्योतिष दर्शन की मुहर'), class: 'pj-seal'});
+    const ink = '#B5432B';
+    s.append(svg('circle', {cx: 80, cy: 80, r: 76, fill: 'none', stroke: ink, 'stroke-width': 3}));
+    s.append(svg('circle', {cx: 80, cy: 80, r: 70, fill: 'none', stroke: ink, 'stroke-width': 1}));
+    s.append(svg('circle', {cx: 80, cy: 80, r: 44, fill: 'none', stroke: ink, 'stroke-width': 1.4}));
+    const defs = svg('defs', {});
+    defs.append(svg('path', {id: 'pjSealTop', d: 'M 22 80 A 58 58 0 0 1 138 80'}), svg('path', {id: 'pjSealBottom', d: 'M 26 80 A 54 54 0 0 0 134 80'}));
+    s.append(defs);
+    const ring = (href, text, size) => { const t = svg('text', {'font-size': size, fill: ink, 'text-anchor': 'middle', 'letter-spacing': lang === 'en' ? 1.5 : 0}); const tp = svg('textPath', {href: '#' + href, startOffset: '50%'}, text); t.append(tp); return t; };
+    s.append(ring('pjSealTop', L('ज्योतिष दर्शन', 'JYOTISHA DARSHAN', 'ज्योतिष दर्शन'), lang === 'en' ? 13 : 17));
+    s.append(ring('pjSealBottom', L('कुण्डली कक्ष', 'KUNDALI KAKSHA', 'कुंडली कक्ष'), lang === 'en' ? 11 : 14));
+    s.append(svg('circle', {cx: 23, cy: 80, r: 2.4, fill: ink}), svg('circle', {cx: 137, cy: 80, r: 2.4, fill: ink}));
+    for (let i = 0; i < 8; i++) s.append(svg('path', {d: 'M80 80 C72 66 74 52 80 44 C86 52 88 66 80 80 Z', fill: i % 2 ? 'none' : ink, 'fill-opacity': .18, stroke: ink, 'stroke-width': 1.2, transform: 'rotate(' + i * 45 + ' 80 80)'}));
+    s.append(svg('circle', {cx: 80, cy: 80, r: 9, fill: '#F1E6CC', stroke: ink, 'stroke-width': 1.4}), svg('text', {x: 80, y: 84, 'text-anchor': 'middle', 'font-size': 11, fill: ink}, 'श्री'));
+    return s;
+  }
+  // Lok Pokhrel's name as a signature mark, with the role it stands for.
+  function signature() {
+    const w = el('div', 'pj-sign');
+    w.append(el('span', 'pj-sign-name', L('लोक पोखरेल', 'Lok Pokhrel', 'लोक पोखरेल')));
+    const flourish = svg('svg', {viewBox: '0 0 220 24', width: 220, height: 24, 'aria-hidden': 'true'});
+    flourish.append(svg('path', {d: 'M4 14 C40 4 70 22 110 12 C150 2 180 20 216 8', fill: 'none', stroke: '#2B1D14', 'stroke-width': 1.6, 'stroke-linecap': 'round'}));
+    w.append(flourish, el('span', 'pj-sign-role', L('प्रस्तुतकर्ता · ज्योतिष दर्शन', 'Presented by · Jyotisha Darshan', 'प्रस्तुतकर्ता · ज्योतिष दर्शन')));
+    return w;
+  }
+
   function build(d) {
     const n = names(), {record, dates, position, all, mansion, pada, moon, metadata, rise, period, lunar, saka, periods} = d;
     const moonSign = Math.floor(moon / signSize), moonDeg = (moon % signSize) / unit, nak = Math.floor(d.step / 4);
@@ -187,14 +215,12 @@ export function initPatrika(E) {
     const calc = record.mode === 'auto'
       ? 'Moshier / Swiss Ephemeris · ' + ayanNames[record.ayan] + ' · ' + (record.node === 'mean' ? L('मध्यम राहु', 'mean Rāhu', 'मध्यम राहु') : L('स्पष्ट राहु', 'true Rāhu', 'स्पष्ट राहु'))
       : L('प्रविष्ट ग्रहस्पष्ट', 'Longitudes as entered', 'प्रविष्ट भोगांश');
-    const seal = el('div', 'pj-seal'); seal.append(el('span', null, L('छाप', 'Seal', 'मुहर')));
-    const brand = el('div', 'pj-brand'); brand.append(el('p', null, L('ज्योतिष दर्शन', 'Jyotisha Darshan', 'ज्योतिष दर्शन')), el('small', null, L('कुण्डली कक्ष', 'Kundali Kaksha', 'कुंडली कक्ष')));
-    const foot = el('div', 'pj-foot'); foot.append(seal, brand);
+    const foot = el('div', 'pj-foot'); foot.append(seal(), signature());
     root.append(page(8, [heading(L('आशीर्वचन', 'Blessing', 'आशीर्वचन')),
       el('div', 'pj-space', L('आशीर्वाद वा ज्योतिषीको टिप्पणीका लागि', 'For a blessing or the astrologer\'s notes', 'आशीर्वाद या ज्योतिषी की टिप्पणी के लिए')),
       el('p', 'pj-blessing pj-big', '॥ शुभं भूयात् ॥ कल्याणमस्तु ॥'),
       divider(),
-      fields([[L('तयार गरिएको मिति', 'Prepared on', 'तैयार करने की तिथि'), nep(today.toISOString().slice(0, 10))], [L('गणना आधार', 'Calculation', 'गणना आधार'), calc], [L('ज्योतिषीको हस्ताक्षर', 'Astrologer\'s signature', 'ज्योतिषी के हस्ताक्षर'), '']]),
+      fields([[L('तयार गरिएको मिति', 'Prepared on', 'तैयार करने की तिथि'), nep(today.toISOString().slice(0, 10))], [L('गणना आधार', 'Calculation', 'गणना आधार'), calc]]),
       foot,
       el('p', 'pj-note', L('यो जन्मपत्रिका खगोलीय गणनामा आधारित छ। फलादेशका लागि योग्य ज्योतिषीसँग परामर्श गर्नुहोस्।', 'This janmapatrikā is based on astronomical calculation. For interpretation, consult a qualified astrologer.', 'यह जन्मपत्रिका खगोलीय गणना पर आधारित है। फलादेश के लिए योग्य ज्योतिषी से परामर्श करें।'))]));
     return root;
