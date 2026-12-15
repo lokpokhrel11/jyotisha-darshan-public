@@ -128,6 +128,8 @@ export function initPatrika(E) {
     return w;
   }
 
+  // Names for the cover, typed in the order window. Kept in memory only, never saved or sent.
+  let extra = {name: '', father: '', mother: '', gotra: ''};
   function build(d) {
     const n = names(), {record, dates, position, all, mansion, pada, moon, metadata, rise, period, lunar, saka, periods} = d;
     const moonSign = Math.floor(moon / signSize), moonDeg = (moon % signSize) / unit, nak = Math.floor(d.step / 4);
@@ -153,7 +155,7 @@ export function initPatrika(E) {
       (() => { const v = el('p', 'pj-verse'); v.append('जननी जन्मसौख्यानां वर्धनी कुलसम्पदाम् ।', el('br'), 'पदवी पूर्वपुण्यानां लिख्यते जन्मपत्रिका ॥'); return v; })(),
       divider(),
       el('h1', 'pj-title', L('जन्मपत्रिका', 'Janmapatrikā', 'जन्मपत्रिका')),
-      fields([[L('जातकको नाम', 'Name', 'जातक का नाम'), record.name], [L('पिताको नाम', 'Father\'s name', 'पिता का नाम'), ''], [L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र'), '']]),
+      fields([[L('जातकको नाम', 'Name', 'जातक का नाम'), extra.name || record.name], [L('पिताको नाम', 'Father\'s name', 'पिता का नाम'), extra.father], [L('माताको नाम', 'Mother\'s name', 'माता का नाम'), extra.mother], [L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र'), extra.gotra]]),
       el('p', 'pj-blessing', '॥ शुभमस्तु ॥')
     ]));
 
@@ -225,7 +227,8 @@ export function initPatrika(E) {
       : L('प्रविष्ट ग्रहस्पष्ट', 'Longitudes as entered', 'प्रविष्ट भोगांश');
     const foot = el('div', 'pj-foot'); foot.append(seal(), signature());
     root.append(page(8, [heading(L('आशीर्वचन', 'Blessing', 'आशीर्वचन')),
-      el('div', 'pj-space', L('आशीर्वाद वा ज्योतिषीको टिप्पणीका लागि', 'For a blessing or the astrologer\'s notes', 'आशीर्वाद या ज्योतिषी की टिप्पणी के लिए')),
+      (() => { const v = el('p', 'pj-verse pj-asis'); v.append('आदित्याद्या ग्रहाः सर्वे सनक्षत्राः सराशयः ।', el('br'), 'दीर्घमायुः प्रयच्छन्तु यस्यैषा जन्मपत्रिका ॥'); return v; })(),
+      (() => { const t = el('div', 'pj-space pj-tippani'); t.append(el('span', 'pj-tippani-label', L('टिप्पणी', 'Notes', 'टिप्पणी'))); return t; })(),
       el('p', 'pj-blessing pj-big', '॥ शुभं भूयात् ॥ कल्याणमस्तु ॥'),
       divider(),
       fields([[L('तयार गरिएको मिति', 'Prepared on', 'तैयार करने की तिथि'), nep(today.toISOString().slice(0, 10))], [L('गणना आधार', 'Calculation', 'गणना आधार'), calc]]),
@@ -322,7 +325,19 @@ export function initPatrika(E) {
     const download = el('button', 'pj-download', L('PDF डाउनलोड / प्रिन्ट', 'Download / print PDF', 'PDF डाउनलोड / प्रिंट')); download.type = 'button'; download.disabled = !ok;
     download.onclick = () => { dialog.close(); printPatrika(); };
     if (ok) body.append(download, el('p', 'pj-note-small', L('प्रिन्ट विन्डोमा "Save as PDF" छान्नुहोस्।', 'In the print window, choose "Save as PDF".', 'प्रिंट विंडो में "Save as PDF" चुनें।')));
-    dialog.append(close, title, intro, preview(d), body);
+    // Names printed on the cover: the jātaka's name comes from the chart and can be changed here.
+    const names = el('fieldset', 'pj-names');
+    names.append(el('legend', null, L('जन्मपत्रिकाको आवरणमा लेखिने नाम', 'Names for the cover', 'जन्मपत्रिका के आवरण पर लिखे जाने वाले नाम')));
+    extra = {name: extra.name || d.record.name || '', father: extra.father, mother: extra.mother, gotra: extra.gotra};
+    let shown = preview(d);
+    let timer = null;
+    for (const [key, label] of [['name', L('जातकको नाम', 'Name', 'जातक का नाम')], ['father', L('पिताको नाम', 'Father\'s name', 'पिता का नाम')], ['mother', L('माताको नाम', 'Mother\'s name', 'माता का नाम')], ['gotra', L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र')]]) {
+      const lab = el('label'); const inp = el('input'); inp.value = extra[key]; inp.autocomplete = 'off'; inp.maxLength = 60;
+      inp.addEventListener('input', () => { extra[key] = inp.value.trim(); clearTimeout(timer); timer = setTimeout(() => { const next = preview(d); shown.replaceWith(next); shown = next; }, 250); });
+      lab.append(label, inp); names.append(lab);
+    }
+    names.append(el('p', 'pj-note-small', L('यी नाम तपाईंको उपकरणमै रहन्छन्; कतै पठाइँदैनन्। खाली छाडे आवरणमा हातले लेख्ने रेखा रहन्छ।', 'These names stay on your device and are not sent anywhere. Leave one empty to keep a blank line for writing by hand.', 'ये नाम आपके उपकरण पर ही रहते हैं, कहीं भेजे नहीं जाते। खाली छोड़ने पर आवरण पर हाथ से लिखने की रेखा रहती है।')));
+    dialog.append(close, title, intro, names, shown, body);
     document.body.append(dialog);
     dialog.addEventListener('close', () => dialog.remove());
     dialog.showModal();
