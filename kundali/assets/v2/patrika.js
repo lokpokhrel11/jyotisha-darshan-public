@@ -17,12 +17,9 @@ export function initPatrika(E) {
   const {byId, nep, signs, planets, planetShort, nakshatras, dashaOrder, unit, cycle, signSize, padaSize, mod, inSign, duration, formatClock, ayanNames, getPatrika} = E;
   const button = byId('patrikaBtn');
   if (!button) return;
-  // Paid product, not yet switched on: the button shows only with ?patrika=1 or the saved flag.
-  let enabled = false;
-  try { enabled = new URLSearchParams(location.search).get('patrika') === '1' || localStorage.getItem('kundali-patrika') === '1'; } catch (_) {}
-  const sync = () => { button.hidden = !enabled || !getPatrika(); };
+  const sync = () => { button.hidden = !getPatrika(); };
   window.addEventListener('chartready', sync);
-  window.addEventListener('langchange', sync);
+  window.addEventListener('langchange', () => { sync(); dialog?.close(); });
   sync();
 
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined && text !== null) n.textContent = text; return n; };
@@ -139,7 +136,7 @@ export function initPatrika(E) {
     const ascOf = vg => varga(position[0], vg);
     const showBs = dates.bs && (lang === 'ne' || record.calendar === 'bs');
     const birthplace = metadata?.birthplace || record.place || '';
-    const root = el('div'); root.id = 'patrika'; root.lang = lang === 'en' ? 'en' : lang;
+    const root = el('div', 'pj-doc'); root.lang = lang === 'en' ? 'en' : lang;
 
     // 1 · cover
     // Cover art: Raja Ravi Varma's Riddhi-Siddhi Ganapati (public domain) in a gold frame between two kalaśas (photograph, mirrored on the right).
@@ -241,7 +238,7 @@ export function initPatrika(E) {
     const d = getPatrika();
     if (!d) return;
     document.getElementById('patrika')?.remove();
-    const root = build(d);
+    const root = build(d); root.id = 'patrika';
     document.body.append(root);
     document.documentElement.classList.add('pj-print');
     try { await Promise.all([...root.querySelectorAll('img')].map(i => i.decode())); } catch (_) {}
@@ -250,6 +247,86 @@ export function initPatrika(E) {
     window.addEventListener('afterprint', done);
     window.print();
   }
-  button.addEventListener('click', printPatrika);
-  return {build, varga};
+
+  // ---- Order: sample preview, PayPal payment, unlock code ----
+  // The app has no server, so it cannot see a PayPal payment. Each chart gets an order number (a short hash
+  // of its birth details, no details leave the device). The buyer pays with that number in the PayPal note,
+  // Lok sends back an unlock code made from the order number with his private code page, and the code
+  // unlocks the download for that chart on this device.
+  const PRICE = L('CA$२०', 'CA$20', 'CA$20');
+  const PAYPAL = 'https://www.paypal.com/qrcodes/managed/076045b8-ec3f-4296-ba52-5d5ab527da40';
+  const EMAIL = 'lokpokhrel11@yahoo.com';
+  const KEY = 'kundali-patrika-unlocked';
+  const B32 = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const b32 = (bytes, n) => { let bits = 0, value = 0, out = ''; for (const b of bytes) { value = (value << 8) | b; bits += 8; while (bits >= 5 && out.length < n) { out += B32[(value >>> (bits - 5)) & 31]; bits -= 5; } } return out; };
+  const sha = async text => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+  async function orderNumber(d) {
+    const r = d.record;
+    return 'JD-' + b32(await sha(['jd-order-v1', (r.name || '').trim().toLowerCase(), d.dates.ad, r.time, r.lat, r.lon, r.ayan].join('|')), 6);
+  }
+  async function unlockCode(order) {
+    const c = b32(await sha('jd-patrika-v1|' + order + '|fd91c39f9a18c37498c8d0693cc2542c'), 8);
+    return c.slice(0, 4) + '-' + c.slice(4);
+  }
+  const unlocked = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { return {}; } };
+  const remember = (order, code) => { try { const u = unlocked(); u[order] = code; localStorage.setItem(KEY, JSON.stringify(u)); } catch (_) {} };
+
+  let dialog = null;
+  function preview(d) {
+    const doc = build(d), wrap = el('div', 'pj-preview');
+    [...doc.children].forEach((pageNode, i) => {
+      const fig = el('figure', 'pj-thumb' + (i === 0 ? ' pj-thumb-cover' : ''));
+      const holder = el('div', 'pj-doc pj-scale'); holder.lang = doc.lang; holder.append(pageNode);
+      fig.append(holder);
+      if (i > 0) fig.append(el('span', 'pj-watermark', L('नमुना', 'SAMPLE', 'नमूना')));
+      fig.append(el('figcaption', null, L('पाना ', 'Sheet ', 'पृष्ठ ') + nep(i + 1)));
+      wrap.append(fig);
+    });
+    return wrap;
+  }
+  async function openOrder() {
+    const d = getPatrika();
+    if (!d) return;
+    const order = await orderNumber(d), saved = unlocked()[order];
+    const ok = saved && saved === await unlockCode(order);
+    dialog?.remove();
+    dialog = el('dialog', 'pj-dialog'); dialog.setAttribute('aria-labelledby', 'pjDialogTitle');
+    const close = el('button', 'pj-close', '×'); close.type = 'button'; close.setAttribute('aria-label', L('बन्द गर्नुहोस्', 'Close', 'बंद करें')); close.onclick = () => dialog.close();
+    const title = el('h2', null, L('जन्मपत्रिका PDF', 'Janmapatrikā PDF', 'जन्मपत्रिका PDF')); title.id = 'pjDialogTitle';
+    const intro = el('p', null, L('तपाईंको कुण्डलीबाट बनेको आठ पानाको परम्परागत जन्मपत्रिका: श्रीगणेश सहितको आवरण, जन्म विवरण, अवकहडा, ग्रह स्पष्ट, दश कुण्डली, विंशोत्तरी र योगिनी दशा, छाप र हस्ताक्षर। तल नमुना हेर्नुहोस्।',
+      'An eight-sheet traditional janmapatrikā made from your chart: Gaṇeśa cover, birth record, avakahaḍā, planet positions, ten charts, Viṃśottarī and Yoginī daśā, seal and signature. See the sample below.',
+      'आपकी कुंडली से बनी आठ पृष्ठ की पारंपरिक जन्मपत्रिका: श्रीगणेश सहित आवरण, जन्म विवरण, अवकहड़ा, ग्रह स्पष्ट, दस कुंडली, विंशोत्तरी और योगिनी दशा, मुहर और हस्ताक्षर। नीचे नमूना देखें।'));
+    const body = el('div', 'pj-order');
+    if (ok) {
+      body.append(el('p', 'pj-ok', L('यो कुण्डलीको जन्मपत्रिका खुला छ।', 'This chart\'s janmapatrikā is unlocked.', 'इस कुंडली की जन्मपत्रिका खुली है।')));
+    } else {
+      const steps = el('ol', 'pj-steps');
+      const s1 = el('li'); s1.append(L('PayPal मा ', 'Pay ', 'PayPal पर ')); s1.append(el('strong', null, PRICE)); s1.append(L(' पठाउनुहोस्। "Add a note" मा यो अर्डर नम्बर लेख्नुहोस्: ', ' with PayPal. In "Add a note", write this order number: ', ' भेजें। "Add a note" में यह ऑर्डर नंबर लिखें: ')); s1.append(el('code', 'pj-order-no', order));
+      const pay = el('a', 'pj-pay', L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें')); pay.href = PAYPAL; pay.target = '_blank'; pay.rel = 'noopener';
+      s1.append(el('br'), pay);
+      const s2 = el('li', null, L('भुक्तानीपछि ' + EMAIL + ' बाट अनलक कोड इमेलमा आउँछ (प्रायः २४ घण्टाभित्र)। आफ्नो इमेल PayPal मा भएकै राख्नुहोस्।', 'After payment, an unlock code arrives by email from ' + EMAIL + ' (usually within 24 hours), sent to the email on your PayPal account.', 'भुगतान के बाद ' + EMAIL + ' से अनलॉक कोड ईमेल पर आता है (प्रायः 24 घंटे में), आपके PayPal वाले ईमेल पर।'));
+      const s3 = el('li'); s3.append(L('कोड यहाँ राख्नुहोस्:', 'Enter the code here:', 'कोड यहाँ डालें:'));
+      const form = el('form', 'pj-unlock'); const input = el('input'); input.name = 'code'; input.placeholder = 'XXXX-XXXX'; input.autocomplete = 'off'; input.setAttribute('aria-label', L('अनलक कोड', 'Unlock code', 'अनलॉक कोड'));
+      const go = el('button', null, L('खोल्नुहोस्', 'Unlock', 'खोलें')); go.type = 'submit';
+      const msg = el('p', 'pj-msg'); msg.setAttribute('role', 'status');
+      form.append(input, go); s3.append(form, msg);
+      form.onsubmit = async e => {
+        e.preventDefault();
+        const typed = input.value.toUpperCase().replace(/[^A-Z0-9]/g, ''), want = (await unlockCode(order)).replace('-', '');
+        if (typed === want) { remember(order, await unlockCode(order)); openOrder(); }
+        else msg.textContent = L('कोड मिलेन। अर्डर नम्बर ' + order + ' को कोड हो कि जाँच्नुहोस्।', 'That code does not match. Check it is the code for order ' + order + '.', 'कोड नहीं मिला। जाँचें कि यह ऑर्डर ' + order + ' का कोड है।');
+      };
+      steps.append(s1, s2, s3);
+      body.append(steps, el('p', 'pj-note-small', L('अर्डर नम्बर यही नाम, जन्म मिति, समय र स्थानबाट बन्छ। विवरण बदले नयाँ नम्बर आउँछ। तपाईंको जन्म विवरण हामीकहाँ पठाइँदैन।', 'The order number comes from this name, birth date, time and place; changing them gives a new number. Your birth details are not sent to us.', 'ऑर्डर नंबर इसी नाम, जन्म तिथि, समय और स्थान से बनता है; विवरण बदलने पर नया नंबर आता है। आपका जन्म विवरण हमें नहीं भेजा जाता।')));
+    }
+    const download = el('button', 'pj-download', L('PDF डाउनलोड / प्रिन्ट', 'Download / print PDF', 'PDF डाउनलोड / प्रिंट')); download.type = 'button'; download.disabled = !ok;
+    download.onclick = () => { dialog.close(); printPatrika(); };
+    if (ok) body.append(download, el('p', 'pj-note-small', L('प्रिन्ट विन्डोमा "Save as PDF" छान्नुहोस्।', 'In the print window, choose "Save as PDF".', 'प्रिंट विंडो में "Save as PDF" चुनें।')));
+    dialog.append(close, title, intro, preview(d), body);
+    document.body.append(dialog);
+    dialog.addEventListener('close', () => dialog.remove());
+    dialog.showModal();
+  }
+  button.addEventListener('click', openOrder);
+  return {build, varga, orderNumber, unlockCode};
 }
