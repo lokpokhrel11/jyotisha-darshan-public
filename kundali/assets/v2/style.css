@@ -414,3 +414,5 @@ html.pj-print #patrika{display:block}
 .lokta-steps{margin:16px 0 6px;padding-left:1.3rem;line-height:1.6}
 @media(max-width:560px){.lokta-card{grid-template-columns:1fr}.lokta-card img{max-width:260px;margin:0 auto}.feature-lokta{flex-direction:column}}
 @media print{.lokta,.feature-lokta{display:none!important}}
+.pj-region{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px;font-weight:600}.pj-region select{min-height:40px;padding:4px 8px;font-size:16px}
+.pj-bank{white-space:pre-wrap;margin:6px 0 0;padding:10px 12px;border:1px solid var(--border);border-radius:6px;background:var(--soft);font:15px/1.5 var(--sans)}
