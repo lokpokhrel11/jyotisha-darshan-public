@@ -286,7 +286,7 @@ export function initPatrika(E) {
         L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र'), L('जन्म मिति (वि.सं. वा ई.सं.)', 'Date of birth (AD or BS)', 'जन्म तिथि (ई. या वि.सं.)'),
         L('जन्म समय', 'Time of birth', 'जन्म समय'), L('जन्म स्थान', 'Place of birth', 'जन्म स्थान'),
         L('पठाउने ठेगाना (उत्तर अमेरिका)', 'Mailing address (North America)', 'भेजने का पता (उत्तर अमेरिका)'), L('फोन', 'Phone', 'फ़ोन')];
-      const body = L('नमस्कार,\n\nमलाई हस्तलिखित लोक्ता जन्मपत्रिका (' + edition + ') चाहियो।\n\n', 'Hello,\n\nI would like the handwritten lokta janmapatrikā (' + edition + ').\n\n', 'नमस्ते,\n\nमुझे हस्तलिखित लोक्ता जन्मपत्रिका (' + edition + ') चाहिए।\n\n')
+      const body = L('नमस्कार,\n\nमलाई हस्तलिखित लोक्ता जन्मपत्रिका (' + edition + ') चाहियो।\n\n', 'Hello,\n\nI would like the handwritten lokta janmapatrikā (' + edition + ').\n\n', 'नमस्ते,\n\nमुझे नेपाली हस्तनिर्मित लोकता कागज पर हस्तलिखित जन्मपत्रिका (' + edition + ') चाहिए।\n\n')
         + fields.map(f => f + ':').join('\n') + L('\n\nधन्यवाद।', '\n\nThank you.', '\n\nधन्यवाद।');
       link.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     }
