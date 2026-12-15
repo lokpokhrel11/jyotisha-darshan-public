@@ -335,6 +335,12 @@ export function initPatrika(E) {
       } else {
         const how = r === 'np' ? L('eSewa, Khalti वा बैंक', 'eSewa, Khalti or bank transfer', 'eSewa, Khalti या बैंक') : L('UPI वा बैंक', 'UPI or bank transfer', 'UPI या बैंक');
         s1.append(L('मूल्य ', 'The price is ', 'मूल्य ')); s1.append(el('strong', null, priceText(r))); s1.append(L('। ' + how + 'बाट तिर्ने विवरणका लागि यो अर्डर नम्बरसहित इमेल गर्नुहोस्: ', '. Email us with this order number for ' + how + ' payment details: ', '। ' + how + ' से भुगतान के विवरण के लिए यह ऑर्डर नंबर लिखकर ईमेल करें: ')); s1.append(el('code', 'pj-order-no', order));
+        if (r === 'in') {
+          // PayPal accepts cross-border payments from India; INR 500 is about CA$8.
+          const pp = el('p'); pp.append(L('भारतबाट PayPal पनि चल्छ: करिब CA$८ पठाउनुहोस् र "Add a note" मा अर्डर नम्बर लेख्नुहोस्।', 'PayPal also works from India: send about CA$8 and write the order number in "Add a note".', 'भारत से PayPal भी चलता है: लगभग CA$8 भेजें और "Add a note" में ऑर्डर नंबर लिखें।'));
+          const pay = el('a', 'pj-pay', L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें')); pay.href = PAYPAL; pay.target = '_blank'; pay.rel = 'noopener';
+          pp.append(el('br'), pay); s1.append(pp, el('p', 'pj-note-small', L('वा बैंकबाट तिर्न:', 'Or to pay by bank:', 'या बैंक से भुगतान के लिए:')));
+        }
         const mail = el('a', 'pj-pay', L('इमेल गर्नुहोस्', 'Email', 'ईमेल करें')); mail.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('जन्मपत्रिका PDF ' + order); 
         s1.append(el('br'), mail, el('span', 'pj-note-small', ' ' + EMAIL));
         if (BANK_DETAILS) {
