@@ -116,10 +116,12 @@ export function initPatrika(E) {
     s.append(svg('circle', {cx: 80, cy: 80, r: 9, fill: '#F1E6CC', stroke: ink, 'stroke-width': 1.4}), svg('text', {x: 80, y: 84, 'text-anchor': 'middle', 'font-size': 11, fill: ink}, 'श्री'));
     return s;
   }
-  // Lok Pokhrel's name as a signature mark, with the role it stands for.
+  // Lok Pokhrel's name as a signature mark (Jyo./Pro. = Jyotiṣī / Professor), with the role it stands for.
   function signature() {
     const w = el('div', 'pj-sign');
-    w.append(el('span', 'pj-sign-name', L('लोक पोखरेल', 'Lok Pokhrel', 'लोक पोखरेल')));
+    const name = el('span', 'pj-sign-name');
+    name.append(el('small', 'pj-sign-title', L('ज्यो./प्रा. ', 'Jyo./Pro. ', 'ज्यो./प्रा. ')), L('लोक पोखरेल', 'Lok Pokhrel', 'लोक पोखरेल'));
+    w.append(name);
     const flourish = svg('svg', {viewBox: '0 0 220 24', width: 220, height: 24, 'aria-hidden': 'true'});
     flourish.append(svg('path', {d: 'M4 14 C40 4 70 22 110 12 C150 2 180 20 216 8', fill: 'none', stroke: '#2B1D14', 'stroke-width': 1.6, 'stroke-linecap': 'round'}));
     w.append(flourish, el('span', 'pj-sign-role', L('प्रस्तुतकर्ता · ज्योतिष दर्शन', 'Presented by · Jyotisha Darshan', 'प्रस्तुतकर्ता · ज्योतिष दर्शन')));
