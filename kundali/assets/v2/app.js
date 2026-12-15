@@ -1137,6 +1137,11 @@ renderPracticeLinks();
 // and links from the results to the course lessons that explain each value.
 const COURSE = 'https://lokpokhrel11.github.io/jyotisha-darshan/';
 const lessonUrl = (chapter, anchor) => COURSE + (lang === 'en' ? 'en/' : '') + 'index.html?chapter=' + chapter + '#' + anchor;
+// Public lesson links go to the main website's open chapters (1 and 2) only; the full course is not linked
+// for visitors yet (Lok, 15 December 2026). The example banner above still returns to the course page it came from.
+const PREVIEW = 'https://lokpokhrel11.github.io/jyotisha-darshan-public/';
+const previewUrl = (chapter, anchor) => PREVIEW + (lang === 'en' ? 'en/' : '') + 'index.html?chapter=' + chapter + '#' + anchor;
+const OPEN_CHAPTERS = 2;
 const KTM = {place:'Kathmandu', zone:'Asia/Kathmandu', lat:'27.7172', lon:'85.324'};
 const EXAMPLES = {
   lagna: {chapter:2, anchor:'chapter2', focus:'resultTitle', inputs:{calendar:'ad', date:'1988-11-30', time:'07:20:00', ...KTM},
@@ -1165,11 +1170,15 @@ function renderLessons() {
   box.querySelector('summary').textContent = L('सम्बन्धित पाठ', 'Related lessons', 'संबंधित पाठ');
   box.querySelector('p').textContent = L('यी मान कसरी निकालिन्छन् भन्ने कुरा ज्योतिष दर्शनका पाठमा छ।', 'How these values are worked out is taught in the Jyotisha Darshan course.', 'ये मान कैसे निकाले जाते हैं, यह ज्योतिष दर्शन के पाठों में है।');
   const ul = byId('lessonLinks'); ul.replaceChildren();
-  for (const [chapter, anchor, label] of LESSONS) {
+  for (const [chapter, anchor, label] of LESSONS.filter(([c]) => c <= OPEN_CHAPTERS)) {
     const li = document.createElement('li'), a = document.createElement('a');
-    a.href = lessonUrl(chapter, anchor); a.textContent = pick(label); a.rel = 'noopener';
+    a.href = previewUrl(chapter, anchor); a.textContent = pick(label); a.rel = 'noopener';
     li.append(a, ' · ' + L('अध्याय ', 'chapter ', 'अध्याय ') + nep(chapter)); ul.append(li);
   }
+  const more = document.createElement('li'), plan = document.createElement('a');
+  plan.href = PREVIEW + (lang === 'en' ? 'en/' : '') + 'course.html'; plan.textContent = L('अध्ययन योजना', 'Study plan', 'अध्ययन योजना');
+  more.append(L('इष्टकाल, भयात–भभोग र दशाका पाठ पूरा पाठ्यक्रममा छन्। ', 'Iṣṭakāla, bhayāta–bhabhoga and daśā are taught in the full course. ', 'इष्टकाल, भयात–भभोग और दशा के पाठ पूरे पाठ्यक्रम में हैं। '), plan);
+  ul.append(more);
   const banner = byId('lessonBanner'), e = lessonExample && EXAMPLES[lessonExample];
   banner.hidden = !e; banner.replaceChildren(); if (!e) return;
   const strong = document.createElement('strong'); strong.textContent = pick(e.title);
