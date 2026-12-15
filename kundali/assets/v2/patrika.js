@@ -259,7 +259,7 @@ export function initPatrika(E) {
   const PAYPAL = 'https://www.paypal.com/qrcodes/managed/076045b8-ec3f-4296-ba52-5d5ab527da40';
   const EMAIL = 'lokpokhrel11@yahoo.com';
   // Nepal bank details for buyers in Nepal and India (account name, bank, account number, branch). Empty = ask by email.
-  const BANK_DETAILS = '';
+  const BANK_DETAILS = 'Everest Bank (एभरेष्ट बैंक)\nखाताको नाम / Account name: LOK RAJ POKHREL\nखाता नं. / Account no.: 08900501202675\nSWIFT: EVBLNPKA';
   const KEY = 'kundali-patrika-unlocked';
   // Region: Nepal and India pay a local price for the PDF only (no mailed scrolls there yet).
   const REGION_KEY = 'kundali-region';
@@ -359,7 +359,7 @@ export function initPatrika(E) {
         }
         const mail = el('a', 'pj-pay', L('इमेल गर्नुहोस्', 'Email', 'ईमेल करें')); mail.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(L('जन्मपत्रिका PDF अर्डर ', 'Janmapatrikā PDF order ', 'जन्मपत्रिका PDF ऑर्डर ') + order); 
         s1.append(el('br'), mail, el('span', 'pj-note-small', ' ' + EMAIL));
-        if (BANK_DETAILS) {
+        if (BANK_DETAILS && r === 'np') {
           s1.append(el('p', null, L('वा सिधै यो खातामा तिर्नुहोस्, र रसिदको फोटो अर्डर नम्बरसहित इमेल गर्नुहोस्:', 'Or pay straight into this account and email a photo of the receipt with the order number:', 'या सीधे इस खाते में भुगतान करें और रसीद की फ़ोटो ऑर्डर नंबर के साथ ईमेल करें:')), el('pre', 'pj-bank', BANK_DETAILS));
         }
       }
