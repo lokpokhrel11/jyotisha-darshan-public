@@ -154,6 +154,8 @@ export const DICT = {
   "सादा नेपाली लोक्ता कागज, श्रीगणेश र कलशको चित्रसहित, रङ्गीन किनाराबिना": ["Plain Nepali lokta with the Gaṇeśa and kalaśa picture, without the coloured border", "श्रीगणेश और कलश के चित्र सहित सादा नेपाली लोक्ता कागज, रंगीन किनारे के बिना"],
   "उच्च गुणस्तरको नेपाली लोक्ताका आठ A4 पाना जोडेर करिब २.३ मिटर लामो, बेरेर रातो धागोले बाँधिएको": ["Eight A4 sheets of high-quality Nepali lokta joined, about 2.3 m long, rolled and tied with red thread", "उच्च गुणवत्ता के नेपाली लोक्ता के आठ A4 पृष्ठ जोड़कर लगभग 2.3 मीटर लंबी, लपेटकर लाल धागे से बँधी"],
   "श्रीगणेश र कलशसहित सादा लोक्ता कागजमा हातले लेखिएको जन्मपत्रिका": ["Janmapatrikā handwritten on plain lokta, with Gaṇeśa and kalaśa", "श्रीगणेश और कलश सहित सादे लोक्ता कागज पर हाथ से लिखी जन्मपत्रिका"],
+  "CA$८०": ["CA$80", "CA$80"],
+  "श्रीगणेश र कलशसहित सादा लोक्ता कागजमा हातले लेखिएको जन्मपत्रिका, बेरेर रातो धागोले बाँधिएको": ["Janmapatrikā handwritten on plain lokta with Gaṇeśa and kalaśa, rolled and tied with red thread", "श्रीगणेश और कलश सहित सादे लोक्ता कागज पर हाथ से लिखी जन्मपत्रिका, लपेटकर लाल धागे से बँधी"],
   'जन्मपत्रिका PDF': ['Janmapatrikā PDF', 'जन्मपत्रिका PDF'],
   'चिना जाँच': ['Chart check', 'कुंडली जाँच'],
   'चिना र यो कुण्डली कहाँबाट फरक पर्‍यो?': ['Where does the old chart differ from this one?', 'पुरानी कुंडली और यह कुंडली कहाँ से अलग हुई?'],
