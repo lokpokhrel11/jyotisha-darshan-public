@@ -3,7 +3,8 @@
 // print dialog, where "Save as PDF" gives the file. Nothing is calculated here that the app does not
 // already show: every value comes from the last display() through getPatrika().
 import {L, lang, names} from './i18n.js';
-import {GANESHA, KALASH} from './patrika-art.js';
+import {KALASH} from './patrika-art.js';
+const GANESHA_URL = new URL('./patrika-ganesha.jpg', import.meta.url).href;
 
 const SHEETS = 8;
 // Avakahaḍā data by nakṣatra (0 = Aśvinī … 26 = Revatī).
@@ -141,7 +142,12 @@ export function initPatrika(E) {
     const root = el('div'); root.id = 'patrika'; root.lang = lang === 'en' ? 'en' : lang;
 
     // 1 · cover
-    const art = el('div', 'pj-art'); art.innerHTML = KALASH + GANESHA + KALASH; // fixed artwork only
+    // Cover art: Raja Ravi Varma's Riddhi-Siddhi Ganapati (public domain) in a gold frame between two kalaśas.
+    const art = el('div', 'pj-art');
+    const frame = el('figure', 'pj-ganesha');
+    const img = el('img'); img.src = GANESHA_URL; img.alt = L('ऋद्धि सिद्धि गणपति', 'Riddhi-Siddhi Ganapati', 'ऋद्धि सिद्धि गणपति');
+    frame.append(img);
+    art.innerHTML = KALASH; art.append(frame); art.insertAdjacentHTML('beforeend', KALASH); // fixed artwork only
     root.append(page(1, [
       art,
       el('p', 'pj-invocation', '॥ श्रीगणेशाय नमः ॥'),
@@ -237,6 +243,7 @@ export function initPatrika(E) {
     const root = build(d);
     document.body.append(root);
     document.documentElement.classList.add('pj-print');
+    try { await Promise.all([...root.querySelectorAll('img')].map(i => i.decode())); } catch (_) {}
     try { if (document.fonts) await Promise.all(['400 40px Jaini', '400 24px "Tiro Devanagari Sanskrit"', '400 44px "PJ Signature"'].map(f => document.fonts.load(f, 'श्रीगणेशाय नमः Lok Raj Pokhrel'))); } catch (_) {}
     const done = () => { document.documentElement.classList.remove('pj-print'); root.remove(); window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
