@@ -34,6 +34,7 @@ const rangeCaution = ad => {
     'सावधानी: यह तिथि परीक्षित दायरा (ई. 1900–2080) से बाहर है। गणना होती है, पर इस तिथि के नतीजों की स्वतंत्र जाँच नहीं हुई है।');
 };
 let current = null;
+let patrika = null; // values the janmapatrikā PDF reuses, refreshed by every display()
 let reopening = null;
 let ephemeris;
 
@@ -582,7 +583,7 @@ function dashaChart(step, moon, period, birthWall, calendar) {
     let sum=0; const list=[];
     rows(byId(id),Array.from({length:names.length},(_,i)=>{
       const index=(i+start)%names.length, span=years[index]*(i===0?1-fraction:1);
-      sum+=span; list.push({name:names[index], end:birthWall+sum*365.25*dayMs, endText:endDate(sum)});
+      sum+=span; list.push({name:names[index], end:birthWall+sum*365.25*dayMs, endText:endDate(sum), span:ymd(span), startText:i===0?endDate(0):list[i-1].endText});
       return [names[index]+(i===0?L(' · भोग्य दशा',' · balance at birth',' · भोग्य दशा'):''),ymd(span),endDate(sum)+L(' · उमेर ',' · age ',' · आयु ')+ym(sum)];
     }));
     periods[id]=list;
@@ -706,6 +707,7 @@ function display(record, dates, position, rise, period, metadata, relabel=false)
   showResultsLayout(record.mode==='auto');
   requestAnimationFrame(redrawCharts);
   renderPrintSummary(record, dates, position, periods, metadata);
+  patrika = {record,dates,position,all,houses,moon,step,mansion,pada,tithiText,weekday,yoga,karana,lunar,saka,rise,period,metadata,periods,signPos:signPos(position[0])};
   labelTables(byId('results'));
   const previous = relabel ? current : null;
   current = {format:'jyotisha-private-chart',version:2,inputs:record,dates:{ad:dates.ad,bs:dates.bs},positionsMas:position,astronomy:metadata,sunrise:rise,nakshatraTiming:period};
@@ -781,7 +783,7 @@ async function computeChart(record, birthplaceLabel) {
 }
 
 function invalidate() {
-  current=null;
+  current=null; patrika=null;
   showResultsLayout(null);
   byId('results').hidden=true;
   byId('empty').hidden=false;
@@ -1192,6 +1194,7 @@ renderLessons();
 
 import {initCheck} from './check.js';
 import {initSensitivity} from './sensitivity.js';
+import {initPatrika} from './patrika.js';
 async function sweReady() {
   if (!ephemeris) ephemeris = import('./vendor/ephemeris.mjs').then(module => module.default.init()).catch(error => { ephemeris = null; throw error; });
   return ephemeris;
@@ -1199,4 +1202,5 @@ async function sweReady() {
 initCheck({offsetSourceText, sourceText, renderCase, labelTables, byId,nep,ascii,signs,planets,nakshatras,dashaOrder,dashaYears,unit,cycle,signSize,padaSize,d9Sign,duration,formatClock,clock,ghadiInput,offsetSeconds,signedOffset,timeZone,calendars,computeChart,sweReady,mod,dayMs,jdUnix,fromJulian,longitudeText,
   getCurrent:()=>current});
 initSensitivity({byId,nep,nakshatras,dashaOrder,dashaYears,planets,timeZone,sweReady,labelTables,getCurrent:()=>current});
+initPatrika({byId,nep,signs,planets,planetShort,nakshatras,dashaOrder,unit,cycle,signSize,padaSize,mod,inSign,duration,formatClock,ayanNames,getPatrika:()=>patrika});
 { const id = new URLSearchParams(location.search).get('case'); if (id && CASES[id]) setTimeout(() => loadPractice(id), 0); }
