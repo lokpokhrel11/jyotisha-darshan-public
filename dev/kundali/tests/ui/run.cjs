@@ -30,7 +30,7 @@ const want = g => !only.length || only.includes(g);
   }
 
   if (want('credits')) {
-    for (const [lang, re] of [['ne', /प्रस्तोता: लोक पोखरेल/], ['en', /developed by Lok Pokhrel/], ['hi', /लोक पोखरेल/]]) {
+    for (const [lang, re] of [['ne', /प्रस्तोता: लोक पोख्रेल/], ['en', /developed by Lok Pokhrel/], ['hi', /लोक पोख्रेल/]]) {
       const {ctx, page} = await H.openApp(browser, srv.url, lang);
       await page.click('#sample'); await page.waitForTimeout(2500);
       const calc = await page.evaluate(() => [...document.querySelectorAll('#caseRecord dd')].map(d => d.innerText).join(' | '));
