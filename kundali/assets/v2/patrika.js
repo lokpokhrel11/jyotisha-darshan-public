@@ -275,8 +275,24 @@ export function initPatrika(E) {
     document.querySelectorAll('[data-region-hide]').forEach(n => { n.hidden = n.dataset.regionHide.split(' ').includes(r); });
     document.querySelectorAll('[data-price-pdf]').forEach(n => { n.textContent = priceText(r); });
   }
-  applyRegion();
-  window.addEventListener('langchange', applyRegion);
+  // Order emails for the handwritten scrolls, written in the page's language.
+  function orderMails() {
+    for (const link of document.querySelectorAll('[data-order-mail]')) {
+      const premium = link.dataset.orderMail === 'premium';
+      const edition = premium ? L('विशेष संस्करण', 'premium edition', 'विशेष संस्करण') : L('सामान्य संस्करण', 'standard edition', 'सामान्य संस्करण');
+      const subject = L('हस्तलिखित जन्मपत्रिका अर्डर: ', 'Order: handwritten janmapatrikā, ', 'हस्तलिखित जन्मपत्रिका ऑर्डर: ') + edition;
+      const fields = [
+        L('जातकको नाम', 'Name of the person', 'जातक का नाम'), L('पिताको नाम', 'Father\'s name', 'पिता का नाम'), L('माताको नाम', 'Mother\'s name', 'माता का नाम'),
+        L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र'), L('जन्म मिति (वि.सं. वा ई.सं.)', 'Date of birth (AD or BS)', 'जन्म तिथि (ई. या वि.सं.)'),
+        L('जन्म समय', 'Time of birth', 'जन्म समय'), L('जन्म स्थान', 'Place of birth', 'जन्म स्थान'),
+        L('पठाउने ठेगाना (उत्तर अमेरिका)', 'Mailing address (North America)', 'भेजने का पता (उत्तर अमेरिका)'), L('फोन', 'Phone', 'फ़ोन')];
+      const body = L('नमस्कार,\n\nमलाई हस्तलिखित लोक्ता जन्मपत्रिका (' + edition + ') चाहियो।\n\n', 'Hello,\n\nI would like the handwritten lokta janmapatrikā (' + edition + ').\n\n', 'नमस्ते,\n\nमुझे हस्तलिखित लोक्ता जन्मपत्रिका (' + edition + ') चाहिए।\n\n')
+        + fields.map(f => f + ':').join('\n') + L('\n\nधन्यवाद।', '\n\nThank you.', '\n\nधन्यवाद।');
+      link.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    }
+  }
+  applyRegion(); orderMails();
+  window.addEventListener('langchange', () => { applyRegion(); orderMails(); });
   const B32 = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const b32 = (bytes, n) => { let bits = 0, value = 0, out = ''; for (const b of bytes) { value = (value << 8) | b; bits += 8; while (bits >= 5 && out.length < n) { out += B32[(value >>> (bits - 5)) & 31]; bits -= 5; } } return out; };
   const sha = async text => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
@@ -341,7 +357,7 @@ export function initPatrika(E) {
           const pay = el('a', 'pj-pay', L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें')); pay.href = PAYPAL; pay.target = '_blank'; pay.rel = 'noopener';
           pp.append(el('br'), pay); s1.append(pp, el('p', 'pj-note-small', L('वा बैंकबाट तिर्न:', 'Or to pay by bank:', 'या बैंक से भुगतान के लिए:')));
         }
-        const mail = el('a', 'pj-pay', L('इमेल गर्नुहोस्', 'Email', 'ईमेल करें')); mail.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('जन्मपत्रिका PDF ' + order); 
+        const mail = el('a', 'pj-pay', L('इमेल गर्नुहोस्', 'Email', 'ईमेल करें')); mail.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(L('जन्मपत्रिका PDF अर्डर ', 'Janmapatrikā PDF order ', 'जन्मपत्रिका PDF ऑर्डर ') + order); 
         s1.append(el('br'), mail, el('span', 'pj-note-small', ' ' + EMAIL));
         if (BANK_DETAILS) {
           s1.append(el('p', null, L('वा सिधै यो खातामा तिर्नुहोस्, र रसिदको फोटो अर्डर नम्बरसहित इमेल गर्नुहोस्:', 'Or pay straight into this account and email a photo of the receipt with the order number:', 'या सीधे इस खाते में भुगतान करें और रसीद की फ़ोटो ऑर्डर नंबर के साथ ईमेल करें:')), el('pre', 'pj-bank', BANK_DETAILS));
