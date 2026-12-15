@@ -394,3 +394,23 @@ html.pj-print #patrika{display:block}
 @media(max-width:560px){.feature-paid{flex-direction:column}.feature-thumb{width:120px}}
 @media print{.features,.next-steps,.pj-sample{display:none!important}}
 :root[data-theme="dark"] .feature-tag{color:#8FD0A6}:root[data-theme="dark"] .feature-paid .feature-tag{color:var(--accent)}
+/* Handwritten lokta janmapatrikā: premium (rolled on a wooden rod) and standard */
+.feature-lokta{flex-direction:row;align-items:flex-start;gap:14px;border-top-color:#7A5A2B}
+.feature-lokta>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.feature-lokta .feature-thumb{width:84px;box-shadow:none}
+.feature-lokta .feature-tag{color:#7A5A2B}
+:root[data-theme="dark"] .feature-lokta .feature-tag{color:#D9B77A}
+.lokta{max-width:1200px;margin:28px auto 0;padding:22px clamp(16px,3vw,28px);border:1px solid var(--gold);border-radius:10px;background:var(--panel)}
+.lokta>h2{margin:0 0 6px;font-family:var(--serif);font-weight:500;font-size:1.6rem;color:var(--accent)}
+.lokta-lead{margin:0 0 16px;max-width:760px}
+.lokta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.lokta-card{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;align-items:start;padding:16px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
+.lokta-card img{width:100%;height:auto}
+.lokta-card>div{display:flex;flex-direction:column;gap:6px}
+.lokta-card h3{margin:0;font-family:var(--serif);font-weight:500;font-size:1.2rem}
+.lokta-price{margin:0;font-size:1.5rem;font-weight:700;color:var(--accent)}
+.lokta-card ul{margin:2px 0 8px;padding-left:1.1rem;line-height:1.5}
+.lokta-premium{border-color:var(--accent)}
+.lokta-steps{margin:16px 0 6px;padding-left:1.3rem;line-height:1.6}
+@media(max-width:560px){.lokta-card{grid-template-columns:1fr}.lokta-card img{max-width:260px;margin:0 auto}.feature-lokta{flex-direction:column}}
+@media print{.lokta,.feature-lokta{display:none!important}}
