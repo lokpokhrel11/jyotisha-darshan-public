@@ -1191,10 +1191,12 @@ renderLessons();
 { const id = new URLSearchParams(location.search).get('example'); if (id && EXAMPLES[id]) setTimeout(() => loadExample(id), 0); }
 
 import {initCheck} from './check.js';
+import {initSensitivity} from './sensitivity.js';
 async function sweReady() {
   if (!ephemeris) ephemeris = import('./vendor/ephemeris.mjs').then(module => module.default.init()).catch(error => { ephemeris = null; throw error; });
   return ephemeris;
 }
 initCheck({offsetSourceText, sourceText, renderCase, labelTables, byId,nep,ascii,signs,planets,nakshatras,dashaOrder,dashaYears,unit,cycle,signSize,padaSize,d9Sign,duration,formatClock,clock,ghadiInput,offsetSeconds,signedOffset,timeZone,calendars,computeChart,sweReady,mod,dayMs,jdUnix,fromJulian,longitudeText,
   getCurrent:()=>current});
+initSensitivity({byId,nep,nakshatras,dashaOrder,dashaYears,planets,timeZone,sweReady,labelTables,getCurrent:()=>current});
 { const id = new URLSearchParams(location.search).get('case'); if (id && CASES[id]) setTimeout(() => loadPractice(id), 0); }
