@@ -343,5 +343,11 @@ export function initPatrika(E) {
     dialog.showModal();
   }
   button.addEventListener('click', openOrder);
+  // Landing page and results links to this feature.
+  document.querySelectorAll('[data-open-patrika]').forEach(b => b.addEventListener('click', openOrder));
+  const sample = byId('patrikaSample');
+  byId('patrikaSampleBtn')?.addEventListener('click', () => { if (getPatrika()) openOrder(); else sample?.showModal(); });
+  sample?.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => sample.close()));
+  document.querySelector('[data-goto="check"]')?.addEventListener('click', e => { const c = byId('check'); if (getPatrika() && c && !c.hidden) { e.preventDefault(); c.scrollIntoView({behavior: 'smooth'}); } });
   return {build, varga, orderNumber, unlockCode};
 }

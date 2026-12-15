@@ -373,3 +373,24 @@ html.pj-print #patrika{display:block}
 .pj-doc .pj-asis{font-size:24px;line-height:1.75}
 .pj-doc .pj-tippani{height:150px;align-items:flex-start;justify-content:flex-start;padding:8px 12px}
 .pj-doc .pj-tippani-label{font-family:Jaini,"Tiro Devanagari Sanskrit",serif;font-size:18px;color:#7A1F1F}
+/* Landing: what the app does, with the paid janmapatrikā shown beside the free tools */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:-12px 0 28px;max-width:1200px}
+.feature{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--border);border-top:4px solid var(--gold);border-radius:8px;background:var(--panel)}
+.feature h2{margin:0;font-family:var(--serif);font-weight:500;font-size:1.3rem;color:var(--ink)}
+.feature p{margin:0;line-height:1.55}
+.feature-tag{font-size:.8rem;font-weight:700;letter-spacing:.5px;color:#2E6B45}
+.feature-paid{flex-direction:row;align-items:flex-start;gap:14px;border-top-color:var(--accent)}
+.feature-paid>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.feature-paid .feature-tag{color:var(--accent)}
+.feature-thumb{width:96px;height:auto;flex:none;border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.feature-btn{align-self:flex-start;margin-top:auto;padding:9px 16px;border-radius:6px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:600}
+.feature-btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.feature-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.feature .practice-links{margin:4px 0 0;font-size:.9rem}
+.next-steps{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 16px;padding:12px 14px;border:1px solid var(--gold);border-radius:8px;background:var(--soft)}
+.next-steps p{margin:0}
+.pj-sample img{display:block;width:100%;height:auto;margin:10px 0;border-radius:4px}
+.support-wrap{max-width:1200px;margin:24px auto 0;padding:0 clamp(16px,3vw,40px)}
+@media(max-width:560px){.feature-paid{flex-direction:column}.feature-thumb{width:120px}}
+@media print{.features,.next-steps,.pj-sample{display:none!important}}
+:root[data-theme="dark"] .feature-tag{color:#8FD0A6}:root[data-theme="dark"] .feature-paid .feature-tag{color:var(--accent)}

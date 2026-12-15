@@ -25,8 +25,15 @@
 <nav id="sectionNav" class="section-nav" aria-label="यस पृष्ठमा" hidden><a href="#chartForm">जन्म विवरण</a><a href="#resultTitle">कुण्डली</a><a href="#secPlanets">ग्रह</a><a href="#secDasha">दशा</a><a href="#check" id="navCheck">चिना जाँच</a><a href="#secRecord">अभिलेख</a></nav>
 <main>
 <p id="updateNote" class="update-note" role="status" hidden>नयाँ संस्करण तयार छ। <button type="button" id="updateReload" class="link-btn">पाना फेरि खोल्नुहोस्</button></p>
-  <div class="intro"><p class="kicker">निजी कुण्डली गणक</p><h1>जन्मकुण्डली निर्माण</h1><p class="byline">प्रस्तोता: <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html">लोक पोखरेल</a><span class="sep"> · </span><span class="pilot">प्रारम्भिक संस्करण</span></p><p>जन्म विवरणबाट लग्न, नवांश, पञ्चाङ्ग र महादशाको चार्ट तयार गर्नुहोस्। सबै गणना तपाईंकै ब्राउजरमा हुन्छ; तपाईंले रोजेपछि मात्र फाइल बचत हुन्छ।</p><p><strong>चिना जाँच:</strong> कुण्डली बनेपछि तल पुरानो चिना, विद्यार्थीको अभ्यास वा पञ्चाङ्गका मान राखेर फरक कहाँबाट सुरु भयो भनेर चरणअनुसार हेर्न सकिन्छ।</p><p class="practice-links" id="practiceLinks"><strong>चिना जाँच अभ्यास:</strong></p></div>
-  <aside class="support-card" aria-labelledby="supportTitle"><div><h2 id="supportTitle">कुण्डली कक्षलाई सहयोग गर्नुहोस्</h2><p>कुण्डली कक्ष सबैका लागि निःशुल्क छ र निःशुल्क नै रहनेछ। यो उपयोगी लागेमा, यसलाई चलाइराख्न र अझ राम्रो बनाउन तपाईं इच्छाअनुसार जति पनि रकम सहयोग गर्न सक्नुहुन्छ।</p><p class="hint">सहयोग पूर्ण रूपमा स्वैच्छिक हो: सहयोग गरे पनि नगरे पनि सबै सुविधा उस्तै चल्छन्।</p></div><a class="support-btn" href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>इच्छाअनुसार सहयोग गर्नुहोस् →</a></aside>
+  <div class="intro"><p class="kicker">निजी कुण्डली गणक</p><h1>जन्मकुण्डली निर्माण</h1><p class="byline">प्रस्तोता: <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html">लोक पोखरेल</a><span class="sep"> · </span><span class="pilot">प्रारम्भिक संस्करण</span></p></div>
+<div class="features" role="list">
+<article class="feature" role="listitem"><p class="feature-tag">निःशुल्क</p><h2>कुण्डली बनाउनुहोस्</h2><p>जन्म मिति, समय र स्थानबाट लग्न, नवांश, पञ्चाङ्ग, दशा र जन्म समयको संवेदनशीलता। सबै गणना तपाईंकै उपकरणमा हुन्छ।</p><a class="feature-btn" href="#chartForm">सुरु गर्नुहोस् ↓</a></article>
+<article class="feature" role="listitem"><p class="feature-tag">निःशुल्क</p><h2>पुरानो चिना जाँच्नुहोस्</h2><p>हातले लेखिएको पुरानो चिना वा पात्रोका मान राखेर फरक कहाँबाट सुरु भयो चरणअनुसार हेर्नुहोस्। पहिले कुण्डली बनाउनुहोस्, त्यसपछि चिनाका मान राख्नुहोस्।</p><a class="feature-btn" href="#chartForm" data-goto="check">चिना जाँच्नुहोस् ↓</a><p class="practice-links" id="practiceLinks"><strong>चिना जाँच अभ्यास:</strong></p></article>
+<article class="feature feature-paid" role="listitem"><img class="feature-thumb" src="assets/v2/patrika-thumb.jpg" alt="जन्मपत्रिका PDF को आवरण: श्रीगणेश र कलश" width="120" height="170"><div><p class="feature-tag">CA$२०</p><h2>जन्मपत्रिका PDF</h2><p>श्रीगणेश सहितको आवरण, दश कुण्डली, दशा, छाप र हस्ताक्षरसहित आठ पानाको परम्परागत जन्मपत्रिका। तिर्नुअघि आफ्नै नाममा पूरा नमुना हेर्न सकिन्छ।</p><button type="button" class="feature-btn" id="patrikaSampleBtn">नमुना हेर्नुहोस्</button></div></article>
+</div>
+<dialog id="patrikaSample" class="pj-dialog pj-sample" aria-labelledby="patrikaSampleTitle"><button type="button" class="pj-close" aria-label="बन्द गर्नुहोस्" data-close>×</button><h2 id="patrikaSampleTitle">जन्मपत्रिका PDF को नमुना</h2><p>यो काल्पनिक जन्म विवरणबाट बनेको नमुना हो (पाना १, ४ र ८)। तपाईंको कुण्डली बनेपछि "जन्मपत्रिका PDF" थिचेर आफ्नै नाममा सबै आठ पाना हेर्न सकिन्छ।</p><img src="assets/v2/patrika-sample.jpg" alt="जन्मपत्रिकाको नमुना: आवरण, जन्म कुण्डली र अन्तिम पाना" width="1000" height="473" loading="lazy"><p><a class="feature-btn" href="#chartForm" data-close>कुण्डली बनाउनुहोस् ↓</a></p></dialog>
+
+  
   <div class="layout">
   <form id="chartForm" class="panel">
     <h2>जन्म विवरण</h2>
@@ -115,7 +122,7 @@
         <figure class="chart-fig"><figcaption><h3>नवांश कुण्डली · D9</h3></figcaption><canvas id="navamsa" width="720" height="720" role="img" aria-label="नवांश कुण्डली"></canvas></figure>
       </div>
       <p class="hint" id="chartHintFixed" hidden></p><p class="hint" id="chartHint">चार्टमा अङ्कले राशि जनाउँछ (१ = मेष, ६ = कन्या)। माथिको बीचको कोठा लग्न हो। ग्रहहरू सू. (सूर्य), च. (चन्द्र), मं. (मङ्गल), बु. (बुध), गु. (बृहस्पति), शु. (शुक्र), श. (शनि), रा. (राहु), के. (केतु) का रूपमा लेखिएका छन्।</p>
-      <div id="metrics" class="metrics"></div>
+      <div class="next-steps" id="nextSteps"><p><strong>अब के गर्ने?</strong></p><button type="button" class="feature-btn" data-open-patrika>जन्मपत्रिका PDF हेर्नुहोस्</button><a class="feature-btn ghost" href="#check">पुरानो चिनासँग मिलाउनुहोस् ↓</a></div><div id="metrics" class="metrics"></div>
       <details open id="secPlanets" class="sec"><summary>ग्रह स्थिति</summary><div class="table"><table><thead><tr><th>ग्रह</th><th>स्पष्ट</th><th>राशि</th><th>भाव</th><th>नवांश</th><th>नक्षत्र / पाउ</th></tr></thead><tbody id="planetRows"></tbody></table></div></details>
       <details><summary>१२ भाव र भावेश</summary><div class="table"><table><thead><tr><th>भाव</th><th>राशि</th><th>भावेश</th><th>भावेश बसेको भाव</th><th>ग्रह</th></tr></thead><tbody id="houseRows"></tbody></table></div></details>
       <details open id="secDasha" class="sec"><summary>विंशोत्तरी महादशा</summary><p id="dashaBasis" class="hint"></p><div class="table"><table><thead><tr><th>दशास्वामी</th><th>अवधि</th><th>समाप्ति मिति (उमेर)</th></tr></thead><tbody id="dashaRows"></tbody></table></div></details>
@@ -126,7 +133,7 @@
       <details open class="case-box sec" id="secRecord"><summary>गणना विवरण</summary><dl id="caseRecord" class="case-record"></dl></details>
       <details id="secLessons" class="sec lessons" data-no-i18n><summary></summary><p class="hint"></p><ul id="lessonLinks"></ul></details>
       <div class="actions"><button type="button" id="save">फाइल सुरक्षित गर्नुहोस्</button><button type="button" id="print">प्रिन्ट / PDF</button><button type="button" id="patrikaBtn" hidden>जन्मपत्रिका PDF</button></div>
-      <p class="support-line">यो कुण्डली कक्ष निःशुल्क छ। उपयोगी लागेमा <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>इच्छाअनुसार सहयोग गर्नुहोस्</a>।</p>
+      <p class="support-line">कुण्डली बनाउने र चिना जाँच्ने सुविधा निःशुल्क छ। उपयोगी लागेमा <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>इच्छाअनुसार सहयोग गर्नुहोस्</a>।</p>
     </div>
   </section>
   </div>
@@ -230,6 +237,7 @@
    
   </details>
 </main>
+<div class="support-wrap"><aside class="support-card" aria-labelledby="supportTitle"><div><h2 id="supportTitle">कुण्डली कक्षलाई सहयोग गर्नुहोस्</h2><p>कुण्डली बनाउने र चिना जाँच्ने सुविधा सबैका लागि सधैँ निःशुल्क रहनेछ। यो उपयोगी लागेमा, यसलाई चलाइराख्न र अझ राम्रो बनाउन तपाईं इच्छाअनुसार जति पनि रकम सहयोग गर्न सक्नुहुन्छ।</p><p class="hint">सहयोग पूर्ण रूपमा स्वैच्छिक हो: सहयोग गरे पनि नगरे पनि निःशुल्क सुविधा उस्तै चल्छन्।</p></div><a class="support-btn" href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>इच्छाअनुसार सहयोग गर्नुहोस् →</a></aside></div>
 <footer class="app-footer"><p>© २०२६ <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html">लोक पोखरेल</a> · कुण्डली कक्ष (प्रारम्भिक संस्करण)</p><p><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>परियोजनालाई स्वैच्छिक सहयोग</a></p><p>ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: OpenStreetMap योगदानकर्ता</p></footer>
 </body>
 </html>
