@@ -4,7 +4,7 @@ import hashlib, os, sys
 ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'kundali')
 ROOT = os.path.normpath(ROOT)
 # Large files fetched only when needed (P0.7): not precached at install, cached on first use.
-ON_DEMAND = ['assets/v2/vendor/birthplaces.json']
+ON_DEMAND = ['assets/v2/vendor/birthplaces.json', 'assets/v2/vendor/birthplaces-world.json']
 files = ['./', 'index.html', 'manifest.webmanifest']
 for base, dirs, names in os.walk(os.path.join(ROOT, 'assets')):
     dirs.sort()

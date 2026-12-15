@@ -17,7 +17,7 @@ Open http://127.0.0.1:8765/kundali/ in Safari or Chrome. The local server lets t
 - `index.html` contains the form, report layout and source notes.
 - `assets/v2/app.js` checks inputs, calculates the report and draws the D1 and D9 charts.
 - `assets/v2/start.js` loads the app and reports startup errors.
-- `assets/v2/birthplace.js` looks up coordinates and time zones. The place data is in `assets/v2/vendor/birthplaces.json`.
+- `assets/v2/birthplace.js` looks up coordinates and time zones. The place data is in `assets/v2/vendor/birthplaces.json`, with smaller towns worldwide in `assets/v2/vendor/birthplaces-world.json`.
 - `assets/v2/nakshatra-data.js` contains the lunar mansion and naming tables.
 - `assets/v2/style.css` controls the layout, light and dark themes, mobile presentation and print view. `assets/v2/theme.js` remembers the chosen theme.
 - `assets/v2/fonts.css` and `assets/v2/fonts/` hold the self-hosted fonts (EB Garamond, Inter, Noto Serif and Noto Sans Devanagari, SIL Open Font License).
@@ -84,4 +84,4 @@ Automatic mode defaults to Lahiri ayanāṃśa and mean Rahu. Use the manual inp
 
 - [nepali-date-converter 3.4.2](https://www.npmjs.com/package/nepali-date-converter/v/3.4.2) provides BS conversion. [Ashesh Nepali Patro](https://www.ashesh.com.np/nepali-calendar/?year=2070&month=Baishakh) was used as a cross-check.
 - [sweph-wasm 2.6.9](https://www.npmjs.com/package/sweph-wasm/v/2.6.9) supplies the WebAssembly runtime for [Swiss Ephemeris](https://github.com/aloistr/swisseph). The [sweph-wasm source](https://github.com/ptprashanttripathi/sweph-wasm) and the applicable license identify the upstream implementation.
-- The place list uses filtered [GeoNames](https://www.geonames.org/) records from the Nepal extract and Cities 15000, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Ghodagaun coordinates are from [OpenStreetMap contributors](https://www.openstreetmap.org/node/9695203425) under the [OpenStreetMap data license](https://www.openstreetmap.org/copyright).
+- The place list uses filtered [GeoNames](https://www.geonames.org/) records from the Nepal extract and Cities 15000, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Smaller towns outside Nepal (population 1,000 or more, GeoNames Cities 1000, March 2023, taken from the [cities-1000-structured](https://www.npmjs.com/package/cities-1000-structured) package) are in `assets/v2/vendor/birthplaces-world.json`, which is fetched only when a name is not in the main list. Province and state names for these towns come from the main list; about 2% have none and show only the town and country. The Ghodagaun coordinates are from [OpenStreetMap contributors](https://www.openstreetmap.org/node/9695203425) under the [OpenStreetMap data license](https://www.openstreetmap.org/copyright).
