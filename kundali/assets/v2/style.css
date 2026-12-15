@@ -261,3 +261,10 @@ label small,.check-table td small,.field-hint{font-size:.875rem}
 .support-line{margin:14px 0 0;color:var(--muted)}
 @media(max-width:480px){.header-actions a.donate-link{display:none}.support-btn{width:100%;justify-content:center;white-space:normal}}
 @media print{.support-card,.support-line,.donate-link{display:none!important}}
+
+/* Birth-time sensitivity */
+.sensitivity tr.sens-tight td{background:color-mix(in srgb, #c8641a 12%, transparent)}
+.sensitivity tr.sens-tight td:last-child{font-weight:600}
+.sens-verdict{margin:.6em 0 .3em;padding:.5em .75em;border-left:4px solid #2e8b4e;background:color-mix(in srgb, #2e8b4e 8%, transparent);border-radius:0 6px 6px 0}
+.sens-verdict.sens-warn{border-left-color:#c8641a;background:color-mix(in srgb, #c8641a 10%, transparent)}
+.sensitivity table th,.sensitivity table td{white-space:normal}
