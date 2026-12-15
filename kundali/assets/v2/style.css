@@ -365,3 +365,11 @@ html.pj-print #patrika{display:block}
 .pj-msg{color:var(--error);margin:6px 0 0}.pj-ok{color:#2E6B45;font-weight:600}
 .pj-note-small{font-size:.86rem;color:var(--muted)}
 @media print{.pj-dialog{display:none!important}}
+.pj-names{border:1px solid var(--border);border-radius:8px;padding:8px 14px 6px;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px}
+.pj-names legend{font-family:var(--serif);font-size:1.05rem;padding:0 6px}
+.pj-names label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
+.pj-names .pj-note-small{grid-column:1/-1;margin:2px 0}
+.pj-names input{padding:8px 10px;border:1px solid var(--field);border-radius:6px;font-size:16px;background:var(--input);color:var(--ink);min-height:40px}
+.pj-doc .pj-asis{font-size:24px;line-height:1.75}
+.pj-doc .pj-tippani{height:150px;align-items:flex-start;justify-content:flex-start;padding:8px 12px}
+.pj-doc .pj-tippani-label{font-family:Jaini,"Tiro Devanagari Sanskrit",serif;font-size:18px;color:#7A1F1F}
