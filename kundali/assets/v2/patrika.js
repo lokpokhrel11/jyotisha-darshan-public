@@ -256,10 +256,27 @@ export function initPatrika(E) {
   // of its birth details, no details leave the device). The buyer pays with that number in the PayPal note,
   // Lok sends back an unlock code made from the order number with his private code page, and the code
   // unlocks the download for that chart on this device.
-  const PRICE = L('CA$२०', 'CA$20', 'CA$20');
   const PAYPAL = 'https://www.paypal.com/qrcodes/managed/076045b8-ec3f-4296-ba52-5d5ab527da40';
   const EMAIL = 'lokpokhrel11@yahoo.com';
+  // Nepal bank details for buyers in Nepal and India (account name, bank, account number, branch). Empty = ask by email.
+  const BANK_DETAILS = '';
   const KEY = 'kundali-patrika-unlocked';
+  // Region: Nepal and India pay a local price for the PDF only (no mailed scrolls there yet).
+  const REGION_KEY = 'kundali-region';
+  const region = () => {
+    try { const r = localStorage.getItem(REGION_KEY); if (['np', 'in', 'other'].includes(r)) return r; } catch (_) {}
+    const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) { return ''; } })();
+    return /Kathmandu|Katmandu/.test(tz) ? 'np' : /Kolkata|Calcutta/.test(tz) ? 'in' : 'other';
+  };
+  const setRegion = r => { try { localStorage.setItem(REGION_KEY, r); } catch (_) {} applyRegion(); };
+  const priceText = r => r === 'np' ? L('रु ५००', 'NPR 500', 'नेपाली रु 500') : r === 'in' ? L('भा.रु. ५००', 'INR 500', '₹500') : L('CA$२०', 'CA$20', 'CA$20');
+  function applyRegion() {
+    const r = region();
+    document.querySelectorAll('[data-region-hide]').forEach(n => { n.hidden = n.dataset.regionHide.split(' ').includes(r); });
+    document.querySelectorAll('[data-price-pdf]').forEach(n => { n.textContent = priceText(r); });
+  }
+  applyRegion();
+  window.addEventListener('langchange', applyRegion);
   const B32 = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const b32 = (bytes, n) => { let bits = 0, value = 0, out = ''; for (const b of bytes) { value = (value << 8) | b; bits += 8; while (bits >= 5 && out.length < n) { out += B32[(value >>> (bits - 5)) & 31]; bits -= 5; } } return out; };
   const sha = async text => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
@@ -300,13 +317,36 @@ export function initPatrika(E) {
       'An eight-sheet traditional janmapatrikā made from your chart: Gaṇeśa cover, birth record, avakahaḍā, planet positions, ten charts, Viṃśottarī and Yoginī daśā, seal and signature. See the sample below.',
       'आपकी कुंडली से बनी आठ पृष्ठ की पारंपरिक जन्मपत्रिका: श्रीगणेश सहित आवरण, जन्म विवरण, अवकहड़ा, ग्रह स्पष्ट, दस कुंडली, विंशोत्तरी और योगिनी दशा, मुहर और हस्ताक्षर। नीचे नमूना देखें।'));
     const body = el('div', 'pj-order');
+    const where = el('label', 'pj-region'); where.append(L('तपाईं कहाँबाट तिर्दै हुनुहुन्छ? ', 'Where are you paying from? ', 'आप कहाँ से भुगतान कर रहे हैं? '));
+    const sel = el('select'); for (const [v, t] of [['np', L('नेपाल (रु ५००)', 'Nepal (NPR 500)', 'नेपाल (नेपाली रु 500)')], ['in', L('भारत (भा.रु. ५००)', 'India (INR 500)', 'भारत (₹500)')], ['other', L('अन्य देश (CA$२०)', 'Other countries (CA$20)', 'अन्य देश (CA$20)')]]) { const o = el('option', null, t); o.value = v; sel.append(o); }
+    sel.value = region(); sel.onchange = () => { setRegion(sel.value); openOrder(); };
+    where.append(sel);
+    if (!ok) body.append(where);
     if (ok) {
       body.append(el('p', 'pj-ok', L('यो कुण्डलीको जन्मपत्रिका खुला छ।', 'This chart\'s janmapatrikā is unlocked.', 'इस कुंडली की जन्मपत्रिका खुली है।')));
     } else {
       const steps = el('ol', 'pj-steps');
-      const s1 = el('li'); s1.append(L('PayPal मा ', 'Pay ', 'PayPal पर ')); s1.append(el('strong', null, PRICE)); s1.append(L(' पठाउनुहोस्। "Add a note" मा यो अर्डर नम्बर लेख्नुहोस्: ', ' with PayPal. In "Add a note", write this order number: ', ' भेजें। "Add a note" में यह ऑर्डर नंबर लिखें: ')); s1.append(el('code', 'pj-order-no', order));
-      const pay = el('a', 'pj-pay', L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें')); pay.href = PAYPAL; pay.target = '_blank'; pay.rel = 'noopener';
-      s1.append(el('br'), pay);
+      const r = region();
+      const s1 = el('li');
+      if (r === 'other') {
+        s1.append(L('PayPal मा ', 'Pay ', 'PayPal पर ')); s1.append(el('strong', null, priceText(r))); s1.append(L(' पठाउनुहोस्। "Add a note" मा यो अर्डर नम्बर लेख्नुहोस्: ', ' with PayPal. In "Add a note", write this order number: ', ' भेजें। "Add a note" में यह ऑर्डर नंबर लिखें: ')); s1.append(el('code', 'pj-order-no', order));
+        const pay = el('a', 'pj-pay', L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें')); pay.href = PAYPAL; pay.target = '_blank'; pay.rel = 'noopener';
+        s1.append(el('br'), pay);
+      } else {
+        const how = r === 'np' ? L('eSewa, Khalti वा बैंक', 'eSewa, Khalti or bank transfer', 'eSewa, Khalti या बैंक') : L('UPI वा बैंक', 'UPI or bank transfer', 'UPI या बैंक');
+        s1.append(L('मूल्य ', 'The price is ', 'मूल्य ')); s1.append(el('strong', null, priceText(r))); s1.append(L('। ' + how + 'बाट तिर्ने विवरणका लागि यो अर्डर नम्बरसहित इमेल गर्नुहोस्: ', '. Email us with this order number for ' + how + ' payment details: ', '। ' + how + ' से भुगतान के विवरण के लिए यह ऑर्डर नंबर लिखकर ईमेल करें: ')); s1.append(el('code', 'pj-order-no', order));
+        if (r === 'in') {
+          // PayPal accepts cross-border payments from India; INR 500 is about CA$8.
+          const pp = el('p'); pp.append(L('भारतबाट PayPal पनि चल्छ: करिब CA$८ पठाउनुहोस् र "Add a note" मा अर्डर नम्बर लेख्नुहोस्।', 'PayPal also works from India: send about CA$8 and write the order number in "Add a note".', 'भारत से PayPal भी चलता है: लगभग CA$8 भेजें और "Add a note" में ऑर्डर नंबर लिखें।'));
+          const pay = el('a', 'pj-pay', L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें')); pay.href = PAYPAL; pay.target = '_blank'; pay.rel = 'noopener';
+          pp.append(el('br'), pay); s1.append(pp, el('p', 'pj-note-small', L('वा बैंकबाट तिर्न:', 'Or to pay by bank:', 'या बैंक से भुगतान के लिए:')));
+        }
+        const mail = el('a', 'pj-pay', L('इमेल गर्नुहोस्', 'Email', 'ईमेल करें')); mail.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('जन्मपत्रिका PDF ' + order); 
+        s1.append(el('br'), mail, el('span', 'pj-note-small', ' ' + EMAIL));
+        if (BANK_DETAILS) {
+          s1.append(el('p', null, L('वा सिधै यो खातामा तिर्नुहोस्, र रसिदको फोटो अर्डर नम्बरसहित इमेल गर्नुहोस्:', 'Or pay straight into this account and email a photo of the receipt with the order number:', 'या सीधे इस खाते में भुगतान करें और रसीद की फ़ोटो ऑर्डर नंबर के साथ ईमेल करें:')), el('pre', 'pj-bank', BANK_DETAILS));
+        }
+      }
       const s2 = el('li', null, L('भुक्तानीपछि ' + EMAIL + ' बाट अनलक कोड इमेलमा आउँछ (प्रायः २४ घण्टाभित्र)। आफ्नो इमेल PayPal मा भएकै राख्नुहोस्।', 'After payment, an unlock code arrives by email from ' + EMAIL + ' (usually within 24 hours), sent to the email on your PayPal account.', 'भुगतान के बाद ' + EMAIL + ' से अनलॉक कोड ईमेल पर आता है (प्रायः 24 घंटे में), आपके PayPal वाले ईमेल पर।'));
       const s3 = el('li'); s3.append(L('कोड यहाँ राख्नुहोस्:', 'Enter the code here:', 'कोड यहाँ डालें:'));
       const form = el('form', 'pj-unlock'); const input = el('input'); input.name = 'code'; input.placeholder = 'XXXX-XXXX'; input.autocomplete = 'off'; input.setAttribute('aria-label', L('अनलक कोड', 'Unlock code', 'अनलॉक कोड'));
