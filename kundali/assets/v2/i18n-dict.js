@@ -103,6 +103,7 @@ export const DICT = {
   'गणनाको आधार': ['Basis of the calculation', 'गणना का आधार'],
   'फाइल सुरक्षित गर्नुहोस्': ['Save file', 'फ़ाइल सहेजें'],
   'प्रिन्ट / PDF': ['Print / PDF', 'प्रिंट / PDF'],
+  'जन्मपत्रिका PDF': ['Janmapatrikā PDF', 'जन्मपत्रिका PDF'],
   'चिना जाँच': ['Chart check', 'कुंडली जाँच'],
   'चिना र यो कुण्डली कहाँबाट फरक पर्‍यो?': ['Where does the old chart differ from this one?', 'पुरानी कुंडली और यह कुंडली कहाँ से अलग हुई?'],
   'हातले बनाएको चिना, विद्यार्थीको अभ्यास, अर्को एप वा पञ्चाङ्गका मान यहाँ राख्नुहोस्। माथिको गणनासँग चरणअनुसार दाँजेर पहिलो फरक कहाँ सुरु भयो र त्यसले पछिका कुन भाग बदल्यो भनेर देखाउँछ। थाहा भएका मान मात्र भर्नुहोस्; बाँकी खाली छोड्नुहोस्।': ['Enter values from a handwritten chart, a student\'s worksheet, another app or a pañcāṅga. They are compared step by step with the calculation above to show where the first difference began and which later parts it changed. Fill in only what you know and leave the rest blank.', 'हस्तलिखित कुंडली, विद्यार्थी के अभ्यास, किसी अन्य ऐप या पंचांग के मान यहाँ डालें। ऊपर की गणना से चरणवार तुलना करके दिखाया जाता है कि पहला अंतर कहाँ शुरू हुआ और उसने आगे के किन भागों को बदला। जो मान ज्ञात हों वही भरें, बाकी खाली छोड़ें।'],

@@ -261,3 +261,65 @@ label small,.check-table td small,.field-hint{font-size:.875rem}
 .support-line{margin:14px 0 0;color:var(--muted)}
 @media(max-width:480px){.header-actions a.donate-link{display:none}.support-btn{width:100%;justify-content:center;white-space:normal}}
 @media print{.support-card,.support-line,.donate-link{display:none!important}}
+/* जन्मपत्रिका PDF: eight A4 sheets, built only while printing (patrika.js) */
+#patrika{display:none}
+@page patrika{size:A4;margin:0}
+@media print{
+html.pj-print body>*:not(#patrika){display:none!important}
+html.pj-print,html.pj-print body{background:#F1E6CC!important;margin:0;padding:0}
+html.pj-print #patrika{display:block}
+}
+#patrika{color:#2B1D14;font-family:"Noto Serif Devanagari","Noto Sans Devanagari",Georgia,serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#patrika .pj-page{page:patrika;position:relative;width:210mm;height:297mm;overflow:hidden;background:#F1E6CC;break-after:page;box-sizing:border-box}
+#patrika .pj-page:last-child{break-after:auto}
+#patrika .pj-band{position:absolute;top:0;bottom:0;width:22px;background-color:#7A1F1F;background-image:radial-gradient(circle at 11px 11px,#D9A441 3px,transparent 3.6px);background-size:22px 22px}
+#patrika .pj-band.pj-left{left:24px}#patrika .pj-band.pj-right{right:24px}
+#patrika .pj-rule{position:absolute;top:0;bottom:0;border-left:2px solid #B8862B}
+#patrika .pj-rule.pj-left{left:56px}#patrika .pj-rule.pj-right{right:56px}
+#patrika .pj-first .pj-band,#patrika .pj-first .pj-rule{top:24px}
+#patrika .pj-last .pj-band,#patrika .pj-last .pj-rule{bottom:24px}
+#patrika .pj-cap{position:absolute;left:24px;right:24px;height:22px;background-color:#7A1F1F;background-image:radial-gradient(circle at 11px 11px,#D9A441 3px,transparent 3.6px);background-size:22px 22px}
+#patrika .pj-cap.pj-top{top:24px}#patrika .pj-cap.pj-bottom{bottom:24px}
+#patrika .pj-caprule{position:absolute;left:24px;right:24px;border-top:2px solid #B8862B}
+#patrika .pj-caprule.pj-top{top:56px}#patrika .pj-caprule.pj-bottom{bottom:56px}
+#patrika .pj-body{position:absolute;top:84px;left:80px;right:80px;display:flex;flex-direction:column;gap:20px}
+#patrika .pj-first .pj-body{top:92px;gap:18px}
+#patrika .pj-num{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:12px;color:#6B5440;letter-spacing:1px}
+#patrika .pj-last .pj-num{bottom:62px}
+#patrika .pj-art{display:flex;align-items:flex-end;justify-content:center;gap:14px}
+#patrika .pj-art svg:first-child,#patrika .pj-art svg:last-child{width:150px;height:137px}
+#patrika .pj-invocation{margin:0;text-align:center;font-family:Jaini,"Tiro Devanagari Sanskrit",serif;font-size:52px;line-height:1.25}
+#patrika .pj-verse{margin:0;text-align:center;font-family:"Tiro Devanagari Sanskrit",serif;font-size:25px;line-height:1.7}
+#patrika .pj-title{margin:4px 0 0;text-align:center;font-family:Jaini,"Tiro Devanagari Sanskrit",serif;font-weight:400;font-size:76px;line-height:1.15;color:#7A1F1F}
+#patrika .pj-blessing{margin:0;text-align:center;font-family:"Tiro Devanagari Sanskrit",serif;font-size:22px}
+#patrika .pj-blessing.pj-big{font-size:30px}
+#patrika .pj-divider{display:flex;align-items:center;justify-content:center;gap:12px}
+#patrika .pj-divider span{width:120px;border-top:2px solid #B8862B}
+#patrika .pj-divider i{width:10px;height:10px;background:#B5432B;transform:rotate(45deg)}
+#patrika .pj-head{text-align:center}
+#patrika .pj-head h2{margin:0;font-family:Jaini,"Tiro Devanagari Sanskrit",serif;font-weight:400;font-size:36px;line-height:1.25;color:#7A1F1F}
+#patrika .pj-head p{margin:2px 0 0;font-size:13px;color:#6B5440}
+#patrika .pj-fields{display:grid;grid-template-columns:190px 1fr;margin:0;column-gap:14px}
+#patrika .pj-fields dt{font-size:15px;color:#5A1717;padding:9px 0 5px;border-bottom:1px solid transparent}
+#patrika .pj-fields dd{margin:0;font-size:16px;padding:9px 4px 5px;border-bottom:1px solid #A88E68;min-height:22px}
+#patrika .pj-first .pj-fields{padding:0 40px;grid-template-columns:140px 1fr}
+#patrika .pj-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+#patrika .pj-table th,#patrika .pj-table td{border-right:1px solid #8C6E4A;border-bottom:1px solid #8C6E4A;padding:6px 8px;font-size:14px;text-align:left;font-weight:400;vertical-align:middle;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+#patrika .pj-table tr>*:first-child{border-left:1px solid #8C6E4A}
+#patrika .pj-table tbody tr:first-child>*{border-top:1px solid #8C6E4A}
+#patrika .pj-table thead th{border-top:1px solid #8C6E4A;background:#E6D3AC;color:#5A1717;font-weight:600}
+#patrika .pj-table thead+tbody tr:first-child>*{border-top:0}
+#patrika .pj-table tbody th{color:#5A1717}
+#patrika .pj-row{display:flex;justify-content:space-around}
+#patrika .pj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;justify-items:center}
+#patrika .pj-chart{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+#patrika .pj-chart svg{display:block}
+#patrika .pj-chart text{font-family:"Noto Sans Devanagari",Inter,sans-serif}
+#patrika .pj-chart figcaption{font-family:"Tiro Devanagari Sanskrit",serif;font-size:18px;color:#5A1717}
+#patrika .pj-note{margin:0;font-size:13px;color:#5A4632;line-height:1.5;text-align:center}
+#patrika .pj-space{height:170px;border:1px dashed #A88E68;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#6B5440}
+#patrika .pj-foot{display:flex;justify-content:space-between;align-items:center}
+#patrika .pj-seal{width:140px;height:140px;border:2px solid #B5432B;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#7A1F1F}
+#patrika .pj-brand{text-align:right}
+#patrika .pj-brand p{margin:0;font-family:Jaini,"Tiro Devanagari Sanskrit",serif;font-size:32px;color:#7A1F1F}
+#patrika .pj-brand small{font-size:13px;color:#6B5440}
