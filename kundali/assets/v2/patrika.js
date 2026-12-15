@@ -3,8 +3,8 @@
 // print dialog, where "Save as PDF" gives the file. Nothing is calculated here that the app does not
 // already show: every value comes from the last display() through getPatrika().
 import {L, lang, names} from './i18n.js';
-import {KALASH} from './patrika-art.js';
 const GANESHA_URL = new URL('./patrika-ganesha.jpg', import.meta.url).href;
+const KALASH_URL = new URL('./patrika-kalash.png', import.meta.url).href;
 
 const SHEETS = 8;
 // Avakahaḍā data by nakṣatra (0 = Aśvinī … 26 = Revatī).
@@ -142,12 +142,13 @@ export function initPatrika(E) {
     const root = el('div'); root.id = 'patrika'; root.lang = lang === 'en' ? 'en' : lang;
 
     // 1 · cover
-    // Cover art: Raja Ravi Varma's Riddhi-Siddhi Ganapati (public domain) in a gold frame between two kalaśas.
+    // Cover art: Raja Ravi Varma's Riddhi-Siddhi Ganapati (public domain) in a gold frame between two kalaśas (photograph, mirrored on the right).
     const art = el('div', 'pj-art');
     const frame = el('figure', 'pj-ganesha');
     const img = el('img'); img.src = GANESHA_URL; img.alt = L('ऋद्धि सिद्धि गणपति', 'Riddhi-Siddhi Ganapati', 'ऋद्धि सिद्धि गणपति');
     frame.append(img);
-    art.innerHTML = KALASH; art.append(frame); art.insertAdjacentHTML('beforeend', KALASH); // fixed artwork only
+    const kalash = mirror => { const k = el('img', 'pj-kalash' + (mirror ? ' pj-mirror' : '')); k.src = KALASH_URL; k.alt = ''; return k; };
+    art.append(kalash(false), frame, kalash(true));
     root.append(page(1, [
       art,
       el('p', 'pj-invocation', '॥ श्रीगणेशाय नमः ॥'),

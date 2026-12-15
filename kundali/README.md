@@ -22,6 +22,7 @@ Open http://127.0.0.1:8765/kundali/ in Safari or Chrome. The local server lets t
 - `assets/v2/style.css` controls the layout, light and dark themes, mobile presentation and print view. `assets/v2/theme.js` remembers the chosen theme.
 - `assets/v2/fonts.css` and `assets/v2/fonts/` hold the self-hosted fonts (EB Garamond, Inter, Noto Serif and Noto Sans Devanagari, and for the janmapatrikā PDF Jaini (Ek Type), Tiro Devanagari Sanskrit (Tiro Typeworks), and Tillana and Great Vibes for the signature; all SIL Open Font License).
 - `assets/v2/patrika-ganesha.jpg`: Raja Ravi Varma, *Riddhi-Siddhi Ganapati*, Ravi Varma Press, about 1900 to 1915, public domain (reproduction from The Metropolitan Museum of Art, Open Access). Cropped to remove the printed margin.
+- `assets/v2/patrika-kalash.png`: kalaśa photograph supplied by Lok Pokhrel, background removed. Source and licence still to be confirmed before the paid PDF is switched on.
 - `assets/v2/vendor/` contains the date converter, ephemeris runtime and dependency licenses.
 
 ## Languages and chart styles
