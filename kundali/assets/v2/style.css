@@ -498,3 +498,20 @@ html.pj-print #patrika{display:block}
 .milan-offers[hidden]{display:none}
 @media(max-width:760px){.milan-offer-grid{grid-template-columns:1fr}}
 .milan-offer[hidden]{display:none}
+/* नामकरण */
+.namakaran{margin-top:22px}
+.nama-out{margin:12px 0}
+.nama-box{display:inline-block;padding:12px 22px;border-radius:8px;background:var(--soft);text-align:center;margin-bottom:10px}
+.nama-box p{margin:0}
+.nama-label{font-size:.9rem;color:var(--muted)}
+.nama-syll{font-family:Jaini,"Tiro Devanagari Sanskrit",var(--serif);font-size:clamp(2.4rem,7vw,3.4rem);line-height:1.1;color:var(--accent)}
+.nama-facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}
+.nama-facts dt{color:var(--muted)}
+.nama-facts dd{margin:0;font-weight:600}
+.nama-package,.nama-gift{margin-top:16px;padding:14px;border-radius:8px;border:2px solid var(--accent);background:var(--bg)}
+.nama-gift{border-width:1px;border-color:var(--border)}
+.nama-package h3,.nama-gift h3{margin:0 0 6px}
+.nama-package p,.nama-gift p{margin:0 0 10px}
+.feature-nama h2{color:var(--accent)}
+@media(max-width:560px){.nama-facts{grid-template-columns:1fr}}
+.nama-package .hint{margin:12px 0 0}
