@@ -3,6 +3,7 @@
 // print dialog, where "Save as PDF" gives the file. Nothing is calculated here that the app does not
 // already show: every value comes from the last display() through getPatrika().
 import {L, lang, names} from './i18n.js';
+import {mahadashas, DASHA_ORDER, DASHA_YEARS} from './milan-calc.js';
 const GANESHA_URL = new URL('./patrika-ganesha.jpg', import.meta.url).href;
 const KALASH_URL = new URL('./patrika-kalash.png', import.meta.url).href;
 
@@ -14,7 +15,7 @@ const YONI = [0,1,2,3,3,4,5,2,5,6,6,7,8,9,8,9,10,10,4,11,12,11,13,0,13,7,1];
 const VARNA = [1,2,3,0,1,2,3,0,1,2,3,0];                                       // by Moon sign: 0 brāhmaṇa … 3 śūdra
 
 export function initPatrika(E) {
-  const {byId, nep, signs, planets, planetShort, nakshatras, dashaOrder, unit, cycle, signSize, padaSize, mod, inSign, duration, formatClock, ayanNames, getPatrika, kpChain, dmsText} = E;
+  const {byId, nep, signs, planets, planetShort, nakshatras, dashaOrder, unit, cycle, signSize, padaSize, mod, inSign, duration, formatClock, ayanNames, getPatrika, kpChain, dmsText, sweReady} = E;
   const button = byId('patrikaBtn');
   if (!button) return;
   const sync = () => { button.hidden = !getPatrika(); };
@@ -435,6 +436,156 @@ export function initPatrika(E) {
     return root;
   }
 
+  // ---- वर्षफल: one year from the birthday, with daśā and the slow planets' transits ----
+  const VARSHA_SHEETS = 6, YEAR_MS = 365.25 * 864e5;
+  async function computeVarsha(d) {
+    const swe = await sweReady();
+    const r = d.record, [hh, mm, ss] = String(r.time).split(':').map(Number);
+    const birthWall = d.dates.day + ((hh * 60 + mm) * 60 + (ss || 0)) * 1000, b = new Date(birthWall);
+    const bd = y => Date.UTC(y, b.getUTCMonth(), b.getUTCDate());
+    let year = new Date().getUTCFullYear(); if (bd(year) > Date.now()) year--;
+    const start = bd(year), end = bd(year + 1);
+    const nak = Math.floor(d.step / 4);
+    const fraction = d.period ? d.period.elapsed / d.period.total : (d.moon % (4 * padaSize)) / (4 * padaSize);
+    const mds = mahadashas(nak, fraction, birthWall), ads = [];
+    for (const md of mds) {
+      if (md.end <= start || md.start >= end) continue;
+      const k = DASHA_ORDER.indexOf(md.lord), yrs = DASHA_YEARS[k];
+      let t = md.end - yrs * YEAR_MS;
+      for (let i = 0; i < 9; i++) {
+        const kk = (k + i) % 9, s0 = t, e0 = t + yrs * DASHA_YEARS[kk] / 120 * YEAR_MS; t = e0;
+        if (e0 <= start || s0 >= end) continue;
+        ads.push({md: md.lord, ad: DASHA_ORDER[kk], start: Math.max(s0, md.start), end: e0, full: s0, k: kk});
+      }
+    }
+    // Pratyantar daśā inside each antardaśā: antardaśā length × the planet's years ÷ 120, starting with the antardaśā lord.
+    const pds = [];
+    for (const a of ads) {
+      const len = a.end - a.full; let t = a.full;
+      for (let i = 0; i < 9; i++) {
+        const kp = (a.k + i) % 9, s0 = t, e0 = t + len * DASHA_YEARS[kp] / 120; t = e0;
+        if (e0 <= start || s0 >= end) continue;
+        pds.push({md: a.md, ad: a.ad, pd: DASHA_ORDER[kp], start: Math.max(s0, a.start), end: e0});
+      }
+    }
+    // Transits: sidereal longitudes at noon UT each day, with the chart's own ayanāṃśa and Rāhu option.
+    const modes = {lahiri: swe.SE_SIDM_LAHIRI, raman: swe.SE_SIDM_RAMAN, krishnamurti: swe.SE_SIDM_KRISHNAMURTI};
+    swe.swe_set_sid_mode(modes[r.ayan] ?? swe.SE_SIDM_LAHIRI, 0, 0);
+    const flags = swe.SEFLG_MOSEPH | swe.SEFLG_SIDEREAL | swe.SEFLG_SPEED;
+    const BODIES = [[0, swe.SE_SUN], [4, swe.SE_JUPITER], [6, swe.SE_SATURN], [7, r.node === 'true' ? swe.SE_TRUE_NODE : swe.SE_MEAN_NODE]];
+    const at = ms => { const jd = (ms + 432e5) / 864e5 + 2440587.5, o = {}; for (const [i, code] of BODIES) { const x = swe.swe_calc_ut(jd, code, flags); o[i] = {lon: mod(x[0], 360), retro: x[3] < 0}; } o[8] = {lon: mod(o[7].lon + 180, 360), retro: o[7].retro}; return o; };
+    const sg = v => Math.floor(v / 30);
+    const ingress = [];
+    let prev = at(start - 864e5);
+    for (let t = start; t <= end; t += 864e5) {
+      const now = at(t);
+      for (const i of [4, 6, 7, 8]) if (sg(now[i].lon) !== sg(prev[i].lon)) ingress.push({planet: i, from: sg(prev[i].lon), to: sg(now[i].lon), date: t, retro: now[i].retro});
+      prev = now;
+    }
+    const months = [];
+    for (let m = 0; m < 12; m++) {
+      const t = Date.UTC(year, b.getUTCMonth() + m, b.getUTCDate()), o = at(t);
+      months.push({t, pos: o, ad: ads.find(a => a.start <= t && t < a.end)});
+    }
+    swe.swe_set_sid_mode(modes[r.ayan] ?? swe.SE_SIDM_LAHIRI, 0, 0);
+    return {...d, varsha: {year, start, end, mds: mds.filter(x => x.end > start && x.start < end), ads, pds, ingress, months, first: at(start), last: at(end), birthWall}};
+  }
+
+  function buildVarsha(v) {
+    const d = v, V = v.varsha, record = d.record;
+    const pg = (n, inner, compact) => page(n, inner, VARSHA_SHEETS, compact);
+    const root = el('div', 'pj-doc pj-varsha'); root.lang = lang === 'en' ? 'en' : lang;
+    const asc = Math.floor(d.position[0] / signSize), moonSign = Math.floor(d.moon / signSize);
+    const day = ms => nep(new Date(ms).toISOString().slice(0, 10));
+    const enOrd = n => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({1: 'st', 2: 'nd', 3: 'rd'}[n % 10] || 'th'));
+    const ord = n => L(nep(n) + 'औँ', enOrd(n), nep(n) + 'वाँ');
+    const from = (base, s) => ((s - base + 12) % 12) + 1;
+    const place = s => signs[s] + ' · ' + L('लग्नबाट ', 'from lagna ', 'लग्न से ') + ord(from(asc, s)) + ' · ' + L('चन्द्रबाट ', 'from Moon ', 'चंद्र से ') + ord(from(moonSign, s));
+    const sg = x => Math.floor(x.lon / 30);
+    const yearText = day(V.start) + L(' देखि ', ' to ', ' से ') + day(V.end);
+    // Saturn from the Moon: sāḍe sātī (12, 1, 2) and the 4th and 8th (ḍhaiyā).
+    const saturnNote = s => { const h = from(moonSign, s); return h === 12 ? L('साढे साती: पहिलो चरण', 'Sāḍe sātī: first phase', 'साढ़े साती: पहला चरण') : h === 1 ? L('साढे साती: मध्य चरण', 'Sāḍe sātī: middle phase', 'साढ़े साती: मध्य चरण') : h === 2 ? L('साढे साती: अन्तिम चरण', 'Sāḍe sātī: last phase', 'साढ़े साती: अंतिम चरण') : h === 4 ? L('चतुर्थ शनि (ढैया)', 'Saturn 4th from the Moon (ḍhaiyā)', 'चतुर्थ शनि (ढैया)') : h === 8 ? L('अष्टम शनि (ढैया)', 'Saturn 8th from the Moon (ḍhaiyā)', 'अष्टम शनि (ढैया)') : L('साढे साती वा ढैया छैन', 'No sāḍe sātī or ḍhaiyā', 'साढ़े साती या ढैया नहीं'); };
+    const jupNote = s => [2, 5, 7, 9, 11].includes(from(moonSign, s)) ? L('परम्परामा अनुकूल मानिने स्थान', 'a placement tradition counts as favourable', 'परंपरा में अनुकूल माना जाने वाला स्थान') : L('परम्परामा सामान्य वा प्रतिकूल मानिने स्थान', 'a placement tradition counts as neutral or difficult', 'परंपरा में सामान्य या प्रतिकूल माना जाने वाला स्थान');
+
+    // 1 · cover
+    const art = el('div', 'pj-art');
+    const frame = el('figure', 'pj-ganesha'); const img = el('img'); img.src = GANESHA_URL; img.alt = L('ऋद्धि सिद्धि गणपति', 'Riddhi-Siddhi Ganapati', 'ऋद्धि सिद्धि गणपति'); frame.append(img);
+    const kalash = mirror => { const k = el('img', 'pj-kalash' + (mirror ? ' pj-mirror' : '')); k.src = KALASH_URL; k.alt = ''; return k; };
+    art.append(kalash(false), frame, kalash(true));
+    root.append(pg(1, [art, el('p', 'pj-invocation', '॥ श्रीगणेशाय नमः ॥'), divider(),
+      (() => { const p = el('p', 'pj-verse pj-verse-sm'); p.append('ब्रह्मा मुरारिस्त्रिपुरान्तकारी भानुः शशी भूमिसुतो बुधश्च ।', el('br'), 'गुरुश्च शुक्रः शनिराहुकेतवः सर्वे ग्रहाः शान्तिकरा भवन्तु ॥'); return p; })(),
+      divider(),
+      el('h1', 'pj-title', L('वर्षफल', 'Varṣaphala', 'वर्षफल')),
+      el('p', 'pj-subtitle', L('जन्मदिनदेखि अर्को जन्मदिनसम्मको वर्ष', 'The year from one birthday to the next', 'जन्मदिन से अगले जन्मदिन तक का वर्ष')),
+      fields([[L('जातकको नाम', 'Name', 'जातक का नाम'), varshaExtra.name || record.name], [L('वर्ष', 'Year', 'वर्ष'), yearText], [L('जन्म मिति', 'Date of birth', 'जन्म तिथि'), nep(d.dates.ad) + (d.dates.bs && lang === 'ne' ? ' · ' + L('वि.सं. ', 'BS ', 'वि.सं. ') + nep(d.dates.bs) : '')]]),
+      el('p', 'pj-blessing', '॥ शुभमस्तु ॥')]));
+
+    // 2 · the year at a glance
+    const md = V.mds.map(x => planets[x.lord]).join(L(' र ', ' and ', ' और '));
+    const glance = el('ul', 'pj-summary');
+    const li = t => glance.append(el('li', null, t));
+    li(L('चलिरहेको महादशा: ', 'Mahādaśā this year: ', 'चल रही महादशा: ') + md + '.');
+    li(L('यस वर्षका अन्तर्दशा: ', 'Antardaśās this year: ', 'इस वर्ष की अंतर्दशा: ') + V.ads.map(a => planets[a.ad]).join(', ') + '.');
+    li(L('शनि वर्षको सुरुमा ', 'Saturn at the start of the year: ', 'वर्ष के आरंभ में शनि ') + signs[sg(V.first[6])] + L(' राशिमा', '', ' राशि में') + ' · ' + saturnNote(sg(V.first[6])) + '.');
+    if (sg(V.first[6]) !== sg(V.last[6])) li(L('वर्षको अन्त्यमा शनि ', 'Saturn at the end of the year: ', 'वर्ष के अंत में शनि ') + signs[sg(V.last[6])] + ' · ' + saturnNote(sg(V.last[6])) + '.');
+    li(L('बृहस्पति वर्षको सुरुमा चन्द्रबाट ', 'Jupiter at the start of the year: ', 'वर्ष के आरंभ में बृहस्पति चंद्र से ') + (lang === 'en' ? ord(from(moonSign, sg(V.first[4]))) + ' from the Moon, ' : ord(from(moonSign, sg(V.first[4]))) + L(' स्थानमा, ', '', ' स्थान में, ')) + jupNote(sg(V.first[4])) + '.');
+    li(L('राहु–केतु: ', 'Rāhu–Ketu: ', 'राहु–केतु: ') + signs[sg(V.first[7])] + ' / ' + signs[sg(V.first[8])] + '.');
+    root.append(pg(2, [heading(L('वर्षको सार', 'The year at a glance', 'वर्ष का सार'), yearText),
+      fields([[L('लग्न', 'Lagna', 'लग्न'), signs[asc]], [L('जन्मराशि', 'Moon sign', 'जन्म राशि'), signs[moonSign]], [L('नक्षत्र · पाउ', 'Nakṣatra · pāda', 'नक्षत्र · चरण'), d.mansion.name + ' · ' + nep(d.pada + 1)]]),
+      glance,
+      el('p', 'pj-note', L('गोचर फल परम्परामा चन्द्र राशिबाट हेरिन्छ: बृहस्पति २, ५, ७, ९ र ११ औँ स्थानमा अनुकूल, शनि ३, ६ र ११ औँ स्थानमा अनुकूल मानिन्छन्। दशा र गोचर दुवै मिलाएर हेर्ने चलन छ।',
+        'Tradition reads transits from the Moon sign: Jupiter is counted favourable in the 2nd, 5th, 7th, 9th and 11th, and Saturn in the 3rd, 6th and 11th. The custom is to read daśā and transit together.',
+        'गोचर फल परंपरा में चंद्र राशि से देखा जाता है: बृहस्पति 2, 5, 7, 9 और 11वें स्थान में तथा शनि 3, 6 और 11वें स्थान में अनुकूल माने जाते हैं। दशा और गोचर दोनों मिलाकर देखने की परंपरा है।'))]));
+
+    // 3 · daśā
+    root.append(pg(3, [heading(L('यस वर्षको दशा', 'Daśā in this year', 'इस वर्ष की दशा'), L('विंशोत्तरी महादशा र अन्तर्दशा', 'Viṃśottarī mahādaśā and antardaśā', 'विंशोत्तरी महादशा और अंतर्दशा')),
+      table([L('महादशा', 'Mahādaśā', 'महादशा'), L('अन्तर्दशा', 'Antardaśā', 'अंतर्दशा'), L('आरम्भ', 'From', 'आरंभ'), L('समाप्ति', 'To', 'समाप्ति')],
+        V.ads.map(a => [planets[a.md], planets[a.ad], day(a.start), day(a.end)]), [25, 25, 25, 25]),
+      el('h3', 'pj-sub', L('प्रत्यन्तर दशा', 'Pratyantar daśā', 'प्रत्यंतर दशा')),
+      table([L('अन्तर्दशा', 'Antardaśā', 'अंतर्दशा'), L('प्रत्यन्तर', 'Pratyantar', 'प्रत्यंतर'), L('आरम्भ', 'From', 'आरंभ'), L('समाप्ति', 'To', 'समाप्ति')],
+        V.pds.map(a => [planets[a.md] + '–' + planets[a.ad], planets[a.pd], day(a.start), day(a.end)]), [25, 25, 25, 25]),
+      el('p', 'pj-note', L('अन्तर्दशाको अवधि = महादशा वर्ष × अन्तर्दशा ग्रहको वर्ष ÷ १२०; प्रत्यन्तर त्यसै गरी अन्तर्दशाभित्र। मिति जन्मक्षणदेखि ३६५.२५ दिनको वर्षले ई.सं. मा गनिएका छन्; पात्रो र परम्पराअनुसार केही दिन फरक हुन सक्छ।',
+        'Antardaśā length = mahādaśā years × the antardaśā planet\'s years ÷ 120; pratyantar divides each antardaśā the same way. Dates count 365.25-day years from the moment of birth, in AD; almanacs and traditions can differ by a few days.',
+        'अंतर्दशा की अवधि = महादशा वर्ष × अंतर्दशा ग्रह के वर्ष ÷ 120; प्रत्यंतर इसी तरह अंतर्दशा के भीतर। तिथियाँ जन्म क्षण से 365.25 दिन के वर्ष से ई. में गिनी गई हैं; पंचांग और परंपरा अनुसार कुछ दिन अलग हो सकती हैं।'))]));
+
+    // 4 · transits of the slow planets, with the chart of the sky at the start of the year
+    const gochar = [4, 6, 7, 8].map(i => ({sign: sg(V.first[i]), label: planetShort[i] + (V.first[i].retro && i < 7 ? '(व)' : '')}));
+    const rows4 = V.ingress.map(x => [planets[x.planet], signs[x.from] + ' → ' + signs[x.to] + (x.retro && x.planet < 7 ? L(' (वक्री)', ' (retrograde)', ' (वक्री)') : ''), day(x.date), L('लग्नबाट ', '', 'लग्न से ') + ord(from(asc, x.to)) + ' · ' + L('चन्द्रबाट ', '', 'चंद्र से ') + ord(from(moonSign, x.to))]);
+    const t4 = rows4.length ? table([L('ग्रह', 'Planet', 'ग्रह'), L('राशि परिवर्तन', 'Change of sign', 'राशि परिवर्तन'), L('मिति', 'Date', 'तिथि'), L('नयाँ स्थान (लग्न · चन्द्र)', 'New place (lagna · Moon)', 'नया स्थान (लग्न · चंद्र)')], rows4, [16, 38, 18, 28])
+      : el('p', null, L('यस वर्ष बृहस्पति, शनि, राहु र केतुको राशि परिवर्तन छैन।', 'Jupiter, Saturn, Rāhu and Ketu do not change sign this year.', 'इस वर्ष बृहस्पति, शनि, राहु और केतु का राशि परिवर्तन नहीं है।'));
+    root.append(pg(4, [heading(L('गोचर', 'Transits', 'गोचर'), L('बृहस्पति, शनि, राहु र केतु', 'Jupiter, Saturn, Rāhu and Ketu', 'बृहस्पति, शनि, राहु और केतु')),
+      (() => { const w = el('div', 'pj-center'); w.append(chart(300, L('वर्षारम्भको गोचर (जन्म लग्नमा)', 'Transits at the start of the year (on the birth lagna)', 'वर्षारंभ का गोचर (जन्म लग्न पर)'), asc, gochar)); return w; })(),
+      table([L('ग्रह', 'Planet', 'ग्रह'), L('राशि', 'Sign', 'राशि'), L('लग्नबाट', 'From lagna', 'लग्न से'), L('चन्द्रबाट', 'From Moon', 'चंद्र से')], [4, 6, 7, 8].map(i => [planets[i], signs[sg(V.first[i])], ord(from(asc, sg(V.first[i]))), ord(from(moonSign, sg(V.first[i])))]), [25, 25, 25, 25]),
+      el('h3', 'pj-sub', L('राशि परिवर्तन', 'Changes of sign', 'राशि परिवर्तन')), t4]));
+
+    // 5 · month by month
+    const ym = ms => nep(new Date(ms).toISOString().slice(0, 10));
+    root.append(pg(5, [heading(L('महिनाअनुसार', 'Month by month', 'माह अनुसार'), L('हरेक महिनाको सुरुमा ग्रह र दशा', 'Planets and daśā at the start of each month', 'हर माह के आरंभ में ग्रह और दशा')),
+      table([L('मिति', 'Date', 'तिथि'), L('सूर्य', 'Sun', 'सूर्य'), L('बृहस्पति', 'Jupiter', 'बृहस्पति'), L('शनि', 'Saturn', 'शनि'), L('राहु', 'Rāhu', 'राहु'), L('अन्तर्दशा', 'Antardaśā', 'अंतर्दशा')],
+        V.months.map(m => [ym(m.t), signs[sg(m.pos[0])], signs[sg(m.pos[4])] + ' · ' + nep(from(moonSign, sg(m.pos[4]))), signs[sg(m.pos[6])] + ' · ' + nep(from(moonSign, sg(m.pos[6]))), signs[sg(m.pos[7])], m.ad ? planets[m.ad.md] + '–' + planets[m.ad.ad] : '—']), [16, 14, 19, 19, 14, 18]),
+      el('p', 'pj-note', L('ग्रहसँगको अङ्क चन्द्र राशिबाट गनिएको स्थान हो। सूर्यको राशिले सौर मास जनाउँछ।', 'The number after a planet is its place counted from the Moon sign. The Sun\'s sign marks the solar month.', 'ग्रह के साथ का अंक चंद्र राशि से गिना गया स्थान है। सूर्य की राशि सौर मास बताती है।'))], true));
+
+    // 6 · blessing, seal and signature
+    const foot = el('div', 'pj-foot'); foot.append(seal(), signature());
+    const today = new Date();
+    root.append(pg(6, [heading(L('शुभकामना', 'Blessing', 'शुभकामना')),
+      (() => { const t = el('div', 'pj-space pj-tippani'); t.append(el('span', 'pj-tippani-label', L('टिप्पणी', 'Notes', 'टिप्पणी'))); return t; })(),
+      el('p', 'pj-blessing pj-big', '॥ शुभं भूयात् ॥ कल्याणमस्तु ॥'), divider(),
+      fields([[L('तयार गरिएको मिति', 'Prepared on', 'तैयार करने की तिथि'), nep(today.toISOString().slice(0, 10))], [L('गणना आधार', 'Calculation', 'गणना आधार'), 'Moshier / Swiss Ephemeris · ' + (ayanNames[record.ayan] || ayanNames.lahiri)]]),
+      foot,
+      el('p', 'pj-note', L('यो वर्षफल दशा र गोचरको खगोलीय गणनामा आधारित छ। फलादेशका लागि योग्य ज्योतिषीसँग परामर्श गर्नुहोस्।', 'This varṣaphala is based on astronomical calculation of daśā and transits. For interpretation, consult a qualified astrologer.', 'यह वर्षफल दशा और गोचर की खगोलीय गणना पर आधारित है। फलादेश के लिए योग्य ज्योतिषी से परामर्श करें।'))]));
+    return root;
+  }
+  let varshaExtra = {name: ''};
+  async function varshaOrder(v) {
+    const r = v.record;
+    return 'JV-' + b32(await sha(['jd-varsha-v1', (r.name || '').trim().toLowerCase(), v.dates.ad, r.time, r.lat, r.lon, r.ayan, v.varsha.year].join('|')), 6);
+  }
+  async function varshaCode(order) {
+    const c = b32(await sha('jd-varsha-v1|' + order + '|fd91c39f9a18c37498c8d0693cc2542c'), 8);
+    return c.slice(0, 4) + '-' + c.slice(4);
+  }
+
   // ---- Order: sample preview, PayPal payment, unlock code ----
   // The app has no server, so it cannot see a PayPal payment. Each chart gets an order number (a short hash
   // of its birth details, no details leave the device). The buyer pays with that number in the PayPal note,
@@ -454,12 +605,15 @@ export function initPatrika(E) {
   };
   const setRegion = r => { try { localStorage.setItem(REGION_KEY, r); } catch (_) {} applyRegion(); };
   // The janmapatrikā PDF and the milān report PDF cost the same.
-  const priceText = r => r === 'np' ? L('रु ५००', 'NPR 500', 'नेपाली रु 500') : r === 'in' ? L('भा.रु. ५००', 'INR 500', '₹500') : L('CA$२०', 'CA$20', 'CA$20');
+  const varshaPrice = r => r === 'np' ? L('रु ७००', 'NPR 700', 'नेपाली रु 700') : r === 'in' ? L('भा.रु. ७००', 'INR 700', '₹700') : L('CA$२५', 'CA$25', 'CA$25');
+  const priceText = (r, kind) => kind === 'varsha' ? varshaPrice(r) : r === 'np' ? L('रु ५००', 'NPR 500', 'नेपाली रु 500') : r === 'in' ? L('भा.रु. ५००', 'INR 500', '₹500') : L('CA$२०', 'CA$20', 'CA$20');
   function applyRegion() {
     const r = region();
     document.querySelectorAll('[data-region-hide]').forEach(n => { n.hidden = n.dataset.regionHide.split(' ').includes(r); });
     document.querySelectorAll('[data-price-pdf]').forEach(n => { n.textContent = priceText(r); });
     document.querySelectorAll('[data-price-milan]').forEach(n => { n.textContent = priceText(r); });
+    document.querySelectorAll('[data-price-varsha]').forEach(n => { n.textContent = varshaPrice(r); });
+    document.querySelectorAll('[data-price-review]').forEach(n => { n.textContent = reviewPrice(r); });
     document.querySelectorAll('[data-price-nama]').forEach(n => { n.textContent = namaPrice(r); });
     document.querySelectorAll('[data-price-consult]').forEach(n => { n.textContent = consultPrice(r, n.dataset.priceConsult); });
     orderMails();
@@ -468,6 +622,7 @@ export function initPatrika(E) {
   const consultPrice = (r, min) => min === '45'
     ? (r === 'np' ? L('रु ३,०००', 'NPR 3,000', 'नेपाली रु 3,000') : r === 'in' ? L('भा.रु. २,०००', 'INR 2,000', '₹2,000') : L('CA$७५', 'CA$75', 'CA$75'))
     : (r === 'np' ? L('रु ४,०००', 'NPR 4,000', 'नेपाली रु 4,000') : r === 'in' ? L('भा.रु. ३,०००', 'INR 3,000', '₹3,000') : L('CA$१००', 'CA$100', 'CA$100'));
+  const reviewPrice = r => r === 'np' ? L('रु १,५००', 'NPR 1,500', 'नेपाली रु 1,500') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : L('CA$३५', 'CA$35', 'CA$35');
   const namaPrice = r => r === 'np' ? L('रु १,५००', 'NPR 1,500', 'नेपाली रु 1,500') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : L('CA$४०', 'CA$40', 'CA$40');
   // Order and request emails (scrolls, matching documents, consultations), written in the page's language.
   function orderMails() {
@@ -489,6 +644,10 @@ export function initPatrika(E) {
         L('छोरा वा छोरी', 'Boy or girl', 'बेटा या बेटी'), L('पिताको नाम', 'Father\'s name', 'पिता का नाम'), L('माताको नाम', 'Mother\'s name', 'माता का नाम'), L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र'),
         L('कस्तो नाम चाहनुहुन्छ (संस्कृत, नेपाली, छोटो, आधुनिक…)', 'What kind of name you would like (Sanskrit, Nepali, short, modern…)', 'कैसा नाम चाहते हैं (संस्कृत, हिंदी, छोटा, आधुनिक…)'),
         L('नचाहिने अक्षर वा नाम', 'Letters or names to avoid', 'न चाहिए ऐसे अक्षर या नाम')]},
+      review: {what: L('चिना समीक्षा (', 'a chinā review (', 'चिना समीक्षा (') + reviewPrice(region()) + ')', fields: [
+        L('जातकको नाम', 'Name of the person', 'जातक का नाम'), L('जन्म मिति (वि.सं. वा ई.सं.)', 'Date of birth (AD or BS)', 'जन्म तिथि (ई. या वि.सं.)'), L('जन्म समय', 'Time of birth', 'जन्म समय'),
+        L('जन्म स्थान', 'Place of birth', 'जन्म स्थान'), L('चिना कसले र कहिले बनाएको (थाहा भए)', 'Who made the chinā and when (if known)', 'चिना किसने और कब बनाई (पता हो तो)'),
+        L('कुन फरकबारे जान्न चाहनुहुन्छ', 'Which difference you would like explained', 'कौन सा अंतर समझना चाहते हैं'), L('चिनाको फोटो: यो इमेलमा जोड्नुहोस्', 'Photo of the chinā: attach it to this email', 'चिना की फ़ोटो: इस ईमेल में जोड़ें')]},
       milanBundle: {what: L('६० मिनेट परामर्श र विशेष हस्तलिखित मिलान पत्र (CA$२००)', 'the 60-minute consultation with the premium handwritten matching document (CA$200)', '60 मिनट परामर्श और विशेष हस्तलिखित मिलान पत्र (CA$200)'), fields: [...groom, ...bride, ...gotra, ...zoom, ...post]}};
     for (const link of document.querySelectorAll('[data-order-mail]')) {
       const k = KINDS[link.dataset.orderMail];
@@ -564,6 +723,17 @@ export function initPatrika(E) {
       fields: () => [['name', L('जातकको नाम', 'Name', 'जातक का नाम')], ['father', L('पिताको नाम', 'Father\'s name', 'पिता का नाम')], ['mother', L('माताको नाम', 'Mother\'s name', 'माता का नाम')], ['gotra', L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र')]],
       extra: d => { extra = {name: extra.name || d.record.name || '', father: extra.father, mother: extra.mother, gotra: extra.gotra}; return extra; },
       unlocks: true},
+    varsha: {get: () => getPatrika(), prepare: d => computeVarsha(d), order: varshaOrder, code: varshaCode, build: v => buildVarsha(v),
+      title: () => L('वर्षफल PDF', 'Varṣaphala PDF', 'वर्षफल PDF'),
+      intro: () => L('जन्मदिनदेखि अर्को जन्मदिनसम्मको छ पानाको वर्षफल: वर्षको सार, महादशा र अन्तर्दशाका मिति, बृहस्पति, शनि, राहु र केतुको गोचर र राशि परिवर्तन, साढे साती, महिनाअनुसार तालिका, छाप र हस्ताक्षर। तल नमुना हेर्नुहोस्।',
+        'A six-sheet varṣaphala from one birthday to the next: the year at a glance, mahādaśā and antardaśā dates, the transits and sign changes of Jupiter, Saturn, Rāhu and Ketu, sāḍe sātī, a month-by-month table, seal and signature. See the sample below.',
+        'जन्मदिन से अगले जन्मदिन तक का छह पृष्ठ का वर्षफल: वर्ष का सार, महादशा और अंतर्दशा की तिथियाँ, बृहस्पति, शनि, राहु और केतु का गोचर और राशि परिवर्तन, साढ़े साती, माह अनुसार तालिका, मुहर और हस्ताक्षर। नीचे नमूना देखें।'),
+      okText: () => L('यो वर्षको वर्षफल खुला छ।', 'This year\'s varṣaphala is unlocked.', 'इस वर्ष का वर्षफल खुला है।'),
+      subject: () => L('वर्षफल PDF अर्डर ', 'Varṣaphala PDF order ', 'वर्षफल PDF ऑर्डर '),
+      orderNote: () => L('अर्डर नम्बर यही नाम, जन्म विवरण र वर्षबाट बन्छ। अर्को वर्षको वर्षफल नयाँ अर्डर हो। जन्म विवरण हामीकहाँ पठाइँदैन।', 'The order number comes from this name, the birth details and the year; next year\'s varṣaphala is a new order. Birth details are not sent to us.', 'ऑर्डर नंबर इसी नाम, जन्म विवरण और वर्ष से बनता है; अगले वर्ष का वर्षफल नया ऑर्डर है। जन्म विवरण हमें नहीं भेजा जाता।'),
+      legend: () => L('आवरणमा लेखिने नाम', 'Name for the cover', 'आवरण पर लिखा जाने वाला नाम'),
+      fields: () => [['name', L('जातकको नाम', 'Name', 'जातक का नाम')]],
+      extra: v => { varshaExtra = {name: varshaExtra.name || v.record.name || ''}; return varshaExtra; }},
     milan: {get: () => milanSource?.(), order: milanOrder, code: milanCode, build: m => buildMilan(m),
       title: () => L('कुण्डली मिलान रिपोर्ट PDF', 'Kuṇḍalī milān report PDF', 'कुंडली मिलान रिपोर्ट PDF'),
       intro: () => L('विवाहका लागि आठ पानाको मिलान रिपोर्ट: श्रीगणेश सहितको आवरण, दुवैको जन्म विवरण र अवकहडा, लग्न र नवांश कुण्डली, आठै कूटको व्याख्या र गुण, नाडी, भकूट र गण दोष तथा परिहार, भौम दोषका शास्त्रीय श्लोक, सप्तम भाव र महादशा, छाप र हस्ताक्षर। तल नमुना हेर्नुहोस्।',
@@ -578,8 +748,10 @@ export function initPatrika(E) {
   };
   async function openOrder(kind = 'patrika') {
     if (typeof kind !== 'string') kind = 'patrika';
-    const P = PRODUCTS[kind], d = P.get();
+    const P = PRODUCTS[kind];
+    let d = P.get();
     if (!d) return;
+    if (P.prepare) d = await P.prepare(d);
     const order = await P.order(d), saved = unlocked()[order];
     const ok = saved && saved === await P.code(order);
     dialog?.remove();
@@ -608,7 +780,7 @@ export function initPatrika(E) {
         s1.append(L('मूल्य ', 'The price is ', 'मूल्य ')); s1.append(el('strong', null, priceText(r, kind))); s1.append(L('। ' + how + 'बाट तिर्ने विवरणका लागि यो अर्डर नम्बरसहित इमेल गर्नुहोस्: ', '. Email us with this order number for ' + how + ' payment details: ', '। ' + how + ' से भुगतान के विवरण के लिए यह ऑर्डर नंबर लिखकर ईमेल करें: ')); s1.append(el('code', 'pj-order-no', order));
         if (r === 'in') {
           // PayPal accepts cross-border payments from India; INR 500 is about CA$8.
-          const cad = ['८', '8'];
+          const cad = kind === 'varsha' ? ['११', '11'] : ['८', '8'];
           const pp = el('p'); pp.append(L('भारतबाट PayPal पनि चल्छ: करिब CA$' + cad[0] + ' पठाउनुहोस् र "Add a note" मा अर्डर नम्बर लेख्नुहोस्।', 'PayPal also works from India: send about CA$' + cad[1] + ' and write the order number in "Add a note".', 'भारत से PayPal भी चलता है: लगभग CA$' + cad[1] + ' भेजें और "Add a note" में ऑर्डर नंबर लिखें।'));
           const pay = el('a', 'pj-pay', L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें')); pay.href = PAYPAL; pay.target = '_blank'; pay.rel = 'noopener';
           pp.append(el('br'), pay); s1.append(pp, el('p', 'pj-note-small', L('वा बैंकबाट तिर्न:', 'Or to pay by bank:', 'या बैंक से भुगतान के लिए:')));
@@ -657,6 +829,7 @@ export function initPatrika(E) {
   button.addEventListener('click', openOrder);
   // Landing page and results links to this feature.
   document.querySelectorAll('[data-open-patrika]').forEach(b => b.addEventListener('click', openOrder));
+  document.querySelectorAll('[data-open-varsha]').forEach(b => b.addEventListener('click', () => openOrder('varsha')));
   const sample = byId('patrikaSample');
   byId('patrikaSampleBtn')?.addEventListener('click', () => { if (getPatrika()) openOrder(); else sample?.showModal(); });
   sample?.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => sample.close()));
