@@ -641,3 +641,10 @@ thead th{background:var(--band);color:#FFF6E6}
 }
 .kicker{color:#7E5612}
 :root[data-theme="dark"] .kicker{color:var(--accent)}
+.region-picker{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 10px}
+.region-label{font-weight:600;color:var(--ink);margin-right:4px}
+.region-picker button{min-height:38px;padding:4px 14px;border-radius:999px;border:1px solid var(--field);background:var(--panel);color:var(--ink);font-size:.9rem}
+.region-picker button.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.region-picker-small{justify-content:center;margin:0 0 10px}
+.region-picker-small button{min-height:34px;font-size:.82rem;padding:2px 10px}
+.cad-note{font-size:.92rem;margin:0 0 10px}
