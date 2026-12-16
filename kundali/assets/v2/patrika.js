@@ -622,6 +622,7 @@ export function initPatrika(E) {
     document.querySelectorAll('[data-price-varsha]').forEach(n => { n.textContent = varshaPrice(r); });
     document.querySelectorAll('[data-price-muhurta]').forEach(n => { n.textContent = muhurtaPrice(r); });
     document.querySelectorAll('[data-price-restore]').forEach(n => { n.textContent = restorePrice(r); });
+    document.querySelectorAll('[data-price-pro-month]').forEach(n => { n.textContent = r === 'np' ? L('महिनाको करिब रु ६७०', 'About NPR 670 a month', 'महीने का लगभग नेपाली रु 670') : r === 'in' ? L('महिनाको करिब भा.रु. ५००', 'About INR 500 a month', 'महीने का लगभग ₹500') : L('महिनाको करिब CA$१७', 'About CA$17 a month', 'महीने का लगभग CA$17'); });
     document.querySelectorAll('[data-price-pro]').forEach(n => { n.textContent = proPrice(r); });
     document.querySelectorAll('[data-price-review]').forEach(n => { n.textContent = reviewPrice(r); });
     document.querySelectorAll('[data-price-nama]').forEach(n => { n.textContent = namaPrice(r); });
@@ -766,6 +767,7 @@ export function initPatrika(E) {
     document.body.append(dlg); dlg.addEventListener('close', () => dlg.remove()); dlg.showModal();
   }
   byId('proOpen')?.addEventListener('click', openPro);
+  document.querySelectorAll('[data-pro-open]').forEach(b => b.addEventListener('click', openPro));
   const unlocked = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { return {}; } };
   const remember = (order, code) => { try { const u = unlocked(); u[order] = code; localStorage.setItem(KEY, JSON.stringify(u)); } catch (_) {} applyLocks(); };
   // Free view: D1, D9, planets, pañcāṅga and Viṃśottarī. Sections marked data-lock open for a chart whose PDF is unlocked.
