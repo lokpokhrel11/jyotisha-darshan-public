@@ -449,3 +449,40 @@ html.pj-print #patrika{display:block}
 .pj-doc .pj-compact .pj-head h2{font-size:30px}
 .pj-doc .pj-compact .pj-head{margin-bottom:6px}
 .pj-doc .pj-sub{margin:8px 0 4px;font-size:15px;font-weight:600;color:#5A1717}
+/* कुण्डली मिलान */
+.milan{margin-top:22px}
+.milan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.milan-grid{grid-template-columns:1fr}}
+.milan-person{border:1px solid var(--border);border-radius:6px;margin:0;padding:10px 14px 12px;display:grid;gap:10px}
+.milan-person legend{font-family:var(--serif);font-size:1.2rem;padding:0 6px;color:var(--accent)}
+.milan-person input,.milan-person select{width:100%}
+.milan-out{margin-top:18px}
+.milan-total{text-align:center;padding:16px;border-radius:8px;background:var(--soft)}
+.milan-total p{margin:2px 0}
+.milan-names{font-family:var(--serif);font-size:1.1rem}
+.milan-score{font-family:Jaini,"Tiro Devanagari Sanskrit",var(--serif);font-size:clamp(2.2rem,6vw,3rem);line-height:1.1;color:var(--accent)}
+.milan-band{color:var(--ink)}
+.milan-table{width:100%;margin:14px 0;border-collapse:collapse}
+.milan-table th,.milan-table td{border-bottom:1px solid var(--border);padding:7px 8px;text-align:left}
+.milan-table td:last-child{white-space:nowrap;font-weight:600}
+.milan-table td.milan-zero{color:var(--accent)}
+.milan-doshas{padding-left:1.2rem}
+.milan-doshas li{margin:6px 0}
+.milan-doshas .milan-bad{color:var(--accent);font-weight:600}
+.milan-more{margin:14px 0;padding:14px;border-left:3px solid var(--accent);background:var(--soft)}
+.milan-more p{margin:0 0 10px}
+.feature-milan h2{color:var(--accent)}
+/* मिलान रिपोर्ट PDF */
+.pj-doc .pj-subtitle{margin:0;text-align:center;font-family:"Tiro Devanagari Sanskrit",serif;font-size:20px;color:#5A1717}
+.pj-doc .pj-milan-total{margin:14px 0 4px;text-align:center;font-family:Jaini,"Tiro Devanagari Sanskrit",serif;font-size:44px;line-height:1.1;color:#7A1F1F}
+.pj-doc .pj-milan-band{margin:0 0 10px;text-align:center;font-size:15px}
+.pj-doc .pj-dosha{border:1px solid #A88E68;border-radius:4px;padding:10px 14px;margin:0 0 12px;background:#F7EEDB}
+.pj-doc .pj-dosha.pj-dosha-on{border-color:#7A1F1F;border-width:1.5px}
+.pj-doc .pj-dosha p{margin:4px 0 0;font-size:14.5px;line-height:1.5}
+.pj-doc .pj-dosha .pj-sub{margin:0}
+.pj-doc .pj-verse.pj-verse-sm{font-size:18px;line-height:1.6;margin:0 0 8px}
+.pj-doc .pj-cite{margin:-4px 0 6px;text-align:center;font-size:12.5px;color:#6B5440}
+.pj-doc .pj-summary{margin:6px 0 12px;padding-left:22px;font-size:15.5px;line-height:1.6}
+.pj-doc .pj-tippani.pj-tippani-sm{height:90px}
+.pj-doc .pj-milan .pj-table th,.pj-doc .pj-milan .pj-table td{padding:8px 9px;font-size:15px}
+.milan-person input:focus,.milan-person input:focus-within,.milan-person select:focus{outline:3px solid var(--accent);outline-offset:2px}
