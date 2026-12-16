@@ -1,3 +1,4 @@
+import './tabs.js';
 import NepaliDate from './vendor/nepali-date.mjs';
 import {findBirthplaces} from './birthplace.js';
 import {initTimePickers, initIshtaPicker} from './timepick.js';
