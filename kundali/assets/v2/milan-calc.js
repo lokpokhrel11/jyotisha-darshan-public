@@ -77,7 +77,7 @@ export function ashtakoota(groom, bride) {
 // Traditional reading of the total (out of 36).
 export const band = total => total < 18 ? 'low' : total < 25 ? 'fair' : total < 33 ? 'good' : 'best';
 
-// Maṅgala doṣa from the course ślokas (study notes pp. 95–96): Mars in 1, 4, 7, 8 or 12 counted from the lagna.
+// Maṅgala doṣa from the classical ślokas: Mars in 1, 4, 7, 8 or 12 counted from the lagna.
 // The 2nd house appears in another passage, and counting from the Moon or Venus is left open, so those are
 // reported for reference only. signs: sign of each planet 0–8; asc: lagna sign.
 export function mangala(asc, signs) {

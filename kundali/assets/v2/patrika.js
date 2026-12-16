@@ -363,9 +363,9 @@ export function initPatrika(E) {
         L('कन्याको राशिबाट वरको राशि ', 'Counted from the bride\'s Moon sign, the groom\'s is the ', 'कन्या की राशि से वर की राशि ') + ord(bhak.count) + L(' र वरको राशिबाट कन्याको ', ', and from the groom\'s the bride\'s is the ', ' और वर की राशि से कन्या की ') + ord(bhak.back) + L('।', '.', '।') + (match.bhakootDosha ? ' ' + pairName(bhak.count) + L(' स्थितिलाई भकूट दोष मानिन्छ।', ' placement counts as bhakūṭa doṣa.', ' स्थिति को भकूट दोष माना जाता है।') : ''), match.bhakootExceptions),
       doshaBlock(L('गण दोष', 'Gaṇa doṣa', 'गण दोष'), match.ganaZero,
         L('वरको गण ', 'The groom\'s gaṇa is ', 'वर का गण ') + T.gana[match.kootas[5].groom] + L(' र कन्याको ', ' and the bride\'s ', ' और कन्या का ') + T.gana[match.kootas[5].bride] + L('। गण कूटमा ० गुण आए गण दोष भनिन्छ।', '. A gaṇa score of 0 is called gaṇa doṣa.', '। गण कूट में 0 गुण आए तो गण दोष कहा जाता है।'), []),
-      el('p', 'pj-note', L('नाडी दोषको परिभाषा पाठ्यक्रमको अध्ययन नोटमा छ। परिहारहरू प्रचलित मत हुन्, अध्ययन नोटमा उल्लेख छैनन्; अन्तिम निर्णयअघि अनुभवी ज्योतिषीसँग दुवै कुण्डली हेराउने चलन छ।',
-        'The definition of nāḍī doṣa follows the course study notes. The parihāras are common practice and are not in the notes; the custom is to have an experienced jyotiṣī look at both charts before deciding.',
-        'नाड़ी दोष की परिभाषा पाठ्यक्रम के अध्ययन नोट में है। परिहार प्रचलित मत हैं, अध्ययन नोट में नहीं; अंतिम निर्णय से पहले अनुभवी ज्योतिषी से दोनों कुंडली दिखाने की परंपरा है।'))]));
+      el('p', 'pj-note', L('परिहारहरू प्रचलित मत हुन्। अन्तिम निर्णयअघि अनुभवी ज्योतिषीसँग दुवै कुण्डली हेराउने चलन छ।',
+        'The parihāras are common practice. The custom is to have an experienced jyotiṣī look at both charts before deciding.',
+        'परिहार प्रचलित मत हैं। अंतिम निर्णय से पहले अनुभवी ज्योतिषी से दोनों कुंडली दिखाने की परंपरा है।'))]));
 
     // 6 · maṅgala doṣa with the three verses from the course
     const verse = lines => { const v = el('p', 'pj-verse pj-verse-sm'); lines.forEach((t, i) => { if (i) v.append(el('br')); v.append(t); }); return v; };
@@ -385,9 +385,9 @@ export function initPatrika(E) {
         mrow(L('चन्द्रबाट मङ्गल', 'Mars from the Moon', 'चंद्र से मंगल'), p => ord(p.mangala.fromMoon) + L(' भाव', ' house', ' भाव')),
         mrow(L('शुक्रबाट मङ्गल', 'Mars from Venus', 'शुक्र से मंगल'), p => ord(p.mangala.fromVenus) + L(' भाव', ' house', ' भाव'))], [34, 33, 33]),
       el('p', 'pj-note', (bothMangal ? L('दुवैमा भौम दोष भएकाले प्रचलित मतमा दोष साम्य मानिन्छ। ', 'Both have maṅgala doṣa, which common practice treats as balancing out. ', 'दोनों में भौम दोष होने से प्रचलित मत में दोष साम्य माना जाता है। ') : '') +
-        L('श्लोकमा लग्नबाट १, ४, ७, ८ र १२ भाव छन्; अर्को खण्डमा दोस्रो भाव पनि गनिने चलन उल्लेख छ। चन्द्र र शुक्रबाट गन्ने कि नगन्ने भन्ने स्रोतले टुङ्ग्याएको छैन, त्यसैले ती सन्दर्भका लागि मात्र देखाइएका छन्। श्लोकको कठोर भाषा परम्परागत कथन हो; यसलाई डर वा दोषारोपणको आधार बनाउनु हुँदैन।',
-          'The verse counts houses 1, 4, 7, 8 and 12 from the lagna; another passage also counts the 2nd. Whether to count from the Moon and Venus is left open in the source, so those are shown for reference only. The verse\'s harsh words are a traditional statement and are no reason for fear or blame.',
-          'श्लोक में लग्न से 1, 4, 7, 8 और 12 भाव हैं; दूसरे खंड में दूसरा भाव भी गिनने की परंपरा है। चंद्र और शुक्र से गिनना या नहीं, स्रोत ने तय नहीं किया, इसलिए वे केवल संदर्भ के लिए दिखाए गए हैं। श्लोक की कठोर भाषा पारंपरिक कथन है; इसे भय या दोषारोपण का आधार नहीं बनाना चाहिए।'))]));
+        L('श्लोकमा लग्नबाट १, ४, ७, ८ र १२ भाव छन्; केही परम्परामा दोस्रो भाव पनि गनिन्छ। चन्द्र र शुक्रबाट पनि हेर्ने चलन भएकाले ती सन्दर्भका लागि देखाइएका छन्। श्लोकको कठोर भाषा परम्परागत कथन हो; यसलाई डर वा दोषारोपणको आधार बनाउनु हुँदैन।',
+          'The verse counts houses 1, 4, 7, 8 and 12 from the lagna; some traditions also count the 2nd. Some also look from the Moon and Venus, so those are shown for reference. The verse\'s harsh words are a traditional statement and are no reason for fear or blame.',
+          'श्लोक में लग्न से 1, 4, 7, 8 और 12 भाव हैं; कुछ परंपराओं में दूसरा भाव भी गिना जाता है। चंद्र और शुक्र से भी देखने की परंपरा होने से वे संदर्भ के लिए दिखाए गए हैं। श्लोक की कठोर भाषा पारंपरिक कथन है; इसे भय या दोषारोपण का आधार नहीं बनाना चाहिए।'))]));
 
     // 7 · seventh house and running daśā
     const lord7 = p => [2,5,3,1,0,3,5,2,4,6,6,4][(p.asc + 6) % 12];
