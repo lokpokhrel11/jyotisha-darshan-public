@@ -515,3 +515,10 @@ html.pj-print #patrika{display:block}
 .feature-nama h2{color:var(--accent)}
 @media(max-width:560px){.nama-facts{grid-template-columns:1fr}}
 .nama-package .hint{margin:12px 0 0}
+.review-offer{margin-top:18px;padding:14px;border-radius:8px;border:2px solid var(--accent);background:var(--bg)}
+.review-offer h3{margin:0 0 6px}
+.review-offer p{margin:0 0 10px}
+.review-offer .hint{margin:12px 0 0}
+.feature-varsha h2{color:var(--accent)}
+.pj-doc .pj-varsha .pj-grid{align-items:center}
+.pj-doc .pj-center{display:flex;justify-content:center;margin-bottom:10px}
