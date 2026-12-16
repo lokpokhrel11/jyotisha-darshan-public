@@ -632,6 +632,11 @@ export function initPatrika(E) {
     const gotra = [L('वरको गोत्र', 'Groom\'s gotra', 'वर का गोत्र'), L('कन्याको गोत्र', 'Bride\'s gotra', 'कन्या का गोत्र')];
     const post = [L('पठाउने ठेगाना (उत्तर अमेरिका)', 'Mailing address (North America)', 'भेजने का पता (उत्तर अमेरिका)'), L('फोन', 'Phone', 'फ़ोन')];
     const zoom = [L('सजिलो हुने मिति र समय (दुई तीनवटा विकल्प)', 'Dates and times that suit you (two or three choices)', 'सुविधाजनक तिथि और समय (दो-तीन विकल्प)'), L('तपाईंको समय क्षेत्र वा सहर', 'Your time zone or city', 'आपका समय क्षेत्र या शहर')];
+    // For a chart consultation, fill in the birth details of the chart on screen, if there is one.
+    const c = getPatrika();
+    const one = [[L('जातकको नाम', 'Name of the person', 'जातक का नाम'), c?.record.name || ''], [L('जन्म मिति (वि.सं. वा ई.सं.)', 'Date of birth (AD or BS)', 'जन्म तिथि (ई. या वि.सं.)'), c ? 'AD ' + c.dates.ad + (c.dates.bs ? ' / BS ' + c.dates.bs : '') : ''],
+      [L('जन्म समय', 'Time of birth', 'जन्म समय'), c?.record.time || ''], [L('जन्म स्थान', 'Place of birth', 'जन्म स्थान'), c ? (c.metadata?.birthplace || c.record.place || '') : '']];
+    const ask = [L('मुख्य प्रश्न वा विषय', 'Main questions or topics', 'मुख्य प्रश्न या विषय')];
     const KINDS = {
       premium: {what: L('हस्तलिखित लोक्ता जन्मपत्रिका (विशेष संस्करण)', 'the handwritten lokta janmapatrikā (premium edition)', 'नेपाली हस्तनिर्मित लोकता कागज पर हस्तलिखित जन्मपत्रिका (विशेष संस्करण)'), scroll: true},
       standard: {what: L('हस्तलिखित लोक्ता जन्मपत्रिका (सामान्य संस्करण)', 'the handwritten lokta janmapatrikā (standard edition)', 'नेपाली हस्तनिर्मित लोकता कागज पर हस्तलिखित जन्मपत्रिका (सामान्य संस्करण)'), scroll: true},
@@ -648,6 +653,8 @@ export function initPatrika(E) {
         L('जातकको नाम', 'Name of the person', 'जातक का नाम'), L('जन्म मिति (वि.सं. वा ई.सं.)', 'Date of birth (AD or BS)', 'जन्म तिथि (ई. या वि.सं.)'), L('जन्म समय', 'Time of birth', 'जन्म समय'),
         L('जन्म स्थान', 'Place of birth', 'जन्म स्थान'), L('चिना कसले र कहिले बनाएको (थाहा भए)', 'Who made the chinā and when (if known)', 'चिना किसने और कब बनाई (पता हो तो)'),
         L('कुन फरकबारे जान्न चाहनुहुन्छ', 'Which difference you would like explained', 'कौन सा अंतर समझना चाहते हैं'), L('चिनाको फोटो: यो इमेलमा जोड्नुहोस्', 'Photo of the chinā: attach it to this email', 'चिना की फ़ोटो: इस ईमेल में जोड़ें')]},
+      chart45: {what: L('४५ मिनेटको कुण्डली परामर्श (Zoom, ', 'a 45-minute chart consultation (Zoom, ', '45 मिनट का कुंडली परामर्श (Zoom, ') + consultPrice(region(), '45') + ')', fields: [...one, ...ask, ...zoom]},
+      chart60: {what: L('६० मिनेटको कुण्डली परामर्श, जन्मपत्रिका PDF सहित (Zoom, ', 'a 60-minute chart consultation with the janmapatrikā PDF (Zoom, ', '60 मिनट का कुंडली परामर्श, जन्मपत्रिका PDF सहित (Zoom, ') + consultPrice(region(), '60') + ')', fields: [...one, ...ask, ...zoom]},
       milanBundle: {what: L('६० मिनेट परामर्श र विशेष हस्तलिखित मिलान पत्र (CA$२००)', 'the 60-minute consultation with the premium handwritten matching document (CA$200)', '60 मिनट परामर्श और विशेष हस्तलिखित मिलान पत्र (CA$200)'), fields: [...groom, ...bride, ...gotra, ...zoom, ...post]}};
     for (const link of document.querySelectorAll('[data-order-mail]')) {
       const k = KINDS[link.dataset.orderMail];
@@ -658,7 +665,7 @@ export function initPatrika(E) {
         L('जन्म समय', 'Time of birth', 'जन्म समय'), L('जन्म स्थान', 'Place of birth', 'जन्म स्थान'), ...post];
       const subject = L('अनुरोध: ', 'Request: ', 'अनुरोध: ') + k.what;
       const body = L('नमस्कार,\n\nमलाई ' + k.what + ' चाहियो।\n\n', 'Hello,\n\nI would like ' + k.what + '.\n\n', 'नमस्ते,\n\nमुझे ' + k.what + ' चाहिए।\n\n')
-        + fields.map(f => f + ':').join('\n') + L('\n\nधन्यवाद।', '\n\nThank you.', '\n\nधन्यवाद।');
+        + fields.map(f => Array.isArray(f) ? f[0] + ': ' + f[1] : f + ':').join('\n') + L('\n\nधन्यवाद।', '\n\nThank you.', '\n\nधन्यवाद।');
       link.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     }
   }
@@ -696,6 +703,7 @@ export function initPatrika(E) {
     if (id === lockRun) res.classList.toggle('is-full', ok);
   }
   window.addEventListener('chartready', applyLocks);
+  window.addEventListener('chartready', () => orderMails());
 
   let dialog = null;
   function preview(doc) {
