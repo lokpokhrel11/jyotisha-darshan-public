@@ -452,27 +452,39 @@ export function initPatrika(E) {
     return /Kathmandu|Katmandu/.test(tz) ? 'np' : /Kolkata|Calcutta/.test(tz) ? 'in' : 'other';
   };
   const setRegion = r => { try { localStorage.setItem(REGION_KEY, r); } catch (_) {} applyRegion(); };
-  const priceText = (r, kind = 'patrika') => kind === 'milan'
-    ? (r === 'np' ? L('रु ७००', 'NPR 700', 'नेपाली रु 700') : r === 'in' ? L('भा.रु. ७००', 'INR 700', '₹700') : L('CA$२५', 'CA$25', 'CA$25'))
-    : (r === 'np' ? L('रु ५००', 'NPR 500', 'नेपाली रु 500') : r === 'in' ? L('भा.रु. ५००', 'INR 500', '₹500') : L('CA$२०', 'CA$20', 'CA$20'));
+  // The janmapatrikā PDF and the milān report PDF cost the same.
+  const priceText = r => r === 'np' ? L('रु ५००', 'NPR 500', 'नेपाली रु 500') : r === 'in' ? L('भा.रु. ५००', 'INR 500', '₹500') : L('CA$२०', 'CA$20', 'CA$20');
   function applyRegion() {
     const r = region();
     document.querySelectorAll('[data-region-hide]').forEach(n => { n.hidden = n.dataset.regionHide.split(' ').includes(r); });
     document.querySelectorAll('[data-price-pdf]').forEach(n => { n.textContent = priceText(r); });
-    document.querySelectorAll('[data-price-milan]').forEach(n => { n.textContent = priceText(r, 'milan'); });
+    document.querySelectorAll('[data-price-milan]').forEach(n => { n.textContent = priceText(r); });
   }
-  // Order emails for the handwritten scrolls, written in the page's language.
+  // Order and request emails (scrolls, matching documents, consultations), written in the page's language.
   function orderMails() {
+    const person = who => [L(who[0] + 'को नाम', who[1] + '\'s name', who[2] + ' का नाम'), L(who[0] + 'को जन्म मिति (वि.सं. वा ई.सं.)', who[1] + '\'s date of birth (AD or BS)', who[2] + ' की जन्म तिथि (ई. या वि.सं.)'),
+      L(who[0] + 'को जन्म समय', who[1] + '\'s time of birth', who[2] + ' का जन्म समय'), L(who[0] + 'को जन्म स्थान', who[1] + '\'s place of birth', who[2] + ' का जन्म स्थान')];
+    const groom = person(['वर', 'Groom', 'वर']), bride = person(['कन्या', 'Bride', 'कन्या']);
+    const gotra = [L('वरको गोत्र', 'Groom\'s gotra', 'वर का गोत्र'), L('कन्याको गोत्र', 'Bride\'s gotra', 'कन्या का गोत्र')];
+    const post = [L('पठाउने ठेगाना (उत्तर अमेरिका)', 'Mailing address (North America)', 'भेजने का पता (उत्तर अमेरिका)'), L('फोन', 'Phone', 'फ़ोन')];
+    const zoom = [L('सजिलो हुने मिति र समय (दुई तीनवटा विकल्प)', 'Dates and times that suit you (two or three choices)', 'सुविधाजनक तिथि और समय (दो-तीन विकल्प)'), L('तपाईंको समय क्षेत्र वा सहर', 'Your time zone or city', 'आपका समय क्षेत्र या शहर')];
+    const KINDS = {
+      premium: {what: L('हस्तलिखित लोक्ता जन्मपत्रिका (विशेष संस्करण)', 'the handwritten lokta janmapatrikā (premium edition)', 'नेपाली हस्तनिर्मित लोकता कागज पर हस्तलिखित जन्मपत्रिका (विशेष संस्करण)'), scroll: true},
+      standard: {what: L('हस्तलिखित लोक्ता जन्मपत्रिका (सामान्य संस्करण)', 'the handwritten lokta janmapatrikā (standard edition)', 'नेपाली हस्तनिर्मित लोकता कागज पर हस्तलिखित जन्मपत्रिका (सामान्य संस्करण)'), scroll: true},
+      milanPremium: {what: L('हस्तलिखित मिलान पत्र (विशेष, काठको डन्डीमा)', 'the handwritten matching document (premium, on a wooden rod)', 'हस्तलिखित मिलान पत्र (विशेष, लकड़ी के डंडे पर)'), fields: [...groom, ...bride, ...gotra, ...post]},
+      milanStandard: {what: L('हस्तलिखित मिलान पत्र (सामान्य)', 'the handwritten matching document (standard)', 'हस्तलिखित मिलान पत्र (सामान्य)'), fields: [...groom, ...bride, ...gotra, ...post]},
+      consult45: {what: L('४५ मिनेटको मिलान परामर्श (Zoom, CA$७५)', 'a 45-minute matching consultation (Zoom, CA$75)', '45 मिनट का मिलान परामर्श (Zoom, CA$75)'), fields: [...groom, ...bride, ...zoom]},
+      consult60: {what: L('६० मिनेटको मिलान परामर्श, रिपोर्ट PDF सहित (Zoom, CA$१००)', 'a 60-minute matching consultation with the report PDF (Zoom, CA$100)', '60 मिनट का मिलान परामर्श, रिपोर्ट PDF सहित (Zoom, CA$100)'), fields: [...groom, ...bride, ...zoom]},
+      milanBundle: {what: L('६० मिनेट परामर्श र विशेष हस्तलिखित मिलान पत्र (CA$२००)', 'the 60-minute consultation with the premium handwritten matching document (CA$200)', '60 मिनट परामर्श और विशेष हस्तलिखित मिलान पत्र (CA$200)'), fields: [...groom, ...bride, ...gotra, ...zoom, ...post]}};
     for (const link of document.querySelectorAll('[data-order-mail]')) {
-      const premium = link.dataset.orderMail === 'premium';
-      const edition = premium ? L('विशेष संस्करण', 'premium edition', 'विशेष संस्करण') : L('सामान्य संस्करण', 'standard edition', 'सामान्य संस्करण');
-      const subject = L('हस्तलिखित जन्मपत्रिका अर्डर: ', 'Order: handwritten janmapatrikā, ', 'हस्तलिखित जन्मपत्रिका ऑर्डर: ') + edition;
-      const fields = [
+      const k = KINDS[link.dataset.orderMail];
+      if (!k) continue;
+      const fields = k.fields || [
         L('जातकको नाम', 'Name of the person', 'जातक का नाम'), L('पिताको नाम', 'Father\'s name', 'पिता का नाम'), L('माताको नाम', 'Mother\'s name', 'माता का नाम'),
         L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र'), L('जन्म मिति (वि.सं. वा ई.सं.)', 'Date of birth (AD or BS)', 'जन्म तिथि (ई. या वि.सं.)'),
-        L('जन्म समय', 'Time of birth', 'जन्म समय'), L('जन्म स्थान', 'Place of birth', 'जन्म स्थान'),
-        L('पठाउने ठेगाना (उत्तर अमेरिका)', 'Mailing address (North America)', 'भेजने का पता (उत्तर अमेरिका)'), L('फोन', 'Phone', 'फ़ोन')];
-      const body = L('नमस्कार,\n\nमलाई हस्तलिखित लोक्ता जन्मपत्रिका (' + edition + ') चाहियो।\n\n', 'Hello,\n\nI would like the handwritten lokta janmapatrikā (' + edition + ').\n\n', 'नमस्ते,\n\nमुझे नेपाली हस्तनिर्मित लोकता कागज पर हस्तलिखित जन्मपत्रिका (' + edition + ') चाहिए।\n\n')
+        L('जन्म समय', 'Time of birth', 'जन्म समय'), L('जन्म स्थान', 'Place of birth', 'जन्म स्थान'), ...post];
+      const subject = L('अनुरोध: ', 'Request: ', 'अनुरोध: ') + k.what;
+      const body = L('नमस्कार,\n\nमलाई ' + k.what + ' चाहियो।\n\n', 'Hello,\n\nI would like ' + k.what + '.\n\n', 'नमस्ते,\n\nमुझे ' + k.what + ' चाहिए।\n\n')
         + fields.map(f => f + ':').join('\n') + L('\n\nधन्यवाद।', '\n\nThank you.', '\n\nधन्यवाद।');
       link.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     }
@@ -582,7 +594,7 @@ export function initPatrika(E) {
         s1.append(L('मूल्य ', 'The price is ', 'मूल्य ')); s1.append(el('strong', null, priceText(r, kind))); s1.append(L('। ' + how + 'बाट तिर्ने विवरणका लागि यो अर्डर नम्बरसहित इमेल गर्नुहोस्: ', '. Email us with this order number for ' + how + ' payment details: ', '। ' + how + ' से भुगतान के विवरण के लिए यह ऑर्डर नंबर लिखकर ईमेल करें: ')); s1.append(el('code', 'pj-order-no', order));
         if (r === 'in') {
           // PayPal accepts cross-border payments from India; INR 500 is about CA$8.
-          const cad = kind === 'milan' ? ['११', '11'] : ['८', '8'];
+          const cad = ['८', '8'];
           const pp = el('p'); pp.append(L('भारतबाट PayPal पनि चल्छ: करिब CA$' + cad[0] + ' पठाउनुहोस् र "Add a note" मा अर्डर नम्बर लेख्नुहोस्।', 'PayPal also works from India: send about CA$' + cad[1] + ' and write the order number in "Add a note".', 'भारत से PayPal भी चलता है: लगभग CA$' + cad[1] + ' भेजें और "Add a note" में ऑर्डर नंबर लिखें।'));
           const pay = el('a', 'pj-pay', L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें')); pay.href = PAYPAL; pay.target = '_blank'; pay.rel = 'noopener';
           pp.append(el('br'), pay); s1.append(pp, el('p', 'pj-note-small', L('वा बैंकबाट तिर्न:', 'Or to pay by bank:', 'या बैंक से भुगतान के लिए:')));
