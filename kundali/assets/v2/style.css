@@ -497,3 +497,4 @@ html.pj-print #patrika{display:block}
 .milan-offer-bundle{background:var(--soft)}
 .milan-offers[hidden]{display:none}
 @media(max-width:760px){.milan-offer-grid{grid-template-columns:1fr}}
+.milan-offer[hidden]{display:none}

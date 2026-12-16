@@ -459,7 +459,13 @@ export function initPatrika(E) {
     document.querySelectorAll('[data-region-hide]').forEach(n => { n.hidden = n.dataset.regionHide.split(' ').includes(r); });
     document.querySelectorAll('[data-price-pdf]').forEach(n => { n.textContent = priceText(r); });
     document.querySelectorAll('[data-price-milan]').forEach(n => { n.textContent = priceText(r); });
+    document.querySelectorAll('[data-price-consult]').forEach(n => { n.textContent = consultPrice(r, n.dataset.priceConsult); });
+    orderMails();
   }
+  // Zoom consultation prices by region (Nepal and India pay a local price).
+  const consultPrice = (r, min) => min === '45'
+    ? (r === 'np' ? L('रु ३,०००', 'NPR 3,000', 'नेपाली रु 3,000') : r === 'in' ? L('भा.रु. २,०००', 'INR 2,000', '₹2,000') : L('CA$७५', 'CA$75', 'CA$75'))
+    : (r === 'np' ? L('रु ४,०००', 'NPR 4,000', 'नेपाली रु 4,000') : r === 'in' ? L('भा.रु. ३,०००', 'INR 3,000', '₹3,000') : L('CA$१००', 'CA$100', 'CA$100'));
   // Order and request emails (scrolls, matching documents, consultations), written in the page's language.
   function orderMails() {
     const person = who => [L(who[0] + 'को नाम', who[1] + '\'s name', who[2] + ' का नाम'), L(who[0] + 'को जन्म मिति (वि.सं. वा ई.सं.)', who[1] + '\'s date of birth (AD or BS)', who[2] + ' की जन्म तिथि (ई. या वि.सं.)'),
@@ -473,8 +479,8 @@ export function initPatrika(E) {
       standard: {what: L('हस्तलिखित लोक्ता जन्मपत्रिका (सामान्य संस्करण)', 'the handwritten lokta janmapatrikā (standard edition)', 'नेपाली हस्तनिर्मित लोकता कागज पर हस्तलिखित जन्मपत्रिका (सामान्य संस्करण)'), scroll: true},
       milanPremium: {what: L('हस्तलिखित मिलान पत्र (विशेष, काठको डन्डीमा)', 'the handwritten matching document (premium, on a wooden rod)', 'हस्तलिखित मिलान पत्र (विशेष, लकड़ी के डंडे पर)'), fields: [...groom, ...bride, ...gotra, ...post]},
       milanStandard: {what: L('हस्तलिखित मिलान पत्र (सामान्य)', 'the handwritten matching document (standard)', 'हस्तलिखित मिलान पत्र (सामान्य)'), fields: [...groom, ...bride, ...gotra, ...post]},
-      consult45: {what: L('४५ मिनेटको मिलान परामर्श (Zoom, CA$७५)', 'a 45-minute matching consultation (Zoom, CA$75)', '45 मिनट का मिलान परामर्श (Zoom, CA$75)'), fields: [...groom, ...bride, ...zoom]},
-      consult60: {what: L('६० मिनेटको मिलान परामर्श, रिपोर्ट PDF सहित (Zoom, CA$१००)', 'a 60-minute matching consultation with the report PDF (Zoom, CA$100)', '60 मिनट का मिलान परामर्श, रिपोर्ट PDF सहित (Zoom, CA$100)'), fields: [...groom, ...bride, ...zoom]},
+      consult45: {what: L('४५ मिनेटको मिलान परामर्श (Zoom, ', 'a 45-minute matching consultation (Zoom, ', '45 मिनट का मिलान परामर्श (Zoom, ') + consultPrice(region(), '45') + ')', fields: [...groom, ...bride, ...zoom]},
+      consult60: {what: L('६० मिनेटको मिलान परामर्श, रिपोर्ट PDF सहित (Zoom, ', 'a 60-minute matching consultation with the report PDF (Zoom, ', '60 मिनट का मिलान परामर्श, रिपोर्ट PDF सहित (Zoom, ') + consultPrice(region(), '60') + ')', fields: [...groom, ...bride, ...zoom]},
       milanBundle: {what: L('६० मिनेट परामर्श र विशेष हस्तलिखित मिलान पत्र (CA$२००)', 'the 60-minute consultation with the premium handwritten matching document (CA$200)', '60 मिनट परामर्श और विशेष हस्तलिखित मिलान पत्र (CA$200)'), fields: [...groom, ...bride, ...gotra, ...zoom, ...post]}};
     for (const link of document.querySelectorAll('[data-order-mail]')) {
       const k = KINDS[link.dataset.orderMail];
