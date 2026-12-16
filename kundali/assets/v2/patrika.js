@@ -109,8 +109,12 @@ export function initPatrika(E) {
     defs.append(svg('path', {id: 'pjSealTop', d: 'M 22 80 A 58 58 0 0 1 138 80'}), svg('path', {id: 'pjSealBottom', d: 'M 26 80 A 54 54 0 0 0 134 80'}));
     s.append(defs);
     const ring = (href, text, size) => { const t = svg('text', {'font-size': size, fill: ink, 'text-anchor': 'middle', 'letter-spacing': lang === 'en' ? 1.5 : 0}); const tp = svg('textPath', {href: '#' + href, startOffset: '50%'}, text); t.append(tp); return t; };
-    s.append(ring('pjSealTop', L('ज्योतिष दर्शन', 'JYOTISHA DARSHAN', 'ज्योतिष दर्शन'), lang === 'en' ? 13 : 17));
-    s.append(ring('pjSealBottom', L('कुण्डली कक्ष', 'KUNDALI KAKSHA', 'कुंडली कक्ष'), lang === 'en' ? 11 : 14));
+    // A licensed jyotiṣī's seal carries their own words; the ring shrinks the type for longer text.
+    const fit = (t, base) => Math.max(8, Math.min(base, Math.round(base * 14 / Math.max(14, [...t].length))));
+    const top = proOk ? (pro.sealTop || pro.name) : L('ज्योतिष दर्शन', 'JYOTISHA DARSHAN', 'ज्योतिष दर्शन');
+    const bottom = proOk ? (pro.sealBottom || L('ज्योतिष', 'JYOTISHA', 'ज्योतिष')) : L('कुण्डली कक्ष', 'KUNDALI KAKSHA', 'कुंडली कक्ष');
+    s.append(ring('pjSealTop', top, fit(top, lang === 'en' ? 13 : 17)));
+    s.append(ring('pjSealBottom', bottom, fit(bottom, lang === 'en' ? 11 : 14)));
     s.append(svg('circle', {cx: 23, cy: 80, r: 2.4, fill: ink}), svg('circle', {cx: 137, cy: 80, r: 2.4, fill: ink}));
     for (let i = 0; i < 8; i++) s.append(svg('path', {d: 'M80 80 C72 66 74 52 80 44 C86 52 88 66 80 80 Z', fill: i % 2 ? 'none' : ink, 'fill-opacity': .18, stroke: ink, 'stroke-width': 1.2, transform: 'rotate(' + i * 45 + ' 80 80)'}));
     s.append(svg('circle', {cx: 80, cy: 80, r: 9, fill: '#F1E6CC', stroke: ink, 'stroke-width': 1.4}), svg('text', {x: 80, y: 84, 'text-anchor': 'middle', 'font-size': 11, fill: ink}, 'श्री'));
@@ -120,13 +124,14 @@ export function initPatrika(E) {
   function signature() {
     const w = el('div', 'pj-sign');
     const ink = el('div', 'pj-sign-ink');
-    ink.append(el('span', 'pj-sign-name', L('लोकराज पोख्रेल', 'Lok Raj Pokhrel', 'लोकराज पोख्रेल')));
+    ink.append(el('span', 'pj-sign-name', proOk ? pro.name : L('लोकराज पोख्रेल', 'Lok Raj Pokhrel', 'लोकराज पोख्रेल')));
     // Pen stroke: a long underline that loops back under the name, as a hand-made signature ends.
     const flourish = svg('svg', {viewBox: '0 0 260 40', width: 260, height: 40, 'aria-hidden': 'true', class: 'pj-sign-stroke'});
     flourish.append(svg('path', {d: 'M6 22 C46 12 92 30 140 20 C178 12 214 10 246 14 C254 15 252 24 240 26 C200 32 150 30 118 34', fill: 'none', stroke: '#1E3466', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}));
     ink.append(flourish);
     // Under the signature: the full name in print, with the title, then the role.
-    w.append(ink, el('span', 'pj-sign-printed', L('ज्यो./प्रा. लोकराज पोख्रेल', 'Jyo./Pro. Lok Raj Pokhrel', 'ज्यो./प्रा. लोकराज पोख्रेल')), el('span', 'pj-sign-role', L('प्रस्तुतकर्ता · ज्योतिष दर्शन', 'Presented by · Jyotisha Darshan', 'प्रस्तुतकर्ता · ज्योतिष दर्शन')));
+    if (proOk) w.append(ink, el('span', 'pj-sign-printed', (pro.title ? pro.title + ' ' : '') + pro.name), el('span', 'pj-sign-role', pro.role || L('ज्योतिषी', 'Jyotiṣī', 'ज्योतिषी')), el('span', 'pj-sign-role pj-credit', L('कुण्डली कक्षमा तयार', 'Prepared with Kundali Kaksha', 'कुंडली कक्ष में तैयार')));
+    else w.append(ink, el('span', 'pj-sign-printed', L('ज्यो./प्रा. लोकराज पोख्रेल', 'Jyo./Pro. Lok Raj Pokhrel', 'ज्यो./प्रा. लोकराज पोख्रेल')), el('span', 'pj-sign-role', L('प्रस्तुतकर्ता · ज्योतिष दर्शन', 'Presented by · Jyotisha Darshan', 'प्रस्तुतकर्ता · ज्योतिष दर्शन')));
     return w;
   }
 
@@ -613,6 +618,9 @@ export function initPatrika(E) {
     document.querySelectorAll('[data-price-pdf]').forEach(n => { n.textContent = priceText(r); });
     document.querySelectorAll('[data-price-milan]').forEach(n => { n.textContent = priceText(r); });
     document.querySelectorAll('[data-price-varsha]').forEach(n => { n.textContent = varshaPrice(r); });
+    document.querySelectorAll('[data-price-muhurta]').forEach(n => { n.textContent = muhurtaPrice(r); });
+    document.querySelectorAll('[data-price-restore]').forEach(n => { n.textContent = restorePrice(r); });
+    document.querySelectorAll('[data-price-pro]').forEach(n => { n.textContent = proPrice(r); });
     document.querySelectorAll('[data-price-review]').forEach(n => { n.textContent = reviewPrice(r); });
     document.querySelectorAll('[data-price-nama]').forEach(n => { n.textContent = namaPrice(r); });
     document.querySelectorAll('[data-price-consult]').forEach(n => { n.textContent = consultPrice(r, n.dataset.priceConsult); });
@@ -623,6 +631,9 @@ export function initPatrika(E) {
     ? (r === 'np' ? L('रु ३,०००', 'NPR 3,000', 'नेपाली रु 3,000') : r === 'in' ? L('भा.रु. २,०००', 'INR 2,000', '₹2,000') : L('CA$७५', 'CA$75', 'CA$75'))
     : (r === 'np' ? L('रु ४,०००', 'NPR 4,000', 'नेपाली रु 4,000') : r === 'in' ? L('भा.रु. ३,०००', 'INR 3,000', '₹3,000') : L('CA$१००', 'CA$100', 'CA$100'));
   const reviewPrice = r => r === 'np' ? L('रु १,५००', 'NPR 1,500', 'नेपाली रु 1,500') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : L('CA$३५', 'CA$35', 'CA$35');
+  const muhurtaPrice = r => r === 'np' ? L('रु २,१००', 'NPR 2,100', 'नेपाली रु 2,100') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : L('CA$५१', 'CA$51', 'CA$51');
+  const restorePrice = r => r === 'np' ? L('रु २,०००', 'NPR 2,000', 'नेपाली रु 2,000') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : L('CA$४५', 'CA$45', 'CA$45');
+  const proPrice = r => (r === 'np' ? L('रु ८,०००', 'NPR 8,000', 'नेपाली रु 8,000') : r === 'in' ? L('भा.रु. ६,०००', 'INR 6,000', '₹6,000') : L('CA$१९९', 'CA$199', 'CA$199')) + L(' / वर्ष', ' / year', ' / वर्ष');
   const namaPrice = r => r === 'np' ? L('रु १,५००', 'NPR 1,500', 'नेपाली रु 1,500') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : L('CA$४०', 'CA$40', 'CA$40');
   // Order and request emails (scrolls, matching documents, consultations), written in the page's language.
   function orderMails() {
@@ -655,6 +666,19 @@ export function initPatrika(E) {
         L('कुन फरकबारे जान्न चाहनुहुन्छ', 'Which difference you would like explained', 'कौन सा अंतर समझना चाहते हैं'), L('चिनाको फोटो: यो इमेलमा जोड्नुहोस्', 'Photo of the chinā: attach it to this email', 'चिना की फ़ोटो: इस ईमेल में जोड़ें')]},
       chart45: {what: L('४५ मिनेटको कुण्डली परामर्श (Zoom, ', 'a 45-minute chart consultation (Zoom, ', '45 मिनट का कुंडली परामर्श (Zoom, ') + consultPrice(region(), '45') + ')', fields: [...one, ...ask, ...zoom]},
       chart60: {what: L('६० मिनेटको कुण्डली परामर्श, जन्मपत्रिका PDF सहित (Zoom, ', 'a 60-minute chart consultation with the janmapatrikā PDF (Zoom, ', '60 मिनट का कुंडली परामर्श, जन्मपत्रिका PDF सहित (Zoom, ') + consultPrice(region(), '60') + ')', fields: [...one, ...ask, ...zoom]},
+      muhurta: {what: L('मुहूर्त (', 'a muhūrta (', 'मुहूर्त (') + muhurtaPrice(region()) + ')', fields: [
+        L('कुन कामका लागि (विवाह, गृहप्रवेश, व्रतबन्ध, न्वारन…)', 'What it is for (wedding, gṛhapraveśa, vratabandha, nwāran…)', 'किस कार्य के लिए (विवाह, गृहप्रवेश, यज्ञोपवीत, नामकरण…)'),
+        L('कुन अवधिभित्र (जस्तै फागुन–वैशाख, वा मिति)', 'Within which period (months or dates)', 'किस अवधि में (मास या तिथियाँ)'), L('कार्यक्रम हुने सहर र देश', 'City and country of the event', 'कार्यक्रम का शहर और देश'),
+        L('सम्बन्धित व्यक्तिको नाम र जन्म मिति, समय, स्थान', 'Name and date, time and place of birth of the person(s) concerned', 'संबंधित व्यक्ति का नाम और जन्म तिथि, समय, स्थान'), L('अन्य कुरा (बिदा, हल उपलब्धता…)', 'Anything else (holidays, venue dates…)', 'अन्य बातें (छुट्टी, स्थल की उपलब्धता…)')]},
+      restoreDigital: {what: L('पुरानो चिनाको डिजिटल पुनर्लेखन (', 'digital restoration of an old chinā (', 'पुरानी चिना का डिजिटल पुनर्लेखन (') + restorePrice(region()) + ')', fields: [
+        L('जातकको नाम', 'Name of the person', 'जातक का नाम'), L('चिना कसले र कहिले बनाएको (थाहा भए)', 'Who made the chinā and when (if known)', 'चिना किसने और कब बनाई (पता हो तो)'), L('चिनाको फोटो: सबै पाना यो इमेलमा जोड्नुहोस्', 'Photos of the chinā: attach every page to this email', 'चिना की फ़ोटो: सभी पृष्ठ इस ईमेल में जोड़ें')]},
+      restorePremium: {what: L('पुरानो चिना लोक्तामा हातले पुनर्लेखन (विशेष, CA$१५०)', 'an old chinā rewritten by hand on lokta (premium, CA$150)', 'पुरानी चिना लोकता पर हाथ से पुनर्लेखन (विशेष, CA$150)'), fields: [
+        L('जातकको नाम', 'Name of the person', 'जातक का नाम'), L('चिनाको फोटो: सबै पाना यो इमेलमा जोड्नुहोस्', 'Photos of the chinā: attach every page to this email', 'चिना की फ़ोटो: सभी पृष्ठ इस ईमेल में जोड़ें'), ...post]},
+      restoreStandard: {what: L('पुरानो चिना लोक्तामा हातले पुनर्लेखन (सामान्य, CA$९०)', 'an old chinā rewritten by hand on lokta (standard, CA$90)', 'पुरानी चिना लोकता पर हाथ से पुनर्लेखन (सामान्य, CA$90)'), fields: [
+        L('जातकको नाम', 'Name of the person', 'जातक का नाम'), L('चिनाको फोटो: सबै पाना यो इमेलमा जोड्नुहोस्', 'Photos of the chinā: attach every page to this email', 'चिना की फ़ोटो: सभी पृष्ठ इस ईमेल में जोड़ें'), ...post]},
+      pro: {what: L('ज्योतिषीका लागि वार्षिक लाइसेन्स (', 'the yearly licence for jyotiṣīs (', 'ज्योतिषियों के लिए वार्षिक लाइसेंस (') + proPrice(region()) + ')', fields: [
+        L('PDF मा छापिने पूरा नाम', 'Full name as it should print on the PDFs', 'PDF पर छपने वाला पूरा नाम'), L('पद वा उपाधि (जस्तै ज्यो., पं., डा.)', 'Title (e.g. Jyo., Pt., Dr.)', 'पद या उपाधि (जैसे ज्यो., पं., डॉ.)'),
+        L('नामको तलको पंक्ति (जस्तै ज्योतिषी, काठमाडौँ)', 'Line under the name (e.g. Jyotiṣī, Toronto)', 'नाम के नीचे की पंक्ति (जैसे ज्योतिषी, वाराणसी)'), L('फोन', 'Phone', 'फ़ोन')]},
       milanBundle: {what: L('६० मिनेट परामर्श र विशेष हस्तलिखित मिलान पत्र (CA$२००)', 'the 60-minute consultation with the premium handwritten matching document (CA$200)', '60 मिनट परामर्श और विशेष हस्तलिखित मिलान पत्र (CA$200)'), fields: [...groom, ...bride, ...gotra, ...zoom, ...post]}};
     for (const link of document.querySelectorAll('[data-order-mail]')) {
       const k = KINDS[link.dataset.orderMail];
@@ -691,6 +715,54 @@ export function initPatrika(E) {
     const c = b32(await sha('jd-milan-v1|' + order + '|fd91c39f9a18c37498c8d0693cc2542c'), 8);
     return c.slice(0, 4) + '-' + c.slice(4);
   }
+  // ---- Practitioner licence: a yearly code tied to the jyotiṣī's name and the last valid day ----
+  const PRO_KEY = 'kundali-pro';
+  let pro = (() => { try { return JSON.parse(localStorage.getItem(PRO_KEY) || 'null'); } catch (_) { return null; } })();
+  let proOk = false;
+  const normName = n => String(n || '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+  async function proCode(name, until) {
+    const c = b32(await sha('jd-pro-v1|' + normName(name) + '|' + until + '|fd91c39f9a18c37498c8d0693cc2542c'), 10);
+    return c.slice(0, 5) + '-' + c.slice(5);
+  }
+  const todayIso = () => new Date().toISOString().slice(0, 10);
+  async function checkPro() {
+    proOk = !!(pro && pro.name && pro.until >= todayIso() && (pro.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '') === (await proCode(pro.name, pro.until)).replace('-', ''));
+    document.documentElement.classList.toggle('is-pro', proOk);
+    applyLocks();
+    return proOk;
+  }
+  function openPro() {
+    const dlg = el('dialog', 'pj-dialog pro-dialog'); dlg.setAttribute('aria-labelledby', 'proTitle');
+    const close = el('button', 'pj-close', '×'); close.type = 'button'; close.setAttribute('aria-label', L('बन्द गर्नुहोस्', 'Close', 'बंद करें')); close.onclick = () => dlg.close();
+    const h = el('h2', null, L('ज्योतिषी लाइसेन्स', 'Jyotiṣī licence', 'ज्योतिषी लाइसेंस')); h.id = 'proTitle';
+    const form = el('form', 'pro-form');
+    const cur = pro || {};
+    const field = (key, label, hint, type = 'text') => { const lab = el('label'); const inp = el('input'); inp.name = key; inp.type = type; inp.value = cur[key] || ''; inp.autocomplete = 'off'; inp.maxLength = 60; lab.append(label, inp); if (hint) lab.append(el('small', null, hint)); form.append(lab); return inp; };
+    field('name', L('नाम (लाइसेन्समा जस्तै)', 'Name (exactly as on the licence)', 'नाम (लाइसेंस में जैसा)'));
+    field('title', L('पद वा उपाधि', 'Title', 'पद या उपाधि'), L('जस्तै ज्यो., पं., डा.', 'e.g. Jyo., Pt., Dr.', 'जैसे ज्यो., पं., डॉ.'));
+    field('role', L('नामको तलको पंक्ति', 'Line under the name', 'नाम के नीचे की पंक्ति'), L('जस्तै ज्योतिषी, काठमाडौँ', 'e.g. Jyotiṣī, Toronto', 'जैसे ज्योतिषी, वाराणसी'));
+    field('sealTop', L('छापको माथिल्लो अक्षर', 'Seal, upper ring', 'मुहर, ऊपरी घेरा'), L('खाली छाडे नाम', 'Your name if left empty', 'खाली छोड़ें तो नाम'));
+    field('sealBottom', L('छापको तल्लो अक्षर', 'Seal, lower ring', 'मुहर, निचला घेरा'), L('जस्तै सहर वा संस्था', 'e.g. a city or practice name', 'जैसे शहर या संस्था'));
+    field('until', L('लाइसेन्स मान्य मिति', 'Valid until', 'लाइसेंस मान्य तिथि'), '', 'date');
+    field('code', L('लाइसेन्स कोड', 'Licence code', 'लाइसेंस कोड'), 'XXXXX-XXXXX');
+    const msg = el('p', 'pj-msg'); msg.setAttribute('role', 'status');
+    const save = el('button', 'feature-btn', L('सुरक्षित गर्नुहोस्', 'Save', 'सहेजें')); save.type = 'submit';
+    const off = el('button', 'link-btn', L('लाइसेन्स हटाउनुहोस्', 'Remove licence', 'लाइसेंस हटाएँ')); off.type = 'button';
+    off.onclick = async () => { pro = null; try { localStorage.removeItem(PRO_KEY); } catch (_) {} await checkPro(); msg.textContent = L('लाइसेन्स हटाइयो।', 'Licence removed.', 'लाइसेंस हटाया गया।'); };
+    form.append(save, off, msg);
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const f = Object.fromEntries(new FormData(form)); for (const k in f) f[k] = String(f[k]).normalize('NFC').trim().replace(/\s+/g, ' ');
+      pro = f; try { localStorage.setItem(PRO_KEY, JSON.stringify(f)); } catch (_) {}
+      const ok = await checkPro();
+      msg.textContent = ok ? L('लाइसेन्स सक्रिय भयो। अब सबै PDF तपाईंको नाम र छापसहित बन्छन्।', 'Licence active. All PDFs now carry your name and seal.', 'लाइसेंस सक्रिय हुआ। अब सभी PDF आपके नाम और मुहर सहित बनती हैं।')
+        : f.until && f.until < todayIso() ? L('यो लाइसेन्सको म्याद सकियो।', 'This licence has expired.', 'इस लाइसेंस की अवधि समाप्त हो गई।')
+        : L('नाम, मिति र कोड मिलेनन्। लाइसेन्स इमेलमा जस्तै लेख्नुहोस्।', 'The name, date and code do not match. Enter them exactly as in the licence email.', 'नाम, तिथि और कोड मेल नहीं खाते। लाइसेंस ईमेल में जैसा है वैसा लिखें।');
+    };
+    dlg.append(close, h, el('p', null, L('ज्योतिष दर्शनबाट पाएको लाइसेन्सका विवरण राख्नुहोस्। विवरण यही उपकरणमा मात्र बस्छ।', 'Enter the details from your Jyotisha Darshan licence. They stay on this device only.', 'ज्योतिष दर्शन से मिले लाइसेंस का विवरण डालें। विवरण इसी उपकरण पर रहता है।')), form);
+    document.body.append(dlg); dlg.addEventListener('close', () => dlg.remove()); dlg.showModal();
+  }
+  byId('proOpen')?.addEventListener('click', openPro);
   const unlocked = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { return {}; } };
   const remember = (order, code) => { try { const u = unlocked(); u[order] = code; localStorage.setItem(KEY, JSON.stringify(u)); } catch (_) {} applyLocks(); };
   // Free view: D1, D9, planets, pañcāṅga and Viṃśottarī. Sections marked data-lock open for a chart whose PDF is unlocked.
@@ -700,7 +772,7 @@ export function initPatrika(E) {
     if (!res) return;
     let ok = false;
     if (d) { const order = await orderNumber(d), saved = unlocked()[order]; ok = !!saved && saved === await unlockCode(order); }
-    if (id === lockRun) res.classList.toggle('is-full', ok);
+    if (id === lockRun) res.classList.toggle('is-full', ok || proOk);
   }
   window.addEventListener('chartready', applyLocks);
   window.addEventListener('chartready', () => orderMails());
@@ -761,7 +833,7 @@ export function initPatrika(E) {
     if (!d) return;
     if (P.prepare) d = await P.prepare(d);
     const order = await P.order(d), saved = unlocked()[order];
-    const ok = saved && saved === await P.code(order);
+    const ok = proOk || (saved && saved === await P.code(order));
     dialog?.remove();
     dialog = el('dialog', 'pj-dialog'); dialog.setAttribute('aria-labelledby', 'pjDialogTitle');
     const close = el('button', 'pj-close', '×'); close.type = 'button'; close.setAttribute('aria-label', L('बन्द गर्नुहोस्', 'Close', 'बंद करें')); close.onclick = () => dialog.close();
@@ -774,7 +846,7 @@ export function initPatrika(E) {
     where.append(sel);
     if (!ok) body.append(where);
     if (ok) {
-      body.append(el('p', 'pj-ok', P.okText()));
+      body.append(el('p', 'pj-ok', proOk ? L('ज्योतिषी लाइसेन्स: ', 'Jyotiṣī licence: ', 'ज्योतिषी लाइसेंस: ') + pro.name + L(' (', ' (valid until ', ' (') + pro.until + L(' सम्म)', ')', ' तक)') : P.okText()));
     } else {
       const steps = el('ol', 'pj-steps');
       const r = region();
@@ -842,6 +914,7 @@ export function initPatrika(E) {
   byId('patrikaSampleBtn')?.addEventListener('click', () => { if (getPatrika()) openOrder(); else sample?.showModal(); });
   sample?.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => sample.close()));
   document.querySelector('[data-goto="check"]')?.addEventListener('click', e => { const c = byId('check'); if (getPatrika() && c && !c.hidden) { e.preventDefault(); c.scrollIntoView({behavior: 'smooth'}); } });
+  checkPro();
   return {build, varga, orderNumber, unlockCode, buildMilan, milanOrder, milanCode,
     setMilanSource: f => { milanSource = f; }, openMilanOrder: () => openOrder('milan')};
 }
