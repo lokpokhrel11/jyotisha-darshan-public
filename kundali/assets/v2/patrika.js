@@ -76,14 +76,14 @@ export function initPatrika(E) {
   }
 
   // Sheets 7–9 carry long tables, so they use a tighter table style.
-  function page(n, inner) {
-    const p = el('section', 'pj-page' + (n >= 7 && n <= 9 ? ' pj-compact' : ''));
+  function page(n, inner, total = SHEETS, compact = total === SHEETS && n >= 7 && n <= 9) {
+    const p = el('section', 'pj-page' + (compact ? ' pj-compact' : ''));
     p.append(el('div', 'pj-band pj-left'), el('div', 'pj-band pj-right'), el('div', 'pj-rule pj-left'), el('div', 'pj-rule pj-right'));
     if (n === 1) p.append(el('div', 'pj-cap pj-top'), el('div', 'pj-caprule pj-top'));
-    if (n === SHEETS) p.append(el('div', 'pj-cap pj-bottom'), el('div', 'pj-caprule pj-bottom'));
-    if (n === 1) p.classList.add('pj-first'); if (n === SHEETS) p.classList.add('pj-last');
+    if (n === total) p.append(el('div', 'pj-cap pj-bottom'), el('div', 'pj-caprule pj-bottom'));
+    if (n === 1) p.classList.add('pj-first'); if (n === total) p.classList.add('pj-last');
     const body = el('div', 'pj-body'); body.append(...inner); p.append(body);
-    p.append(el('div', 'pj-num', L('पाना ', 'Sheet ', 'पृष्ठ ') + nep(n) + ' / ' + nep(SHEETS)));
+    p.append(el('div', 'pj-num', L('पाना ', 'Sheet ', 'पृष्ठ ') + nep(n) + ' / ' + nep(total)));
     return p;
   }
   const heading = (text, sub) => { const w = el('div', 'pj-head'); w.append(el('h2', null, '॥ ' + text + ' ॥')); if (sub) w.append(el('p', null, sub)); return w; };
@@ -257,11 +257,9 @@ export function initPatrika(E) {
     return root;
   }
 
-  async function printPatrika() {
-    const d = getPatrika();
-    if (!d) return;
+  async function printDoc(root) {
     document.getElementById('patrika')?.remove();
-    const root = build(d); root.id = 'patrika';
+    root.id = 'patrika';
     document.body.append(root);
     document.documentElement.classList.add('pj-print');
     try { await Promise.all([...root.querySelectorAll('img')].map(i => i.decode())); } catch (_) {}
@@ -269,6 +267,171 @@ export function initPatrika(E) {
     const done = () => { document.documentElement.classList.remove('pj-print'); root.remove(); window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
     window.print();
+  }
+
+
+  // ---- कुण्डली मिलान report: eight sheets in the same design ----
+  const MILAN_SHEETS = 8;
+  let milanSource = null, milanExtra = {groom: '', bride: '', groomGotra: '', brideGotra: ''};
+  function buildMilan(m) {
+    const {groom, bride, match} = m, T = m.T();
+    const who = p => (p.who === 'groom' ? milanExtra.groom : milanExtra.bride) || p.name || (p.who === 'groom' ? L('वर', 'Groom', 'वर') : L('कन्या', 'Bride', 'कन्या'));
+    const pg = (n, inner, compact) => page(n, inner, MILAN_SHEETS, compact);
+    const root = el('div', 'pj-doc pj-milan'); root.lang = lang === 'en' ? 'en' : lang;
+    const showBs = p => p.chart.dates.bs && (lang === 'ne' || p.record.calendar === 'bs');
+    const dateText = p => L('ई.सं. ', 'AD ', 'ई. ') + nep(p.chart.dates.ad) + (showBs(p) ? ' · ' + L('वि.सं. ', 'BS ', 'वि.सं. ') + nep(p.chart.dates.bs) : '');
+    const signPos = v => signs[Math.floor(v / signSize)] + ' ' + nep(Math.floor((v % signSize) / unit)) + '°';
+    const house = (p, s) => ((s - p.asc + 12) % 12) + 1;
+    const enOrd = n => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({1: 'st', 2: 'nd', 3: 'rd'}[n % 10] || 'th'));
+    const ord = n => L(nep(n) + 'औँ', enOrd(n), nep(n) + 'वाँ');
+
+    // 1 · cover
+    const art = el('div', 'pj-art');
+    const frame = el('figure', 'pj-ganesha'); const img = el('img'); img.src = GANESHA_URL; img.alt = L('ऋद्धि सिद्धि गणपति', 'Riddhi-Siddhi Ganapati', 'ऋद्धि सिद्धि गणपति'); frame.append(img);
+    const kalash = mirror => { const k = el('img', 'pj-kalash' + (mirror ? ' pj-mirror' : '')); k.src = KALASH_URL; k.alt = ''; return k; };
+    art.append(kalash(false), frame, kalash(true));
+    root.append(pg(1, [art, el('p', 'pj-invocation', '॥ श्रीगणेशाय नमः ॥'), divider(),
+      (() => { const v = el('p', 'pj-verse'); v.append('मङ्गलं भगवान् विष्णुः मङ्गलं गरुडध्वजः ।', el('br'), 'मङ्गलं पुण्डरीकाक्षः मङ्गलायतनो हरिः ॥'); return v; })(),
+      divider(),
+      el('h1', 'pj-title', L('कुण्डली मिलान', 'Kuṇḍalī Milān', 'कुंडली मिलान')),
+      el('p', 'pj-subtitle', L('विवाहका लागि अष्टकूट गुण मिलान', 'Aṣṭakūṭa matching for marriage', 'विवाह के लिए अष्टकूट गुण मिलान')),
+      fields([[L('वर', 'Groom', 'वर'), who(groom)], [L('वरको गोत्र', 'Groom\'s gotra', 'वर का गोत्र'), milanExtra.groomGotra], [L('कन्या', 'Bride', 'कन्या'), who(bride)], [L('कन्याको गोत्र', 'Bride\'s gotra', 'कन्या का गोत्र'), milanExtra.brideGotra]]),
+      el('p', 'pj-blessing', '॥ शुभमस्तु ॥')]));
+
+    // 2 · both births and their avakahaḍā
+    const a = m.avak(groom), b = m.avak(bride);
+    const both = (label, f) => [label, f(groom), f(bride)];
+    root.append(pg(2, [heading(L('जन्म विवरण', 'Birth details', 'जन्म विवरण'), L('वर र कन्याको जन्म, लग्न र अवकहडा', 'Birth, lagna and avakahaḍā of the groom and bride', 'वर और कन्या का जन्म, लग्न और अवकहड़ा')),
+      table(['', L('वर', 'Groom', 'वर'), L('कन्या', 'Bride', 'कन्या')], [
+        both(L('नाम', 'Name', 'नाम'), who),
+        both(L('जन्म मिति', 'Date of birth', 'जन्म तिथि'), dateText),
+        both(L('जन्म समय', 'Time of birth', 'जन्म समय'), p => nep(p.record.time) + ' · UTC ' + p.chart.metadata.offset),
+        both(L('जन्म स्थान', 'Birthplace', 'जन्म स्थान'), p => p.place),
+        both(L('लग्न', 'Lagna', 'लग्न'), p => signPos(p.chart.position[0])),
+        both(L('जन्म राशि', 'Moon sign', 'जन्म राशि'), p => signs[p.moon.sign]),
+        both(L('नक्षत्र · पाउ', 'Nakṣatra · pāda', 'नक्षत्र · चरण'), p => nakshatras[p.moon.nak].name + ' · ' + nep(p.moon.pada + 1)),
+        [L('राशि स्वामी', 'Sign lord', 'राशि स्वामी'), a.lord, b.lord],
+        [L('वर्ण', 'Varṇa', 'वर्ण'), a.varna, b.varna], [L('वश्य', 'Vaśya', 'वश्य'), a.vashya, b.vashya],
+        [L('योनि', 'Yoni', 'योनि'), a.yoni, b.yoni], [L('गण', 'Gaṇa', 'गण'), a.gana, b.gana], [L('नाडी', 'Nāḍī', 'नाड़ी'), a.nadi, b.nadi]], [28, 36, 36])]));
+
+    // 3 · lagna and navāṃśa charts of both
+    const bodiesOf = (p, d9) => (d9 ? p.d9 : p.signs).map((sg, i) => ({sign: sg, label: planetShort[i]}));
+    const grid = el('div', 'pj-grid');
+    grid.append(chart(300, L('वर · लग्न कुण्डली', 'Groom · lagna chart', 'वर · लग्न कुंडली'), groom.asc, bodiesOf(groom)), chart(300, L('वर · नवांश (D9)', 'Groom · navāṃśa (D9)', 'वर · नवांश (D9)'), groom.d9asc, bodiesOf(groom, true)),
+      chart(300, L('कन्या · लग्न कुण्डली', 'Bride · lagna chart', 'कन्या · लग्न कुंडली'), bride.asc, bodiesOf(bride)), chart(300, L('कन्या · नवांश (D9)', 'Bride · navāṃśa (D9)', 'कन्या · नवांश (D9)'), bride.d9asc, bodiesOf(bride, true)));
+    root.append(pg(3, [heading(L('कुण्डली', 'Charts', 'कुंडली'), L('विवाहमा नवांशलाई लग्न कुण्डलीजत्तिकै महत्त्व दिइन्छ', 'In marriage the navāṃśa is weighed alongside the lagna chart', 'विवाह में नवांश को लग्न कुंडली जितना ही महत्व दिया जाता है')), grid]));
+
+    // 4 · aṣṭakūṭa
+    const about = {
+      varna: L('स्वभाव र कर्तव्यको तह', 'Temperament and duty', 'स्वभाव और कर्तव्य का स्तर'),
+      vashya: L('पारस्परिक आकर्षण र प्रभाव', 'Mutual attraction and influence', 'परस्पर आकर्षण और प्रभाव'),
+      tara: L('जन्म नक्षत्रबाट गनिने तारा, भाग्य र कुशलता', 'Tārā counted between birth stars: fortune and wellbeing', 'जन्म नक्षत्र से गिनी जाने वाली तारा: भाग्य और कुशलता'),
+      yoni: L('स्वाभाविक र शारीरिक अनुकूलता', 'Natural and physical compatibility', 'स्वाभाविक और शारीरिक अनुकूलता'),
+      maitri: L('राशि स्वामीको मित्रता, मानसिक मेल', 'Friendship of the sign lords: meeting of minds', 'राशि स्वामी की मित्रता: मानसिक मेल'),
+      gana: L('देव, मनुष्य, राक्षस स्वभाव', 'Deva, manuṣya or rākṣasa nature', 'देव, मनुष्य, राक्षस स्वभाव'),
+      bhakoot: L('चन्द्र राशिको परस्पर स्थान, परिवार र समृद्धि', 'Placement of the Moon signs: family and prosperity', 'चंद्र राशि का परस्पर स्थान: परिवार और समृद्धि'),
+      nadi: L('नाडी, सन्तान र स्वास्थ्यको परम्परागत सङ्केत', 'Nāḍī: the traditional sign for children and health', 'नाड़ी: संतान और स्वास्थ्य का पारंपरिक संकेत')};
+    const rows4 = match.kootas.map(k => [m.kootaName(k.id), about[k.id], m.kootaValue(k, 'groom'), m.kootaValue(k, 'bride'), m.score(k.score) + ' / ' + nep(k.max)]);
+    rows4.push([L('जम्मा', 'Total', 'कुल'), '', '', '', m.score(match.total) + ' / ' + nep(36)]);
+    const total = el('p', 'pj-milan-total', m.score(match.total) + ' / ' + nep(36) + L(' गुण', ' guṇas', ' गुण'));
+    root.append(pg(4, [heading(L('अष्टकूट गुण मिलान', 'Aṣṭakūṭa guṇa matching', 'अष्टकूट गुण मिलान'), L('जन्म नक्षत्र र चन्द्र राशिबाट आठ कूट', 'Eight kūṭas from the birth nakṣatra and Moon sign', 'जन्म नक्षत्र और चंद्र राशि से आठ कूट')),
+      table([L('कूट', 'Kūṭa', 'कूट'), L('के हेरिन्छ', 'What it looks at', 'क्या देखा जाता है'), L('वर', 'Groom', 'वर'), L('कन्या', 'Bride', 'कन्या'), L('गुण', 'Guṇa', 'गुण')], rows4, [14, 38, 17, 17, 14]),
+      total, el('p', 'pj-milan-band', m.bandText(m.band(match.total))),
+      el('p', 'pj-note', L('तारा कूटमा कन्याको नक्षत्रबाट वरको र वरको नक्षत्रबाट कन्याको नक्षत्र गनिन्छ; ९ ले भाग गर्दा ३, ५ वा ७ शेष आए प्रतिकूल मानिन्छ। वश्य र गणका तालिका परम्पराअनुसार केही फरक हुन्छन्; यहाँ प्रचलित उत्तर भारतीय तालिका प्रयोग गरिएको छ।',
+        'For tārā, the groom\'s star is counted from the bride\'s and the bride\'s from the groom\'s; a remainder of 3, 5 or 7 after dividing by 9 is unfavourable. Vaśya and gaṇa tables differ a little between traditions; the common North Indian table is used here.',
+        'तारा कूट में कन्या के नक्षत्र से वर का और वर के नक्षत्र से कन्या का नक्षत्र गिना जाता है; 9 से भाग देने पर 3, 5 या 7 शेष आए तो प्रतिकूल माना जाता है। वश्य और गण की तालिकाएँ परंपरा अनुसार कुछ अलग होती हैं; यहाँ प्रचलित उत्तर भारतीय तालिका प्रयोग की गई है।'))]));
+
+    // 5 · nāḍī, bhakūṭa and gaṇa doṣa
+    const nadiKoota = match.kootas[7], bhak = match.kootas[6];
+    const pairName = n => ({2: L('द्विर्द्वादश (२/१२)', 'Dvirdvādaśa (2/12)', 'द्विर्द्वादश (2/12)'), 12: L('द्विर्द्वादश (२/१२)', 'Dvirdvādaśa (2/12)', 'द्विर्द्वादश (2/12)'), 5: L('नवपञ्चम (५/९)', 'Navapañcama (5/9)', 'नवपंचम (5/9)'), 9: L('नवपञ्चम (५/९)', 'Navapañcama (5/9)', 'नवपंचम (5/9)'), 6: L('षडाष्टक (६/८)', 'Ṣaḍāṣṭaka (6/8)', 'षडाष्टक (6/8)'), 8: L('षडाष्टक (६/८)', 'Ṣaḍāṣṭaka (6/8)', 'षडाष्टक (6/8)')})[n];
+    const exName = x => ({
+      sameSignOtherNak: L('दुवैको राशि एउटै तर नक्षत्र फरक', 'Same Moon sign, different nakṣatra', 'दोनों की राशि एक पर नक्षत्र अलग'),
+      sameNakOtherSign: L('नक्षत्र एउटै तर राशि फरक', 'Same nakṣatra, different Moon sign', 'नक्षत्र एक पर राशि अलग'),
+      sameNakOtherPada: L('नक्षत्र एउटै तर पाउ फरक', 'Same nakṣatra, different pāda', 'नक्षत्र एक पर चरण अलग'),
+      sameLord: L('दुवै राशिका स्वामी एउटै ग्रह', 'Both Moon signs have the same lord', 'दोनों राशियों का स्वामी एक ही ग्रह'),
+      friendLords: L('दुवै राशि स्वामी परस्पर मित्र', 'The two sign lords are mutual friends', 'दोनों राशि स्वामी परस्पर मित्र')})[x];
+    const doshaBlock = (title, present, detail, exceptions) => {
+      const w = el('div', 'pj-dosha' + (present ? ' pj-dosha-on' : ''));
+      w.append(el('h3', 'pj-sub', title + ': ' + (present ? L('छ', 'present', 'है') : L('छैन', 'not present', 'नहीं है'))), el('p', null, detail));
+      if (present) w.append(el('p', null, exceptions.length ? L('प्रचलित परिहार: ', 'Common parihāra: ', 'प्रचलित परिहार: ') + exceptions.map(exName).join('; ') + L('। यसले दोष कम हुने मानिन्छ।', '. This is held to reduce the doṣa.', '। इससे दोष कम माना जाता है।') : L('प्रचलित परिहार लागू भएन।', 'None of the common parihāras applies.', 'प्रचलित परिहार लागू नहीं हुआ।')));
+      return w;
+    };
+    root.append(pg(5, [heading(L('नाडी, भकूट र गण', 'Nāḍī, bhakūṭa and gaṇa', 'नाड़ी, भकूट और गण'), L('मिलानका तीन मुख्य दोष', 'The three main doṣas of matching', 'मिलान के तीन मुख्य दोष')),
+      doshaBlock(L('नाडी दोष', 'Nāḍī doṣa', 'नाड़ी दोष'), match.nadiDosha,
+        L('वरको नाडी ', 'The groom\'s nāḍī is ', 'वर की नाड़ी ') + T.nadi[nadiKoota.groom] + L(' र कन्याको ', ' and the bride\'s ', ' और कन्या की ') + T.nadi[nadiKoota.bride] + L('। दुवैको नाडी एउटै भए नाडी दोष मानिन्छ र नाडी कूटका ८ गुण पाइँदैनन्।', '. When both share a nāḍī it is nāḍī doṣa and the 8 guṇas of nāḍī are lost.', '। दोनों की नाड़ी एक हो तो नाड़ी दोष माना जाता है और नाड़ी कूट के 8 गुण नहीं मिलते।'), match.nadiExceptions),
+      doshaBlock(L('भकूट दोष', 'Bhakūṭa doṣa', 'भकूट दोष'), match.bhakootDosha,
+        L('कन्याको राशिबाट वरको राशि ', 'Counted from the bride\'s Moon sign, the groom\'s is the ', 'कन्या की राशि से वर की राशि ') + ord(bhak.count) + L(' र वरको राशिबाट कन्याको ', ', and from the groom\'s the bride\'s is the ', ' और वर की राशि से कन्या की ') + ord(bhak.back) + L('।', '.', '।') + (match.bhakootDosha ? ' ' + pairName(bhak.count) + L(' स्थितिलाई भकूट दोष मानिन्छ।', ' placement counts as bhakūṭa doṣa.', ' स्थिति को भकूट दोष माना जाता है।') : ''), match.bhakootExceptions),
+      doshaBlock(L('गण दोष', 'Gaṇa doṣa', 'गण दोष'), match.ganaZero,
+        L('वरको गण ', 'The groom\'s gaṇa is ', 'वर का गण ') + T.gana[match.kootas[5].groom] + L(' र कन्याको ', ' and the bride\'s ', ' और कन्या का ') + T.gana[match.kootas[5].bride] + L('। गण कूटमा ० गुण आए गण दोष भनिन्छ।', '. A gaṇa score of 0 is called gaṇa doṣa.', '। गण कूट में 0 गुण आए तो गण दोष कहा जाता है।'), []),
+      el('p', 'pj-note', L('परिहारहरू प्रचलित मत हुन्। अन्तिम निर्णयअघि अनुभवी ज्योतिषीसँग दुवै कुण्डली हेराउने चलन छ।',
+        'The parihāras are common practice. The custom is to have an experienced jyotiṣī look at both charts before deciding.',
+        'परिहार प्रचलित मत हैं। अंतिम निर्णय से पहले अनुभवी ज्योतिषी से दोनों कुंडली दिखाने की परंपरा है।'))]));
+
+    // 6 · maṅgala doṣa with the three verses from the course
+    const verse = lines => { const v = el('p', 'pj-verse pj-verse-sm'); lines.forEach((t, i) => { if (i) v.append(el('br')); v.append(t); }); return v; };
+    const cancelName = c => ({saturn: L('शनि १, ४, ७, ९ वा १२ औँ भावमा', 'Saturn in house 1, 4, 7, 9 or 12', 'शनि 1, 4, 7, 9 या 12वें भाव में'), moonVenus2: L('चन्द्र र शुक्र दोस्रो भावमा', 'Moon and Venus in the 2nd house', 'चंद्र और शुक्र दूसरे भाव में'),
+      jupiterAspect: L('बृहस्पतिको मङ्गलमाथि दृष्टि', 'Jupiter aspects Mars', 'बृहस्पति की मंगल पर दृष्टि'), rahuKendra: L('राहु केन्द्रमा', 'Rāhu in a kendra', 'राहु केंद्र में'), marsRahu: L('मङ्गल र राहु एउटै राशिमा', 'Mars and Rāhu in one sign', 'मंगल और राहु एक राशि में')})[c];
+    const mrow = (label, f) => [label, f(groom), f(bride)];
+    const yes = v => v ? L('छ', 'Yes', 'है') : L('छैन', 'No', 'नहीं');
+    const bothMangal = groom.mangala.dosha && bride.mangala.dosha;
+    root.append(pg(6, [heading(L('भौम (मङ्गल) दोष', 'Maṅgala (bhauma) doṣa', 'भौम (मंगल) दोष'), L('सूर्य पञ्चाङ्गको अवकहडा पृष्ठका श्लोक', 'Verses from the avakahaḍā page of the Sūrya Pañcāṅga', 'सूर्य पंचांग के अवकहड़ा पृष्ठ के श्लोक')),
+      verse(['लग्ने व्यये च पाताले जामित्रे चाष्टमे कुजे ।', 'पत्नी हन्ति स्वभर्तारं भर्ता भार्यां न संशयः ॥']),
+      verse(['जामित्रे च यदा सौरिर्लग्ने वा हिबुकेऽथवा ।', 'नवमे द्वादशे चैव भौमदोषो न विद्यते ॥']),
+      verse(['न मङ्गली चन्द्रभृगू द्वितीये न मङ्गली पश्यति यस्य जीवः ।', 'न मङ्गली केन्द्रगते च राहौ न मङ्गली मङ्गलराहुयोगे ॥']),
+      table(['', L('वर', 'Groom', 'वर'), L('कन्या', 'Bride', 'कन्या')], [
+        mrow(L('मङ्गल लग्नबाट', 'Mars from the lagna', 'मंगल लग्न से'), p => ord(p.mangala.fromLagna) + L(' भाव', ' house', ' भाव')),
+        mrow(L('भौम दोष (१, ४, ७, ८, १२)', 'Maṅgala doṣa (1, 4, 7, 8, 12)', 'भौम दोष (1, 4, 7, 8, 12)'), p => yes(p.mangala.dosha)),
+        mrow(L('परिहार', 'Parihāra', 'परिहार'), p => p.mangala.dosha ? (p.mangala.cancels.map(cancelName).join('; ') || L('श्लोकका परिहार लागू भएनन्', 'None from the verses applies', 'श्लोक के परिहार लागू नहीं')) : '—'),
+        mrow(L('चन्द्रबाट मङ्गल', 'Mars from the Moon', 'चंद्र से मंगल'), p => ord(p.mangala.fromMoon) + L(' भाव', ' house', ' भाव')),
+        mrow(L('शुक्रबाट मङ्गल', 'Mars from Venus', 'शुक्र से मंगल'), p => ord(p.mangala.fromVenus) + L(' भाव', ' house', ' भाव'))], [34, 33, 33]),
+      el('p', 'pj-note', (bothMangal ? L('दुवैमा भौम दोष भएकाले प्रचलित मतमा दोष साम्य मानिन्छ। ', 'Both have maṅgala doṣa, which common practice treats as balancing out. ', 'दोनों में भौम दोष होने से प्रचलित मत में दोष साम्य माना जाता है। ') : '') +
+        L('श्लोकमा लग्नबाट १, ४, ७, ८ र १२ भाव छन्; केही परम्परामा दोस्रो भाव पनि गनिन्छ। चन्द्र र शुक्रबाट पनि हेर्ने चलन भएकाले ती सन्दर्भका लागि देखाइएका छन्। श्लोकको कठोर भाषा परम्परागत कथन हो; यसलाई डर वा दोषारोपणको आधार बनाउनु हुँदैन।',
+          'The verse counts houses 1, 4, 7, 8 and 12 from the lagna; some traditions also count the 2nd. Some also look from the Moon and Venus, so those are shown for reference. The verse\'s harsh words are a traditional statement and are no reason for fear or blame.',
+          'श्लोक में लग्न से 1, 4, 7, 8 और 12 भाव हैं; कुछ परंपराओं में दूसरा भाव भी गिना जाता है। चंद्र और शुक्र से भी देखने की परंपरा होने से वे संदर्भ के लिए दिखाए गए हैं। श्लोक की कठोर भाषा पारंपरिक कथन है; इसे भय या दोषारोपण का आधार नहीं बनाना चाहिए।'))]));
+
+    // 7 · seventh house and running daśā
+    const lord7 = p => [2,5,3,1,0,3,5,2,4,6,6,4][(p.asc + 6) % 12];
+    const inHouse = (p, h) => p.signs.map((sg, i) => [sg, i]).filter(([sg]) => house(p, sg) === h).map(([, i]) => planets[i]).join(', ') || '—';
+    const at = (p, i) => signs[p.signs[i]] + ' · ' + ord(house(p, p.signs[i])) + L(' भाव', ' house', ' भाव');
+    const now = Date.now();
+    const dashaNow = p => { const i = p.dashas.findIndex(x => x.end > now); return i < 0 ? null : [p.dashas[i], p.dashas[i + 1]]; };
+    const ad = ms => nep(new Date(ms).toISOString().slice(0, 10));
+    const dRow = (p, k) => { const d = dashaNow(p); if (!d || !d[k]) return '—'; return planets[d[k].lord] + ' · ' + ad(d[k].start) + L(' देखि ', ' to ', ' से ') + ad(d[k].end); };
+    root.append(pg(7, [heading(L('सप्तम भाव र दशा', 'Seventh house and daśā', 'सप्तम भाव और दशा'), L('विवाहको भाव, कारक ग्रह र चलिरहेको महादशा', 'The house of marriage, its significators and the running mahādaśā', 'विवाह का भाव, कारक ग्रह और चल रही महादशा')),
+      table(['', L('वर', 'Groom', 'वर'), L('कन्या', 'Bride', 'कन्या')], [
+        mrow(L('सप्तम भावको राशि', 'Sign of the 7th house', 'सप्तम भाव की राशि'), p => signs[(p.asc + 6) % 12]),
+        mrow(L('सप्तमेश', '7th lord', 'सप्तमेश'), p => planets[lord7(p)] + ' · ' + at(p, lord7(p))),
+        mrow(L('सप्तममा ग्रह', 'Planets in the 7th', 'सप्तम में ग्रह'), p => inHouse(p, 7)),
+        mrow(L('शुक्र (विवाहको कारक)', 'Venus (significator of marriage)', 'शुक्र (विवाह का कारक)'), p => at(p, 5)),
+        mrow(L('बृहस्पति (पतिको कारक)', 'Jupiter (significator of the husband)', 'बृहस्पति (पति का कारक)'), p => at(p, 4)),
+        mrow(L('नवांश लग्न', 'Navāṃśa lagna', 'नवांश लग्न'), p => signs[p.d9asc]),
+        mrow(L('नवांशमा शुक्र', 'Venus in the navāṃśa', 'नवांश में शुक्र'), p => signs[p.d9[5]]),
+        mrow(L('चलिरहेको महादशा', 'Running mahādaśā', 'चल रही महादशा'), p => dRow(p, 0)),
+        mrow(L('अर्को महादशा', 'Next mahādaśā', 'अगली महादशा'), p => dRow(p, 1))], [30, 35, 35]),
+      el('p', 'pj-note', L('परम्परामा वरका लागि शुक्र र कन्याका लागि बृहस्पति तथा दुवैका लागि सप्तम भाव र सप्तमेशलाई विवाहको मुख्य सङ्केत मानिन्छ। दशा जन्मक्षणदेखि ३६५.२५ दिनको वर्षले ई.सं. मितिमा गनिएको छ। यो तालिका तथ्य मात्र हो; फलादेश योग्य ज्योतिषीले दुवै कुण्डली हेरेर गर्छन्।',
+        'Tradition reads marriage mainly from the 7th house and its lord, with Venus for the groom and Jupiter for the bride. Daśā dates count 365.25-day years from the moment of birth, in AD. This table gives facts only; a qualified jyotiṣī reads both charts for interpretation.',
+        'परंपरा में वर के लिए शुक्र और कन्या के लिए बृहस्पति तथा दोनों के लिए सप्तम भाव और सप्तमेश को विवाह का मुख्य संकेत माना जाता है। दशा जन्म क्षण से 365.25 दिन के वर्ष से ई. तिथि में गिनी गई है। यह तालिका केवल तथ्य है; फलादेश योग्य ज्योतिषी दोनों कुंडली देखकर करते हैं।'))]));
+
+    // 8 · summary, blessing, seal and signature
+    const summary = el('ul', 'pj-summary');
+    const li = t => summary.append(el('li', null, t));
+    li(L('अष्टकूट गुण: ', 'Aṣṭakūṭa guṇas: ', 'अष्टकूट गुण: ') + m.score(match.total) + ' / ' + nep(36) + '. ' + m.bandText(m.band(match.total)));
+    li(L('नाडी दोष: ', 'Nāḍī doṣa: ', 'नाड़ी दोष: ') + yes(match.nadiDosha) + (match.nadiDosha && match.nadiExceptions.length ? L(' (प्रचलित परिहार सहित)', ' (with a common parihāra)', ' (प्रचलित परिहार सहित)') : ''));
+    li(L('भकूट दोष: ', 'Bhakūṭa doṣa: ', 'भकूट दोष: ') + yes(match.bhakootDosha) + (match.bhakootDosha && match.bhakootExceptions.length ? L(' (प्रचलित परिहार सहित)', ' (with a common parihāra)', ' (प्रचलित परिहार सहित)') : ''));
+    li(L('भौम दोष: वर ', 'Maṅgala doṣa: groom ', 'भौम दोष: वर ') + yes(groom.mangala.dosha) + L(', कन्या ', ', bride ', ', कन्या ') + yes(bride.mangala.dosha) + (bothMangal ? L(' (दोष साम्य)', ' (balanced)', ' (दोष साम्य)') : ''));
+    const today = new Date();
+    const calc = 'Moshier / Swiss Ephemeris · ' + ayanNames[groom.record.ayan] + ' · ' + (groom.record.node === 'mean' ? L('मध्यम राहु', 'mean Rāhu', 'मध्यम राहु') : L('स्पष्ट राहु', 'true Rāhu', 'स्पष्ट राहु'));
+    const foot = el('div', 'pj-foot'); foot.append(seal(), signature());
+    root.append(pg(8, [heading(L('निष्कर्ष र शुभकामना', 'Summary and blessing', 'निष्कर्ष और शुभकामना')), summary,
+      (() => { const t = el('div', 'pj-space pj-tippani pj-tippani-sm'); t.append(el('span', 'pj-tippani-label', L('टिप्पणी', 'Notes', 'टिप्पणी'))); return t; })(),
+      verse(['समञ्जन्तु विश्वे देवाः समापो हृदयानि नौ ।', 'सं मातरिश्वा सं धाता समु देष्ट्री दधातु नौ ॥']),
+      el('p', 'pj-cite', L('ऋग्वेद १०.८५.४७', 'Ṛgveda 10.85.47', 'ऋग्वेद 10.85.47')),
+      el('p', 'pj-blessing pj-big', '॥ शुभं भवतु ॥'),
+      divider(),
+      fields([[L('तयार गरिएको मिति', 'Prepared on', 'तैयार करने की तिथि'), nep(today.toISOString().slice(0, 10))], [L('गणना आधार', 'Calculation', 'गणना आधार'), calc]]),
+      foot,
+      el('p', 'pj-note', L('यो मिलान परम्परागत अष्टकूट पद्धतिमा आधारित सांस्कृतिक अध्ययन हो, वैज्ञानिक परीक्षण होइन। विवाहको निर्णय दुवै व्यक्ति र परिवारको हो।', 'This matching is a cultural study by the traditional aṣṭakūṭa method, not a scientific test. The decision to marry belongs to the two people and their families.', 'यह मिलान पारंपरिक अष्टकूट पद्धति पर आधारित सांस्कृतिक अध्ययन है, वैज्ञानिक परीक्षण नहीं। विवाह का निर्णय दोनों व्यक्ति और परिवार का है।'))]));
+    return root;
   }
 
   // ---- Order: sample preview, PayPal payment, unlock code ----
@@ -289,24 +452,45 @@ export function initPatrika(E) {
     return /Kathmandu|Katmandu/.test(tz) ? 'np' : /Kolkata|Calcutta/.test(tz) ? 'in' : 'other';
   };
   const setRegion = r => { try { localStorage.setItem(REGION_KEY, r); } catch (_) {} applyRegion(); };
+  // The janmapatrikā PDF and the milān report PDF cost the same.
   const priceText = r => r === 'np' ? L('रु ५००', 'NPR 500', 'नेपाली रु 500') : r === 'in' ? L('भा.रु. ५००', 'INR 500', '₹500') : L('CA$२०', 'CA$20', 'CA$20');
   function applyRegion() {
     const r = region();
     document.querySelectorAll('[data-region-hide]').forEach(n => { n.hidden = n.dataset.regionHide.split(' ').includes(r); });
     document.querySelectorAll('[data-price-pdf]').forEach(n => { n.textContent = priceText(r); });
+    document.querySelectorAll('[data-price-milan]').forEach(n => { n.textContent = priceText(r); });
+    document.querySelectorAll('[data-price-consult]').forEach(n => { n.textContent = consultPrice(r, n.dataset.priceConsult); });
+    orderMails();
   }
-  // Order emails for the handwritten scrolls, written in the page's language.
+  // Zoom consultation prices by region (Nepal and India pay a local price).
+  const consultPrice = (r, min) => min === '45'
+    ? (r === 'np' ? L('रु ३,०००', 'NPR 3,000', 'नेपाली रु 3,000') : r === 'in' ? L('भा.रु. २,०००', 'INR 2,000', '₹2,000') : L('CA$७५', 'CA$75', 'CA$75'))
+    : (r === 'np' ? L('रु ४,०००', 'NPR 4,000', 'नेपाली रु 4,000') : r === 'in' ? L('भा.रु. ३,०००', 'INR 3,000', '₹3,000') : L('CA$१००', 'CA$100', 'CA$100'));
+  // Order and request emails (scrolls, matching documents, consultations), written in the page's language.
   function orderMails() {
+    const person = who => [L(who[0] + 'को नाम', who[1] + '\'s name', who[2] + ' का नाम'), L(who[0] + 'को जन्म मिति (वि.सं. वा ई.सं.)', who[1] + '\'s date of birth (AD or BS)', who[2] + ' की जन्म तिथि (ई. या वि.सं.)'),
+      L(who[0] + 'को जन्म समय', who[1] + '\'s time of birth', who[2] + ' का जन्म समय'), L(who[0] + 'को जन्म स्थान', who[1] + '\'s place of birth', who[2] + ' का जन्म स्थान')];
+    const groom = person(['वर', 'Groom', 'वर']), bride = person(['कन्या', 'Bride', 'कन्या']);
+    const gotra = [L('वरको गोत्र', 'Groom\'s gotra', 'वर का गोत्र'), L('कन्याको गोत्र', 'Bride\'s gotra', 'कन्या का गोत्र')];
+    const post = [L('पठाउने ठेगाना (उत्तर अमेरिका)', 'Mailing address (North America)', 'भेजने का पता (उत्तर अमेरिका)'), L('फोन', 'Phone', 'फ़ोन')];
+    const zoom = [L('सजिलो हुने मिति र समय (दुई तीनवटा विकल्प)', 'Dates and times that suit you (two or three choices)', 'सुविधाजनक तिथि और समय (दो-तीन विकल्प)'), L('तपाईंको समय क्षेत्र वा सहर', 'Your time zone or city', 'आपका समय क्षेत्र या शहर')];
+    const KINDS = {
+      premium: {what: L('हस्तलिखित लोक्ता जन्मपत्रिका (विशेष संस्करण)', 'the handwritten lokta janmapatrikā (premium edition)', 'नेपाली हस्तनिर्मित लोकता कागज पर हस्तलिखित जन्मपत्रिका (विशेष संस्करण)'), scroll: true},
+      standard: {what: L('हस्तलिखित लोक्ता जन्मपत्रिका (सामान्य संस्करण)', 'the handwritten lokta janmapatrikā (standard edition)', 'नेपाली हस्तनिर्मित लोकता कागज पर हस्तलिखित जन्मपत्रिका (सामान्य संस्करण)'), scroll: true},
+      milanPremium: {what: L('हस्तलिखित मिलान पत्र (विशेष, काठको डन्डीमा)', 'the handwritten matching document (premium, on a wooden rod)', 'हस्तलिखित मिलान पत्र (विशेष, लकड़ी के डंडे पर)'), fields: [...groom, ...bride, ...gotra, ...post]},
+      milanStandard: {what: L('हस्तलिखित मिलान पत्र (सामान्य)', 'the handwritten matching document (standard)', 'हस्तलिखित मिलान पत्र (सामान्य)'), fields: [...groom, ...bride, ...gotra, ...post]},
+      consult45: {what: L('४५ मिनेटको मिलान परामर्श (Zoom, ', 'a 45-minute matching consultation (Zoom, ', '45 मिनट का मिलान परामर्श (Zoom, ') + consultPrice(region(), '45') + ')', fields: [...groom, ...bride, ...zoom]},
+      consult60: {what: L('६० मिनेटको मिलान परामर्श, रिपोर्ट PDF सहित (Zoom, ', 'a 60-minute matching consultation with the report PDF (Zoom, ', '60 मिनट का मिलान परामर्श, रिपोर्ट PDF सहित (Zoom, ') + consultPrice(region(), '60') + ')', fields: [...groom, ...bride, ...zoom]},
+      milanBundle: {what: L('६० मिनेट परामर्श र विशेष हस्तलिखित मिलान पत्र (CA$२००)', 'the 60-minute consultation with the premium handwritten matching document (CA$200)', '60 मिनट परामर्श और विशेष हस्तलिखित मिलान पत्र (CA$200)'), fields: [...groom, ...bride, ...gotra, ...zoom, ...post]}};
     for (const link of document.querySelectorAll('[data-order-mail]')) {
-      const premium = link.dataset.orderMail === 'premium';
-      const edition = premium ? L('विशेष संस्करण', 'premium edition', 'विशेष संस्करण') : L('सामान्य संस्करण', 'standard edition', 'सामान्य संस्करण');
-      const subject = L('हस्तलिखित जन्मपत्रिका अर्डर: ', 'Order: handwritten janmapatrikā, ', 'हस्तलिखित जन्मपत्रिका ऑर्डर: ') + edition;
-      const fields = [
+      const k = KINDS[link.dataset.orderMail];
+      if (!k) continue;
+      const fields = k.fields || [
         L('जातकको नाम', 'Name of the person', 'जातक का नाम'), L('पिताको नाम', 'Father\'s name', 'पिता का नाम'), L('माताको नाम', 'Mother\'s name', 'माता का नाम'),
         L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र'), L('जन्म मिति (वि.सं. वा ई.सं.)', 'Date of birth (AD or BS)', 'जन्म तिथि (ई. या वि.सं.)'),
-        L('जन्म समय', 'Time of birth', 'जन्म समय'), L('जन्म स्थान', 'Place of birth', 'जन्म स्थान'),
-        L('पठाउने ठेगाना (उत्तर अमेरिका)', 'Mailing address (North America)', 'भेजने का पता (उत्तर अमेरिका)'), L('फोन', 'Phone', 'फ़ोन')];
-      const body = L('नमस्कार,\n\nमलाई हस्तलिखित लोक्ता जन्मपत्रिका (' + edition + ') चाहियो।\n\n', 'Hello,\n\nI would like the handwritten lokta janmapatrikā (' + edition + ').\n\n', 'नमस्ते,\n\nमुझे नेपाली हस्तनिर्मित लोकता कागज पर हस्तलिखित जन्मपत्रिका (' + edition + ') चाहिए।\n\n')
+        L('जन्म समय', 'Time of birth', 'जन्म समय'), L('जन्म स्थान', 'Place of birth', 'जन्म स्थान'), ...post];
+      const subject = L('अनुरोध: ', 'Request: ', 'अनुरोध: ') + k.what;
+      const body = L('नमस्कार,\n\nमलाई ' + k.what + ' चाहियो।\n\n', 'Hello,\n\nI would like ' + k.what + '.\n\n', 'नमस्ते,\n\nमुझे ' + k.what + ' चाहिए।\n\n')
         + fields.map(f => f + ':').join('\n') + L('\n\nधन्यवाद।', '\n\nThank you.', '\n\nधन्यवाद।');
       link.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     }
@@ -324,6 +508,15 @@ export function initPatrika(E) {
     const c = b32(await sha('jd-patrika-v1|' + order + '|fd91c39f9a18c37498c8d0693cc2542c'), 8);
     return c.slice(0, 4) + '-' + c.slice(4);
   }
+  // Milān: one order number for the pair, from both births.
+  async function milanOrder(m) {
+    const part = p => [(p.name || '').trim().toLowerCase(), p.chart.dates.ad, p.record.time, p.record.lat, p.record.lon];
+    return 'JM-' + b32(await sha(['jd-milan-v1', ...part(m.groom), ...part(m.bride), m.groom.record.ayan].join('|')), 6);
+  }
+  async function milanCode(order) {
+    const c = b32(await sha('jd-milan-v1|' + order + '|fd91c39f9a18c37498c8d0693cc2542c'), 8);
+    return c.slice(0, 4) + '-' + c.slice(4);
+  }
   const unlocked = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { return {}; } };
   const remember = (order, code) => { try { const u = unlocked(); u[order] = code; localStorage.setItem(KEY, JSON.stringify(u)); } catch (_) {} applyLocks(); };
   // Free view: D1, D9, planets, pañcāṅga and Viṃśottarī. Sections marked data-lock open for a chart whose PDF is unlocked.
@@ -338,11 +531,11 @@ export function initPatrika(E) {
   window.addEventListener('chartready', applyLocks);
 
   let dialog = null;
-  function preview(d) {
-    const doc = build(d), wrap = el('div', 'pj-preview');
+  function preview(doc) {
+    const wrap = el('div', 'pj-preview');
     [...doc.children].forEach((pageNode, i) => {
       const fig = el('figure', 'pj-thumb' + (i === 0 ? ' pj-thumb-cover' : ''));
-      const holder = el('div', 'pj-doc pj-scale'); holder.lang = doc.lang; holder.append(pageNode);
+      const holder = el('div', doc.className + ' pj-scale'); holder.lang = doc.lang; holder.append(pageNode);
       fig.append(holder);
       if (i > 0) fig.append(el('span', 'pj-watermark', L('नमुना', 'SAMPLE', 'नमूना')));
       fig.append(el('figcaption', null, L('पाना ', 'Sheet ', 'पृष्ठ ') + nep(i + 1)));
@@ -350,44 +543,69 @@ export function initPatrika(E) {
     });
     return wrap;
   }
-  async function openOrder() {
-    const d = getPatrika();
+  const PRODUCTS = {
+    patrika: {get: () => getPatrika(), order: orderNumber, code: unlockCode, build: d => build(d),
+      title: () => L('जन्मपत्रिका PDF', 'Janmapatrikā PDF', 'जन्मपत्रिका PDF'),
+      intro: () => L('तपाईंको कुण्डलीबाट बनेको दश पानाको परम्परागत जन्मपत्रिका: श्रीगणेश सहितको आवरण, जन्म विवरण, अवकहडा, ग्रह स्पष्ट, दश कुण्डली, विंशोत्तरी, योगिनी र त्रिभागी दशा, द्वादश भाव, KP, छाप र हस्ताक्षर। यसले एपमा पनि यस कुण्डलीका यी विवरण खोल्छ। तल नमुना हेर्नुहोस्।',
+        'A ten-sheet traditional janmapatrikā made from your chart: Gaṇeśa cover, birth record, avakahaḍā, planet positions, ten charts, Viṃśottarī, Yoginī and Tribhāgī daśā, the twelve houses, KP, seal and signature. It also opens these details for this chart in the app. See the sample below.',
+        'आपकी कुंडली से बनी दस पृष्ठ की पारंपरिक जन्मपत्रिका: श्रीगणेश सहित आवरण, जन्म विवरण, अवकहड़ा, ग्रह स्पष्ट, दस कुंडली, विंशोत्तरी, योगिनी और त्रिभागी दशा, द्वादश भाव, KP, मुहर और हस्ताक्षर। इससे ऐप में भी इस कुंडली के ये विवरण खुलते हैं। नीचे नमूना देखें।'),
+      okText: () => L('यो कुण्डलीको जन्मपत्रिका खुला छ।', 'This chart\'s janmapatrikā is unlocked.', 'इस कुंडली की जन्मपत्रिका खुली है।'),
+      subject: () => L('जन्मपत्रिका PDF अर्डर ', 'Janmapatrikā PDF order ', 'जन्मपत्रिका PDF ऑर्डर '),
+      orderNote: () => L('अर्डर नम्बर यही नाम, जन्म मिति, समय र स्थानबाट बन्छ। विवरण बदले नयाँ नम्बर आउँछ। तपाईंको जन्म विवरण हामीकहाँ पठाइँदैन।', 'The order number comes from this name, birth date, time and place; changing them gives a new number. Your birth details are not sent to us.', 'ऑर्डर नंबर इसी नाम, जन्म तिथि, समय और स्थान से बनता है; विवरण बदलने पर नया नंबर आता है। आपका जन्म विवरण हमें नहीं भेजा जाता।'),
+      legend: () => L('जन्मपत्रिकाको आवरणमा लेखिने नाम', 'Names for the cover', 'जन्मपत्रिका के आवरण पर लिखे जाने वाले नाम'),
+      fields: () => [['name', L('जातकको नाम', 'Name', 'जातक का नाम')], ['father', L('पिताको नाम', 'Father\'s name', 'पिता का नाम')], ['mother', L('माताको नाम', 'Mother\'s name', 'माता का नाम')], ['gotra', L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र')]],
+      extra: d => { extra = {name: extra.name || d.record.name || '', father: extra.father, mother: extra.mother, gotra: extra.gotra}; return extra; },
+      unlocks: true},
+    milan: {get: () => milanSource?.(), order: milanOrder, code: milanCode, build: m => buildMilan(m),
+      title: () => L('कुण्डली मिलान रिपोर्ट PDF', 'Kuṇḍalī milān report PDF', 'कुंडली मिलान रिपोर्ट PDF'),
+      intro: () => L('विवाहका लागि आठ पानाको मिलान रिपोर्ट: श्रीगणेश सहितको आवरण, दुवैको जन्म विवरण र अवकहडा, लग्न र नवांश कुण्डली, आठै कूटको व्याख्या र गुण, नाडी, भकूट र गण दोष तथा परिहार, भौम दोषका शास्त्रीय श्लोक, सप्तम भाव र महादशा, छाप र हस्ताक्षर। तल नमुना हेर्नुहोस्।',
+        'An eight-sheet matching report for marriage: Gaṇeśa cover, both births with avakahaḍā, lagna and navāṃśa charts, every kūṭa explained and scored, nāḍī, bhakūṭa and gaṇa doṣa with parihāras, the classical verses on maṅgala doṣa, the seventh house and mahādaśā, seal and signature. See the sample below.',
+        'विवाह के लिए आठ पृष्ठ की मिलान रिपोर्ट: श्रीगणेश सहित आवरण, दोनों का जन्म विवरण और अवकहड़ा, लग्न और नवांश कुंडली, आठों कूट की व्याख्या और गुण, नाड़ी, भकूट और गण दोष तथा परिहार, भौम दोष के शास्त्रीय श्लोक, सप्तम भाव और महादशा, मुहर और हस्ताक्षर। नीचे नमूना देखें।'),
+      okText: () => L('यो जोडीको मिलान रिपोर्ट खुला छ।', 'The matching report for this pair is unlocked.', 'इस जोड़ी की मिलान रिपोर्ट खुली है।'),
+      subject: () => L('कुण्डली मिलान रिपोर्ट अर्डर ', 'Kuṇḍalī milān report order ', 'कुंडली मिलान रिपोर्ट ऑर्डर '),
+      orderNote: () => L('अर्डर नम्बर दुवैको नाम, जन्म मिति, समय र स्थानबाट बन्छ। विवरण बदले नयाँ नम्बर आउँछ। जन्म विवरण हामीकहाँ पठाइँदैन।', 'The order number comes from both names, birth dates, times and places; changing them gives a new number. Birth details are not sent to us.', 'ऑर्डर नंबर दोनों के नाम, जन्म तिथि, समय और स्थान से बनता है; विवरण बदलने पर नया नंबर आता है। जन्म विवरण हमें नहीं भेजा जाता।'),
+      legend: () => L('रिपोर्टको आवरणमा लेखिने नाम', 'Names for the cover', 'रिपोर्ट के आवरण पर लिखे जाने वाले नाम'),
+      fields: () => [['groom', L('वरको नाम', 'Groom\'s name', 'वर का नाम')], ['groomGotra', L('वरको गोत्र', 'Groom\'s gotra', 'वर का गोत्र')], ['bride', L('कन्याको नाम', 'Bride\'s name', 'कन्या का नाम')], ['brideGotra', L('कन्याको गोत्र', 'Bride\'s gotra', 'कन्या का गोत्र')]],
+      extra: m => { milanExtra = {groom: milanExtra.groom || m.groom.name || '', bride: milanExtra.bride || m.bride.name || '', groomGotra: milanExtra.groomGotra, brideGotra: milanExtra.brideGotra}; return milanExtra; }}
+  };
+  async function openOrder(kind = 'patrika') {
+    if (typeof kind !== 'string') kind = 'patrika';
+    const P = PRODUCTS[kind], d = P.get();
     if (!d) return;
-    const order = await orderNumber(d), saved = unlocked()[order];
-    const ok = saved && saved === await unlockCode(order);
+    const order = await P.order(d), saved = unlocked()[order];
+    const ok = saved && saved === await P.code(order);
     dialog?.remove();
     dialog = el('dialog', 'pj-dialog'); dialog.setAttribute('aria-labelledby', 'pjDialogTitle');
     const close = el('button', 'pj-close', '×'); close.type = 'button'; close.setAttribute('aria-label', L('बन्द गर्नुहोस्', 'Close', 'बंद करें')); close.onclick = () => dialog.close();
-    const title = el('h2', null, L('जन्मपत्रिका PDF', 'Janmapatrikā PDF', 'जन्मपत्रिका PDF')); title.id = 'pjDialogTitle';
-    const intro = el('p', null, L('तपाईंको कुण्डलीबाट बनेको दश पानाको परम्परागत जन्मपत्रिका: श्रीगणेश सहितको आवरण, जन्म विवरण, अवकहडा, ग्रह स्पष्ट, दश कुण्डली, विंशोत्तरी, योगिनी र त्रिभागी दशा, द्वादश भाव, KP, छाप र हस्ताक्षर। यसले एपमा पनि यस कुण्डलीका यी विवरण खोल्छ। तल नमुना हेर्नुहोस्।',
-      'A ten-sheet traditional janmapatrikā made from your chart: Gaṇeśa cover, birth record, avakahaḍā, planet positions, ten charts, Viṃśottarī, Yoginī and Tribhāgī daśā, the twelve houses, KP, seal and signature. It also opens these details for this chart in the app. See the sample below.',
-      'आपकी कुंडली से बनी दस पृष्ठ की पारंपरिक जन्मपत्रिका: श्रीगणेश सहित आवरण, जन्म विवरण, अवकहड़ा, ग्रह स्पष्ट, दस कुंडली, विंशोत्तरी, योगिनी और त्रिभागी दशा, द्वादश भाव, KP, मुहर और हस्ताक्षर। इससे ऐप में भी इस कुंडली के ये विवरण खुलते हैं। नीचे नमूना देखें।'));
+    const title = el('h2', null, P.title()); title.id = 'pjDialogTitle';
+    const intro = el('p', null, P.intro());
     const body = el('div', 'pj-order');
     const where = el('label', 'pj-region'); where.append(L('तपाईं कहाँबाट तिर्दै हुनुहुन्छ? ', 'Where are you paying from? ', 'आप कहाँ से भुगतान कर रहे हैं? '));
-    const sel = el('select'); for (const [v, t] of [['np', L('नेपाल (रु ५००)', 'Nepal (NPR 500)', 'नेपाल (नेपाली रु 500)')], ['in', L('भारत (भा.रु. ५००)', 'India (INR 500)', 'भारत (₹500)')], ['other', L('अन्य देश (CA$२०)', 'Other countries (CA$20)', 'अन्य देश (CA$20)')]]) { const o = el('option', null, t); o.value = v; sel.append(o); }
-    sel.value = region(); sel.onchange = () => { setRegion(sel.value); openOrder(); };
+    const sel = el('select'); for (const [v, t] of [['np', L('नेपाल', 'Nepal', 'नेपाल')], ['in', L('भारत', 'India', 'भारत')], ['other', L('अन्य देश', 'Other countries', 'अन्य देश')]]) { const o = el('option', null, t + ' (' + priceText(v, kind) + ')'); o.value = v; sel.append(o); }
+    sel.value = region(); sel.onchange = () => { setRegion(sel.value); openOrder(kind); };
     where.append(sel);
     if (!ok) body.append(where);
     if (ok) {
-      body.append(el('p', 'pj-ok', L('यो कुण्डलीको जन्मपत्रिका खुला छ।', 'This chart\'s janmapatrikā is unlocked.', 'इस कुंडली की जन्मपत्रिका खुली है।')));
+      body.append(el('p', 'pj-ok', P.okText()));
     } else {
       const steps = el('ol', 'pj-steps');
       const r = region();
       const s1 = el('li');
       if (r === 'other') {
-        s1.append(L('PayPal मा ', 'Pay ', 'PayPal पर ')); s1.append(el('strong', null, priceText(r))); s1.append(L(' पठाउनुहोस्। "Add a note" मा यो अर्डर नम्बर लेख्नुहोस्: ', ' with PayPal. In "Add a note", write this order number: ', ' भेजें। "Add a note" में यह ऑर्डर नंबर लिखें: ')); s1.append(el('code', 'pj-order-no', order));
+        s1.append(L('PayPal मा ', 'Pay ', 'PayPal पर ')); s1.append(el('strong', null, priceText(r, kind))); s1.append(L(' पठाउनुहोस्। "Add a note" मा यो अर्डर नम्बर लेख्नुहोस्: ', ' with PayPal. In "Add a note", write this order number: ', ' भेजें। "Add a note" में यह ऑर्डर नंबर लिखें: ')); s1.append(el('code', 'pj-order-no', order));
         const pay = el('a', 'pj-pay', L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें')); pay.href = PAYPAL; pay.target = '_blank'; pay.rel = 'noopener';
         s1.append(el('br'), pay);
       } else {
         const how = r === 'np' ? L('eSewa, Khalti वा बैंक', 'eSewa, Khalti or bank transfer', 'eSewa, Khalti या बैंक') : L('UPI वा बैंक', 'UPI or bank transfer', 'UPI या बैंक');
-        s1.append(L('मूल्य ', 'The price is ', 'मूल्य ')); s1.append(el('strong', null, priceText(r))); s1.append(L('। ' + how + 'बाट तिर्ने विवरणका लागि यो अर्डर नम्बरसहित इमेल गर्नुहोस्: ', '. Email us with this order number for ' + how + ' payment details: ', '। ' + how + ' से भुगतान के विवरण के लिए यह ऑर्डर नंबर लिखकर ईमेल करें: ')); s1.append(el('code', 'pj-order-no', order));
+        s1.append(L('मूल्य ', 'The price is ', 'मूल्य ')); s1.append(el('strong', null, priceText(r, kind))); s1.append(L('। ' + how + 'बाट तिर्ने विवरणका लागि यो अर्डर नम्बरसहित इमेल गर्नुहोस्: ', '. Email us with this order number for ' + how + ' payment details: ', '। ' + how + ' से भुगतान के विवरण के लिए यह ऑर्डर नंबर लिखकर ईमेल करें: ')); s1.append(el('code', 'pj-order-no', order));
         if (r === 'in') {
           // PayPal accepts cross-border payments from India; INR 500 is about CA$8.
-          const pp = el('p'); pp.append(L('भारतबाट PayPal पनि चल्छ: करिब CA$८ पठाउनुहोस् र "Add a note" मा अर्डर नम्बर लेख्नुहोस्।', 'PayPal also works from India: send about CA$8 and write the order number in "Add a note".', 'भारत से PayPal भी चलता है: लगभग CA$8 भेजें और "Add a note" में ऑर्डर नंबर लिखें।'));
+          const cad = ['८', '8'];
+          const pp = el('p'); pp.append(L('भारतबाट PayPal पनि चल्छ: करिब CA$' + cad[0] + ' पठाउनुहोस् र "Add a note" मा अर्डर नम्बर लेख्नुहोस्।', 'PayPal also works from India: send about CA$' + cad[1] + ' and write the order number in "Add a note".', 'भारत से PayPal भी चलता है: लगभग CA$' + cad[1] + ' भेजें और "Add a note" में ऑर्डर नंबर लिखें।'));
           const pay = el('a', 'pj-pay', L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें')); pay.href = PAYPAL; pay.target = '_blank'; pay.rel = 'noopener';
           pp.append(el('br'), pay); s1.append(pp, el('p', 'pj-note-small', L('वा बैंकबाट तिर्न:', 'Or to pay by bank:', 'या बैंक से भुगतान के लिए:')));
         }
-        const mail = el('a', 'pj-pay', L('इमेल गर्नुहोस्', 'Email', 'ईमेल करें')); mail.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(L('जन्मपत्रिका PDF अर्डर ', 'Janmapatrikā PDF order ', 'जन्मपत्रिका PDF ऑर्डर ') + order); 
+        const mail = el('a', 'pj-pay', L('इमेल गर्नुहोस्', 'Email', 'ईमेल करें')); mail.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(P.subject() + order); 
         s1.append(el('br'), mail, el('span', 'pj-note-small', ' ' + EMAIL));
         if (BANK_DETAILS && r === 'np') {
           s1.append(el('p', null, L('वा सिधै यो खातामा तिर्नुहोस्, र रसिदको फोटो अर्डर नम्बरसहित इमेल गर्नुहोस्:', 'Or pay straight into this account and email a photo of the receipt with the order number:', 'या सीधे इस खाते में भुगतान करें और रसीद की फ़ोटो ऑर्डर नंबर के साथ ईमेल करें:')), el('pre', 'pj-bank', BANK_DETAILS));
@@ -401,25 +619,25 @@ export function initPatrika(E) {
       form.append(input, go); s3.append(form, msg);
       form.onsubmit = async e => {
         e.preventDefault();
-        const typed = input.value.toUpperCase().replace(/[^A-Z0-9]/g, ''), want = (await unlockCode(order)).replace('-', '');
-        if (typed === want) { remember(order, await unlockCode(order)); openOrder(); }
+        const typed = input.value.toUpperCase().replace(/[^A-Z0-9]/g, ''), want = (await P.code(order)).replace('-', '');
+        if (typed === want) { remember(order, await P.code(order)); openOrder(kind); }
         else msg.textContent = L('कोड मिलेन। अर्डर नम्बर ' + order + ' को कोड हो कि जाँच्नुहोस्।', 'That code does not match. Check it is the code for order ' + order + '.', 'कोड नहीं मिला। जाँचें कि यह ऑर्डर ' + order + ' का कोड है।');
       };
       steps.append(s1, s2, s3);
-      body.append(steps, el('p', 'pj-note-small', L('अर्डर नम्बर यही नाम, जन्म मिति, समय र स्थानबाट बन्छ। विवरण बदले नयाँ नम्बर आउँछ। तपाईंको जन्म विवरण हामीकहाँ पठाइँदैन।', 'The order number comes from this name, birth date, time and place; changing them gives a new number. Your birth details are not sent to us.', 'ऑर्डर नंबर इसी नाम, जन्म तिथि, समय और स्थान से बनता है; विवरण बदलने पर नया नंबर आता है। आपका जन्म विवरण हमें नहीं भेजा जाता।')));
+      body.append(steps, el('p', 'pj-note-small', P.orderNote()));
     }
     const download = el('button', 'pj-download', L('PDF डाउनलोड / प्रिन्ट', 'Download / print PDF', 'PDF डाउनलोड / प्रिंट')); download.type = 'button'; download.disabled = !ok;
-    download.onclick = () => { dialog.close(); printPatrika(); };
+    download.onclick = () => { dialog.close(); printDoc(P.build(d)); };
     if (ok) body.append(download, el('p', 'pj-note-small', L('प्रिन्ट विन्डोमा "Save as PDF" छान्नुहोस्।', 'In the print window, choose "Save as PDF".', 'प्रिंट विंडो में "Save as PDF" चुनें।')));
     // Names printed on the cover: the jātaka's name comes from the chart and can be changed here.
     const names = el('fieldset', 'pj-names');
-    names.append(el('legend', null, L('जन्मपत्रिकाको आवरणमा लेखिने नाम', 'Names for the cover', 'जन्मपत्रिका के आवरण पर लिखे जाने वाले नाम')));
-    extra = {name: extra.name || d.record.name || '', father: extra.father, mother: extra.mother, gotra: extra.gotra};
-    let shown = preview(d);
+    names.append(el('legend', null, P.legend()));
+    const store = P.extra(d);
+    let shown = preview(P.build(d));
     let timer = null;
-    for (const [key, label] of [['name', L('जातकको नाम', 'Name', 'जातक का नाम')], ['father', L('पिताको नाम', 'Father\'s name', 'पिता का नाम')], ['mother', L('माताको नाम', 'Mother\'s name', 'माता का नाम')], ['gotra', L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र')]]) {
-      const lab = el('label'); const inp = el('input'); inp.value = extra[key]; inp.autocomplete = 'off'; inp.maxLength = 60;
-      inp.addEventListener('input', () => { extra[key] = inp.value.trim(); clearTimeout(timer); timer = setTimeout(() => { const next = preview(d); shown.replaceWith(next); shown = next; }, 250); });
+    for (const [key, label] of P.fields()) {
+      const lab = el('label'); const inp = el('input'); inp.value = store[key] || ''; inp.autocomplete = 'off'; inp.maxLength = 60;
+      inp.addEventListener('input', () => { store[key] = inp.value.trim(); clearTimeout(timer); timer = setTimeout(() => { const next = preview(P.build(d)); shown.replaceWith(next); shown = next; }, 250); });
       lab.append(label, inp); names.append(lab);
     }
     names.append(el('p', 'pj-note-small', L('यी नाम तपाईंको उपकरणमै रहन्छन्; कतै पठाइँदैनन्। खाली छाडे आवरणमा हातले लेख्ने रेखा रहन्छ।', 'These names stay on your device and are not sent anywhere. Leave one empty to keep a blank line for writing by hand.', 'ये नाम आपके उपकरण पर ही रहते हैं, कहीं भेजे नहीं जाते। खाली छोड़ने पर आवरण पर हाथ से लिखने की रेखा रहती है।')));
@@ -435,5 +653,6 @@ export function initPatrika(E) {
   byId('patrikaSampleBtn')?.addEventListener('click', () => { if (getPatrika()) openOrder(); else sample?.showModal(); });
   sample?.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => sample.close()));
   document.querySelector('[data-goto="check"]')?.addEventListener('click', e => { const c = byId('check'); if (getPatrika() && c && !c.hidden) { e.preventDefault(); c.scrollIntoView({behavior: 'smooth'}); } });
-  return {build, varga, orderNumber, unlockCode};
+  return {build, varga, orderNumber, unlockCode, buildMilan, milanOrder, milanCode,
+    setMilanSource: f => { milanSource = f; }, openMilanOrder: () => openOrder('milan')};
 }

@@ -29,6 +29,7 @@
 <div class="features" role="list">
 <article class="feature" role="listitem"><p class="feature-tag">निःशुल्क</p><h2>कुण्डली बनाउनुहोस्</h2><p>जन्म मिति, समय र स्थानबाट लग्न, नवांश, पञ्चाङ्ग, दशा र जन्म समयको संवेदनशीलता। सबै गणना तपाईंकै उपकरणमा हुन्छ।</p><a class="feature-btn" href="#chartForm">सुरु गर्नुहोस् ↓</a></article>
 <article class="feature" role="listitem"><p class="feature-tag">निःशुल्क</p><h2>पुरानो चिना जाँच्नुहोस्</h2><p>हातले लेखिएको पुरानो चिना वा पात्रोका मान राखेर फरक कहाँबाट सुरु भयो चरणअनुसार हेर्नुहोस्। पहिले कुण्डली बनाउनुहोस्, त्यसपछि चिनाका मान राख्नुहोस्।</p><a class="feature-btn" href="#chartForm" data-goto="check">चिना जाँच्नुहोस् ↓</a><p class="practice-links" id="practiceLinks"><strong>चिना जाँच अभ्यास:</strong></p></article>
+<article class="feature feature-milan" role="listitem"><p class="feature-tag">निःशुल्क मिलान · <span data-price-milan>CA$२०</span> रिपोर्ट</p><h2>कुण्डली मिलान</h2><p>विवाहका लागि वर र कन्याको अष्टकूट ३६ गुण, नाडी, भकूट र भौम दोष। विस्तृत मिलान रिपोर्ट PDF मा दुवैको कुण्डली, परिहार र सप्तम भाव।</p><a class="feature-btn" href="#milan">मिलान गर्नुहोस् ↓</a></article>
 <article class="feature feature-paid" role="listitem"><img class="feature-thumb" src="assets/v2/patrika-thumb.jpg" alt="जन्मपत्रिका PDF को आवरण: श्रीगणेश र कलश" width="120" height="170"><div><p class="feature-tag" data-price-pdf>CA$२०</p><h2>जन्मपत्रिका PDF</h2><p>श्रीगणेश सहितको आवरण, दश कुण्डली, तीन दशा, द्वादश भाव, KP, छाप र हस्ताक्षरसहित दश पानाको परम्परागत जन्मपत्रिका। तिर्नुअघि आफ्नै नाममा पूरा नमुना हेर्न सकिन्छ।</p><button type="button" class="feature-btn" id="patrikaSampleBtn">नमुना हेर्नुहोस्</button></div></article>
 <article class="feature feature-lokta" role="listitem" data-region-hide="np in"><img class="feature-thumb" src="assets/v2/lokta-premium.png" alt="काठको डन्डीमा बेरिएको हस्तलिखित जन्मपत्रिका" width="96" height="161"><div><p class="feature-tag">CA$८०–१५०</p><p class="gift-tag">जन्मदिनको उपहार</p><h2>हस्तलिखित लोक्ता जन्मपत्रिका</h2><p>नेपाली लोक्ता कागजमा हातले लेखिएको परम्परागत जन्मपत्रिका, उत्तर अमेरिकामा हुलाकबाट। सादा वा काठको डन्डीमा बेरिएको रङ्गीन संस्करण।</p><a class="feature-btn" href="#lokta">दुवै संस्करण हेर्नुहोस् ↓</a></div></article>
 </div>
@@ -214,12 +215,53 @@
     <div class="actions"><button type="button" id="checkPrint">जाँच पाना प्रिन्ट / PDF</button></div>
   </div>
 </section>
+<section class="panel milan" id="milan" aria-labelledby="milanTitle">
+  <p class="kicker">विवाहका लागि</p>
+  <h2 id="milanTitle">कुण्डली मिलान</h2>
+  <p>वर र कन्याको जन्म विवरण राख्नुहोस्। अष्टकूटका ३६ गुण, नाडी र भकूट दोष तथा दुवैको भौम दोष यहीँ निःशुल्क हेर्नुहोस्। गणना तपाईंकै उपकरणमा हुन्छ; विवरण कतै पठाइँदैन।</p>
+  <form id="milanForm">
+    <div class="milan-grid">
+    <fieldset class="milan-person"><legend>वर</legend>
+      <label>नाम<input name="groomName" autocomplete="off" maxlength="60"></label>
+      <label>पात्रो<select name="groomCal"><option value="ad">ईस्वी संवत्</option><option value="bs">विक्रम संवत्</option></select></label>
+      <label>जन्म मिति<input type="date" name="groomDate" required><input name="groomBs" placeholder="२०५०-०४-१५" inputmode="numeric" hidden aria-label="वि.सं. जन्म मिति"></label>
+      <label>जन्म समय<input type="time" name="groomTime" step="1" required></label>
+      <label>जन्मस्थान<input name="groomPlace" required autocomplete="off" placeholder="सहर वा गाउँ, देश"></label>
+      <select id="groomPlaceChoice" hidden aria-label="जन्मस्थान छान्नुहोस्"></select>
+    </fieldset>
+    <fieldset class="milan-person"><legend>कन्या</legend>
+      <label>नाम<input name="brideName" autocomplete="off" maxlength="60"></label>
+      <label>पात्रो<select name="brideCal"><option value="ad">ईस्वी संवत्</option><option value="bs">विक्रम संवत्</option></select></label>
+      <label>जन्म मिति<input type="date" name="brideDate" required><input name="brideBs" placeholder="२०५०-०४-१५" inputmode="numeric" hidden aria-label="वि.सं. जन्म मिति"></label>
+      <label>जन्म समय<input type="time" name="brideTime" step="1" required></label>
+      <label>जन्मस्थान<input name="bridePlace" required autocomplete="off" placeholder="सहर वा गाउँ, देश"></label>
+      <select id="bridePlaceChoice" hidden aria-label="जन्मस्थान छान्नुहोस्"></select>
+    </fieldset>
+    </div>
+    <div class="actions"><button type="submit">मिलान गर्नुहोस्</button></div>
+    <p class="status" id="milanStatus" role="status"></p>
+    <p class="error" id="milanError" role="alert"></p>
+  </form>
+  <div id="milanOut" class="milan-out" hidden></div>
+  <div class="milan-offers" aria-labelledby="milanOffersTitle">
+  <h3 id="milanOffersTitle">विवाह परामर्श<span data-region-hide="np in"> र हस्तलिखित मिलान पत्र</span></h3>
+  <p>दुवै कुण्डली लोकराज पोख्रेलसँग Zoom मा हेर्नुहोस्।<span data-region-hide="np in"> मिलान विवरण नेपाली लोक्ता कागजमा हातले लेखेर विवाहको सम्झनाका रूपमा पनि राख्न सकिन्छ।</span></p>
+  <div class="milan-offer-grid">
+  <article class="milan-offer"><h4>मिलान परामर्श · ४५ मिनेट</h4><p class="lokta-price" data-price-consult="45">CA$७५</p><p>Zoom मा दुवै कुण्डली, गुण मिलान, दोष र परिहारबारे कुराकानी।</p><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="consult45">इमेलबाट अनुरोध गर्नुहोस्</a></article>
+  <article class="milan-offer milan-offer-main"><h4>मिलान परामर्श · ६० मिनेट</h4><p class="lokta-price" data-price-consult="60">CA$१००</p><p>Zoom मा विस्तृत कुराकानी, साथमा मिलान रिपोर्ट PDF निःशुल्क।</p><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="consult60">इमेलबाट अनुरोध गर्नुहोस्</a></article>
+  <article class="milan-offer milan-offer-bundle" data-region-hide="np in"><h4>६० मिनेट परामर्श र विशेष मिलान पत्र</h4><p class="lokta-price">CA$२००</p><p>परामर्श, मिलान रिपोर्ट PDF र काठको डन्डीमा बेरिएको हस्तलिखित मिलान पत्र। छुट्टाछुट्टै लिँदा CA$२५०।</p><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="milanBundle">इमेलबाट अनुरोध गर्नुहोस्</a></article>
+  <article class="milan-offer" data-region-hide="np in"><h4>हस्तलिखित मिलान पत्र · विशेष</h4><p class="lokta-price">CA$१५०</p><p>रङ्गीन किनाराको लोक्ता कागजमा हातले लेखिएको, काठको डन्डीमा बेरिएको। उत्तर अमेरिकामा हुलाकबाट।</p><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="milanPremium">इमेलबाट अर्डर गर्नुहोस्</a></article>
+  <article class="milan-offer" data-region-hide="np in"><h4>हस्तलिखित मिलान पत्र · सामान्य</h4><p class="lokta-price">CA$८०</p><p>सादा लोक्ता कागजमा हातले लेखिएको, बेरेर रातो धागोले बाँधिएको। उत्तर अमेरिकामा हुलाकबाट।</p><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="milanStandard">इमेलबाट अर्डर गर्नुहोस्</a></article>
+  </div>
+  <p class="hint">पहिले इमेल गर्नुहोस्; परामर्शको समय मिलेपछि भुक्तानीको विवरण पठाइन्छ।<span data-region-hide="np in"> हस्तलिखित पत्रको हुलाक खर्च छुट्टै।</span></p>
+</div>
+</section>
 <section class="panel trust" aria-labelledby="trustTitle">
 <h2 id="trustTitle">जाँच र विश्वसनीयता</h2>
 <p>स्वचालित गणनाका नतिजा JPL मा आधारित Swiss Ephemeris का उच्च-परिशुद्ध फाइलहरूबाट स्वतन्त्र रूपमा निकालिएका मानसँग १९०० देखि २०८० ई.सं. सम्मका २४० वटा नमुना जन्म-विवरणमा दाँजिएका छन्। (जाँच मिति: ६ डिसेम्बर २०२६)</p>
 <ul>
 <li><strong>ग्रह र लग्न:</strong> एपले देखाउने मानमा (पूर्ण विकलामा गोलाइएका) चन्द्रमा २.६ विकलाभित्र र अन्य ग्रह १.५ विकलाभित्र मिले। मध्यम राहु ०.५ विकलाभित्र; स्पष्ट राहुमा अधिकतम ३१ विकला (आधा कलाभन्दा कम) फरक। लग्न ०.५ विकलाभित्र। राशि, भाव, नवांश, नक्षत्र र पाउ, तिथि, योग, करण र वक्री स्थिति सबै मिले।</li>
-<li><strong>समय गणना:</strong> भयात र भभोग ५ सेकेन्डभित्र, विंशोत्तरी दशा शेष १ दिनभित्र र स्थानीय सूर्योदय १ सेकेन्डभित्र मिले। पात्रोबाट प्रविष्ट भयात १४/४० र भभोग ५५/५८ ले रोहिणीमा चन्द्र दशा शेष ७.३७९४ वर्ष (७ वर्ष ४ महिना १७ दिन) दियो, जुन अध्ययन नोटको उदाहरणसँग मिल्छ।</li>
+<li><strong>समय गणना:</strong> भयात र भभोग ५ सेकेन्डभित्र, विंशोत्तरी दशा शेष १ दिनभित्र र स्थानीय सूर्योदय १ सेकेन्डभित्र मिले। पात्रोबाट प्रविष्ट भयात १४/४० र भभोग ५५/५८ ले रोहिणीमा चन्द्र दशा शेष ७.३७९४ वर्ष (७ वर्ष ४ महिना १७ दिन) दियो, जुन हातले गरेको गणनासँग मिल्छ।</li>
 <li><strong>वि.सं. रूपान्तरण:</strong> २००० देखि २०९० सालसम्मका ३३,२३८ दिन अर्को स्वतन्त्र तालिकासँग दाँजियो। २०६२ र २०८७ साल बाहेक सबै मिले। २०६२ मा यो एप <a href="https://vedicmarga.com/hindu-calendar/2005/05/" target="_blank" rel="noreferrer">vedicmarga.com</a> को पात्रोसँग मिल्छ (जेठ १ = १४ मे २००५); २०८७ भविष्यको अनुमानित तालिका भएकाले आधिकारिक पात्रो आएपछि रुजु गर्नुहोस्।</li>
 <li><strong>दायरा:</strong> स्वचालित गणना ई.सं. १८००–२३९९ का मितिमा चल्छ। यीमध्ये १९००–२०८० बाट अनियमित रूपमा छानिएका २४० नमुना जन्म मात्र स्वतन्त्र गणनासँग दाँजिएका छन्; यो त्यस दायराको हरेक मिति र स्थानको जाँच होइन। वि.सं. २०००–२०९० का सबै दिन अर्को पात्रो तालिकासँग दाँजिएका छन्। १९०० भन्दा अघि र २०८० भन्दा पछिका मितिमा गणना हुन्छ तर परीक्षण भएको छैन; नतिजा, प्रिन्ट र बचत फाइलमा सावधानी देखिन्छ।</li>
 <li><strong>सीमा:</strong> नेपाल र भारतबाहिर सन् १९७० अघि जन्मेकाका लागि ब्राउजरको समयक्षेत्र इतिहास कहिलेकाहीँ गलत हुन सक्छ। जाँचमा ओस्लो (१९१८) र रेक्याभिक (१९०२, १९०५) का यस्ता तीन जन्ममा फरक भेटियो। त्यस्ता जन्ममा थप विकल्पमा समयक्षेत्र खाली छोडेर जन्मदिनको UTC फरक मात्र राख्नुहोस्; गणकले पनि यस्ता जन्ममा सावधानी देखाउँछ।</li>
@@ -227,7 +269,7 @@
 </ul>
 </section>
   <details class="panel sources"><summary>स्रोत र गणना सीमा</summary>
-   <p>भाव र राशि मिलाउने विधि अध्ययन नोट §२.४, पृ. १४–१५ मा आधारित छ। सूर्योदय र इष्टकालका लागि अध्ययन नोट §§४.३–४.६ र ज्योतिष दर्शन गणना मानक प्रयोग गरिएको छ। देशान्तर मात्रबाट गरेको सूर्योदय संशोधन पात्रोमा आधारित अनुमान हो।</p>
+   <p>भाव र राशि मिलाउने विधि परम्परागत शास्त्रीय पद्धतिमा आधारित छ। सूर्योदय र इष्टकालका लागि परम्परागत पात्रो विधि र ज्योतिष दर्शन गणना मानक प्रयोग गरिएको छ। देशान्तर मात्रबाट गरेको सूर्योदय संशोधन पात्रोमा आधारित अनुमान हो।</p>
    <ul>
      <li>ग्रह स्पष्ट गर्ने, प्रथम लग्न सारिणीबाट लग्न निकाल्ने र लग्न/राशि कुण्डली बनाउने प्रारम्भिक पाठ्यक्रम। पात्रो प्रविष्टिमा त्यही विधिबाट निकालेका मान राख्न सकिन्छ। <a href="https://ctevt.org.np/uploads/docs/2019-07-16_Prarambhik%20Jyotish%202017.pdf" target="_blank" rel="noreferrer">CTEVT · मोड्युल ४, पृ. २८–४०</a></li>
      <li>२०८३ को प्रारम्भिक केतकीय निर्देशन र त्यसपछि २०८२ अनुरूप जारी गर्ने निर्णय। प्रयोग गरेको पात्रो र संस्करण टिप्नुहोस्। <a href="https://npns.gov.np/content/10/panchanga-publication-20830602/" target="_blank" rel="noreferrer">समितिको सूचना</a> · <a href="https://npns.gov.np/content/13/press-release-20251216/" target="_blank" rel="noreferrer">पछिल्लो विज्ञप्ति</a></li>
