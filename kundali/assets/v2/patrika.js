@@ -608,15 +608,17 @@ export function initPatrika(E) {
     const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) { return ''; } })();
     return /Kathmandu|Katmandu/.test(tz) ? 'np' : /Kolkata|Calcutta/.test(tz) ? 'in' : 'other';
   };
-  const setRegion = r => { try { localStorage.setItem(REGION_KEY, r); } catch (_) {} applyRegion(); };
+  const setRegion = r => { try { localStorage.setItem(REGION_KEY, r); } catch (_) {} applyRegion(); const on = document.querySelector('#tabbar .tab.is-on'); if (on && on.hidden) document.querySelector('#tabbar [data-tab="seva"]')?.click(); };
   // The janmapatrikā PDF and the milān report PDF cost the same.
   const varshaPrice = r => r === 'np' ? L('रु ७००', 'NPR 700', 'नेपाली रु 700') : r === 'in' ? L('भा.रु. ७००', 'INR 700', '₹700') : L('CA$२५', 'CA$25', 'CA$25');
   const priceText = (r, kind) => kind === 'varsha' ? varshaPrice(r) : r === 'np' ? L('रु ५००', 'NPR 500', 'नेपाली रु 500') : r === 'in' ? L('भा.रु. ५००', 'INR 500', '₹500') : L('CA$२०', 'CA$20', 'CA$20');
   function applyRegion() {
     const r = region();
+    document.querySelectorAll('[data-region-picker] [data-region]').forEach(b => { const on = b.dataset.region === r; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('is-on', on); });
     document.querySelectorAll('[data-region-hide]').forEach(n => { n.hidden = n.dataset.regionHide.split(' ').includes(r); });
     document.querySelectorAll('[data-price-pdf]').forEach(n => { n.textContent = priceText(r); });
     document.querySelectorAll('[data-price-milan]').forEach(n => { n.textContent = priceText(r); });
+    document.querySelectorAll('[data-price-lokta]').forEach(n => { n.textContent = L('CA$१५० / CA$८०', 'CA$150 / CA$80', 'CA$150 / CA$80'); });
     document.querySelectorAll('[data-price-varsha]').forEach(n => { n.textContent = varshaPrice(r); });
     document.querySelectorAll('[data-price-muhurta]').forEach(n => { n.textContent = muhurtaPrice(r); });
     document.querySelectorAll('[data-price-restore]').forEach(n => { n.textContent = restorePrice(r); });
@@ -693,6 +695,7 @@ export function initPatrika(E) {
       link.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     }
   }
+  document.querySelectorAll('[data-region-picker] [data-region]').forEach(b => b.addEventListener('click', () => setRegion(b.dataset.region)));
   applyRegion(); orderMails();
   window.addEventListener('langchange', () => { applyRegion(); orderMails(); });
   const B32 = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';

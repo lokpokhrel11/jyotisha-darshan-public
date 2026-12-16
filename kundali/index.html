@@ -334,6 +334,8 @@
 <div class="tab-panel" data-tab-panel="seva" role="tabpanel" hidden>
 <section class="panel prices" aria-labelledby="pricesTitle">
   <h2 id="pricesTitle">सेवा र मूल्य</h2>
+  <div class="region-picker" data-region-picker><span class="region-label">मूल्य देखाउने देश:</span><button type="button" data-region="other">क्यानडा, अमेरिका र अन्य (CAD)</button><button type="button" data-region="np">नेपाल (रु)</button><button type="button" data-region="in">भारत (₹)</button></div>
+  <p class="cad-note" data-region-hide="np in">मूल्य क्यानेडियन डलर (CAD) मा छन्। अमेरिका वा अन्य देशबाट PayPal मा तिर्दा आफ्नै मुद्रामा बदलिन्छ।</p>
   <p>कुण्डली, चिना जाँच, मिलानको गुण र नामाक्षर निःशुल्क छन्। तलका सेवा लोकराज पोख्रेलले आफैँ तयार गर्नुहुन्छ।</p>
   <div class="product-grid">
     <article class="product"><img src="assets/v2/patrika-thumb.jpg" alt="जन्मपत्रिका PDF को आवरण" width="120" height="170"><div><h3>जन्मपत्रिका PDF</h3><p class="lokta-price" data-price-pdf>CA$२०</p><p>दश पानाको परम्परागत जन्मपत्रिका, छाप र हस्ताक्षरसहित।</p><button type="button" class="feature-btn" id="patrikaSampleBtn">नमुना हेर्नुहोस्</button></div></article>
@@ -349,7 +351,7 @@
       <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>चिना समीक्षा</th><td><span data-price-review>CA$३५</span></td><td><a href="#check">हेर्नुहोस्</a></td></tr>
       <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-muhurta"/></svg>मुहूर्त</th><td><span data-price-muhurta>CA$५१</span></td><td><a href="#svcGrid">हेर्नुहोस्</a></td></tr>
       <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-restore"/></svg>पुरानो चिनाको पुनर्लेखन</th><td><span data-price-restore>CA$४५</span></td><td><a href="#svcGrid">हेर्नुहोस्</a></td></tr>
-      <tr data-region-hide="np in"><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-upahar"/></svg>हस्तलिखित लोक्ता जन्मपत्रिका</th><td>CA$१५० / CA$८०</td><td><a href="#lokta">हेर्नुहोस्</a></td></tr>
+      <tr data-region-hide="np in"><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-upahar"/></svg>हस्तलिखित लोक्ता जन्मपत्रिका</th><td data-price-lokta>CA$१५० / CA$८०</td><td><a href="#lokta">हेर्नुहोस्</a></td></tr>
       <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-pro"/></svg>ज्योतिषीका लागि वार्षिक लाइसेन्स</th><td><span data-price-pro>CA$१९९</span></td><td><a href="#svcGrid">हेर्नुहोस्</a></td></tr>
     </tbody>
   </table>
@@ -382,6 +384,6 @@
 
 </main>
 <div class="support-wrap"><aside class="support-card" aria-labelledby="supportTitle"><div><h2 id="supportTitle">कुण्डली कक्षलाई सहयोग गर्नुहोस्</h2><p>कुण्डली बनाउने र चिना जाँच्ने सुविधा सबैका लागि सधैँ निःशुल्क रहनेछ। यो उपयोगी लागेमा, यसलाई चलाइराख्न र अझ राम्रो बनाउन तपाईं इच्छाअनुसार जति पनि रकम सहयोग गर्न सक्नुहुन्छ।</p><p class="hint">सहयोग पूर्ण रूपमा स्वैच्छिक हो: सहयोग गरे पनि नगरे पनि निःशुल्क सुविधा उस्तै चल्छन्।</p></div><a class="support-btn" href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>इच्छाअनुसार सहयोग गर्नुहोस् →</a></aside></div>
-<footer class="app-footer"><p class="site-links"><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/course.html">ज्योतिष दर्शन पाठ्यक्रम</a><span class="sep"> · </span><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/">मुख्य वेबसाइट</a><span class="sep"> · </span><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html">सेवाहरू</a></p><p>© २०२६ <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html">लोक पोख्रेल</a> · कुण्डली कक्ष (प्रारम्भिक संस्करण)</p><p><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>परियोजनालाई स्वैच्छिक सहयोग</a></p><p>ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: OpenStreetMap योगदानकर्ता</p></footer>
+<footer class="app-footer"><div class="region-picker region-picker-small" data-region-picker><span class="region-label">मूल्य देखाउने देश:</span><button type="button" data-region="other">क्यानडा, अमेरिका र अन्य (CAD)</button><button type="button" data-region="np">नेपाल (रु)</button><button type="button" data-region="in">भारत (₹)</button></div><p class="site-links"><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/course.html">ज्योतिष दर्शन पाठ्यक्रम</a><span class="sep"> · </span><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/">मुख्य वेबसाइट</a><span class="sep"> · </span><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html">सेवाहरू</a></p><p>© २०२६ <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html">लोक पोख्रेल</a> · कुण्डली कक्ष (प्रारम्भिक संस्करण)</p><p><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>परियोजनालाई स्वैच्छिक सहयोग</a></p><p>ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: OpenStreetMap योगदानकर्ता</p></footer>
 </body>
 </html>
