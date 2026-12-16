@@ -168,6 +168,7 @@ export function initPatrika(E) {
       [L('चान्द्र मास (अमान्त)', 'Lunar month (amānta)', 'चांद्र मास (अमांत)'), (lunar.adhika ? L('अधिक ', 'Adhika ', 'अधिक ') : '') + n.lunarMonths[lunar.month]]);
     rows2.push([L('तिथि', 'Tithi', 'तिथि'), d.tithiText], [L('वार', 'Weekday', 'वार'), d.weekday],
       [L('नक्षत्र · पाउ', 'Nakṣatra · pāda', 'नक्षत्र · चरण'), mansion.name + ' · ' + nep(pada + 1)],
+      [L('नामाक्षर', 'Name syllable', 'नामाक्षर'), mansion.syll[pada]],
       [L('योग', 'Yoga', 'योग'), d.yoga], [L('करण', 'Karaṇa', 'करण'), d.karana]);
     if (rise) rows2.push([L('सूर्योदय', 'Sunrise', 'सूर्योदय'), formatClock(rise.local)], [L('इष्टकाल', 'Iṣṭakāla', 'इष्टकाल'), duration(rise.elapsed)]);
     rows2.push([L('जन्म समय (स्थानीय)', 'Birth time (local)', 'जन्म समय (स्थानीय)'), nep(record.time) + (metadata ? ' · UTC ' + metadata.offset : '')]);
@@ -459,6 +460,7 @@ export function initPatrika(E) {
     document.querySelectorAll('[data-region-hide]').forEach(n => { n.hidden = n.dataset.regionHide.split(' ').includes(r); });
     document.querySelectorAll('[data-price-pdf]').forEach(n => { n.textContent = priceText(r); });
     document.querySelectorAll('[data-price-milan]').forEach(n => { n.textContent = priceText(r); });
+    document.querySelectorAll('[data-price-nama]').forEach(n => { n.textContent = namaPrice(r); });
     document.querySelectorAll('[data-price-consult]').forEach(n => { n.textContent = consultPrice(r, n.dataset.priceConsult); });
     orderMails();
   }
@@ -466,6 +468,7 @@ export function initPatrika(E) {
   const consultPrice = (r, min) => min === '45'
     ? (r === 'np' ? L('रु ३,०००', 'NPR 3,000', 'नेपाली रु 3,000') : r === 'in' ? L('भा.रु. २,०००', 'INR 2,000', '₹2,000') : L('CA$७५', 'CA$75', 'CA$75'))
     : (r === 'np' ? L('रु ४,०००', 'NPR 4,000', 'नेपाली रु 4,000') : r === 'in' ? L('भा.रु. ३,०००', 'INR 3,000', '₹3,000') : L('CA$१००', 'CA$100', 'CA$100'));
+  const namaPrice = r => r === 'np' ? L('रु १,५००', 'NPR 1,500', 'नेपाली रु 1,500') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : L('CA$४०', 'CA$40', 'CA$40');
   // Order and request emails (scrolls, matching documents, consultations), written in the page's language.
   function orderMails() {
     const person = who => [L(who[0] + 'को नाम', who[1] + '\'s name', who[2] + ' का नाम'), L(who[0] + 'को जन्म मिति (वि.सं. वा ई.सं.)', who[1] + '\'s date of birth (AD or BS)', who[2] + ' की जन्म तिथि (ई. या वि.सं.)'),
@@ -481,6 +484,11 @@ export function initPatrika(E) {
       milanStandard: {what: L('हस्तलिखित मिलान पत्र (सामान्य)', 'the handwritten matching document (standard)', 'हस्तलिखित मिलान पत्र (सामान्य)'), fields: [...groom, ...bride, ...gotra, ...post]},
       consult45: {what: L('४५ मिनेटको मिलान परामर्श (Zoom, ', 'a 45-minute matching consultation (Zoom, ', '45 मिनट का मिलान परामर्श (Zoom, ') + consultPrice(region(), '45') + ')', fields: [...groom, ...bride, ...zoom]},
       consult60: {what: L('६० मिनेटको मिलान परामर्श, रिपोर्ट PDF सहित (Zoom, ', 'a 60-minute matching consultation with the report PDF (Zoom, ', '60 मिनट का मिलान परामर्श, रिपोर्ट PDF सहित (Zoom, ') + consultPrice(region(), '60') + ')', fields: [...groom, ...bride, ...zoom]},
+      nama: {what: L('नामकरण प्याकेज (', 'the naming package (', 'नामकरण पैकेज (') + namaPrice(region()) + ')', fields: [
+        L('बच्चाको जन्म मिति (वि.सं. वा ई.सं.)', 'Baby\'s date of birth (AD or BS)', 'बच्चे की जन्म तिथि (ई. या वि.सं.)'), L('जन्म समय', 'Time of birth', 'जन्म समय'), L('जन्म स्थान', 'Place of birth', 'जन्म स्थान'),
+        L('छोरा वा छोरी', 'Boy or girl', 'बेटा या बेटी'), L('पिताको नाम', 'Father\'s name', 'पिता का नाम'), L('माताको नाम', 'Mother\'s name', 'माता का नाम'), L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र'),
+        L('कस्तो नाम चाहनुहुन्छ (संस्कृत, नेपाली, छोटो, आधुनिक…)', 'What kind of name you would like (Sanskrit, Nepali, short, modern…)', 'कैसा नाम चाहते हैं (संस्कृत, हिंदी, छोटा, आधुनिक…)'),
+        L('नचाहिने अक्षर वा नाम', 'Letters or names to avoid', 'न चाहिए ऐसे अक्षर या नाम')]},
       milanBundle: {what: L('६० मिनेट परामर्श र विशेष हस्तलिखित मिलान पत्र (CA$२००)', 'the 60-minute consultation with the premium handwritten matching document (CA$200)', '60 मिनट परामर्श और विशेष हस्तलिखित मिलान पत्र (CA$200)'), fields: [...groom, ...bride, ...gotra, ...zoom, ...post]}};
     for (const link of document.querySelectorAll('[data-order-mail]')) {
       const k = KINDS[link.dataset.orderMail];
