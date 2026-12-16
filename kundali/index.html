@@ -21,21 +21,32 @@
 <script defer src="assets/v2/start.js"></script>
 </head>
 <body>
+<svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-kundali" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 3l18 18M21 3L3 21M12 3l9 9-9 9-9-9z"/></symbol>
+<symbol id="i-milan" viewBox="0 0 24 24"><circle cx="9" cy="13" r="5.5"/><circle cx="15" cy="13" r="5.5"/><path d="M12 2.5l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 4.8l2-.3z"/></symbol>
+<symbol id="i-nama" viewBox="0 0 24 24"><path d="M12 20c-4 0-7-2.5-8-6 3 .2 5.5 1.6 8 6zm0 0c4 0 7-2.5 8-6-3 .2-5.5 1.6-8 6zm0 0c-2-3-2.5-7 0-11 2.5 4 2 8 0 11z"/><path d="M8.5 11.5C8 8.5 9 6 10 5M15.5 11.5C16 8.5 15 6 14 5"/></symbol>
+<symbol id="i-seva" viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 012 2v12a2 2 0 01-2 2H7"/><path d="M6 4a2 2 0 00-2 2v1h3V6a2 2 0 00-1-2zM7 20a2 2 0 01-2-2V7"/><path d="M9 9h7M9 12h7M9 15h5"/></symbol>
+<symbol id="i-upahar" viewBox="0 0 24 24"><path d="M7 11h10c0 5-2 9-5 9s-5-4-5-9z"/><path d="M8 11c-1-1-1-2.5 0-3h8c1 .5 1 2 0 3"/><path d="M12 8V6M9.5 6.5L8 3.5M14.5 6.5L16 3.5M12 6c-1.2 0-2-.8-2-2s.8-2 2-2 2 .8 2 2-.8 2-2 2z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 4h9l4 4v4M5 4v16h7"/><path d="M8 9h5M8 12h3"/><circle cx="16.5" cy="16.5" r="3.5"/><path d="M19 19l2.5 2.5"/></symbol>
+<symbol id="i-muhurta" viewBox="0 0 24 24"><circle cx="12" cy="13" r="6"/><path d="M12 10v3.5l2.5 1.5M12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4M2 13h2M20 13h2"/></symbol>
+<symbol id="i-consult" viewBox="0 0 24 24"><path d="M4 5h16v10H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24"><path d="M5 5h9v15H5zM14 5c1.5 0 2.5 1 2.5 2.5V9"/><path d="M7.5 9h4M7.5 12h4M7.5 15h2.5"/><path d="M20.5 7.5l-6 6-1.5 3 3-1.5 6-6z"/></symbol>
+<symbol id="i-pro" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.5"/><circle cx="12" cy="10" r="3.5"/><path d="M8.5 15.5L7 21l5-2.5 5 2.5-1.5-5.5"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 15h7M9 18h4"/></symbol>
+</defs></svg>
 <header><a href="./" class="brand" aria-label="कुण्डली कक्ष"><span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 4 L36 20 L20 36 L4 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="20" r="3.2" fill="currentColor"/></svg></span><span class="brand-text"><strong>कुण्डली कक्ष</strong><small>ज्योतिष दर्शन · लोक पोख्रेल</small></span></a><div class="header-actions"><select id="langSelect" class="lang-select" aria-label="भाषा · Language · भाषा" data-no-i18n><option value="ne" lang="ne">नेपाली</option><option value="en" lang="en">English</option><option value="hi" lang="hi">हिन्दी</option></select><label class="import">फाइल खोल्नुहोस्<input type="file" id="import" accept=".json,application/json" disabled></label><a class="dl" download href="Jyotisha-Kundali-Maker.zip">अफलाइन संस्करण</a><a class="donate-link" href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>♡ सहयोग</a><button type="button" id="themeToggle" class="theme-toggle" aria-label="अँध्यारो / उज्यालो रूप" aria-pressed="false">☾</button></div></header>
+<nav class="tabbar" id="tabbar" role="tablist" aria-label="खण्ड"><a class="tab" href="#kundali" data-tab="kundali" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-kundali"/></svg><span>कुण्डली</span></a><a class="tab" href="#milan" data-tab="milan" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-milan"/></svg><span>मिलान</span></a><a class="tab" href="#namakaran" data-tab="nama" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-nama"/></svg><span>नामकरण</span></a><a class="tab" href="#services" data-tab="seva" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-seva"/></svg><span>सेवा</span></a><a class="tab" href="#lokta" data-tab="upahar" data-region-hide="np in" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-upahar"/></svg><span>उपहार</span></a></nav>
 <nav id="sectionNav" class="section-nav" aria-label="यस पृष्ठमा" hidden><a href="#chartForm">जन्म विवरण</a><a href="#resultTitle">कुण्डली</a><a href="#secPlanets">ग्रह</a><a href="#secDasha">दशा</a><a href="#check" id="navCheck">चिना जाँच</a><a href="#secRecord">अभिलेख</a></nav>
 <main>
 <p id="updateNote" class="update-note" role="status" hidden>नयाँ संस्करण तयार छ। <button type="button" id="updateReload" class="link-btn">पाना फेरि खोल्नुहोस्</button></p>
-  <div class="intro"><p class="kicker">निजी कुण्डली गणक</p><h1>जन्मकुण्डली निर्माण</h1><p class="byline">प्रस्तोता: <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html">लोक पोख्रेल</a><span class="sep"> · </span><span class="pilot">प्रारम्भिक संस्करण</span></p><p class="site-links">ज्योतिष दर्शनका अरू भाग: <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/course.html">ज्योतिष दर्शन पाठ्यक्रम</a><span class="sep"> · </span><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/">मुख्य वेबसाइट</a></p></div>
-<div class="features" role="list">
-<article class="feature" role="listitem"><p class="feature-tag">निःशुल्क</p><h2>कुण्डली बनाउनुहोस्</h2><p>जन्म मिति, समय र स्थानबाट लग्न, नवांश, पञ्चाङ्ग, दशा र जन्म समयको संवेदनशीलता। सबै गणना तपाईंकै उपकरणमा हुन्छ।</p><a class="feature-btn" href="#chartForm">सुरु गर्नुहोस् ↓</a></article>
-<article class="feature" role="listitem"><p class="feature-tag">निःशुल्क</p><h2>पुरानो चिना जाँच्नुहोस्</h2><p>हातले लेखिएको पुरानो चिना वा पात्रोका मान राखेर फरक कहाँबाट सुरु भयो चरणअनुसार हेर्नुहोस्। पहिले कुण्डली बनाउनुहोस्, त्यसपछि चिनाका मान राख्नुहोस्।</p><a class="feature-btn" href="#chartForm" data-goto="check">चिना जाँच्नुहोस् ↓</a><p class="practice-links" id="practiceLinks"><strong>चिना जाँच अभ्यास:</strong></p></article>
-<article class="feature feature-milan" role="listitem"><p class="feature-tag">निःशुल्क मिलान · <span data-price-milan>CA$२०</span> रिपोर्ट</p><h2>कुण्डली मिलान</h2><p>विवाहका लागि वर र कन्याको अष्टकूट ३६ गुण, नाडी, भकूट र भौम दोष। विस्तृत मिलान रिपोर्ट PDF मा दुवैको कुण्डली, परिहार र सप्तम भाव।</p><a class="feature-btn" href="#milan">मिलान गर्नुहोस् ↓</a></article>
-<article class="feature feature-nama" role="listitem"><p class="feature-tag">नामाक्षर निःशुल्क · <span data-price-nama>CA$४०</span> प्याकेज</p><h2>नवजात शिशुको नामकरण</h2><p>जन्म नक्षत्रको पाउबाट नामाक्षर र राशिका अक्षर। नामकरण प्याकेजमा लोकराज पोख्रेलले छानेका अर्थपूर्ण नाम र जन्मपत्रिका PDF।</p><a class="feature-btn" href="#namakaran">नामाक्षर हेर्नुहोस् ↓</a></article>
-<article class="feature feature-varsha" role="listitem"><p class="feature-tag"><span data-price-varsha>CA$२५</span> · हरेक जन्मदिनमा</p><h2>वर्षफल</h2><p>जन्मदिनदेखि अर्को जन्मदिनसम्मको वर्ष: महादशा र अन्तर्दशाका मिति, बृहस्पति, शनि, राहु र केतुको गोचर, साढे साती र महिनाअनुसार तालिका, छाप र हस्ताक्षरसहित।</p><a class="feature-btn" href="#chartForm">कुण्डली बनाएर वर्षफल लिनुहोस् ↓</a></article>
-<article class="feature feature-paid" role="listitem"><img class="feature-thumb" src="assets/v2/patrika-thumb.jpg" alt="जन्मपत्रिका PDF को आवरण: श्रीगणेश र कलश" width="120" height="170"><div><p class="feature-tag" data-price-pdf>CA$२०</p><h2>जन्मपत्रिका PDF</h2><p>श्रीगणेश सहितको आवरण, दश कुण्डली, तीन दशा, द्वादश भाव, KP, छाप र हस्ताक्षरसहित दश पानाको परम्परागत जन्मपत्रिका। तिर्नुअघि आफ्नै नाममा पूरा नमुना हेर्न सकिन्छ।</p><button type="button" class="feature-btn" id="patrikaSampleBtn">नमुना हेर्नुहोस्</button></div></article>
-<article class="feature feature-lokta" role="listitem" data-region-hide="np in"><img class="feature-thumb" src="assets/v2/lokta-premium.png" alt="काठको डन्डीमा बेरिएको हस्तलिखित जन्मपत्रिका" width="96" height="161"><div><p class="feature-tag">CA$८०–१५०</p><p class="gift-tag">जन्मदिनको उपहार</p><h2>हस्तलिखित लोक्ता जन्मपत्रिका</h2><p>नेपाली लोक्ता कागजमा हातले लेखिएको परम्परागत जन्मपत्रिका, उत्तर अमेरिकामा हुलाकबाट। सादा वा काठको डन्डीमा बेरिएको रङ्गीन संस्करण।</p><a class="feature-btn" href="#lokta">दुवै संस्करण हेर्नुहोस् ↓</a></div></article>
-</div>
-<a class="gift-strip" href="#lokta" data-region-hide="np in"><span class="gift-strip-tag">जन्मदिनको उपहार</span><span class="gift-strip-text">प्रियजनको नाममा हातले लेखिएको जन्मपत्रिका, CA$८० देखि</span><span class="gift-strip-go">हेर्नुहोस् ↓</span></a>
+<div class="tab-panel" id="kundali" data-tab-panel="kundali" role="tabpanel">
+  <div class="hero">
+    <div class="hero-art" aria-hidden="true"><img src="assets/v2/patrika-kalash.png" alt="" class="hero-kalash"><img src="assets/v2/patrika-ganesha.jpg" alt="" class="hero-ganesha"><img src="assets/v2/patrika-kalash.png" alt="" class="hero-kalash hero-mirror"></div>
+    <div class="hero-text"><p class="hero-invocation">॥ श्रीगणेशाय नमः ॥</p><h1>जन्मकुण्डली निर्माण</h1>
+    <p class="hero-lead">जन्म मिति, समय र स्थानबाट लग्न, नवांश, पञ्चाङ्ग र दशा, निःशुल्क। पुरानो चिना पनि यहीँ जाँच्नुहोस्। सबै गणना तपाईंकै उपकरणमा हुन्छ।</p>
+    <p class="byline">प्रस्तोता: <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html">लोक पोख्रेल</a><span class="sep"> · </span><span class="pilot">प्रारम्भिक संस्करण</span></p>
+    <p class="site-links">ज्योतिष दर्शनका अरू भाग: <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/course.html">ज्योतिष दर्शन पाठ्यक्रम</a><span class="sep"> · </span><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/">मुख्य वेबसाइट</a></p></div>
+  </div>
 <dialog id="patrikaSample" class="pj-dialog pj-sample" aria-labelledby="patrikaSampleTitle"><button type="button" class="pj-close" aria-label="बन्द गर्नुहोस्" data-close>×</button><h2 id="patrikaSampleTitle">जन्मपत्रिका PDF को नमुना</h2><p>यो काल्पनिक जन्म विवरणबाट बनेको नमुना हो (पाना १, ४ र १०)। तपाईंको कुण्डली बनेपछि "जन्मपत्रिका PDF" थिचेर आफ्नै नाममा सबै दश पाना हेर्न सकिन्छ।</p><img src="assets/v2/patrika-sample.jpg" alt="जन्मपत्रिकाको नमुना: आवरण, जन्म कुण्डली र अन्तिम पाना" width="1000" height="473" loading="lazy"><p><a class="feature-btn" href="#chartForm" data-close>कुण्डली बनाउनुहोस् ↓</a></p></dialog>
 
   
@@ -132,7 +143,7 @@
       <details data-lock><summary>१२ भाव र भावेश</summary><p class="lock-teaser">यो विवरण जन्मपत्रिका PDF लिँदा यस कुण्डलीमा खुल्छ। <button type="button" class="link-btn" data-open-patrika>जन्मपत्रिका PDF हेर्नुहोस्</button></p><div class="table"><table><thead><tr><th>भाव</th><th>राशि</th><th>भावेश</th><th>भावेश बसेको भाव</th><th>ग्रह</th></tr></thead><tbody id="houseRows"></tbody></table></div></details>
       <details open id="secDasha" class="sec"><summary>विंशोत्तरी महादशा</summary><p id="dashaBasis" class="hint"></p><div class="table"><table><thead><tr><th>दशास्वामी</th><th>अवधि</th><th>समाप्ति मिति (उमेर)</th></tr></thead><tbody id="dashaRows"></tbody></table></div></details>
       <div class="chart-consult" id="chartConsult">
-        <h3>यो कुण्डली लोकराज पोख्रेलसँग हेर्नुहोस्</h3>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-consult"/></svg>यो कुण्डली लोकराज पोख्रेलसँग हेर्नुहोस्</h3>
         <p>पेशा, विवाह, परिवार, स्वास्थ्यको चिन्ता वा कुनै निर्णयको समयबारे प्रश्न छन् भने Zoom मा कुण्डली र चलिरहेको दशा सँगै हेरेर कुरा गर्नुहोस्।</p>
         <div class="chart-consult-grid">
           <div><strong>४५ मिनेट · <span data-price-consult="45">CA$७५</span></strong><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="chart45">इमेलबाट अनुरोध गर्नुहोस्</a></div>
@@ -151,9 +162,10 @@
     </div>
   </section>
   </div>
+  <div class="practice-row"><p class="practice-links" id="practiceLinks"><strong>चिना जाँच अभ्यास:</strong></p></div>
 <section class="panel check-manual" id="checkManual" hidden><p class="kicker">चिना जाँच</p><p>चिना जाँच स्वचालित गणनामा मात्र चल्छ, किनकि त्यसले समय र स्थान बदलेर फेरि गणना गर्छ। यो नमुनाका ग्रहस्पष्ट हातले राखिएका छन्। चिना जाँच हेर्न तलको अभ्यास खोल्नुहोस्।</p><p id="manualPractice" class="practice-links"></p></section>
 <section class="panel check" id="check" aria-labelledby="checkTitle" hidden>
-  <p class="kicker">चिना जाँच</p>
+  <p class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> चिना जाँच</p>
   <h2 id="checkTitle">चिना र यो कुण्डली कहाँबाट फरक पर्‍यो?</h2>
   <div id="practiceBanner" class="practice-banner" hidden data-no-i18n></div>
   <p>हातले बनाएको चिना, विद्यार्थीको अभ्यास, अर्को एप वा पञ्चाङ्गका मान यहाँ राख्नुहोस्। माथिको गणनासँग चरणअनुसार दाँजेर पहिलो फरक कहाँ सुरु भयो र त्यसले पछिका कुन भाग बदल्यो भनेर देखाउँछ। थाहा भएका मान मात्र भर्नुहोस्; बाँकी खाली छोड्नुहोस्।</p>
@@ -226,80 +238,11 @@
     <div class="actions"><button type="button" id="checkPrint">जाँच पाना प्रिन्ट / PDF</button></div>
   </div>
   <div class="review-offer">
-    <h3>चिना समीक्षा · <span data-price-review>CA$३५</span></h3>
+    <h3><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>चिना समीक्षा · <span data-price-review>CA$३५</span></h3>
     <p>पुरानो चिना र यो कुण्डली फरक परे कुन मान्ने? चिनाको फोटो र जन्म विवरण पठाउनुहोस्। लोकराज पोख्रेलले दुवै हेरेर फरक कहाँबाट आयो, कुन विवरण भरपर्दो छ र अब कुन कुण्डली प्रयोग गर्ने भनी लिखित टिप्पणी पठाउनुहुन्छ।</p>
     <a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="review">इमेलबाट अनुरोध गर्नुहोस्</a>
     <p class="hint">इमेलमा चिनाका सबै पानाको स्पष्ट फोटो जोड्नुहोस्। भुक्तानीको विवरण जवाफमा पठाइन्छ।</p>
   </div>
-</section>
-<section class="panel milan" id="milan" aria-labelledby="milanTitle">
-  <p class="kicker">विवाहका लागि</p>
-  <h2 id="milanTitle">कुण्डली मिलान</h2>
-  <p>वर र कन्याको जन्म विवरण राख्नुहोस्। अष्टकूटका ३६ गुण, नाडी र भकूट दोष तथा दुवैको भौम दोष यहीँ निःशुल्क हेर्नुहोस्। गणना तपाईंकै उपकरणमा हुन्छ; विवरण कतै पठाइँदैन।</p>
-  <form id="milanForm">
-    <div class="milan-grid">
-    <fieldset class="milan-person"><legend>वर</legend>
-      <label>नाम<input name="groomName" autocomplete="off" maxlength="60"></label>
-      <label>पात्रो<select name="groomCal"><option value="ad">ईस्वी संवत्</option><option value="bs">विक्रम संवत्</option></select></label>
-      <label>जन्म मिति<input type="date" name="groomDate" required><input name="groomBs" placeholder="२०५०-०४-१५" inputmode="numeric" hidden aria-label="वि.सं. जन्म मिति"></label>
-      <label>जन्म समय<input type="time" name="groomTime" step="1" required></label>
-      <label>जन्मस्थान<input name="groomPlace" required autocomplete="off" placeholder="सहर वा गाउँ, देश"></label>
-      <select id="groomPlaceChoice" hidden aria-label="जन्मस्थान छान्नुहोस्"></select>
-    </fieldset>
-    <fieldset class="milan-person"><legend>कन्या</legend>
-      <label>नाम<input name="brideName" autocomplete="off" maxlength="60"></label>
-      <label>पात्रो<select name="brideCal"><option value="ad">ईस्वी संवत्</option><option value="bs">विक्रम संवत्</option></select></label>
-      <label>जन्म मिति<input type="date" name="brideDate" required><input name="brideBs" placeholder="२०५०-०४-१५" inputmode="numeric" hidden aria-label="वि.सं. जन्म मिति"></label>
-      <label>जन्म समय<input type="time" name="brideTime" step="1" required></label>
-      <label>जन्मस्थान<input name="bridePlace" required autocomplete="off" placeholder="सहर वा गाउँ, देश"></label>
-      <select id="bridePlaceChoice" hidden aria-label="जन्मस्थान छान्नुहोस्"></select>
-    </fieldset>
-    </div>
-    <div class="actions"><button type="submit">मिलान गर्नुहोस्</button></div>
-    <p class="status" id="milanStatus" role="status"></p>
-    <p class="error" id="milanError" role="alert"></p>
-  </form>
-  <div id="milanOut" class="milan-out" hidden></div>
-  <div class="milan-offers" aria-labelledby="milanOffersTitle">
-  <h3 id="milanOffersTitle">विवाह परामर्श<span data-region-hide="np in"> र हस्तलिखित मिलान पत्र</span></h3>
-  <p>दुवै कुण्डली लोकराज पोख्रेलसँग Zoom मा हेर्नुहोस्।<span data-region-hide="np in"> मिलान विवरण नेपाली लोक्ता कागजमा हातले लेखेर विवाहको सम्झनाका रूपमा पनि राख्न सकिन्छ।</span></p>
-  <div class="milan-offer-grid">
-  <article class="milan-offer"><h4>मिलान परामर्श · ४५ मिनेट</h4><p class="lokta-price" data-price-consult="45">CA$७५</p><p>Zoom मा दुवै कुण्डली, गुण मिलान, दोष र परिहारबारे कुराकानी।</p><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="consult45">इमेलबाट अनुरोध गर्नुहोस्</a></article>
-  <article class="milan-offer milan-offer-main"><h4>मिलान परामर्श · ६० मिनेट</h4><p class="lokta-price" data-price-consult="60">CA$१००</p><p>Zoom मा विस्तृत कुराकानी, साथमा मिलान रिपोर्ट PDF निःशुल्क।</p><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="consult60">इमेलबाट अनुरोध गर्नुहोस्</a></article>
-  <article class="milan-offer milan-offer-bundle" data-region-hide="np in"><h4>६० मिनेट परामर्श र विशेष मिलान पत्र</h4><p class="lokta-price">CA$२००</p><p>परामर्श, मिलान रिपोर्ट PDF र काठको डन्डीमा बेरिएको हस्तलिखित मिलान पत्र। छुट्टाछुट्टै लिँदा CA$२५०।</p><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="milanBundle">इमेलबाट अनुरोध गर्नुहोस्</a></article>
-  <article class="milan-offer" data-region-hide="np in"><h4>हस्तलिखित मिलान पत्र · विशेष</h4><p class="lokta-price">CA$१५०</p><p>रङ्गीन किनाराको लोक्ता कागजमा हातले लेखिएको, काठको डन्डीमा बेरिएको। उत्तर अमेरिकामा हुलाकबाट।</p><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="milanPremium">इमेलबाट अर्डर गर्नुहोस्</a></article>
-  <article class="milan-offer" data-region-hide="np in"><h4>हस्तलिखित मिलान पत्र · सामान्य</h4><p class="lokta-price">CA$८०</p><p>सादा लोक्ता कागजमा हातले लेखिएको, बेरेर रातो धागोले बाँधिएको। उत्तर अमेरिकामा हुलाकबाट।</p><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="milanStandard">इमेलबाट अर्डर गर्नुहोस्</a></article>
-  </div>
-  <p class="hint">पहिले इमेल गर्नुहोस्; परामर्शको समय मिलेपछि भुक्तानीको विवरण पठाइन्छ।<span data-region-hide="np in"> हस्तलिखित पत्रको हुलाक खर्च छुट्टै।</span></p>
-</div>
-</section>
-<section class="panel namakaran" id="namakaran" aria-labelledby="namaTitle">
-  <p class="kicker">नवजात शिशुका लागि</p>
-  <h2 id="namaTitle">नामकरण: नामाक्षर र नामको सुझाव</h2>
-  <p>बच्चाको जन्म नक्षत्रको पाउअनुसार नामको पहिलो अक्षर (नामाक्षर) र जन्मराशिका अक्षर यहाँ निःशुल्क हेर्नुहोस्।</p>
-  <div id="namaOut" class="nama-out"></div>
-  <div class="nama-package">
-    <h3>नामकरण प्याकेज · <span data-price-nama>CA$४०</span></h3>
-    <p>लोकराज पोख्रेलले बच्चाको नामाक्षर, राशि र परिवारको चाहनाअनुसार ८ देखि १० वटा अर्थपूर्ण नाम छानेर अर्थसहित इमेलमा पठाउनुहुन्छ। साथमा नामाक्षरसहितको दश पानाको जन्मपत्रिका PDF।</p>
-    <a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="nama">इमेलबाट अनुरोध गर्नुहोस्</a>
-    <p class="hint">पहिले इमेल गर्नुहोस्; भुक्तानीको विवरण पठाइन्छ। भुक्तानीपछि नामको सूची र PDF खोल्ने कोड इमेलमा आउँछ।</p>
-  </div>
-  <div class="nama-gift" data-region-hide="np in">
-    <h3>उपहारका लागि हस्तलिखित जन्मपत्रिका</h3>
-    <p>बच्चाको जन्मपत्रिका नेपाली लोक्ता कागजमा हातले लेखेर: विशेष संस्करण काठको डन्डीमा CA$१५०, सामान्य संस्करण रातो धागोले बाँधिएको CA$८०। पहिलो जन्मदिन वा न्वारनमा जीवनभर राख्ने उपहार।</p>
-    <a class="feature-btn" href="#lokta">दुवै संस्करण हेर्नुहोस् ↓</a>
-  </div>
-</section>
-<section class="panel services" id="services" aria-labelledby="svcTitle">
-  <p class="kicker">थप सेवा</p>
-  <h2 id="svcTitle">मुहूर्त, चिना पुनर्लेखन र ज्योतिषीका लागि</h2>
-  <div class="svc-grid">
-  <article class="svc-card"><h3>मुहूर्त</h3><p class="lokta-price" data-price-muhurta>CA$५१</p><p>विवाह, गृहप्रवेश, व्रतबन्ध, न्वारन, अन्नप्राशन वा व्यवसाय सुरु गर्न शुभ दिन र समय। तपाईंकै सहरको समयमा दुई तीनवटा विकल्पसहित लिखित टिप्पणी।</p><div class="svc-btns"><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="muhurta">इमेलबाट अनुरोध गर्नुहोस्</a></div></article>
-<article class="svc-card"><h3>पुरानो चिनाको पुनर्लेखन · डिजिटल</h3><p class="lokta-price" data-price-restore>CA$४५</p><p>धमिलिएको वा च्यातिएको पुरानो चिना पढेर सफा टाइप गरिएको प्रति, कुण्डली जाँचसहित PDF मा।</p><div class="svc-btns"><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="restoreDigital">इमेलबाट अनुरोध गर्नुहोस्</a></div></article>
-<article class="svc-card" data-region-hide="np in"><h3>पुरानो चिनाको पुनर्लेखन · लोक्तामा</h3><p class="lokta-price">CA$१५० / CA$९०</p><p>पुरानो चिना नयाँ लोक्ता कागजमा हातले सारेर: विशेष संस्करण काठको डन्डीमा, सामान्य संस्करण रातो धागोले बाँधिएको। उत्तर अमेरिकामा हुलाकबाट।</p><div class="svc-btns"><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="restorePremium">विशेष · CA$१५०</a><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="restoreStandard">सामान्य · CA$९०</a></div></article>
-<article class="svc-card"><h3>ज्योतिषीका लागि वार्षिक लाइसेन्स</h3><p class="lokta-price" data-price-pro>CA$१९९ / वर्ष</p><p>आफ्नै नाम, पद र छापसहित जन्मपत्रिका, मिलान रिपोर्ट र वर्षफल PDF, जति पनि कुण्डलीका लागि, एक वर्षसम्म।</p><div class="svc-btns"><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="pro">इमेलबाट अनुरोध गर्नुहोस्</a></div></article>
-  </div>
-  <p class="hint">पहिले इमेल गर्नुहोस्; विवरण र भुक्तानीको तरिका जवाफमा पठाइन्छ। लाइसेन्स पाइसक्नुभएको छ भने <button type="button" class="link-btn" id="proOpen">लाइसेन्स कोड यहाँ राख्नुहोस्</button>।</p>
 </section>
 <section class="panel trust" aria-labelledby="trustTitle">
 <h2 id="trustTitle">जाँच र विश्वसनीयता</h2>
@@ -325,7 +268,105 @@
    <p class="hint">सूर्य पञ्चाङ्गको प्रामाणिक गणनासँग मिलाउन सोही संस्करणका ग्रहस्पष्ट, लग्न र नक्षत्रका मान प्रविष्ट गर्नुहोस्। स्वचालित विधि परम्परागत पञ्चाङ्ग पद्धतिसँग अझै प्रमाणित भएको छैन। फाइल बचत गर्दा जन्म विवरण समावेश हुन्छ।</p>
    
   </details>
-</main>
+</div>
+<div class="tab-panel" data-tab-panel="milan" role="tabpanel" hidden>
+<section class="panel milan" id="milan" aria-labelledby="milanTitle">
+  <p class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-milan"/></svg> विवाहका लागि</p>
+  <h2 id="milanTitle">कुण्डली मिलान</h2>
+  <p>वर र कन्याको जन्म विवरण राख्नुहोस्। अष्टकूटका ३६ गुण, नाडी र भकूट दोष तथा दुवैको भौम दोष यहीँ निःशुल्क हेर्नुहोस्। गणना तपाईंकै उपकरणमा हुन्छ; विवरण कतै पठाइँदैन।</p>
+  <form id="milanForm">
+    <div class="milan-grid">
+    <fieldset class="milan-person"><legend>वर</legend>
+      <label>नाम<input name="groomName" autocomplete="off" maxlength="60"></label>
+      <label>पात्रो<select name="groomCal"><option value="ad">ईस्वी संवत्</option><option value="bs">विक्रम संवत्</option></select></label>
+      <label>जन्म मिति<input type="date" name="groomDate" required><input name="groomBs" placeholder="२०५०-०४-१५" inputmode="numeric" hidden aria-label="वि.सं. जन्म मिति"></label>
+      <label>जन्म समय<input type="time" name="groomTime" step="1" required></label>
+      <label>जन्मस्थान<input name="groomPlace" required autocomplete="off" placeholder="सहर वा गाउँ, देश"></label>
+      <select id="groomPlaceChoice" hidden aria-label="जन्मस्थान छान्नुहोस्"></select>
+    </fieldset>
+    <fieldset class="milan-person"><legend>कन्या</legend>
+      <label>नाम<input name="brideName" autocomplete="off" maxlength="60"></label>
+      <label>पात्रो<select name="brideCal"><option value="ad">ईस्वी संवत्</option><option value="bs">विक्रम संवत्</option></select></label>
+      <label>जन्म मिति<input type="date" name="brideDate" required><input name="brideBs" placeholder="२०५०-०४-१५" inputmode="numeric" hidden aria-label="वि.सं. जन्म मिति"></label>
+      <label>जन्म समय<input type="time" name="brideTime" step="1" required></label>
+      <label>जन्मस्थान<input name="bridePlace" required autocomplete="off" placeholder="सहर वा गाउँ, देश"></label>
+      <select id="bridePlaceChoice" hidden aria-label="जन्मस्थान छान्नुहोस्"></select>
+    </fieldset>
+    </div>
+    <div class="actions"><button type="submit" class="primary">मिलान गर्नुहोस्</button></div>
+    <p class="status" id="milanStatus" role="status"></p>
+    <p class="error" id="milanError" role="alert"></p>
+  </form>
+  <div id="milanOut" class="milan-out" hidden></div>
+  <div class="milan-offers" aria-labelledby="milanOffersTitle">
+  <h3 id="milanOffersTitle"><svg class="ic" aria-hidden="true"><use href="#i-consult"/></svg>विवाह परामर्श<span data-region-hide="np in"> र हस्तलिखित मिलान पत्र</span></h3>
+  <p>दुवै कुण्डली लोकराज पोख्रेलसँग Zoom मा हेर्नुहोस्।<span data-region-hide="np in"> मिलान विवरण नेपाली लोक्ता कागजमा हातले लेखेर विवाहको सम्झनाका रूपमा पनि राख्न सकिन्छ।</span></p>
+  <div class="milan-offer-grid">
+  <article class="milan-offer"><h4>मिलान परामर्श · ४५ मिनेट</h4><p class="lokta-price" data-price-consult="45">CA$७५</p><p>Zoom मा दुवै कुण्डली, गुण मिलान, दोष र परिहारबारे कुराकानी।</p><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="consult45">इमेलबाट अनुरोध गर्नुहोस्</a></article>
+  <article class="milan-offer milan-offer-main"><h4>मिलान परामर्श · ६० मिनेट</h4><p class="lokta-price" data-price-consult="60">CA$१००</p><p>Zoom मा विस्तृत कुराकानी, साथमा मिलान रिपोर्ट PDF निःशुल्क।</p><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="consult60">इमेलबाट अनुरोध गर्नुहोस्</a></article>
+  <article class="milan-offer milan-offer-bundle" data-region-hide="np in"><h4>६० मिनेट परामर्श र विशेष मिलान पत्र</h4><p class="lokta-price">CA$२००</p><p>परामर्श, मिलान रिपोर्ट PDF र काठको डन्डीमा बेरिएको हस्तलिखित मिलान पत्र। छुट्टाछुट्टै लिँदा CA$२५०।</p><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="milanBundle">इमेलबाट अनुरोध गर्नुहोस्</a></article>
+  <article class="milan-offer" data-region-hide="np in"><h4>हस्तलिखित मिलान पत्र · विशेष</h4><p class="lokta-price">CA$१५०</p><p>रङ्गीन किनाराको लोक्ता कागजमा हातले लेखिएको, काठको डन्डीमा बेरिएको। उत्तर अमेरिकामा हुलाकबाट।</p><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="milanPremium">इमेलबाट अर्डर गर्नुहोस्</a></article>
+  <article class="milan-offer" data-region-hide="np in"><h4>हस्तलिखित मिलान पत्र · सामान्य</h4><p class="lokta-price">CA$८०</p><p>सादा लोक्ता कागजमा हातले लेखिएको, बेरेर रातो धागोले बाँधिएको। उत्तर अमेरिकामा हुलाकबाट।</p><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="milanStandard">इमेलबाट अर्डर गर्नुहोस्</a></article>
+  </div>
+  <p class="hint">पहिले इमेल गर्नुहोस्; परामर्शको समय मिलेपछि भुक्तानीको विवरण पठाइन्छ।<span data-region-hide="np in"> हस्तलिखित पत्रको हुलाक खर्च छुट्टै।</span></p>
+</div>
+</section>
+</div>
+<div class="tab-panel" data-tab-panel="nama" role="tabpanel" hidden>
+<section class="panel namakaran" id="namakaran" aria-labelledby="namaTitle">
+  <p class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-nama"/></svg> नवजात शिशुका लागि</p>
+  <h2 id="namaTitle">नामकरण: नामाक्षर र नामको सुझाव</h2>
+  <p>बच्चाको जन्म नक्षत्रको पाउअनुसार नामको पहिलो अक्षर (नामाक्षर) र जन्मराशिका अक्षर यहाँ निःशुल्क हेर्नुहोस्।</p>
+  <div id="namaOut" class="nama-out"></div>
+  <div class="nama-package">
+    <h3><svg class="ic" aria-hidden="true"><use href="#i-nama"/></svg>नामकरण प्याकेज · <span data-price-nama>CA$४०</span></h3>
+    <p>लोकराज पोख्रेलले बच्चाको नामाक्षर, राशि र परिवारको चाहनाअनुसार ८ देखि १० वटा अर्थपूर्ण नाम छानेर अर्थसहित इमेलमा पठाउनुहुन्छ। साथमा नामाक्षरसहितको दश पानाको जन्मपत्रिका PDF।</p>
+    <a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="nama">इमेलबाट अनुरोध गर्नुहोस्</a>
+    <p class="hint">पहिले इमेल गर्नुहोस्; भुक्तानीको विवरण पठाइन्छ। भुक्तानीपछि नामको सूची र PDF खोल्ने कोड इमेलमा आउँछ।</p>
+  </div>
+  <div class="nama-gift" data-region-hide="np in">
+    <h3><svg class="ic" aria-hidden="true"><use href="#i-upahar"/></svg>उपहारका लागि हस्तलिखित जन्मपत्रिका</h3>
+    <p>बच्चाको जन्मपत्रिका नेपाली लोक्ता कागजमा हातले लेखेर: विशेष संस्करण काठको डन्डीमा CA$१५०, सामान्य संस्करण रातो धागोले बाँधिएको CA$८०। पहिलो जन्मदिन वा न्वारनमा जीवनभर राख्ने उपहार।</p>
+    <a class="feature-btn" href="#lokta">दुवै संस्करण हेर्नुहोस् ↓</a>
+  </div>
+</section>
+</div>
+<div class="tab-panel" data-tab-panel="seva" role="tabpanel" hidden>
+<section class="panel prices" aria-labelledby="pricesTitle">
+  <h2 id="pricesTitle">सेवा र मूल्य</h2>
+  <p>कुण्डली, चिना जाँच, मिलानको गुण र नामाक्षर निःशुल्क छन्। तलका सेवा लोकराज पोख्रेलले आफैँ तयार गर्नुहुन्छ।</p>
+  <div class="product-grid">
+    <article class="product"><img src="assets/v2/patrika-thumb.jpg" alt="जन्मपत्रिका PDF को आवरण" width="120" height="170"><div><h3>जन्मपत्रिका PDF</h3><p class="lokta-price" data-price-pdf>CA$२०</p><p>दश पानाको परम्परागत जन्मपत्रिका, छाप र हस्ताक्षरसहित।</p><button type="button" class="feature-btn" id="patrikaSampleBtn">नमुना हेर्नुहोस्</button></div></article>
+    <article class="product"><img src="assets/v2/milan-thumb.jpg" alt="कुण्डली मिलान रिपोर्टको आवरण" width="120" height="170"><div><h3>कुण्डली मिलान रिपोर्ट</h3><p class="lokta-price" data-price-milan>CA$२०</p><p>आठ पानाको मिलान रिपोर्ट: गुण, दोष र परिहार, भौम दोष, सप्तम भाव।</p><a class="feature-btn" href="#milan">मिलान गर्नुहोस्</a></div></article>
+    <article class="product"><img src="assets/v2/varsha-thumb.jpg" alt="वर्षफलको आवरण" width="120" height="170"><div><h3>वर्षफल</h3><p class="lokta-price" data-price-varsha>CA$२५</p><p>जन्मदिनदेखि अर्को जन्मदिनसम्मको दशा र गोचर, हरेक वर्ष।</p><a class="feature-btn" href="#chartForm">कुण्डली बनाएर लिनुहोस्</a></div></article>
+  </div>
+  <table class="price-table">
+    <thead><tr><th scope="col">सेवा</th><th scope="col">मूल्य</th><th scope="col"><span class="sr-only">कहाँ</span></th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-consult"/></svg>कुण्डली परामर्श · ४५ / ६० मिनेट</th><td><span data-price-consult="45">CA$७५</span> / <span data-price-consult="60">CA$१००</span></td><td><a href="#chartConsult">हेर्नुहोस्</a></td></tr>
+      <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-milan"/></svg>मिलान परामर्श · ४५ / ६० मिनेट</th><td><span data-price-consult="45">CA$७५</span> / <span data-price-consult="60">CA$१००</span></td><td><a href="#milanOffersTitle">हेर्नुहोस्</a></td></tr>
+      <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-nama"/></svg>नामकरण प्याकेज</th><td><span data-price-nama>CA$४०</span></td><td><a href="#namakaran">हेर्नुहोस्</a></td></tr>
+      <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>चिना समीक्षा</th><td><span data-price-review>CA$३५</span></td><td><a href="#check">हेर्नुहोस्</a></td></tr>
+      <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-muhurta"/></svg>मुहूर्त</th><td><span data-price-muhurta>CA$५१</span></td><td><a href="#svcGrid">हेर्नुहोस्</a></td></tr>
+      <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-restore"/></svg>पुरानो चिनाको पुनर्लेखन</th><td><span data-price-restore>CA$४५</span></td><td><a href="#svcGrid">हेर्नुहोस्</a></td></tr>
+      <tr data-region-hide="np in"><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-upahar"/></svg>हस्तलिखित लोक्ता जन्मपत्रिका</th><td>CA$१५० / CA$८०</td><td><a href="#lokta">हेर्नुहोस्</a></td></tr>
+      <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-pro"/></svg>ज्योतिषीका लागि वार्षिक लाइसेन्स</th><td><span data-price-pro>CA$१९९</span></td><td><a href="#svcGrid">हेर्नुहोस्</a></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="panel services" id="services" aria-labelledby="svcTitle">
+  <p class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-seva"/></svg> थप सेवा</p>
+  <h2 id="svcTitle">मुहूर्त, चिना पुनर्लेखन र ज्योतिषीका लागि</h2>
+  <div class="svc-grid" id="svcGrid">
+  <article class="svc-card"><h3><svg class="ic" aria-hidden="true"><use href="#i-muhurta"/></svg>मुहूर्त</h3><p class="lokta-price" data-price-muhurta>CA$५१</p><p>विवाह, गृहप्रवेश, व्रतबन्ध, न्वारन, अन्नप्राशन वा व्यवसाय सुरु गर्न शुभ दिन र समय। तपाईंकै सहरको समयमा दुई तीनवटा विकल्पसहित लिखित टिप्पणी।</p><div class="svc-btns"><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="muhurta">इमेलबाट अनुरोध गर्नुहोस्</a></div></article>
+<article class="svc-card"><h3><svg class="ic" aria-hidden="true"><use href="#i-restore"/></svg>पुरानो चिनाको पुनर्लेखन · डिजिटल</h3><p class="lokta-price" data-price-restore>CA$४५</p><p>धमिलिएको वा च्यातिएको पुरानो चिना पढेर सफा टाइप गरिएको प्रति, कुण्डली जाँचसहित PDF मा।</p><div class="svc-btns"><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="restoreDigital">इमेलबाट अनुरोध गर्नुहोस्</a></div></article>
+<article class="svc-card" data-region-hide="np in"><h3><svg class="ic" aria-hidden="true"><use href="#i-restore"/></svg>पुरानो चिनाको पुनर्लेखन · लोक्तामा</h3><p class="lokta-price">CA$१५० / CA$९०</p><p>पुरानो चिना नयाँ लोक्ता कागजमा हातले सारेर: विशेष संस्करण काठको डन्डीमा, सामान्य संस्करण रातो धागोले बाँधिएको। उत्तर अमेरिकामा हुलाकबाट।</p><div class="svc-btns"><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="restorePremium">विशेष · CA$१५०</a><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="restoreStandard">सामान्य · CA$९०</a></div></article>
+<article class="svc-card"><h3><svg class="ic" aria-hidden="true"><use href="#i-pro"/></svg>ज्योतिषीका लागि वार्षिक लाइसेन्स</h3><p class="lokta-price" data-price-pro>CA$१९९ / वर्ष</p><p>आफ्नै नाम, पद र छापसहित जन्मपत्रिका, मिलान रिपोर्ट र वर्षफल PDF, जति पनि कुण्डलीका लागि, एक वर्षसम्म।</p><div class="svc-btns"><a class="feature-btn" href="mailto:lokpokhrel11@yahoo.com" data-order-mail="pro">इमेलबाट अनुरोध गर्नुहोस्</a></div></article>
+  </div>
+  <p class="hint">पहिले इमेल गर्नुहोस्; विवरण र भुक्तानीको तरिका जवाफमा पठाइन्छ। लाइसेन्स पाइसक्नुभएको छ भने <button type="button" class="link-btn" id="proOpen">लाइसेन्स कोड यहाँ राख्नुहोस्</button>।</p>
+</section>
+</div>
+<div class="tab-panel" data-tab-panel="upahar" role="tabpanel" hidden>
 <section class="lokta" id="lokta" data-region-hide="np in" aria-labelledby="loktaTitle">
 <div class="gift-banner"><p class="gift-kicker">जन्मदिनको उपहार</p><p class="gift-head">प्रियजनलाई जन्मदिनमा अनमोल उपहार</p><p class="gift-text">उनकै नाममा हातले लेखिएको परम्परागत जन्मपत्रिका: बच्चाको पहिलो जन्मदिन, व्रतबन्ध, विवाह वा हजुरबा-हजुरआमाका लागि जीवनभर सम्हालेर राख्न मिल्ने उपहार।</p><div class="gift-items"><a class="gift-item" href="#loktaPremium"><span>विशेष संस्करण</span><strong>CA$१५०</strong><small>काठको डन्डीमा बेरिएको रङ्गीन रोल</small></a><a class="gift-item" href="#loktaStandard"><span>सामान्य संस्करण</span><strong>CA$८०</strong><small>रातो धागोले बाँधिएको सादा रोल</small></a></div></div>
 <h2 id="loktaTitle">हातले लेखिएको लोक्ता जन्मपत्रिका</h2>
@@ -337,6 +378,9 @@
 <ol class="lokta-steps"><li>माथिको बटनले इमेल खुल्छ; जन्म विवरण र ठेगाना भरेर पठाउनुहोस्। इमेल नखुले lokpokhrel11@yahoo.com मा लेख्नुहोस्।</li><li>मूल्य, ढुवानी शुल्क र लाग्ने समय इमेलबाट पुष्टि गरिन्छ।</li><li>PayPal बाट भुक्तानीपछि जन्मपत्रिका लेखेर हुलाकबाट पठाइन्छ।</li></ol>
 <p class="pj-note-small">ढुवानी शुल्क छुट्टै लाग्छ। हाल उत्तर अमेरिकाका ठेगानामा मात्र पठाइन्छ। चित्रहरू डिजाइनका नमुना हुन्; हातको लेखाइ र कागजको रङ्ग अलिअलि फरक हुन सक्छ।</p>
 </section>
+</div>
+
+</main>
 <div class="support-wrap"><aside class="support-card" aria-labelledby="supportTitle"><div><h2 id="supportTitle">कुण्डली कक्षलाई सहयोग गर्नुहोस्</h2><p>कुण्डली बनाउने र चिना जाँच्ने सुविधा सबैका लागि सधैँ निःशुल्क रहनेछ। यो उपयोगी लागेमा, यसलाई चलाइराख्न र अझ राम्रो बनाउन तपाईं इच्छाअनुसार जति पनि रकम सहयोग गर्न सक्नुहुन्छ।</p><p class="hint">सहयोग पूर्ण रूपमा स्वैच्छिक हो: सहयोग गरे पनि नगरे पनि निःशुल्क सुविधा उस्तै चल्छन्।</p></div><a class="support-btn" href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>इच्छाअनुसार सहयोग गर्नुहोस् →</a></aside></div>
 <footer class="app-footer"><p class="site-links"><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/course.html">ज्योतिष दर्शन पाठ्यक्रम</a><span class="sep"> · </span><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/">मुख्य वेबसाइट</a><span class="sep"> · </span><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html">सेवाहरू</a></p><p>© २०२६ <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html">लोक पोख्रेल</a> · कुण्डली कक्ष (प्रारम्भिक संस्करण)</p><p><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>परियोजनालाई स्वैच्छिक सहयोग</a></p><p>ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: OpenStreetMap योगदानकर्ता</p></footer>
 </body>

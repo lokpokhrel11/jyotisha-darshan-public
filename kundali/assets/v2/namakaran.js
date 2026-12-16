@@ -18,8 +18,8 @@ export function initNamakaran(E) {
     const d = getPatrika();
     out.replaceChildren();
     if (!d) {
-      const p = el('p', 'nama-empty', L('पहिले माथि बच्चाको जन्म मिति, समय र स्थानबाट कुण्डली बनाउनुहोस्। त्यसपछि नामाक्षर यहाँ देखिन्छ।', 'First make the baby\'s chart above from the date, time and place of birth. The name syllable then appears here.', 'पहले ऊपर बच्चे की जन्म तिथि, समय और स्थान से कुंडली बनाएँ। फिर नामाक्षर यहाँ दिखेगा।'));
-      const a = el('a', 'feature-btn', L('कुण्डली बनाउनुहोस् ↑', 'Make the chart ↑', 'कुंडली बनाएँ ↑')); a.href = '#chartForm';
+      const p = el('p', 'nama-empty', L('पहिले कुण्डली खण्डमा बच्चाको जन्म मिति, समय र स्थानबाट कुण्डली बनाउनुहोस्। त्यसपछि नामाक्षर यहाँ देखिन्छ।', 'First make the baby\'s chart in the chart tab from the date, time and place of birth. The name syllable then appears here.', 'पहले कुंडली खंड में बच्चे की जन्म तिथि, समय और स्थान से कुंडली बनाएँ। फिर नामाक्षर यहाँ दिखेगा।'));
+      const a = el('a', 'feature-btn', L('कुण्डली बनाउनुहोस्', 'Make the chart', 'कुंडली बनाएँ')); a.href = '#chartForm';
       out.append(p, a);
       return;
     }
