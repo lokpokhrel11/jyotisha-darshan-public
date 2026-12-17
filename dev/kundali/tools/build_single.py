@@ -28,7 +28,12 @@ bp = bp.replace("const gazetteerUrl = new URL('./vendor/birthplaces.json', impor
                 "import birthplaceData from './vendor/birthplaces.json';")
 bp = re.sub(r"async function loadPlaceIndex\(\) \{\n  const response = await fetch\(gazetteerUrl\);\n  if \(!response.ok\) throw Error\('Could not load birthplace data.'\);\n  const \{countries, places\} = await response.json\(\);",
             "async function loadPlaceIndex() {\n  const {countries, places} = birthplaceData;", bp)
-assert 'birthplaceData' in bp and 'fetch(' not in bp
+# the worldwide town list (8 MB) is left out of the single file: if the bundled list has no match,
+# the offline edition asks for latitude, longitude and time zone as before
+bp = re.sub(r"async function loadWorldIndex\(countries\) \{\n  const response = await fetch\(worldUrl\);\n  if \(!response\.ok\) throw Error\('Could not load world place data\.'\);\n  const \{places\} = await response\.json\(\);\n  return indexPlaces\(places, countries\);\n\}",
+            "async function loadWorldIndex(countries) {\n  return null;\n}", bp)
+bp = bp.replace("const worldUrl = new URL('./vendor/birthplaces-world.json', import.meta.url);\n", "")
+assert 'birthplaceData' in bp and 'fetch(' not in bp, 'birthplace.js changed shape; update build_single.py'
 open(os.path.join(T, 'birthplace.js'), 'w').write(bp)
 
 # 3. entry: run the app, then do what start.js does after a successful load
@@ -43,6 +48,11 @@ bundle = os.path.join(tmp, 'bundle.js')
 subprocess.run([esbuild, os.path.join('v2', 'entry.js'), '--bundle', '--format=esm', '--platform=browser', '--log-level=warning',
                 '--loader:.json=json', '--target=es2022', '--outfile=bundle.js'], check=True, cwd=tmp)
 js = open(bundle).read()
+# pictures the scripts load by address (the janmapatrikā decorations) travel inside the file too
+def inline_url(m):
+    rel = m.group(1); mime = 'image/png' if rel.endswith('.png') else 'image/jpeg'
+    return 'new URL("data:' + mime + ';base64,' + base64.b64encode(open(os.path.join(A, rel), 'rb').read()).decode() + '")'
+js = re.sub(r'new URL\("\./([\w.-]+\.(?:jpg|jpeg|png))", import\.meta\.url\)', inline_url, js)
 
 # 4. styles with fonts embedded
 fonts = open(os.path.join(A, 'fonts.css')).read()
@@ -67,6 +77,15 @@ html = re.sub(r'<script defer src="assets/v2/start.js"></script>',
 html = re.sub(r'<a class="dl"[^>]*>[^<]*</a>', '', html)
 html = re.sub(r'<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>\n?', '', html)
 html = html.replace(" manifest-src 'self'; worker-src 'self';", '')
+# pictures shown on the home and services screens travel inside the file (img-src allows data: only)
+_images = {}
+def inline_image(m):
+    rel = m.group(1)
+    if rel not in _images:
+        mime = 'image/png' if rel.endswith('.png') else 'image/jpeg'
+        _images[rel] = 'data:' + mime + ';base64,' + base64.b64encode(open(os.path.join(A, rel), 'rb').read()).decode()
+    return 'src="' + _images[rel] + '"'
+html = re.sub(r'src="assets/v2/([^"]+\.(?:jpg|jpeg|png))"', inline_image, html)
 assert 'assets/v2' not in html, re.findall(r'.{40}assets/v2.{40}', html)[:3]
 outdir = tempfile.mkdtemp()
 open(os.path.join(outdir, 'Jyotisha-Private.html'), 'w').write(html)
