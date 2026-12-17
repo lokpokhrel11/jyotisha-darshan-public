@@ -712,3 +712,7 @@ thead th{background:var(--band);color:#FFF6E6}
 .card-bank{white-space:pre-wrap;font-size:.9rem;background:rgba(184,134,47,.1);padding:.6rem .8rem;border-radius:8px}
 .cards-ok{font-weight:700;color:#2F6B2F}
 @media (max-width:760px){.cards-layout{grid-template-columns:1fr}.cards-preview{order:-1}.cards-form{grid-template-columns:1fr}}
+
+/* गुरु */
+.guru-photo{float:left;width:112px;height:112px;object-fit:cover;object-position:50% 20%;border-radius:50%;margin:.2rem 1rem .6rem 0;border:2px solid var(--gold,#B8862F)}.guru-note::after,.panel.guru::after{content:"";display:block;clear:both}
+.panel.guru h2{font-family:"Tiro Devanagari Sanskrit",var(--serif);font-weight:400;font-size:2rem;letter-spacing:0}
