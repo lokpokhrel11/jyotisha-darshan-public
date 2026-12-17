@@ -840,3 +840,5 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 :root[data-theme="dark"] .dasha-line .dl-a{fill:#2E2A22}:root[data-theme="dark"] .dasha-line .dl-b{fill:#3A342A}:root[data-theme="dark"] .dasha-line .dl-t{fill:#ECE6DA}
 @media print{.dasha-line .dl-now{fill:#8E2C1F}}
 @media (max-width:700px){.dasha-timeline{overflow-x:auto;-webkit-overflow-scrolling:touch}.dasha-line{min-width:880px}}
+.assumptions dl{grid-template-columns:minmax(0,max-content) minmax(0,1fr)}.assumptions dt,.assumptions dd{overflow-wrap:anywhere;min-width:0}
+#cConsent{width:24px;height:24px;flex:none}

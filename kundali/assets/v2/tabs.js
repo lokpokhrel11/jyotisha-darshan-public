@@ -25,8 +25,8 @@ export function reveal(id, {smooth = true} = {}) {
   const changed = !!(p && p.hidden);
   if (changed) showTab(p.dataset.tabPanel);
   // A panel's own anchor, or a tab's, shows the panel from the top.
-  if (el.matches('[data-tab-panel]') || tabs.some(t => t.getAttribute('href') === '#' + id)) window.scrollTo({top: 0, behavior: changed || !smooth ? 'auto' : 'smooth'});
-  else requestAnimationFrame(() => el.scrollIntoView({behavior: changed || !smooth ? 'auto' : 'smooth', block: 'start'}));
+  if (el.matches('[data-tab-panel]') || tabs.some(t => t.getAttribute('href') === '#' + id)) window.scrollTo({top: 0, behavior: changed || !smooth || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  else requestAnimationFrame(() => el.scrollIntoView({behavior: changed || !smooth || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}));
   return true;
 }
 

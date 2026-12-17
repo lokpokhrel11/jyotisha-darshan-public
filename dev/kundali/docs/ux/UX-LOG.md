@@ -73,3 +73,17 @@ Branch: `ux/redesign`. Audit, design system and roadmap: the "Kundali Kaksha UX 
 - Section bar: on wide screens the scroll position decides the highlight; on phones the chosen section does (no more two highlighted items).
 - Reviewed and left as they are: milān already shows the 36-point aṣṭakūṭa breakdown by kūṭa; naming already separates the free nāmākṣara from the paid package; the lokta collection already has product photos and specifications.
 - Tests: full suite passes (regression 0 changed; 10/10, 34/34, 15/15, 30/30, 6/6, navigation 16/16).
+
+## 2026-12-17 · UX-9 device and accessibility pass
+
+- Matrix (`tests/ui/device-pass.cjs`): widths 320, 360, 390, 430, 768, 1024, 1440; phones also in landscape; Nepali everywhere, English and Hindi at 390 and 1440; dark theme at 390; reduced motion on. Each run visits the five views, a finished chart's five sections, and a chinā check. 214 view checks.
+- Results: no horizontal overflow, no content under the bottom bar, no page errors in any run. Keyboard: 25 tab stops on Home, each with a visible focus mark. Birth details kept after moving to another view and back.
+- Fixed in this pass: smooth scrolling now respects "reduce motion" (JS and CSS); the calculation-basis list wrapped off the screen at 200% text size; the photo-consent checkbox is now 24 px (its whole label is clickable).
+- Remaining under 44 px: none in the measured views except that checkbox (meets the 24 px minimum of WCAG 2.2 target size).
+- Tests: full suite passes (regression 0 changed; 10/10, 34/34, 15/15, 30/30, 6/6, navigation 16/16).
+
+## Release readiness (branch `ux/redesign`)
+
+- Ready to go live: UX-2 to UX-9 and the fonts. Every calculation output is unchanged against the 240-chart and 26-feature reference set in Nepali and English; prices, codes and order emails are unchanged.
+- Not done: the desktop left rail from the prototype (the top bar is kept); Capacitor packaging and app-store work (not started, needs approval); a separate "Next" screen in the birth form (a live summary is used instead).
+- Before going live: Lok to look through the branch on his phone. Going live needs his explicit approval.

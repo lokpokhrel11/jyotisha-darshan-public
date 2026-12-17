@@ -44,7 +44,7 @@ export function initFormGuide({byId}) {
     if (toggle) { toggle.setAttribute('aria-pressed', String(on)); toggle.textContent = on ? L('सजिलो फारम', 'Simple form', 'सरल फ़ॉर्म') : L('विस्तृत फारम (ज्योतिषीका लागि)', 'Full form (for practitioners)', 'विस्तृत फ़ॉर्म (ज्योतिषियों के लिए)'); }
   }
   toggle?.addEventListener('click', () => setFull(!full));
-  box.querySelector('[data-open-advanced]')?.addEventListener('click', () => { const d = byId('advanced'); if (d) { d.open = true; d.scrollIntoView({block: 'start', behavior: 'smooth'}); } });
+  box.querySelector('[data-open-advanced]')?.addEventListener('click', () => { const d = byId('advanced'); if (d) { d.open = true; d.scrollIntoView({block: 'start', behavior: (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')}); } });
 
   for (const type of ['input', 'change']) form.addEventListener(type, render);
   window.addEventListener('langchange', () => { render(); setFull(full); });
