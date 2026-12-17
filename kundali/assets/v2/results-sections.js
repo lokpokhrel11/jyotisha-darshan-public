@@ -11,6 +11,10 @@ function groupOf(el) { return el?.closest?.('[data-rsec]')?.dataset.rsec || null
 export function showSection(group) {
   if (!results || !group) return;
   results.dataset.show = group;
+  if (group === 'dasha') requestAnimationFrame(() => {
+    const box = document.getElementById('dashaTimeline'), mark = box?.querySelector('.dl-today');
+    if (box && mark && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, mark.getAttribute('x1') / 1000 * box.scrollWidth - box.clientWidth / 2);
+  });
   for (const a of nav?.querySelectorAll('[data-rsec-link]') || []) { const on = a.dataset.rsecLink === group; a.classList.toggle('is-on', on); if (on && narrow.matches && !nav.hidden) a.scrollIntoView({block: 'nearest', inline: 'nearest'}); }
 }
 

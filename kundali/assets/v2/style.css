@@ -785,7 +785,8 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .bonus-table table{width:100%;table-layout:fixed}.bonus-table th,.bonus-table td{overflow-wrap:anywhere}
 .lokta-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 /* UX-5: results sections. Under 1024 px one section at a time; the bar above switches. */
-.section-nav a.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+@media screen and (min-width:1024px){.section-nav a.is-on:not([aria-current]){background:transparent;border-color:var(--field);color:var(--ink)}}
+@media screen and (max-width:1023px){.section-nav a[aria-current]{background:transparent;border-color:var(--field);color:var(--ink)}.section-nav a.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}}
 @media screen and (max-width:1023px){
   #results[data-show="overview"] [data-rsec]:not([data-rsec="overview"]),
   #results[data-show="planets"] [data-rsec]:not([data-rsec="planets"]),
@@ -829,3 +830,13 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 #seva.show-detail .catalogue{display:none}
 .svc-back{display:none}
 #seva.show-detail .svc-back{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+/* UX-8: daśā timeline */
+.dasha-timeline{margin:6px 0 10px}
+.dasha-line{width:100%;height:auto;display:block}
+.dasha-line .dl-a{fill:#EFE3C8}.dasha-line .dl-b{fill:#E2D2AE}.dasha-line .dl-now{fill:var(--accent)}
+.dasha-line text{font:600 15px Inter,"Noto Sans Devanagari",sans-serif}
+.dasha-line .dl-t{fill:#1F2430}.dasha-line .dl-tn{fill:var(--on-accent)}
+.dasha-line .dl-today{stroke:var(--ink);stroke-width:2}.dasha-line .dl-tt{fill:var(--ink);font-size:13px}
+:root[data-theme="dark"] .dasha-line .dl-a{fill:#2E2A22}:root[data-theme="dark"] .dasha-line .dl-b{fill:#3A342A}:root[data-theme="dark"] .dasha-line .dl-t{fill:#ECE6DA}
+@media print{.dasha-line .dl-now{fill:#8E2C1F}}
+@media (max-width:700px){.dasha-timeline{overflow-x:auto;-webkit-overflow-scrolling:touch}.dasha-line{min-width:880px}}

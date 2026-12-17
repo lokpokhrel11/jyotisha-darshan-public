@@ -65,3 +65,11 @@ Branch: `ux/redesign`. Audit, design system and roadmap: the "Kundali Kaksha UX 
 - Region check: CA$, NPR and ₹ prices shown for Canada/other, Nepal and India; the lokta item is hidden for Nepal and India as before.
 - Phone heights: सेवा catalogue 3,846 px (before: 6,503 px for the old सेवा tab).
 - Tests: full suite passes (regression 0 changed; 10/10, 34/34, 15/15, 30/30, 6/6) plus navigation 16/16.
+
+## 2026-12-17 · UX-8 daśā timeline and PDF samples
+
+- Daśā timeline above the Viṃśottarī table: the nine mahādaśās drawn to scale from the same rows as the table, the running period filled in madder, "आज" marked. On phones the line scrolls sideways and opens at today. The table is unchanged. Light, dark and print styles.
+- PDF sample pictures remade from real prints with the new fonts: `patrika-thumb.jpg`, `milan-thumb.jpg`, `varsha-thumb.jpg` (sheet 1 of each) and `patrika-sample.jpg` (sheets 1, 4 and 10). Sample data only (invented names). All three PDFs embed Jaini Purva.
+- Section bar: on wide screens the scroll position decides the highlight; on phones the chosen section does (no more two highlighted items).
+- Reviewed and left as they are: milān already shows the 36-point aṣṭakūṭa breakdown by kūṭa; naming already separates the free nāmākṣara from the paid package; the lokta collection already has product photos and specifications.
+- Tests: full suite passes (regression 0 changed; 10/10, 34/34, 15/15, 30/30, 6/6, navigation 16/16).
