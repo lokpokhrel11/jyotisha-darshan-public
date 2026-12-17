@@ -22,3 +22,10 @@ Branch: `ux/redesign`. Audit, design system and roadmap: the "Kundali Kaksha UX 
 - Tests after UX-2: regression 240 births and 26 features in Nepali and English, 0 changed; traditional 10/10; UI 34/34; update 15/15; accessibility 30/30; upgrade 6/6; quality audit PASS.
 - Test harness change: since the app now opens on Home, `tests/lib/harness.cjs` gained `showChartView()`, which clicks the कुण्डली tab before using the birth form, as a person would. `update.cjs` and `upgrade.cjs` call it after load. No expected values changed.
 - Page height at 390 px, Nepali: empty chart view 5,165 → 2,554 px; finished chart 18,993 → 16,309 px (results sections come in UX-5); Home 1,600 px with both primary actions inside the first 440 px. No horizontal overflow at 320, 390, 768 or 1440 px.
+
+## 2026-12-17 · Heading fonts
+
+- Lok's choice: Jaini for the Kundali and chinā main titles; Jaini Purva for lokta products and the PDF documents (janmapatrikā, milān and varṣaphala share one stylesheet); Noto Serif Devanagari for every other heading; Tiro for verses and the Guru name.
+- Added `fonts/jaini-purva-devanagari-400-normal.woff2` (SIL Open Font License, `LICENSE-Jaini-Purva.txt`), its @font-face, and a font-load line before printing.
+- Checked: the janmapatrikā PDF prints 10 pages with Jaini Purva embedded. Full suite passes (regression 0 changed; 10/10, 34/34, 15/15, 30/30, 6/6).
+- Known: the sample thumbnails of the PDFs on the सेवा tab are pictures made earlier, so they still show Jaini until they are remade.

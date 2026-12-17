@@ -270,7 +270,7 @@ export function initPatrika(E) {
     document.body.append(root);
     document.documentElement.classList.add('pj-print');
     try { await Promise.all([...root.querySelectorAll('img')].map(i => i.decode())); } catch (_) {}
-    try { if (document.fonts) await Promise.all(['400 40px Jaini', '400 24px "Tiro Devanagari Sanskrit"', '400 44px "PJ Signature"'].map(f => document.fonts.load(f, 'श्रीगणेशाय नमः Lok Raj Pokhrel'))); } catch (_) {}
+    try { if (document.fonts) await Promise.all(['400 40px Jaini', '400 40px "Jaini Purva"', '400 24px "Tiro Devanagari Sanskrit"', '400 44px "PJ Signature"'].map(f => document.fonts.load(f, 'श्रीगणेशाय नमः Lok Raj Pokhrel'))); } catch (_) {}
     const done = () => { document.documentElement.classList.remove('pj-print'); root.remove(); window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
     window.print();
