@@ -24,7 +24,7 @@ const cacheName = () => fs.readFileSync(path.join(tmp, 'sw.js'), 'utf8').match(/
   const page = await ctx.newPage();
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.addInitScript(() => { try { localStorage.setItem('jyotisha-kundali-lang', 'en'); } catch (_) {} });
-  const ready = async () => page.waitForFunction(() => !document.getElementById('generate').disabled, null, {timeout: 30000});
+  const ready = async () => { await page.waitForFunction(() => !document.getElementById('generate').disabled, null, {timeout: 30000}); await H.showChartView(page); };
   const shownVersion = async () => {
     await page.click('#sample'); await page.waitForTimeout(2000);
     return page.evaluate(() => (document.getElementById('caseRecord').innerText.match(/\d{4}\.\d{2}\.\d{2}-[\w.-]+/) || [''])[0]);

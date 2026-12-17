@@ -22,6 +22,11 @@
 </head>
 <body>
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-learn" viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 <symbol id="i-kundali" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 3l18 18M21 3L3 21M12 3l9 9-9 9-9-9z"/></symbol>
 <symbol id="i-milan" viewBox="0 0 24 24"><circle cx="9" cy="13" r="5.5"/><circle cx="15" cy="13" r="5.5"/><path d="M12 2.5l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 4.8l2-.3z"/></symbol>
 <symbol id="i-nama" viewBox="0 0 24 24"><path d="M12 20c-4 0-7-2.5-8-6 3 .2 5.5 1.6 8 6zm0 0c4 0 7-2.5 8-6-3 .2-5.5 1.6-8 6zm0 0c-2-3-2.5-7 0-11 2.5 4 2 8 0 11z"/><path d="M8.5 11.5C8 8.5 9 6 10 5M15.5 11.5C16 8.5 15 6 14 5"/></symbol>
@@ -35,10 +40,29 @@
 <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 15h7M9 18h4"/></symbol>
 </defs></svg>
 <header><a href="./" class="brand" aria-label="कुण्डली कक्ष"><span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 4 L36 20 L20 36 L4 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="20" r="3.2" fill="currentColor"/></svg></span><span class="brand-text"><strong>कुण्डली कक्ष</strong><small>ज्योतिष दर्शन · लोक पोख्रेल</small></span></a><div class="header-actions"><select id="langSelect" class="lang-select" aria-label="भाषा · Language · भाषा" data-no-i18n><option value="ne" lang="ne">नेपाली</option><option value="en" lang="en">English</option><option value="hi" lang="hi">हिन्दी</option></select><label class="import">फाइल खोल्नुहोस्<input type="file" id="import" accept=".json,application/json" disabled></label><a class="dl" download href="Jyotisha-Kundali-Maker.zip">अफलाइन संस्करण</a><a class="donate-link" href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>♡ सहयोग</a><button type="button" id="themeToggle" class="theme-toggle" aria-label="अँध्यारो / उज्यालो रूप" aria-pressed="false">☾</button></div></header>
-<nav class="tabbar" id="tabbar" role="tablist" aria-label="खण्ड"><a class="tab" href="#kundali" data-tab="kundali" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-kundali"/></svg><span>कुण्डली</span></a><a class="tab" href="#milan" data-tab="milan" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-milan"/></svg><span>मिलान</span></a><a class="tab" href="#namakaran" data-tab="nama" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-nama"/></svg><span>नामकरण</span></a><a class="tab" href="#services" data-tab="seva" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-seva"/></svg><span>सेवा</span></a><a class="tab" href="#cards" data-tab="upahar" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-upahar"/></svg><span>उपहार</span></a></nav>
+<nav class="tabbar" id="tabbar" role="tablist" aria-label="खण्ड"><a class="tab" href="#home" data-tab="home" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>गृह</span></a><a class="tab" href="#kundali" data-tab="kundali" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-kundali"/></svg><span>कुण्डली</span></a><a class="tab" href="#seva" data-tab="seva" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-seva"/></svg><span>सेवा</span></a><a class="tab" href="#learn" data-tab="learn" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-learn"/></svg><span>सिक्नुहोस्</span></a><a class="tab" href="#more" data-tab="more" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg><span>थप</span></a></nav>
 <nav id="sectionNav" class="section-nav" aria-label="यस पृष्ठमा" hidden><a href="#chartForm">जन्म विवरण</a><a href="#resultTitle">कुण्डली</a><a href="#secPlanets">ग्रह</a><a href="#secDasha">दशा</a><a href="#check" id="navCheck">चिना जाँच</a><a href="#secRecord">अभिलेख</a></nav>
 <main>
 <p id="updateNote" class="update-note" role="status" hidden>नयाँ संस्करण तयार छ। <button type="button" id="updateReload" class="link-btn">पाना फेरि खोल्नुहोस्</button></p>
+<div class="tab-panel" id="home" data-tab-panel="home" role="tabpanel" hidden>
+<section class="home" aria-labelledby="homeTitle">
+  <p class="home-invocation">॥ श्रीगणेशाय नमः ॥</p>
+  <h1 id="homeTitle" tabindex="-1">जन्मकुण्डली, हिसाबसहित</h1>
+  <p class="home-lead">कुण्डली बनाउन र पुरानो चिना जाँच्न सधैँ निःशुल्क। सबै गणना तपाईंकै उपकरणमा हुन्छ।</p>
+  <div class="home-primary">
+    <a class="home-action is-main" href="#chartForm"><svg class="ic" aria-hidden="true"><use href="#i-kundali"/></svg><span><strong>निःशुल्क कुण्डली बनाउनुहोस्</strong><small>लग्न, नवांश, पञ्चाङ्ग, दशा</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+    <a class="home-action" href="#checkStart"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><strong>पुरानो चिना जाँच्नुहोस्</strong><small>हरेक अङ्कको हिसाब मिलाएर</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+  </div>
+  <div class="home-tiles">
+    <a class="home-tile" href="#milan"><svg class="ic" aria-hidden="true"><use href="#i-milan"/></svg><span>कुण्डली मिलान</span></a>
+    <a class="home-tile" href="#namakaran"><svg class="ic" aria-hidden="true"><use href="#i-nama"/></svg><span>शिशुको नामकरण</span></a>
+    <a class="home-tile" href="#seva"><svg class="ic" aria-hidden="true"><use href="#i-pdf"/></svg><span>परम्परागत जन्मपत्री</span></a>
+    <a class="home-tile" href="#learn"><svg class="ic" aria-hidden="true"><use href="#i-learn"/></svg><span>ज्योतिष सिक्नुहोस्</span></a>
+  </div>
+  <a class="home-heritage" href="#cards"><span><strong>सम्पदा सङ्ग्रह</strong><small>लोक्ता कागजमा हस्तलिखित जन्मपत्रिका र श्लोकसहितका शुभकामना कार्ड</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+  <p class="home-promise"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>जन्म विवरण कतै पठाइँदैन। कुण्डली बनाउने र चिना जाँच्ने काम सधैँ निःशुल्क रहन्छ। <a href="#trustTitle">कसरी जाँचिएको छ</a></span></p>
+</section>
+</div>
 <div class="tab-panel" id="kundali" data-tab-panel="kundali" role="tabpanel">
   <div class="hero">
     <div class="hero-art" aria-hidden="true"><img src="assets/v2/patrika-kalash.png" alt="" class="hero-kalash"><img src="assets/v2/patrika-ganesha.jpg" alt="" class="hero-ganesha"><img src="assets/v2/patrika-kalash.png" alt="" class="hero-kalash hero-mirror"></div>
@@ -50,6 +74,7 @@
 <dialog id="patrikaSample" class="pj-dialog pj-sample" aria-labelledby="patrikaSampleTitle"><button type="button" class="pj-close" aria-label="बन्द गर्नुहोस्" data-close>×</button><h2 id="patrikaSampleTitle">जन्मपत्रिका PDF को नमुना</h2><p>यो काल्पनिक जन्म विवरणबाट बनेको नमुना हो (पाना १, ४ र १०)। तपाईंको कुण्डली बनेपछि "जन्मपत्रिका PDF" थिचेर आफ्नै नाममा सबै दश पाना हेर्न सकिन्छ।</p><img src="assets/v2/patrika-sample.jpg" alt="जन्मपत्रिकाको नमुना: आवरण, जन्म कुण्डली र अन्तिम पाना" width="1000" height="473" loading="lazy"><p><a class="feature-btn" href="#chartForm" data-close>कुण्डली बनाउनुहोस् ↓</a></p></dialog>
 
   
+  <p class="check-start" id="checkStart"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><strong>चिना जाँच:</strong> पहिले चिनामा लेखिएको जन्म विवरण यहाँ हालेर कुण्डली बनाउनुहोस्, अनि तल चिनाका मान भरेर दाँज्नुहोस्।</span></p>
   <div class="layout">
   <form id="chartForm" class="panel">
     <h2>जन्म विवरण</h2>
@@ -156,13 +181,11 @@
       <details data-lock id="kpSection" hidden><summary>KP · प्लेसिडस भावारम्भ र उप-नक्षत्र स्वामी</summary><p class="lock-teaser">यो विवरण जन्मपत्रिका PDF लिँदा यस कुण्डलीमा खुल्छ। <button type="button" class="link-btn" data-open-patrika>जन्मपत्रिका PDF हेर्नुहोस्</button></p><p id="kpNote" class="hint"></p><div class="table"><table><thead><tr><th>बिन्दु</th><th>स्पष्ट</th><th>राशि स्वामी</th><th>नक्षत्र स्वामी</th><th>उप-नक्षत्र स्वामी</th><th>उप-उप स्वामी</th></tr></thead><tbody id="kpRows"></tbody></table></div></details>
       <details open><summary>गणनाको आधार</summary><ul id="audit"></ul></details>
       <details open class="case-box sec" id="secRecord"><summary>गणना विवरण</summary><dl id="caseRecord" class="case-record"></dl></details>
-      <details id="secLessons" class="sec lessons" data-no-i18n><summary></summary><p class="hint"></p><ul id="lessonLinks"></ul></details>
       <div class="actions"><button type="button" id="save">फाइल सुरक्षित गर्नुहोस्</button><button type="button" id="print">प्रिन्ट / PDF</button><button type="button" id="patrikaBtn" hidden>जन्मपत्रिका PDF</button></div>
       <p class="support-line">कुण्डली बनाउने र चिना जाँच्ने सुविधा निःशुल्क छ। उपयोगी लागेमा <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>इच्छाअनुसार सहयोग गर्नुहोस्</a>।</p>
     </div>
   </section>
   </div>
-  <div class="practice-row"><p class="practice-links" id="practiceLinks"><strong>चिना जाँच अभ्यास:</strong></p></div>
 <section class="panel check-manual" id="checkManual" hidden><p class="kicker">चिना जाँच</p><p>चिना जाँच स्वचालित गणनामा मात्र चल्छ, किनकि त्यसले समय र स्थान बदलेर फेरि गणना गर्छ। यो नमुनाका ग्रहस्पष्ट हातले राखिएका छन्। चिना जाँच हेर्न तलको अभ्यास खोल्नुहोस्।</p><p id="manualPractice" class="practice-links"></p></section>
 <section class="panel check" id="check" aria-labelledby="checkTitle" hidden>
   <p class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> चिना जाँच</p>
@@ -244,39 +267,6 @@
     <p class="hint">इमेलमा चिनाका सबै पानाको स्पष्ट फोटो जोड्नुहोस्। भुक्तानीको विवरण जवाफमा पठाइन्छ।</p>
   </div>
 </section>
-<section class="panel guru" aria-labelledby="guruTitle">
-<img class="guru-photo" src="assets/v2/guru-sodari.jpg" alt="हरिप्रसाद सोडारीको तस्बिर" width="112" height="112" loading="lazy">
-<p class="gift-kicker">ज्योतिषमा मेरा गुरु</p>
-<h2 id="guruTitle">हरिप्रसाद सोडारी</h2>
-<p>हरिप्रसाद सोडारी नेपालको इतिहास तथा धर्म–संस्कृतिको अन्वेषक, लेखक एवं संस्कृतिविद् हुनुहुन्छ। काठमाडौँमा बसोबास गर्दै आउनुभएका उहाँको पैतृक तथा सांस्कृतिक सम्बन्ध गोरखा र धादिङ भैरवीसँग जोडिएको छ। उहाँले ज्योतिषशास्त्रसम्बन्धी अनलाइन कक्षाहरू सञ्चालन गर्दै आउनुभएको छ।</p>
-<p>लगभग तेह्र वर्षको गहन अनुसन्धानपश्चात् तयार पारिएको उहाँको ३५६ पृष्ठ लामो कृति ‘शिवलिङ्गभित्रको विज्ञान’ वि.सं. २०८१ मा पशुपतिनाथ मन्दिर परिसरमा लोकार्पित भएको थियो। ‘के ईश्वर छ?’, ‘धर्मभित्रको विज्ञान’ तथा ‘साधनाको अनन्त यात्रा: डा. स्वामी प्रपन्नाचार्य’ उहाँका अन्य प्रकाशित कृतिहरू हुन्। यसका अतिरिक्त, बडामहाराज पृथ्वीनारायण शाहका सन्दर्भमा विभिन्न क्षेत्रका विद्वान् तथा लेखकहरूका नेपाली लेखहरू सङ्कलित गरी एक हजारभन्दा बढी पृष्ठको बृहत् ग्रन्थसमेत उहाँले सम्पादन तथा तयार पार्नुभएको छ। अनुवाद र सम्पादन कार्यमा पनि उहाँ सक्रिय रहँदै आउनुभएको छ।</p>
-<p>उहाँ धर्म, संस्कार र इतिहाससम्बन्धी विषयमा विभिन्न पत्रपत्रिकामा नियमित रूपमा लेख लेख्नुहुन्छ। पृथ्वीनारायण शाह, गोरखाको इतिहास, दिव्योपदेश र नेपालको एकीकरण प्रक्रियाबारे उहाँका प्रवचन तथा पोडकास्टहरू उपलब्ध छन्; तीमध्ये जनवरी २०२६ मा प्रसारित सुशान्त प्रधानको पोडकास्ट पनि एक हो। साथै, स्वस्थानी व्रत तथा कथा, शैव साधना, पशुपतिनाथसम्बन्धी आख्यान, दसैँ, तिहार, शिवरात्रि र साउन पर्वको सांस्कृतिक–तात्त्विक अर्थ, मुन्धुम तथा किरात लिपिजस्ता विषयमा पनि उहाँले विचार राख्दै आउनुभएको छ। वैदिक विद्वान् डा. स्वामी प्रपन्नाचार्यलाई उहाँ आफ्नो गुरु मान्नुहुन्छ।</p>
-<p>उहाँका प्रवचन र ज्योतिष कक्षासम्बन्धी विवरण फेसबुकको "Hari Prasad Sodari" पृष्ठ, उहाँको आधिकारिक युट्युब च्यानल तथा स्वधर्म टिभीको प्लेलिस्टमा उपलब्ध छन्।</p>
-</section>
-<section class="panel trust" aria-labelledby="trustTitle">
-<h2 id="trustTitle">जाँच र विश्वसनीयता</h2>
-<p>स्वचालित गणनाका नतिजा JPL मा आधारित Swiss Ephemeris का उच्च-परिशुद्ध फाइलहरूबाट स्वतन्त्र रूपमा निकालिएका मानसँग १९०० देखि २०८० ई.सं. सम्मका २४० वटा नमुना जन्म-विवरणमा दाँजिएका छन्। (जाँच मिति: ६ डिसेम्बर २०२६)</p>
-<ul>
-<li><strong>ग्रह र लग्न:</strong> एपले देखाउने मानमा (पूर्ण विकलामा गोलाइएका) चन्द्रमा २.६ विकलाभित्र र अन्य ग्रह १.५ विकलाभित्र मिले। मध्यम राहु ०.५ विकलाभित्र; स्पष्ट राहुमा अधिकतम ३१ विकला (आधा कलाभन्दा कम) फरक। लग्न ०.५ विकलाभित्र। राशि, भाव, नवांश, नक्षत्र र पाउ, तिथि, योग, करण र वक्री स्थिति सबै मिले।</li>
-<li><strong>समय गणना:</strong> भयात र भभोग ५ सेकेन्डभित्र, विंशोत्तरी दशा शेष १ दिनभित्र र स्थानीय सूर्योदय १ सेकेन्डभित्र मिले। पात्रोबाट प्रविष्ट भयात १४/४० र भभोग ५५/५८ ले रोहिणीमा चन्द्र दशा शेष ७.३७९४ वर्ष (७ वर्ष ४ महिना १७ दिन) दियो, जुन हातले गरेको गणनासँग मिल्छ।</li>
-<li><strong>वि.सं. रूपान्तरण:</strong> २००० देखि २०९० सालसम्मका ३३,२३८ दिन अर्को स्वतन्त्र तालिकासँग दाँजियो। २०६२ र २०८७ साल बाहेक सबै मिले। २०६२ मा यो एप <a href="https://vedicmarga.com/hindu-calendar/2005/05/" target="_blank" rel="noreferrer">vedicmarga.com</a> को पात्रोसँग मिल्छ (जेठ १ = १४ मे २००५); २०८७ भविष्यको अनुमानित तालिका भएकाले आधिकारिक पात्रो आएपछि रुजु गर्नुहोस्।</li>
-<li><strong>दायरा:</strong> स्वचालित गणना ई.सं. १८००–२३९९ का मितिमा चल्छ। यीमध्ये १९००–२०८० बाट अनियमित रूपमा छानिएका २४० नमुना जन्म मात्र स्वतन्त्र गणनासँग दाँजिएका छन्; यो त्यस दायराको हरेक मिति र स्थानको जाँच होइन। वि.सं. २०००–२०९० का सबै दिन अर्को पात्रो तालिकासँग दाँजिएका छन्। १९०० भन्दा अघि र २०८० भन्दा पछिका मितिमा गणना हुन्छ तर परीक्षण भएको छैन; नतिजा, प्रिन्ट र बचत फाइलमा सावधानी देखिन्छ।</li>
-<li><strong>सीमा:</strong> नेपाल र भारतबाहिर सन् १९७० अघि जन्मेकाका लागि ब्राउजरको समयक्षेत्र इतिहास कहिलेकाहीँ गलत हुन सक्छ। जाँचमा ओस्लो (१९१८) र रेक्याभिक (१९०२, १९०५) का यस्ता तीन जन्ममा फरक भेटियो। त्यस्ता जन्ममा थप विकल्पमा समयक्षेत्र खाली छोडेर जन्मदिनको UTC फरक मात्र राख्नुहोस्; गणकले पनि यस्ता जन्ममा सावधानी देखाउँछ।</li>
-<li><strong>पद्धति:</strong> स्वचालित गणना आधुनिक खगोलीय (दृक्) पद्धतिको हो। सूर्य पञ्चाङ्गको परम्परागत ग्रहगणितसँग यसको मान फरक पर्न सक्छ; त्यो पद्धति पछ्याउन पात्रोका ग्रहस्पष्ट म्यानुअल विधिमा राख्नुहोस्।</li>
-</ul>
-</section>
-  <details class="panel sources"><summary>स्रोत र गणना सीमा</summary>
-   <p>भाव र राशि मिलाउने विधि परम्परागत शास्त्रीय पद्धतिमा आधारित छ। सूर्योदय र इष्टकालका लागि परम्परागत पात्रो विधि र ज्योतिष दर्शन गणना मानक प्रयोग गरिएको छ। देशान्तर मात्रबाट गरेको सूर्योदय संशोधन पात्रोमा आधारित अनुमान हो।</p>
-   <ul>
-     <li>ग्रह स्पष्ट गर्ने, प्रथम लग्न सारिणीबाट लग्न निकाल्ने र लग्न/राशि कुण्डली बनाउने प्रारम्भिक पाठ्यक्रम। पात्रो प्रविष्टिमा त्यही विधिबाट निकालेका मान राख्न सकिन्छ। <a href="https://ctevt.org.np/uploads/docs/2019-07-16_Prarambhik%20Jyotish%202017.pdf" target="_blank" rel="noreferrer">CTEVT · मोड्युल ४, पृ. २८–४०</a></li>
-     <li>२०८३ को प्रारम्भिक केतकीय निर्देशन र त्यसपछि २०८२ अनुरूप जारी गर्ने निर्णय। प्रयोग गरेको पात्रो र संस्करण टिप्नुहोस्। <a href="https://npns.gov.np/content/10/panchanga-publication-20830602/" target="_blank" rel="noreferrer">समितिको सूचना</a> · <a href="https://npns.gov.np/content/13/press-release-20251216/" target="_blank" rel="noreferrer">पछिल्लो विज्ञप्ति</a></li>
-     <li>तुलनात्मक खगोलीय गणना, निरयण मोड र लग्न। <a href="https://www.astro.com/swisseph/swephprg.htm" target="_blank" rel="noreferrer">Swiss Ephemeris · §§३, १२, १५</a></li>
-   </ul>
-   <p>जन्मस्थानको अक्षांश, देशान्तर र समयक्षेत्र समाविष्ट स्थान सूचीबाट स्वतः लिइन्छ। <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> · <a href="https://www.openstreetmap.org/node/9695203425" target="_blank" rel="noreferrer">OpenStreetMap · घोडागाउँ</a></p>
-   <p>वि.सं. रूपान्तरण २०००–२०९० सालको समाविष्ट पात्रो तालिकाबाट। भविष्यका वा फरक संस्करणका मिति आधिकारिक पात्रोसँग रुजु गर्नुहोस्। <a href="https://npns.gov.np/pages/panchanga-of-the-year-2083-5/" target="_blank" rel="noreferrer">समितिको २०८३ पञ्चाङ्ग</a> · <a href="https://www.ashesh.com.np/nepali-calendar/?year=2070&amp;month=Baishakh" target="_blank" rel="noreferrer">Ashesh नेपाली पात्रो · मिति रुजु</a></p>
-   <p class="hint">सूर्य पञ्चाङ्गको प्रामाणिक गणनासँग मिलाउन सोही संस्करणका ग्रहस्पष्ट, लग्न र नक्षत्रका मान प्रविष्ट गर्नुहोस्। स्वचालित विधि परम्परागत पञ्चाङ्ग पद्धतिसँग अझै प्रमाणित भएको छैन। फाइल बचत गर्दा जन्म विवरण समावेश हुन्छ।</p>
-   
-  </details>
 </div>
 <div class="tab-panel" data-tab-panel="milan" role="tabpanel" hidden>
 <section class="panel milan" id="milan" aria-labelledby="milanTitle">
@@ -340,7 +330,7 @@
   </div>
 </section>
 </div>
-<div class="tab-panel" data-tab-panel="seva" role="tabpanel" hidden>
+<div class="tab-panel" id="seva" data-tab-panel="seva" role="tabpanel" hidden>
 <section class="panel prices" aria-labelledby="pricesTitle">
   <h2 id="pricesTitle">सेवा र मूल्य</h2>
   <div class="region-picker" data-region-picker><span class="region-label">मूल्य देखाउने देश:</span><button type="button" data-region="other">क्यानडा, अमेरिका र अन्य (CAD)</button><button type="button" data-region="np">नेपाल (रु)</button><button type="button" data-region="in">भारत (₹)</button></div>
@@ -447,6 +437,50 @@
 </section>
 </div>
 
+<div class="tab-panel" id="learn" data-tab-panel="learn" role="tabpanel" hidden>
+<section class="panel learn" aria-labelledby="learnTitle">
+<h2 id="learnTitle" tabindex="-1">सिक्नुहोस्</h2>
+<p>काल्पनिक जन्म विवरणका अभ्यास, र ज्योतिष दर्शनका पाठ।</p>
+  <div class="practice-row"><p class="practice-links" id="practiceLinks"><strong>चिना जाँच अभ्यास:</strong></p></div>
+      <details id="secLessons" class="sec lessons" open data-no-i18n><summary></summary><p class="hint"></p><ul id="lessonLinks"></ul></details>
+</section>
+</div>
+<div class="tab-panel" id="more" data-tab-panel="more" role="tabpanel" hidden>
+<h2 class="more-title" tabindex="-1">थप</h2>
+<section class="panel guru" aria-labelledby="guruTitle">
+<img class="guru-photo" src="assets/v2/guru-sodari.jpg" alt="हरिप्रसाद सोडारीको तस्बिर" width="112" height="112" loading="lazy">
+<p class="gift-kicker">ज्योतिषमा मेरा गुरु</p>
+<h2 id="guruTitle">हरिप्रसाद सोडारी</h2>
+<p>हरिप्रसाद सोडारी नेपालको इतिहास तथा धर्म–संस्कृतिको अन्वेषक, लेखक एवं संस्कृतिविद् हुनुहुन्छ। काठमाडौँमा बसोबास गर्दै आउनुभएका उहाँको पैतृक तथा सांस्कृतिक सम्बन्ध गोरखा र धादिङ भैरवीसँग जोडिएको छ। उहाँले ज्योतिषशास्त्रसम्बन्धी अनलाइन कक्षाहरू सञ्चालन गर्दै आउनुभएको छ।</p>
+<p>लगभग तेह्र वर्षको गहन अनुसन्धानपश्चात् तयार पारिएको उहाँको ३५६ पृष्ठ लामो कृति ‘शिवलिङ्गभित्रको विज्ञान’ वि.सं. २०८१ मा पशुपतिनाथ मन्दिर परिसरमा लोकार्पित भएको थियो। ‘के ईश्वर छ?’, ‘धर्मभित्रको विज्ञान’ तथा ‘साधनाको अनन्त यात्रा: डा. स्वामी प्रपन्नाचार्य’ उहाँका अन्य प्रकाशित कृतिहरू हुन्। यसका अतिरिक्त, बडामहाराज पृथ्वीनारायण शाहका सन्दर्भमा विभिन्न क्षेत्रका विद्वान् तथा लेखकहरूका नेपाली लेखहरू सङ्कलित गरी एक हजारभन्दा बढी पृष्ठको बृहत् ग्रन्थसमेत उहाँले सम्पादन तथा तयार पार्नुभएको छ। अनुवाद र सम्पादन कार्यमा पनि उहाँ सक्रिय रहँदै आउनुभएको छ।</p>
+<p>उहाँ धर्म, संस्कार र इतिहाससम्बन्धी विषयमा विभिन्न पत्रपत्रिकामा नियमित रूपमा लेख लेख्नुहुन्छ। पृथ्वीनारायण शाह, गोरखाको इतिहास, दिव्योपदेश र नेपालको एकीकरण प्रक्रियाबारे उहाँका प्रवचन तथा पोडकास्टहरू उपलब्ध छन्; तीमध्ये जनवरी २०२६ मा प्रसारित सुशान्त प्रधानको पोडकास्ट पनि एक हो। साथै, स्वस्थानी व्रत तथा कथा, शैव साधना, पशुपतिनाथसम्बन्धी आख्यान, दसैँ, तिहार, शिवरात्रि र साउन पर्वको सांस्कृतिक–तात्त्विक अर्थ, मुन्धुम तथा किरात लिपिजस्ता विषयमा पनि उहाँले विचार राख्दै आउनुभएको छ। वैदिक विद्वान् डा. स्वामी प्रपन्नाचार्यलाई उहाँ आफ्नो गुरु मान्नुहुन्छ।</p>
+<p>उहाँका प्रवचन र ज्योतिष कक्षासम्बन्धी विवरण फेसबुकको "Hari Prasad Sodari" पृष्ठ, उहाँको आधिकारिक युट्युब च्यानल तथा स्वधर्म टिभीको प्लेलिस्टमा उपलब्ध छन्।</p>
+</section>
+<section class="panel trust" aria-labelledby="trustTitle">
+<h2 id="trustTitle">जाँच र विश्वसनीयता</h2>
+<p>स्वचालित गणनाका नतिजा JPL मा आधारित Swiss Ephemeris का उच्च-परिशुद्ध फाइलहरूबाट स्वतन्त्र रूपमा निकालिएका मानसँग १९०० देखि २०८० ई.सं. सम्मका २४० वटा नमुना जन्म-विवरणमा दाँजिएका छन्। (जाँच मिति: ६ डिसेम्बर २०२६)</p>
+<ul>
+<li><strong>ग्रह र लग्न:</strong> एपले देखाउने मानमा (पूर्ण विकलामा गोलाइएका) चन्द्रमा २.६ विकलाभित्र र अन्य ग्रह १.५ विकलाभित्र मिले। मध्यम राहु ०.५ विकलाभित्र; स्पष्ट राहुमा अधिकतम ३१ विकला (आधा कलाभन्दा कम) फरक। लग्न ०.५ विकलाभित्र। राशि, भाव, नवांश, नक्षत्र र पाउ, तिथि, योग, करण र वक्री स्थिति सबै मिले।</li>
+<li><strong>समय गणना:</strong> भयात र भभोग ५ सेकेन्डभित्र, विंशोत्तरी दशा शेष १ दिनभित्र र स्थानीय सूर्योदय १ सेकेन्डभित्र मिले। पात्रोबाट प्रविष्ट भयात १४/४० र भभोग ५५/५८ ले रोहिणीमा चन्द्र दशा शेष ७.३७९४ वर्ष (७ वर्ष ४ महिना १७ दिन) दियो, जुन हातले गरेको गणनासँग मिल्छ।</li>
+<li><strong>वि.सं. रूपान्तरण:</strong> २००० देखि २०९० सालसम्मका ३३,२३८ दिन अर्को स्वतन्त्र तालिकासँग दाँजियो। २०६२ र २०८७ साल बाहेक सबै मिले। २०६२ मा यो एप <a href="https://vedicmarga.com/hindu-calendar/2005/05/" target="_blank" rel="noreferrer">vedicmarga.com</a> को पात्रोसँग मिल्छ (जेठ १ = १४ मे २००५); २०८७ भविष्यको अनुमानित तालिका भएकाले आधिकारिक पात्रो आएपछि रुजु गर्नुहोस्।</li>
+<li><strong>दायरा:</strong> स्वचालित गणना ई.सं. १८००–२३९९ का मितिमा चल्छ। यीमध्ये १९००–२०८० बाट अनियमित रूपमा छानिएका २४० नमुना जन्म मात्र स्वतन्त्र गणनासँग दाँजिएका छन्; यो त्यस दायराको हरेक मिति र स्थानको जाँच होइन। वि.सं. २०००–२०९० का सबै दिन अर्को पात्रो तालिकासँग दाँजिएका छन्। १९०० भन्दा अघि र २०८० भन्दा पछिका मितिमा गणना हुन्छ तर परीक्षण भएको छैन; नतिजा, प्रिन्ट र बचत फाइलमा सावधानी देखिन्छ।</li>
+<li><strong>सीमा:</strong> नेपाल र भारतबाहिर सन् १९७० अघि जन्मेकाका लागि ब्राउजरको समयक्षेत्र इतिहास कहिलेकाहीँ गलत हुन सक्छ। जाँचमा ओस्लो (१९१८) र रेक्याभिक (१९०२, १९०५) का यस्ता तीन जन्ममा फरक भेटियो। त्यस्ता जन्ममा थप विकल्पमा समयक्षेत्र खाली छोडेर जन्मदिनको UTC फरक मात्र राख्नुहोस्; गणकले पनि यस्ता जन्ममा सावधानी देखाउँछ।</li>
+<li><strong>पद्धति:</strong> स्वचालित गणना आधुनिक खगोलीय (दृक्) पद्धतिको हो। सूर्य पञ्चाङ्गको परम्परागत ग्रहगणितसँग यसको मान फरक पर्न सक्छ; त्यो पद्धति पछ्याउन पात्रोका ग्रहस्पष्ट म्यानुअल विधिमा राख्नुहोस्।</li>
+</ul>
+</section>
+  <details class="panel sources"><summary>स्रोत र गणना सीमा</summary>
+   <p>भाव र राशि मिलाउने विधि परम्परागत शास्त्रीय पद्धतिमा आधारित छ। सूर्योदय र इष्टकालका लागि परम्परागत पात्रो विधि र ज्योतिष दर्शन गणना मानक प्रयोग गरिएको छ। देशान्तर मात्रबाट गरेको सूर्योदय संशोधन पात्रोमा आधारित अनुमान हो।</p>
+   <ul>
+     <li>ग्रह स्पष्ट गर्ने, प्रथम लग्न सारिणीबाट लग्न निकाल्ने र लग्न/राशि कुण्डली बनाउने प्रारम्भिक पाठ्यक्रम। पात्रो प्रविष्टिमा त्यही विधिबाट निकालेका मान राख्न सकिन्छ। <a href="https://ctevt.org.np/uploads/docs/2019-07-16_Prarambhik%20Jyotish%202017.pdf" target="_blank" rel="noreferrer">CTEVT · मोड्युल ४, पृ. २८–४०</a></li>
+     <li>२०८३ को प्रारम्भिक केतकीय निर्देशन र त्यसपछि २०८२ अनुरूप जारी गर्ने निर्णय। प्रयोग गरेको पात्रो र संस्करण टिप्नुहोस्। <a href="https://npns.gov.np/content/10/panchanga-publication-20830602/" target="_blank" rel="noreferrer">समितिको सूचना</a> · <a href="https://npns.gov.np/content/13/press-release-20251216/" target="_blank" rel="noreferrer">पछिल्लो विज्ञप्ति</a></li>
+     <li>तुलनात्मक खगोलीय गणना, निरयण मोड र लग्न। <a href="https://www.astro.com/swisseph/swephprg.htm" target="_blank" rel="noreferrer">Swiss Ephemeris · §§३, १२, १५</a></li>
+   </ul>
+   <p>जन्मस्थानको अक्षांश, देशान्तर र समयक्षेत्र समाविष्ट स्थान सूचीबाट स्वतः लिइन्छ। <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> · <a href="https://www.openstreetmap.org/node/9695203425" target="_blank" rel="noreferrer">OpenStreetMap · घोडागाउँ</a></p>
+   <p>वि.सं. रूपान्तरण २०००–२०९० सालको समाविष्ट पात्रो तालिकाबाट। भविष्यका वा फरक संस्करणका मिति आधिकारिक पात्रोसँग रुजु गर्नुहोस्। <a href="https://npns.gov.np/pages/panchanga-of-the-year-2083-5/" target="_blank" rel="noreferrer">समितिको २०८३ पञ्चाङ्ग</a> · <a href="https://www.ashesh.com.np/nepali-calendar/?year=2070&amp;month=Baishakh" target="_blank" rel="noreferrer">Ashesh नेपाली पात्रो · मिति रुजु</a></p>
+   <p class="hint">सूर्य पञ्चाङ्गको प्रामाणिक गणनासँग मिलाउन सोही संस्करणका ग्रहस्पष्ट, लग्न र नक्षत्रका मान प्रविष्ट गर्नुहोस्। स्वचालित विधि परम्परागत पञ्चाङ्ग पद्धतिसँग अझै प्रमाणित भएको छैन। फाइल बचत गर्दा जन्म विवरण समावेश हुन्छ।</p>
+   
+  </details>
+</div>
 </main>
 <div class="support-wrap"><aside class="support-card" aria-labelledby="supportTitle"><div><h2 id="supportTitle">कुण्डली कक्षलाई सहयोग गर्नुहोस्</h2><p>कुण्डली बनाउने र चिना जाँच्ने सुविधा सबैका लागि सधैँ निःशुल्क रहनेछ। यो उपयोगी लागेमा, यसलाई चलाइराख्न र अझ राम्रो बनाउन तपाईं इच्छाअनुसार जति पनि रकम सहयोग गर्न सक्नुहुन्छ।</p><p class="hint">सहयोग पूर्ण रूपमा स्वैच्छिक हो: सहयोग गरे पनि नगरे पनि निःशुल्क सुविधा उस्तै चल्छन्।</p></div><a class="support-btn" href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>इच्छाअनुसार सहयोग गर्नुहोस् →</a></aside></div>
 <footer class="app-footer"><div class="region-picker region-picker-small" data-region-picker><span class="region-label">मूल्य देखाउने देश:</span><button type="button" data-region="other">क्यानडा, अमेरिका र अन्य (CAD)</button><button type="button" data-region="np">नेपाल (रु)</button><button type="button" data-region="in">भारत (₹)</button></div><p class="site-links"><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/course.html">ज्योतिष दर्शन पाठ्यक्रम</a><span class="sep"> · </span><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/">मुख्य वेबसाइट</a><span class="sep"> · </span><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html">सेवाहरू</a></p><p>© २०२६ <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html">लोक पोख्रेल</a> · कुण्डली कक्ष (प्रारम्भिक संस्करण)</p><p><a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>परियोजनालाई स्वैच्छिक सहयोग</a></p><p>ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: OpenStreetMap योगदानकर्ता</p></footer>
