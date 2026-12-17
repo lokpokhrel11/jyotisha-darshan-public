@@ -46,3 +46,12 @@ Branch: `ux/redesign`. Audit, design system and roadmap: the "Kundali Kaksha UX 
 - Phone page with a finished chart (390 px, Nepali, practice case 1): 18,993 px at baseline → 2,994 px on सारांश; ग्रह र भाव 3,399; दशा 4,871; गणना विवरण 3,213.
 - Tests: full suite passes (regression 0 changed; 10/10, 34/34, 15/15, 30/30, 6/6). The regression harness runs at 1280 px, where every section stays visible.
 - Known: a lesson example that points to a value outside the shown section opens on सारांश; tap the section to see it.
+
+## 2026-12-17 · UX-6 chinā verification
+
+- Findings first: under the one-line verdict, a row of counts by kind of finding, using the check's own statuses: मिल्यो, जन्म विवरणको फरक, विधि फरक, फरक, हिसाब त्रुटि, माथिको फरकको असर, अनिर्णीत. Only kinds present are shown. Counting only; no status is decided differently (`check.js`, display block before the what-if table).
+- Photo reading (needs the person's own Anthropic API key) is now collapsed by default; it still says वैकल्पिक.
+- On phones the check is its own view (from the bar's चिना जाँच, Home's "पुरानो चिना जाँच्नुहोस्", or the results).
+- Section bar labels translated (Summary, Planets and houses); only the current item is highlighted.
+- Checked on the three practice cases: offset-1983 → 2 match, 2 birth-detail difference, 4 carried; tradition-1990 → 4 match, 2 method difference, 2 carried; unresolved-1961 → 2 match, 2 carried, 2 unresolved. Verdict lines unchanged (T-china tests pass).
+- Tests: full suite passes (regression 0 changed; 10/10, 34/34, 15/15, 30/30, 6/6).

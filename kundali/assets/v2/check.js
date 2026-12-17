@@ -491,6 +491,18 @@ export function initCheck(E) {
       if (fits.length > 1) renderFits(exBox, fits, cols);
       say(L('स्रोत: ', 'Source: ', 'स्रोत: ') + v.source + (v.ref ? ' · ' + v.ref : '') + L('। जाँच मिति: ', '. Checked on ', '। जाँच तिथि: ') + nep(new Date().toISOString().slice(0, 10)) + L('।', '.', '।'));
 
+      // Counts by kind of finding (display only): match, birth-detail or convention difference, arithmetic slip, carried, unresolved.
+      const countsBox = byId('checkCounts');
+      if (countsBox) {
+        countsBox.replaceChildren();
+        const kinds = [['ok', status.ok[0]], ['input', status.input[0]], ['method', status.method[0]], ['diff', status.diff[0]], ['slip', status.slip[0]], ['follows', status.follows[0]], ['open', status.open[0]]];
+        for (const [k, label] of kinds) {
+          const n = rows.filter(r => r.st === k).length; if (!n) continue;
+          const li = document.createElement('li'); li.className = 'cc cc-' + status[k][1];
+          const b = document.createElement('strong'); b.textContent = nep(n); li.append(b, document.createTextNode(label)); countsBox.append(li);
+        }
+        countsBox.hidden = !countsBox.children.length;
+      }
       const wt = byId('whatIfRows'); wt.replaceChildren();
       for (const x of variants) {
         const tr = wt.insertRow(); if (x.base) tr.className = 'base';

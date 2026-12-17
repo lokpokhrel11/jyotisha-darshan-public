@@ -199,7 +199,7 @@
   <div id="practiceBanner" class="practice-banner" hidden data-no-i18n></div>
   <p>हातले बनाएको चिना, विद्यार्थीको अभ्यास, अर्को एप वा पञ्चाङ्गका मान यहाँ राख्नुहोस्। माथिको गणनासँग चरणअनुसार दाँजेर पहिलो फरक कहाँ सुरु भयो र त्यसले पछिका कुन भाग बदल्यो भनेर देखाउँछ। थाहा भएका मान मात्र भर्नुहोस्; बाँकी खाली छोड्नुहोस्।</p>
   <form id="checkForm" novalidate>
-    <details class="photo-read" open>
+    <details class="photo-read">
       <summary>चिनाको फोटोबाट भर्नुहोस् <small>वैकल्पिक</small></summary>
       <div class="photo-grid">
         <div>
@@ -250,6 +250,7 @@
     <h3 id="checkResultTitle" tabindex="-1">जाँचको नतिजा</h3>
     <p id="checkCase" class="hint"></p>
     <ul id="checkSummary" class="check-summary"></ul>
+    <ul id="checkCounts" class="check-counts" aria-label="नतिजाको सङ्ख्या" hidden></ul>
     <div id="explanations" class="explanations" hidden></div>
     <h3>के बदलियो?</h3>
     <div id="whatChanged" class="what-changed"></div>

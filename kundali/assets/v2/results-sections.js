@@ -34,7 +34,8 @@ document.addEventListener('click', e => {
   if (!el) return;
   showView(viewOf(el));
   if (results?.contains(el) || el.id === 'resultTitle') showSection(a.dataset.rsecLink || groupOf(el) || 'overview');
-  for (const link of nav?.querySelectorAll('a') || []) if (!link.dataset.rsecLink) link.classList.toggle('is-on', link === a);
+  const inResults = results?.contains(el) || el.id === 'resultTitle';
+  for (const link of nav?.querySelectorAll('a') || []) if (!link.dataset.rsecLink || !inResults) link.classList.toggle('is-on', link === a);
 }, true);
 
 // A new chart opens on its summary; KP appears in the bar only when the chart has a KP section.
