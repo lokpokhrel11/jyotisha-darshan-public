@@ -384,6 +384,7 @@ export const DICT = {
   "हरेक हस्तलिखित अर्डरसँग निःशुल्क": ["Free with every handwritten order", "हर हस्तलिखित ऑर्डर के साथ निःशुल्क"],
   "लोक्तामा हातले लेखिएको हरेक जन्मपत्रिका, मिलान पत्र वा पुनर्लेखन (CA$८० वा माथि), विशेष होस् वा सामान्य, सँग जातकको चलिरहेको महादशा हेरेर छानिएका तीन वस्तु:": ["With every janmapatrikā, matching document or restoration handwritten on lokta (CA$80 and up), premium or standard, three items chosen for the person’s running mahādaśā:", "लोकता पर हाथ से लिखी हर जन्मपत्रिका, मिलान पत्र या पुनर्लेखन (CA$80 या अधिक), विशेष हो या सामान्य, के साथ जातक की चल रही महादशा देखकर चुनी गई तीन वस्तुएँ:"],
   "निःशुल्क उपहार सेटसहित": ["with a free gift set", "निःशुल्क उपहार सेट सहित"],
+  "शनि स्तोत्र": ["Śani Stotra", "शनि स्तोत्र"],
   'जन्मपत्रिका PDF': ['Janmapatrikā PDF', 'जन्मपत्रिका PDF'],
   'चिना जाँच': ['Chart check', 'कुंडली जाँच'],
   'चिना र यो कुण्डली कहाँबाट फरक पर्‍यो?': ['Where does the old chart differ from this one?', 'पुरानी कुंडली और यह कुंडली कहाँ से अलग हुई?'],
