@@ -625,9 +625,11 @@ export function initPatrika(E) {
     document.querySelectorAll('[data-price-pro-month]').forEach(n => { n.textContent = r === 'np' ? L('महिनाको करिब रु ६७०', 'About NPR 670 a month', 'महीने का लगभग नेपाली रु 670') : r === 'in' ? L('महिनाको करिब भा.रु. ५००', 'About INR 500 a month', 'महीने का लगभग ₹500') : L('महिनाको करिब CA$१७', 'About CA$17 a month', 'महीने का लगभग CA$17'); });
     document.querySelectorAll('[data-price-pro]').forEach(n => { n.textContent = proPrice(r); });
     document.querySelectorAll('[data-price-review]').forEach(n => { n.textContent = reviewPrice(r); });
+    document.querySelectorAll('[data-price-card]').forEach(n => { n.textContent = r === 'np' ? L('रु २००', 'NPR 200', 'नेपाली रु 200') : r === 'in' ? L('भा.रु. १५०', 'INR 150', '₹150') : L('CA$५', 'CA$5', 'CA$5'); });
     document.querySelectorAll('[data-price-nama]').forEach(n => { n.textContent = namaPrice(r); });
     document.querySelectorAll('[data-price-consult]').forEach(n => { n.textContent = consultPrice(r, n.dataset.priceConsult); });
     orderMails();
+    window.dispatchEvent(new Event('regionchange'));
   }
   // Zoom consultation prices by region (Nepal and India pay a local price).
   const consultPrice = (r, min) => min === '45'
@@ -921,5 +923,6 @@ export function initPatrika(E) {
   document.querySelector('[data-goto="check"]')?.addEventListener('click', e => { const c = byId('check'); if (getPatrika() && c && !c.hidden) { e.preventDefault(); c.scrollIntoView({behavior: 'smooth'}); } });
   checkPro();
   return {build, varga, orderNumber, unlockCode, buildMilan, milanOrder, milanCode,
-    setMilanSource: f => { milanSource = f; }, openMilanOrder: () => openOrder('milan')};
+    setMilanSource: f => { milanSource = f; }, openMilanOrder: () => openOrder('milan'),
+    region, PAYPAL, EMAIL, BANK_DETAILS};
 }
