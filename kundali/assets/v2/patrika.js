@@ -602,7 +602,8 @@ export function initPatrika(E) {
   const BANK_DETAILS = 'Everest Bank (एभरेष्ट बैंक)\nखाताको नाम / Account name: LOK RAJ POKHREL\nखाता नं. / Account no.: 08900501202675\nSWIFT: EVBLNPKA';
   const KEY = 'kundali-patrika-unlocked';
   // Region: Nepal and India pay a local price for the PDF only (no mailed scrolls there yet).
-  const REGION_KEY = 'kundali-region';
+  // v2: choices saved by older versions (often from testing a PDF window) are ignored, so each device starts from its own time zone.
+  const REGION_KEY = 'kundali-region-v2';
   const region = () => {
     try { const r = localStorage.getItem(REGION_KEY); if (['np', 'in', 'other'].includes(r)) return r; } catch (_) {}
     const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) { return ''; } })();
