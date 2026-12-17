@@ -16,7 +16,7 @@ const load = ref => { fs.rmSync(tmp, {recursive: true, force: true}); fs.mkdirSy
   const srv = await H.serve(tmp); const b = await H.launch();
   const ctx = await b.newContext({serviceWorkers: 'allow'}); const page = await ctx.newPage();
   await page.addInitScript(() => { try { localStorage.setItem('jyotisha-kundali-lang', 'en'); } catch (_) {} });
-  const ready = () => page.waitForFunction(() => !document.getElementById('generate').disabled, null, {timeout: 30000});
+  const ready = async () => { await page.waitForFunction(() => !document.getElementById('generate').disabled, null, {timeout: 30000}); await H.showChartView(page); };
   await page.goto(srv.url, {waitUntil: 'networkidle'}); await ready();
   await page.reload({waitUntil: 'networkidle'}); await ready();
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, {timeout: 30000});

@@ -270,7 +270,7 @@ export function initPatrika(E) {
     document.body.append(root);
     document.documentElement.classList.add('pj-print');
     try { await Promise.all([...root.querySelectorAll('img')].map(i => i.decode())); } catch (_) {}
-    try { if (document.fonts) await Promise.all(['400 40px Jaini', '400 24px "Tiro Devanagari Sanskrit"', '400 44px "PJ Signature"'].map(f => document.fonts.load(f, 'श्रीगणेशाय नमः Lok Raj Pokhrel'))); } catch (_) {}
+    try { if (document.fonts) await Promise.all(['400 40px Jaini', '400 40px "Jaini Purva"', '400 24px "Tiro Devanagari Sanskrit"', '400 44px "PJ Signature"'].map(f => document.fonts.load(f, 'श्रीगणेशाय नमः Lok Raj Pokhrel'))); } catch (_) {}
     const done = () => { document.documentElement.classList.remove('pj-print'); root.remove(); window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
     window.print();
@@ -920,7 +920,7 @@ export function initPatrika(E) {
   const sample = byId('patrikaSample');
   byId('patrikaSampleBtn')?.addEventListener('click', () => { if (getPatrika()) openOrder(); else sample?.showModal(); });
   sample?.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => sample.close()));
-  document.querySelector('[data-goto="check"]')?.addEventListener('click', e => { const c = byId('check'); if (getPatrika() && c && !c.hidden) { e.preventDefault(); c.scrollIntoView({behavior: 'smooth'}); } });
+  document.querySelector('[data-goto="check"]')?.addEventListener('click', e => { const c = byId('check'); if (getPatrika() && c && !c.hidden) { e.preventDefault(); c.scrollIntoView({behavior: (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')}); } });
   checkPro();
   return {build, varga, orderNumber, unlockCode, buildMilan, milanOrder, milanCode,
     setMilanSource: f => { milanSource = f; }, openMilanOrder: () => openOrder('milan'),

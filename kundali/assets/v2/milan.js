@@ -144,7 +144,7 @@ export function initMilan(E) {
       result = makeResult(groom, bride);
       render();
       status.textContent = L('मिलान तयार भयो।', 'Matching ready.', 'मिलान तैयार है।');
-      out.scrollIntoView({block: 'start', behavior: 'smooth'});
+      out.scrollIntoView({block: 'start', behavior: (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')});
     } catch (x) { status.textContent = ''; error.textContent = x.message; }
     finally { go.disabled = false; }
   });

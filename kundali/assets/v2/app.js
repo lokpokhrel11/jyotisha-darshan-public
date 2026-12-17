@@ -1,4 +1,6 @@
 import './tabs.js';
+import './results-sections.js';
+import './services-view.js';
 import NepaliDate from './vendor/nepali-date.mjs';
 import {findBirthplaces} from './birthplace.js';
 import {initTimePickers, initIshtaPicker} from './timepick.js';
@@ -567,6 +569,34 @@ const sourceText = code => ({
 const d9Sign = angle => Math.floor(angle/padaSize)%12;
 const civilStamp = wall => nep(new Date(wall).toISOString().slice(0,19).replace('T',' '));
 
+// Daśā timeline (UX-8): the mahādaśā periods drawn to scale, today marked. Drawn from the same rows as the table.
+function drawDashaTimeline(box, list, birthWall) {
+  if (!box) return;
+  box.replaceChildren();
+  if (!list?.length) return;
+  const NS = 'http://www.w3.org/2000/svg', W = 1000, H = 64, total = list[list.length - 1].end - birthWall, now = Date.now();
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'dasha-line'); svg.setAttribute('role', 'img');
+  const running = list.find(p => p.end > now);
+  svg.setAttribute('aria-label', L('विंशोत्तरी महादशाको समयरेखा', 'Viṃśottarī mahādaśā timeline', 'विंशोत्तरी महादशा की समयरेखा') + (running ? ' · ' + L('हाल ', 'now ', 'अभी ') + running.name : ''));
+  let start = birthWall;
+  list.forEach((p, i) => {
+    const x = (start - birthWall) / total * W, w = (p.end - start) / total * W;
+    const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', x.toFixed(1)); r.setAttribute('y', 8); r.setAttribute('width', Math.max(0, w - 1.5).toFixed(1)); r.setAttribute('height', 30); r.setAttribute('rx', 3);
+    r.setAttribute('class', p === running ? 'dl-now' : i % 2 ? 'dl-b' : 'dl-a'); svg.append(r);
+    if (w > 34) { const t = document.createElementNS(NS, 'text'); t.setAttribute('x', (x + w / 2).toFixed(1)); t.setAttribute('y', 28); t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', p === running ? 'dl-tn' : 'dl-t'); t.textContent = p.name; svg.append(t); }
+    start = p.end;
+  });
+  if (now > birthWall && now < birthWall + total) {
+    const x = (now - birthWall) / total * W, l = document.createElementNS(NS, 'line');
+    l.setAttribute('x1', x.toFixed(1)); l.setAttribute('x2', x.toFixed(1)); l.setAttribute('y1', 2); l.setAttribute('y2', 46); l.setAttribute('class', 'dl-today'); svg.append(l);
+    const t = document.createElementNS(NS, 'text'); t.setAttribute('x', Math.min(W - 30, Math.max(30, x)).toFixed(1)); t.setAttribute('y', 60); t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'dl-tt'); t.textContent = L('आज', 'today', 'आज'); svg.append(t);
+  }
+  box.append(svg);
+  // On a narrow screen the line scrolls sideways; start it at today.
+  requestAnimationFrame(() => { if (box.scrollWidth > box.clientWidth && now > birthWall) box.scrollLeft = Math.max(0, (now - birthWall) / total * box.scrollWidth - box.clientWidth / 2); });
+}
 function dashaChart(step, moon, period, birthWall, calendar) {
   const lord = Math.floor(step/4)%9;
   const fraction = period ? period.elapsed/period.total : (moon%(4*padaSize))/(4*padaSize);
@@ -591,6 +621,7 @@ function dashaChart(step, moon, period, birthWall, calendar) {
   }
   const names=dashaOrder.map(index=>planets[index]);
   render('dashaRows',lord,names,dashaYears);
+  drawDashaTimeline(byId('dashaTimeline'), periods.dashaRows, birthWall);
   render('triRows',lord,names,dashaYears.map(years=>years*2/3));
   const yogini=nameLists().yoginis;
   const yoginiLords=[1,0,4,2,3,6,5,7];
@@ -1208,12 +1239,14 @@ import {initPatrika} from './patrika.js';
 import {initMilan} from './milan.js';
 import {initNamakaran} from './namakaran.js';
 import {initPostcards} from './postcard.js';
+import {initFormGuide} from './form-guide.js';
 async function sweReady() {
   if (!ephemeris) ephemeris = import('./vendor/ephemeris.mjs').then(module => module.default.init()).catch(error => { ephemeris = null; throw error; });
   return ephemeris;
 }
 initCheck({offsetSourceText, sourceText, renderCase, labelTables, byId,nep,ascii,signs,planets,nakshatras,dashaOrder,dashaYears,unit,cycle,signSize,padaSize,d9Sign,duration,formatClock,clock,ghadiInput,offsetSeconds,signedOffset,timeZone,calendars,computeChart,sweReady,mod,dayMs,jdUnix,fromJulian,longitudeText,
   getCurrent:()=>current});
+initFormGuide({byId});
 initSensitivity({byId,nep,nakshatras,dashaOrder,dashaYears,planets,timeZone,sweReady,labelTables,getCurrent:()=>current});
 const pj = initPatrika({byId,nep,signs,planets,planetShort,nakshatras,dashaOrder,unit,cycle,signSize,padaSize,mod,inSign,duration,formatClock,ayanNames,getPatrika:()=>patrika,kpChain,dmsText,sweReady});
 const milan = initMilan({byId,nep,ascii,signs,planets,nakshatras,computeChart,d9Sign,mod,unit,signSize,padaSize,cycle,labelTables,openMilanOrder:()=>pj.openMilanOrder()});

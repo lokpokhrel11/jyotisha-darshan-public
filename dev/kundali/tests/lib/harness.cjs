@@ -60,6 +60,12 @@ async function launch() {
   return chromium.launch(opts);
 }
 
+// Since UX-2 the app opens on Home; a person reaches the birth form through the कुण्डली tab, and so do the tests.
+async function showChartView(page) {
+  await page.evaluate(() => { const f = document.getElementById('chartForm'); const panel = f && f.closest('[data-tab-panel]');
+    if (panel && panel.hidden) document.querySelector('#tabbar [data-tab="kundali"]')?.click(); });
+}
+
 async function openApp(browser, url, lang = 'ne', ctxOpts = {}) {
   const ctx = await browser.newContext({viewport: {width: 1280, height: 900}, serviceWorkers: 'block', ...ctxOpts});
   const page = await ctx.newPage();
@@ -68,6 +74,7 @@ async function openApp(browser, url, lang = 'ne', ctxOpts = {}) {
   await page.addInitScript(l => { try { localStorage.setItem('jyotisha-kundali-lang', l); } catch (_) {} }, lang);
   await page.goto(url, {waitUntil: 'networkidle'});
   await page.waitForFunction(() => !document.getElementById('generate').disabled, null, {timeout: 30000});
+  await showChartView(page);
   return {ctx, page, errors};
 }
 
@@ -90,6 +97,7 @@ async function fillForm(page, fields) {
 }
 
 async function generate(page) {
+  await showChartView(page);
   await page.click('#generate');
   await page.waitForFunction(() => {
     const s = document.getElementById('calculationStatus').textContent, e = document.getElementById('error').textContent;
@@ -154,4 +162,4 @@ function diff(a, b, at = '') {
   return [{at, expected: a, actual: b}];
 }
 
-module.exports = {REPO, APP_DIR, serve, launch, openApp, fillForm, generate, extract, diff, tzProbe};
+module.exports = {REPO, APP_DIR, serve, launch, openApp, showChartView, fillForm, generate, extract, diff, tzProbe};
