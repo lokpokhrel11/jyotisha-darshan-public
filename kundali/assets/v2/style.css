@@ -784,3 +784,22 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .bonus-table{overflow-x:auto;max-width:100%}
 .bonus-table table{width:100%;table-layout:fixed}.bonus-table th,.bonus-table td{overflow-wrap:anywhere}
 .lokta-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+/* UX-5: results sections. Under 1024 px one section at a time; the bar above switches. */
+.section-nav a.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+@media screen and (max-width:1023px){
+  #results[data-show="overview"] [data-rsec]:not([data-rsec="overview"]),
+  #results[data-show="planets"] [data-rsec]:not([data-rsec="planets"]),
+  #results[data-show="dasha"] [data-rsec]:not([data-rsec="dasha"]),
+  #results[data-show="kp"] [data-rsec]:not([data-rsec="kp"]),
+  #results[data-show="audit"] [data-rsec]:not([data-rsec="audit"]),
+  #results:not([data-show="dasha"]) #secSensitivity{display:none}
+  .section-nav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .section-nav a{white-space:nowrap;min-height:44px}
+}
+@media screen and (max-width:1023px){
+  body[data-kview] #kundali .hero, body[data-kview] #checkStart{display:none}
+  body[data-kview="results"] #chartForm, body[data-kview="check"] #chartForm,
+  body[data-kview="form"] .panel.output, body[data-kview="check"] .panel.output,
+  body[data-kview="form"] #check, body[data-kview="results"] #check,
+  body[data-kview="form"] #checkManual, body[data-kview="results"] #checkManual{display:none}
+}

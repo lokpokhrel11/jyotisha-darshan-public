@@ -38,3 +38,11 @@ Branch: `ux/redesign`. Audit, design system and roadmap: the "Kundali Kaksha UX 
 - Audit fixes: the clock/iṣṭakāla field spans the full row (time boxes no longer cut to "घ"); region buttons 44 px tall; no horizontal overflow at 320 px on the gift view (lokta cards and gift table); "क्यानडा" corrected to "क्यानाडा".
 - Kept as a live summary rather than a separate "Next" screen, so one tap still makes the chart and no entered value can be lost between screens.
 - Tests: full suite after the form change (regression 0 changed; 10/10, 34/34, 15/15, 30/30, 6/6); UI and accessibility again after the overflow fixes (34/34, 30/30).
+
+## 2026-12-17 · UX-5 results workspace
+
+- Results grouped into sections: सारांश (charts, key values, next steps), ग्रह र भाव, दशा (with sensitivity and consultation), KP (shown only when present), गणना विवरण (basis, record, save/print). Bar above: जन्म विवरण · सारांश · ग्रह र भाव · दशा · KP · गणना विवरण · चिना जाँच.
+- Under 1024 px: once a chart exists, the chart view shows one part at a time (form, one results section, or the chinā check). The Ganeśa hero and the chinā hint hide. Wider screens keep every section on the page and the bar jumps to it. Printing always shows everything. (`assets/v2/results-sections.js`, CSS only otherwise.)
+- Phone page with a finished chart (390 px, Nepali, practice case 1): 18,993 px at baseline → 2,994 px on सारांश; ग्रह र भाव 3,399; दशा 4,871; गणना विवरण 3,213.
+- Tests: full suite passes (regression 0 changed; 10/10, 34/34, 15/15, 30/30, 6/6). The regression harness runs at 1280 px, where every section stays visible.
+- Known: a lesson example that points to a value outside the shown section opens on सारांश; tap the section to see it.
