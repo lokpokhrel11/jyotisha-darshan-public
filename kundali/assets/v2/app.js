@@ -1207,6 +1207,7 @@ import {initSensitivity} from './sensitivity.js';
 import {initPatrika} from './patrika.js';
 import {initMilan} from './milan.js';
 import {initNamakaran} from './namakaran.js';
+import {initPostcards} from './postcard.js';
 async function sweReady() {
   if (!ephemeris) ephemeris = import('./vendor/ephemeris.mjs').then(module => module.default.init()).catch(error => { ephemeris = null; throw error; });
   return ephemeris;
@@ -1218,4 +1219,5 @@ const pj = initPatrika({byId,nep,signs,planets,planetShort,nakshatras,dashaOrder
 const milan = initMilan({byId,nep,ascii,signs,planets,nakshatras,computeChart,d9Sign,mod,unit,signSize,padaSize,cycle,labelTables,openMilanOrder:()=>pj.openMilanOrder()});
 pj.setMilanSource(()=>milan.get());
 initNamakaran({byId,nep,signs,nakshatras,signSize,getPatrika:()=>patrika});
+initPostcards({byId,region:pj.region,PAYPAL:pj.PAYPAL,EMAIL:pj.EMAIL,BANK_DETAILS:pj.BANK_DETAILS});
 { const id = new URLSearchParams(location.search).get('case'); if (id && CASES[id]) setTimeout(() => loadPractice(id), 0); }
