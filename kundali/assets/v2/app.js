@@ -1208,12 +1208,14 @@ import {initPatrika} from './patrika.js';
 import {initMilan} from './milan.js';
 import {initNamakaran} from './namakaran.js';
 import {initPostcards} from './postcard.js';
+import {initFormGuide} from './form-guide.js';
 async function sweReady() {
   if (!ephemeris) ephemeris = import('./vendor/ephemeris.mjs').then(module => module.default.init()).catch(error => { ephemeris = null; throw error; });
   return ephemeris;
 }
 initCheck({offsetSourceText, sourceText, renderCase, labelTables, byId,nep,ascii,signs,planets,nakshatras,dashaOrder,dashaYears,unit,cycle,signSize,padaSize,d9Sign,duration,formatClock,clock,ghadiInput,offsetSeconds,signedOffset,timeZone,calendars,computeChart,sweReady,mod,dayMs,jdUnix,fromJulian,longitudeText,
   getCurrent:()=>current});
+initFormGuide({byId});
 initSensitivity({byId,nep,nakshatras,dashaOrder,dashaYears,planets,timeZone,sweReady,labelTables,getCurrent:()=>current});
 const pj = initPatrika({byId,nep,signs,planets,planetShort,nakshatras,dashaOrder,unit,cycle,signSize,padaSize,mod,inSign,duration,formatClock,ayanNames,getPatrika:()=>patrika,kpChain,dmsText,sweReady});
 const milan = initMilan({byId,nep,ascii,signs,planets,nakshatras,computeChart,d9Sign,mod,unit,signSize,padaSize,cycle,labelTables,openMilanOrder:()=>pj.openMilanOrder()});

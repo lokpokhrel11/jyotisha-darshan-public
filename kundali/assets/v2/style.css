@@ -759,3 +759,28 @@ thead th{background:var(--band);color:#FFF6E6}
 h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .hero h1,#checkTitle{font-family:Jaini,"Tiro Devanagari Sanskrit",serif;font-weight:400}
 #loktaTitle,.bonus-set h3{font-family:"Jaini Purva",Jaini,"Tiro Devanagari Sanskrit",serif;font-weight:400}
+/* UX-4: birth form steps, assumptions summary, practitioner switch */
+.form-steps{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;counter-reset:st}
+.form-steps li{counter-increment:st;display:flex;flex-direction:column;gap:6px;font-size:.82rem;color:var(--muted)}
+.form-steps li::before{content:"";height:4px;border-radius:2px;background:var(--border)}
+.form-steps li::after{content:none}
+.form-steps[data-step="1"] li:nth-child(-n+2),.form-steps[data-step="3"] li{color:var(--accent);font-weight:600}
+.form-steps[data-step="1"] li:nth-child(-n+2)::before,.form-steps[data-step="3"] li::before{background:var(--accent)}
+.form-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.form-head h2{margin:0}
+.form-mode{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--field);background:var(--panel);color:var(--ink);font:inherit;font-size:.88rem}
+.form-mode[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.assumptions{margin:16px 0 0;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--soft)}
+.assumptions h3{margin:0 0 8px;font-size:1rem}
+.assumptions dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:.9rem}
+.assumptions dt{color:var(--muted)}
+.assumptions dd{margin:0}
+.assumptions .linkish{margin-top:8px;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+@media (max-width:340px){.assumptions dl{grid-template-columns:1fr}.assumptions dd{margin-bottom:6px}}
+.assumptions dl{font-size:.86rem}
+/* Fixes from the baseline audit */
+#clockField,#ishtaField{grid-column:1/-1}
+.region-picker button{min-height:44px}
+.bonus-table{overflow-x:auto;max-width:100%}
+.bonus-table table{width:100%;table-layout:fixed}.bonus-table th,.bonus-table td{overflow-wrap:anywhere}
+.lokta-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}

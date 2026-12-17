@@ -29,3 +29,12 @@ Branch: `ux/redesign`. Audit, design system and roadmap: the "Kundali Kaksha UX 
 - Added `fonts/jaini-purva-devanagari-400-normal.woff2` (SIL Open Font License, `LICENSE-Jaini-Purva.txt`), its @font-face, and a font-load line before printing.
 - Checked: the janmapatrikā PDF prints 10 pages with Jaini Purva embedded. Full suite passes (regression 0 changed; 10/10, 34/34, 15/15, 30/30, 6/6).
 - Known: the sample thumbnails of the PDFs on the सेवा tab are pictures made earlier, so they still show Jaini until they are remade.
+
+## 2026-12-17 · UX-3/UX-4 birth form
+
+- Steps shown above the birth form: जन्म विवरण · गणनाको आधार · कुण्डली (step 3 lights when a chart is shown).
+- New "गणनाको आधार" box above the button: calendar, time method, time zone rule, planet source, ayanāṃśa, Rāhu and sunrise, updated live from the form (`assets/v2/form-guide.js`, read-only, stores nothing).
+- "विस्तृत फारम (ज्योतिषीका लागि)" switch opens every option on one screen (the same fields).
+- Audit fixes: the clock/iṣṭakāla field spans the full row (time boxes no longer cut to "घ"); region buttons 44 px tall; no horizontal overflow at 320 px on the gift view (lokta cards and gift table); "क्यानडा" corrected to "क्यानाडा".
+- Kept as a live summary rather than a separate "Next" screen, so one tap still makes the chart and no entered value can be lost between screens.
+- Tests: full suite after the form change (regression 0 changed; 10/10, 34/34, 15/15, 30/30, 6/6); UI and accessibility again after the overflow fixes (34/34, 30/30).
