@@ -674,3 +674,21 @@ thead th{background:var(--band);color:#FFF6E6}
 .pro-sample img{max-width:520px}
 .tab-panel [id]{scroll-margin-top:calc(var(--header-h,64px) + 72px)}
 @media(max-width:760px){.tab-panel [id]{scroll-margin-top:calc(var(--header-h,56px) + 12px)}}
+/* bonus gift set with premium editions */
+.bonus-set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:center;margin:14px 0 22px;padding:16px;border:2px solid var(--gold);border-radius:10px;background:var(--panel)}
+.bonus-tag{display:inline-block;margin:0 0 6px;padding:3px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:.85rem}
+.bonus-set h3{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:1.7rem;color:var(--accent)}
+.bonus-set ul{margin:6px 0 0;padding-left:1.2rem}
+.bonus-set li{margin:4px 0}
+.bonus-img{margin:0}
+.bonus-img img{width:100%;height:auto;border-radius:8px;border:1px solid var(--border)}
+.bonus-img figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
+.bonus-table{grid-column:1/-1}
+.bonus-table summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.bonus-table table{width:100%;border-collapse:collapse;margin-top:8px}
+.bonus-table th,.bonus-table td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;white-space:normal}
+.bonus-badge{margin:2px 0 8px;font-size:.92rem;font-weight:600}
+.bonus-badge a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.bonus-mini{font-size:.8rem;font-weight:600;color:var(--accent);white-space:nowrap}
+@media(max-width:760px){.bonus-set{grid-template-columns:1fr}.bonus-table table{font-size:.9rem}}
+.bonus-set h3{font-family:"Tiro Devanagari Sanskrit",var(--serif);font-weight:700;font-size:1.5rem}
