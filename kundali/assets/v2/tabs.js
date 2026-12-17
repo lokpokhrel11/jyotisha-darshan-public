@@ -41,15 +41,17 @@ document.addEventListener('click', e => {
   const from = document.body.dataset.tab;
   reveal(id);
   // A new view gets its own history entry; a jump within the same view replaces the address.
-  if (document.body.dataset.tab !== from) history.pushState(null, '', '#' + id);
+  // Views inside a panel (a services detail, a results section) mark the click with e.newView.
+  if (document.body.dataset.tab !== from || e.newView) history.pushState(null, '', '#' + id);
   else history.replaceState(null, '', '#' + id);
 });
 
 // Start on the view named in the address (shared links such as …/kundali/#milan keep working); else Home.
 const start = decodeURIComponent(location.hash.slice(1));
-showTab(new URLSearchParams(location.search).has('case') ? 'kundali' : 'home');
+const HOME = new URLSearchParams(location.search).has('case') ? 'kundali' : 'home';
+showTab(HOME);
 if (start) reveal(start, {smooth: false});
-const follow = () => { const id = decodeURIComponent(location.hash.slice(1)); if (!id || !reveal(id, {smooth: false})) showTab('home'); };
+const follow = () => { const id = decodeURIComponent(location.hash.slice(1)); if (!id || !reveal(id, {smooth: false})) showTab(HOME); };
 window.addEventListener('hashchange', follow);
 window.addEventListener('popstate', follow);
 // Making a chart always shows the chart view.

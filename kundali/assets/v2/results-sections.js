@@ -32,10 +32,12 @@ document.addEventListener('click', e => {
   const id = decodeURIComponent(a.getAttribute('href').slice(1));
   const el = id && document.getElementById(id);
   if (!el) return;
+  const before = (document.body.dataset.kview || '') + '/' + (results?.dataset.show || '');
   showView(viewOf(el));
   if (results?.contains(el) || el.id === 'resultTitle') showSection(a.dataset.rsecLink || groupOf(el) || 'overview');
   const inResults = results?.contains(el) || el.id === 'resultTitle';
   for (const link of nav?.querySelectorAll('a') || []) if (!link.dataset.rsecLink || !inResults) link.classList.toggle('is-on', link === a);
+  if (narrow.matches && before !== (document.body.dataset.kview || '') + '/' + (results?.dataset.show || '')) e.newView = true;
 }, true);
 
 // A new chart opens on its summary; KP appears in the bar only when the chart has a KP section.
@@ -52,3 +54,11 @@ if (kpBox && kpLink && 'MutationObserver' in window) new MutationObserver(() => 
 narrow.addEventListener?.('change', () => showSection(results?.dataset.show || 'overview'));
 showSection('overview');
 window.addEventListener('chartinvalidated', () => { delete document.body.dataset.hasChart; delete document.body.dataset.kview; });
+
+// Back and forward: show the part of the chart view that the address points to.
+window.addEventListener('popstate', () => {
+  const id = decodeURIComponent(location.hash.slice(1)); const el = id && document.getElementById(id);
+  if (!el) return;
+  showView(viewOf(el));
+  if (results?.contains(el) || el.id === 'resultTitle') showSection(groupOf(el) || nav?.querySelector(`[href="#${id}"]`)?.dataset.rsecLink || 'overview');
+});

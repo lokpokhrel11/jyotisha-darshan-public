@@ -55,3 +55,13 @@ Branch: `ux/redesign`. Audit, design system and roadmap: the "Kundali Kaksha UX 
 - Section bar labels translated (Summary, Planets and houses); only the current item is highlighted.
 - Checked on the three practice cases: offset-1983 → 2 match, 2 birth-detail difference, 4 carried; tradition-1990 → 4 match, 2 method difference, 2 carried; unresolved-1961 → 2 match, 2 carried, 2 unresolved. Verdict lines unchanged (T-china tests pass).
 - Tests: full suite passes (regression 0 changed; 10/10, 34/34, 15/15, 30/30, 6/6).
+
+## 2026-12-17 · UX-7 services catalogue
+
+- सेवा opens on a catalogue in seven groups: डिजिटल रिपोर्ट, व्यक्तिगत परामर्श, विवाह र परिवार, नवजात शिशुको नामकरण, सम्पदा र चिना पुनर्लेखन, शुभकामना कार्ड र उपहार, ज्योतिषीका लागि. Each item shows the regional price (same `data-price-*` fields), what you receive, how it is delivered, a details link and, where one exists, the same order email as before.
+- "विवरण हेर्नुहोस्" opens that item's detail block (PDF products, other services, licence page) on its own; "← सबै सेवा" and the सेवा tab return to the catalogue. The flat price table it replaces is gone; no price changed.
+- Back button: details, results sections and the check view each get a history entry (`e.newView` marks such clicks for `tabs.js`).
+- A bug found while building, before any test run: a page loaded with no `#…` address stopped the app loading (a check in `services-view.js` passed an empty string to `contains`). Fixed, and a new navigation test (`tests/ui/nav.cjs`, 16 checks, now part of `npm test`) loads the app without an address.
+- Region check: CA$, NPR and ₹ prices shown for Canada/other, Nepal and India; the lokta item is hidden for Nepal and India as before.
+- Phone heights: सेवा catalogue 3,846 px (before: 6,503 px for the old सेवा tab).
+- Tests: full suite passes (regression 0 changed; 10/10, 34/34, 15/15, 30/30, 6/6) plus navigation 16/16.
