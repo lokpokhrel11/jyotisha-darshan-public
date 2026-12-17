@@ -120,7 +120,7 @@ input,select,textarea{max-width:100%}
 .chapter-focus .section[id] > [hidden]{display:none!important}
 
 /* v4.1: short, student-first homepage; chapter sections remain mounted for learning tools. */
-body:not(.chapter-focus) main:has(> #home) > section:not(#home):not(#dashboard):not(#homeCalculators):not(#offers):not(#course-intro):not(#how):not(#about){display:none!important}
+body:not(.chapter-focus) main:has(> #home) > section:not(#home):not(#dashboard):not(#homeCalculators):not(#offers):not(#course-intro):not(#how):not(#about):not(#sattva){display:none!important}
 body:not(.chapter-focus) .hero{min-height:340px;padding-top:42px;padding-bottom:42px}
 body:not(.chapter-focus) .orb{width:210px}
 body:not(.chapter-focus) .orbit{width:210px;height:210px}
@@ -2491,3 +2491,20 @@ body .ac-hero{background:#21242e!important}
 .doc-sec h2{font-size:clamp(1.5rem,3.5vw,1.95rem);margin-bottom:.6rem}
 .doc-sec ul{padding-left:1.25rem}.doc-sec li{margin:.3rem 0}
 .doc-mail{font-weight:600;white-space:nowrap}
+
+/* Sattva Intelligence: the author's main work */
+.research-band{background:#17243F!important;color:#F3EEE2!important;border-top:3px solid #B8893A;border-bottom:3px solid #B8893A}
+.research-band-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;max-width:1200px}
+.research-band .eyebrow{color:#D8B878!important}
+.research-band h2{color:#fff!important;margin-bottom:12px}
+.research-band p{color:#E4E1D8!important;max-width:780px;margin-bottom:0}
+.research-band .button{flex-shrink:0;background:#D8B878!important;color:#141B2D!important;border-color:#D8B878!important}
+:root[data-theme="dark"] .research-band{background:#17243F!important;border-color:#B8893A!important}
+:root[data-theme="dark"] .research-band p{color:#E4E1D8}
+:root[data-theme="dark"] .research-band h2{color:#fff}
+.nav-sattva{color:var(--gold)!important}
+.footer-sattva{color:#E8C790!important;font-weight:700}
+@media(max-width:760px){.research-band-inner{flex-direction:column;align-items:flex-start}}
+#sattva.research-band h2{color:#fff!important}
+#sattva.research-band .eyebrow{color:#D8B878!important}
+#sattva.research-band p{color:#E4E1D8!important}
