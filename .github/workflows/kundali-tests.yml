@@ -62,6 +62,11 @@ jobs:
       - name: Lesson examples and links to the free lessons
         if: always()
         run: node tests/quality/lessons.cjs
+      - uses: actions/checkout@v4
+        if: always()
+        with:
+          repository: lokpokhrel11/jyotisha-darshan
+          path: course-site
       - name: Consultation desk (intake copy from the course form, chart file, notes)
         if: always()
         env:
