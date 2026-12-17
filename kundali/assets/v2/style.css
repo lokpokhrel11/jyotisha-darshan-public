@@ -715,3 +715,4 @@ thead th{background:var(--band);color:#FFF6E6}
 
 /* गुरु */
 .guru-photo{float:left;width:112px;height:112px;object-fit:cover;object-position:50% 20%;border-radius:50%;margin:.2rem 1rem .6rem 0;border:2px solid var(--gold,#B8862F)}.guru-note::after,.panel.guru::after{content:"";display:block;clear:both}
+.panel.guru h2{font-family:var(--sans);font-weight:600;letter-spacing:0}
