@@ -716,3 +716,6 @@ thead th{background:var(--band);color:#FFF6E6}
 /* गुरु */
 .guru-photo{float:left;width:112px;height:112px;object-fit:cover;object-position:50% 20%;border-radius:50%;margin:.2rem 1rem .6rem 0;border:2px solid var(--gold,#B8862F)}.guru-note::after,.panel.guru::after{content:"";display:block;clear:both}
 .panel.guru h2{font-family:"Tiro Devanagari Sanskrit",var(--serif);font-weight:400;font-size:2rem;letter-spacing:0}
+/* Kickers on light panels: dark gold for contrast (the light gold is for the maroon banner) */
+.panel.guru .gift-kicker,.cards .gift-kicker{color:#7E5612;letter-spacing:0}
+[data-theme="dark"] .panel.guru .gift-kicker,[data-theme="dark"] .cards .gift-kicker{color:#E7C67E}
