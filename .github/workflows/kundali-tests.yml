@@ -59,16 +59,14 @@ jobs:
       - name: Chart file contract (format 2) and reopen
         if: always()
         run: node tests/quality/chart_file.cjs
+      - name: Lesson examples and links to the free lessons
+        if: always()
+        run: node tests/quality/lessons.cjs
       - uses: actions/checkout@v4
         if: always()
         with:
           repository: lokpokhrel11/jyotisha-darshan
           path: course-site
-      - name: Lesson examples and links to the course lessons
-        if: always()
-        env:
-          COURSE_DIR: ${{ github.workspace }}/course-site
-        run: node tests/quality/lessons.cjs
       - name: Consultation desk (intake copy from the course form, chart file, notes)
         if: always()
         env:
