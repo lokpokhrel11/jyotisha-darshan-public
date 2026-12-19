@@ -50,6 +50,9 @@ jobs:
       - name: Desktop left rail (1024 px and up) and the bars on narrower screens
         if: always()
         run: node tests/ui/rail.cjs
+      - name: Services page (catalogue, prices by country, translations)
+        if: always()
+        run: node tests/ui/seva.cjs --b64
       - name: Course tithi calculator agrees with the app (240 births, both editions)
         if: always()
         run: node tests/quality/tithi_consistency.cjs

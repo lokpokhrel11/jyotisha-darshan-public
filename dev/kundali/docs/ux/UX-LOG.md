@@ -96,3 +96,12 @@ Branch: `ux/redesign`. Audit, design system and roadmap: the "Kundali Kaksha UX 
 - CSS only (`style.css`, one block at the end); no markup, script or calculation change. `sw.js` regenerated.
 - New test `tests/ui/rail.cjs` (in `npm test` and CI): rail geometry at 1440 (Nepali light, English dark), 1280 (Hindi) and 1024 (Nepali); each destination clears the rail; the chart section bar sits right of it; no horizontal overflow; no rail at 1023, 768 and 390. Screenshots in `tests/ui/a11y-out/rail-*.png`.
 - `device-pass.cjs`: the "nothing under the bottom bar" check now applies only to a bar fixed at the bottom, so the rail is not counted as one.
+
+## 2026-12-19 · Services page made shorter and easier to buy from (branch `ux/seva-catalogue`, from main f9c59fd)
+
+- Requested by Lok on 19 December 2026: the सेवा page was too wordy; make it more attractive so visitors click and buy. Not merged, not deployed.
+- Catalogue view now: a short header (one heading, one sentence, true trust points: PDF languages, handwritten lokta where sold, calculation on the device, payment methods for the chosen country), the country picker, three main services with pictures (janmapatrikā PDF, kuṇḍalī milān report, handwritten lokta janmapatrikā, the last only for North America), then eight one-line rows in three groups (consultations; family and occasions; chinā restoration), each with its price and one action button. The yearly licence sits in its own strip, followed by three ordering steps and an email link for questions.
+- Cut: the second line on every row (delivery method), the separate "see details" link on each row (the service name is now the link), and the seven group headings (now three).
+- Unchanged: every price and the region logic (same `data-price-*` hooks), every order email (same `data-order-mail` kinds), the detail blocks (product cards, more services, licence page), unlock codes. No made-up counts, ratings, testimonials, discounts or deadlines.
+- Translations: 38 new strings in English and Hindi. `sw.js` regenerated.
+- New test `tests/ui/seva.cjs` (in `npm test` and CI) at 390, 768, 1280 and 1440 px in Nepali, English and Hindi, light and dark; `nav.cjs` now finds the licence link by its address.

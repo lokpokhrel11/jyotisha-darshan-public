@@ -17,7 +17,7 @@ const results = []; const check = (id, ok, d) => { results.push(!!ok); console.l
   for (const t of ['kundali', 'seva', 'learn', 'more', 'home']) { await page.click(`#tabbar [data-tab="${t}"]`); await page.waitForTimeout(150); s = await st(); check(`tab ${t} shows its view`, s.tab === t, s.tab); }
   await page.goBack(); await page.waitForTimeout(200); s = await st(); check('back returns to the previous view', s.tab === 'more', s.tab);
   await page.click('#tabbar [data-tab="seva"]'); await page.waitForTimeout(150);
-  await page.evaluate(() => document.querySelector('.cat-links a[href="#proInfo"]').click()); await page.waitForTimeout(150);
+  await page.evaluate(() => document.querySelector('#seva a[href="#proInfo"]').click()); await page.waitForTimeout(150);
   s = await st(); check('a service detail opens', s.detail && s.hash === '#proInfo', JSON.stringify(s));
   await page.goBack(); await page.waitForTimeout(200); s = await st(); check('back closes the detail', !s.detail && s.tab === 'seva', JSON.stringify(s));
   await page.click('#tabbar [data-tab="kundali"]'); await page.click('#sample'); await page.waitForFunction(() => !document.getElementById('results').hidden, null, {timeout: 30000});
