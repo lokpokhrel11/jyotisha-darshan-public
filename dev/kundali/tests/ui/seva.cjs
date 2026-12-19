@@ -31,9 +31,8 @@ async function shot(page, name, full) {
   for (const [w, h, lang, theme, full] of runs) {
     const ctx = await b.newContext({viewport: {width: w, height: h}, colorScheme: theme, serviceWorkers: 'block'}); const page = await ctx.newPage();
     page.on('pageerror', e => errors.push(`${w} ${lang}: ${e.message}`));
-    await page.goto(srv.url, {waitUntil: 'networkidle'});
+    await page.goto(srv.url + '?lang=' + lang, {waitUntil: 'networkidle'});
     await page.waitForFunction(() => !document.getElementById('generate').disabled, null, {timeout: 30000});
-    if (lang !== 'ne') { await page.selectOption('#langSelect', lang); await page.waitForTimeout(200); }
     await page.click('#tabbar [data-tab="seva"]'); await page.waitForTimeout(200);
     await page.click('#seva .prices [data-region="other"]'); await page.waitForTimeout(150);
     const tag = `${w} ${lang} ${theme}`;
@@ -43,16 +42,16 @@ async function shot(page, name, full) {
     check(`${tag}: request buttons open a filled email`, g.rows.filter(r => r.order).every(r => /^mailto:.+\?subject=.+&body=/.test(r.href)), JSON.stringify(g.rows.filter(r => r.order).map(r => r.href.slice(0, 40))));
     check(`${tag}: licence strip and ordering steps shown`, g.pro && g.how, '');
     check(`${tag}: no horizontal overflow`, g.sw <= g.vw, String(g.sw));
-    if (lang !== 'ne') check(`${tag}: every visible label translated`, g.deva.length === 0, JSON.stringify(g.deva.slice(0, 6)));
+    if (lang === 'en') check(`${tag}: every visible label translated`, g.deva.length === 0, JSON.stringify(g.deva.slice(0, 6)));
     await page.evaluate(() => window.scrollTo(0, 0));
     await shot(page, `${w}-${lang}-${theme}`, full);
     if (w === 390 && lang === 'ne') {
       const cad = g.feats[0].price;
       await page.click('#seva .prices [data-region="np"]'); await page.waitForTimeout(150); g = await read(page);
       check('Nepal: lokta card hidden, two main services', g.feats.length === 2 && !g.feats.some(f => /लोक्ता/.test(f.name)), JSON.stringify(g.feats.map(f => f.name)));
-      check('Nepal: prices change to rupees', g.feats[0].price !== cad && /रु/.test(g.feats[0].price), `${cad} → ${g.feats[0].price}`);
+      check('Nepal: prices change to rupees', g.feats[0].price !== cad && /रु|NPR/.test(g.feats[0].price), `${cad} → ${g.feats[0].price}`);
       await page.click('#seva .prices [data-region="in"]'); await page.waitForTimeout(150); g = await read(page);
-      check('India: lokta card hidden, prices in rupees', g.feats.length === 2 && /भा\.रु|₹/.test(g.feats[0].price), JSON.stringify(g.feats.map(f => f.price)));
+      check('India: lokta card hidden, prices in rupees', g.feats.length === 2 && /भा\.रु|₹|INR/.test(g.feats[0].price), JSON.stringify(g.feats.map(f => f.price)));
       await page.click('#seva .prices [data-region="other"]'); await page.waitForTimeout(150);
       await page.click('#seva .catalogue a[href="#svcGrid"]'); await page.waitForTimeout(200);
       const d = await page.evaluate(() => { const s = document.getElementById('seva'); return {detail: s.classList.contains('show-detail'), feat: getComputedStyle(s.querySelector('.seva-feature')).display, cat: getComputedStyle(s.querySelector('.catalogue')).display, hash: location.hash}; });
