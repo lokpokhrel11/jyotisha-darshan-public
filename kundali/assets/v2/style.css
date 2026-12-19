@@ -888,7 +888,7 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .feat-price{margin:auto 0 4px;padding-top:6px;font-size:1.55rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .feat-btns{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:auto}
 .feat-btns .feature-btn{display:inline-flex;align-items:center;min-height:44px;margin:0}
-@media(max-width:600px){.feat-card{display:grid;grid-template-columns:104px minmax(0,1fr)}.feat-card img{height:100%;max-height:200px;padding:10px 8px;border-bottom:0;border-right:1px solid var(--border)}.feat-body{padding:12px 12px 12px 14px}.feat-btns{flex-direction:column;align-items:flex-start;gap:0}}
+@media(max-width:600px){.feat-card{display:grid;grid-template-columns:104px minmax(0,1fr)}.feat-card img{height:100%;max-height:200px;padding:10px 8px;border-bottom:0;border-right:1px solid var(--border)}.feat-body{padding:12px 12px 12px 14px}.feat-btns{flex-direction:column;align-items:flex-start;gap:0}.feat-price{font-size:1.3rem;white-space:nowrap}.seva-trust li{font-size:.8rem;padding:3px 10px}}
 .feat-more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.92rem}
 #seva .catalogue{display:grid;grid-template-columns:1fr;gap:16px;margin-top:0}
 .cat-head{margin:0 0 6px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--muted)}
