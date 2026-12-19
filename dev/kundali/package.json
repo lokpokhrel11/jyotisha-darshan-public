@@ -3,7 +3,7 @@
   "private": true,
   "description": "Tests and build tools for कुण्डली कक्ष (not deployed code)",
   "scripts": {
-    "test": "npm run test:regression && npm run test:traditional && npm run test:ui && npm run test:update && npm run test:a11y && npm run test:upgrade && npm run test:nav",
+    "test": "npm run test:regression && npm run test:traditional && npm run test:ui && npm run test:update && npm run test:a11y && npm run test:upgrade && npm run test:nav && npm run test:rail",
     "test:regression": "node tests/regression/run.cjs",
     "test:traditional": "node tests/traditional/run.cjs",
     "test:ui": "node tests/ui/run.cjs",
@@ -13,7 +13,8 @@
     "perf": "node tests/perf/measure.cjs",
     "test:a11y": "node tests/ui/a11y.cjs",
     "test:upgrade": "node tests/ui/upgrade.cjs",
-    "test:nav": "node tests/ui/nav.cjs"
+    "test:nav": "node tests/ui/nav.cjs",
+    "test:rail": "node tests/ui/rail.cjs"
   },
   "devDependencies": {
     "playwright": "1.63.0",

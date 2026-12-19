@@ -851,3 +851,18 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .home-author .home-author-eyebrow{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .home-author:hover,.home-author:focus-visible{border-color:var(--accent)}
 .home-author .chev{flex-shrink:0;margin-left:auto}
+
+/* Desktop left rail (1024 px and up): the five destinations move from the bar under the header to a column on the left,
+   as in the desktop prototype. The header stays across the top; phones and tablets keep their bars. */
+@media screen and (min-width:1024px){
+  :root{--rail:200px}
+  body{padding-left:var(--rail)}
+  header{margin-left:calc(-1 * var(--rail))}
+  .tabbar{position:fixed;top:var(--header-h,64px);bottom:0;left:0;right:auto;width:var(--rail);z-index:4;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:18px 12px;border-bottom:0;border-right:1px solid var(--border);background:var(--panel);backdrop-filter:none;overflow-y:auto}
+  .tab{justify-content:flex-start;gap:12px;padding:0 14px;border-radius:10px;font-size:1rem}
+  .tab .ic{width:22px;height:22px}
+  .section-nav{top:var(--header-h,64px);padding-inline:max(18px,calc((100vw - var(--rail) - 1200px)/2))}
+  .tab-panel [id]{scroll-margin-top:calc(var(--header-h,64px) + 20px)}
+  .app-footer{padding-inline:max(22px,calc((100vw - var(--rail) - 1200px)/2))}
+}
+@media screen and (min-width:1280px){:root{--rail:220px}}
