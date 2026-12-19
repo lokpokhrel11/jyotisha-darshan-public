@@ -85,5 +85,14 @@ Branch: `ux/redesign`. Audit, design system and roadmap: the "Kundali Kaksha UX 
 ## Release readiness (branch `ux/redesign`)
 
 - Ready to go live: UX-2 to UX-9 and the fonts. Every calculation output is unchanged against the 240-chart and 26-feature reference set in Nepali and English; prices, codes and order emails are unchanged.
-- Not done: the desktop left rail from the prototype (the top bar is kept); Capacitor packaging and app-store work (not started, needs approval); a separate "Next" screen in the birth form (a live summary is used instead).
+- Not done: the desktop left rail from the prototype (the top bar is kept; built later on branch `ux/desktop-rail`, see below); Capacitor packaging and app-store work (not started, needs approval); a separate "Next" screen in the birth form (a live summary is used instead).
 - Before going live: Lok to look through the branch on his phone. Going live needs his explicit approval.
+
+## 2026-12-19 · Desktop left rail (branch `ux/desktop-rail`, from main ddeaf04)
+
+- Requested by Lok on 19 December 2026 ("Build the rail"), from the desktop prototype. Not merged, not deployed.
+- At 1024 px and wider the five destinations (गृह · कुण्डली · सेवा · सिक्नुहोस् · थप) move from the bar under the header to a column on the left: 200 px wide, 220 px from 1280 px, fixed under the header and reaching the bottom of the screen, icon and label on each item, 44 px or taller. The page content, the chart section bar and the footer start to its right.
+- Kept as it is: the header across the top (brand, language, file, offline edition, support, theme), so no control moves; the bar under the header from 761 to 1023 px; the bottom bar on phones. The prototype also put the brand, language and theme inside the rail; that was left out so nothing in the header changes.
+- CSS only (`style.css`, one block at the end); no markup, script or calculation change. `sw.js` regenerated.
+- New test `tests/ui/rail.cjs` (in `npm test` and CI): rail geometry at 1440 (Nepali light, English dark), 1280 (Hindi) and 1024 (Nepali); each destination clears the rail; the chart section bar sits right of it; no horizontal overflow; no rail at 1023, 768 and 390. Screenshots in `tests/ui/a11y-out/rail-*.png`.
+- `device-pass.cjs`: the "nothing under the bottom bar" check now applies only to a bar fixed at the bottom, so the rail is not counted as one.

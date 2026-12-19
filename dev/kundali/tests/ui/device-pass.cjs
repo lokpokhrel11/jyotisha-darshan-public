@@ -7,7 +7,7 @@ async function audit(p,label){return p.evaluate(label=>{
  const over=[...document.querySelectorAll('body *')].filter(e=>vis(e)&&e.getBoundingClientRect().right>vw+1&&!e.closest('.table,.dasha-timeline,.section-nav,.tabbar,pre,[class*=scroll]')).slice(0,5).map(e=>e.tagName+'.'+String(e.className).split(' ')[0]+'#'+e.id);
  const ctrls=[...document.querySelectorAll('main button,main a[href],main input,main select,main summary,#tabbar a,#sectionNav a')].filter(vis);
  const small=ctrls.filter(e=>{const r=e.getBoundingClientRect();const inline=getComputedStyle(e).display==='inline'&&e.tagName==='A';return !inline&&(r.height<44||r.width<24)});
- const bar=document.getElementById('tabbar'), br=bar.getBoundingClientRect(), fixedBottom=getComputedStyle(bar).position==='fixed';
+ const bar=document.getElementById('tabbar'), br=bar.getBoundingClientRect(), fixedBottom=getComputedStyle(bar).position==='fixed'&&br.bottom>=vh-1&&br.top>vh/2;
  const pad=parseFloat(getComputedStyle(document.body).paddingBottom)||0;
  return {label,sw:document.documentElement.scrollWidth,vw,over,small:small.length,smallEx:small.slice(0,4).map(e=>e.tagName+':'+(e.textContent||e.name||e.id).trim().slice(0,16)+':'+Math.round(e.getBoundingClientRect().height)),coverOK:!fixedBottom||pad>=br.height-2};},label);}
 const sizes=[[320,640],[360,780],[390,844],[430,932],[768,1024],[1024,768],[1440,900]];
