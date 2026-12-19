@@ -866,3 +866,62 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
   .app-footer{padding-inline:max(22px,calc((100vw - var(--rail) - 1200px)/2))}
 }
 @media screen and (min-width:1280px){:root{--rail:220px}}
+/* Services page (सेवा) 2026-12-19: shorter catalogue, three main services with pictures, one action per row */
+.seva-hero{padding:0 0 4px}
+.seva-hero h2{margin:2px 0 8px;font-family:"Noto Serif Devanagari",var(--serif);font-size:clamp(1.45rem,3.2vw,1.95rem);line-height:1.3}
+.seva-lead{margin:0 0 12px;font-size:1.05rem;color:var(--ink);max-width:60ch}
+.seva-trust{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.seva-trust li{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg);font-size:.86rem;color:var(--ink)}
+.seva-trust li::before{content:"✓";color:var(--accent);font-weight:700}
+.seva-sub{display:flex;align-items:center;gap:12px;margin:26px 0 12px;font-family:"Noto Serif Devanagari",var(--serif);font-size:1.15rem;font-weight:500}
+.seva-sub::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.seva-feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px}
+.feat-card{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:14px;background:var(--bg);overflow:hidden;transition:transform .15s ease,box-shadow .15s ease}
+.feat-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(60,30,10,.45)}
+.feat-card img{display:block;width:100%;height:190px;object-fit:contain;padding:14px;background:radial-gradient(circle at 50% 40%,var(--panel),var(--soft));border-bottom:1px solid var(--border)}
+.feat-lokta{border:2px solid var(--gold)}
+.feat-body{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px;flex:1}
+.feat-tag{margin:0;font-size:.78rem;font-weight:600;letter-spacing:.04em;color:#7E5612}
+:root[data-theme="dark"] .feat-tag{color:#E7C67E}
+.feat-body h4{margin:0;font-family:"Noto Serif Devanagari",var(--serif);font-size:1.15rem;font-weight:600;color:var(--ink)}
+.feat-what{margin:0;font-size:.92rem}
+.feat-price{margin:auto 0 4px;padding-top:6px;font-size:1.55rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.feat-btns{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:auto}
+.feat-btns .feature-btn{display:inline-flex;align-items:center;min-height:44px;margin:0}
+@media(max-width:600px){.feat-card{display:grid;grid-template-columns:104px minmax(0,1fr)}.feat-card img{height:100%;max-height:200px;padding:10px 8px;border-bottom:0;border-right:1px solid var(--border)}.feat-body{padding:12px 12px 12px 14px}.feat-btns{flex-direction:column;align-items:flex-start;gap:0}.feat-price{font-size:1.3rem;white-space:nowrap}.seva-trust li{font-size:.8rem;padding:3px 10px}}
+.feat-more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.92rem}
+#seva .catalogue{display:grid;grid-template-columns:1fr;gap:16px;margin-top:0}
+.cat-head{margin:0 0 6px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+#seva .cat-group ul{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:14px;background:var(--bg);overflow:hidden}
+#seva .cat-item{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto;align-items:center;gap:4px 14px;padding:10px 14px;border:0;border-radius:0;background:transparent}
+#seva .cat-item+.cat-item{border-top:1px solid var(--border)}
+#seva .cat-item[hidden]{display:none}
+#seva .cat-item>.ic{margin:0}
+.cat-body{min-width:0}
+.cat-body h4{margin:0;font-size:1rem}
+.cat-body h4 a{color:var(--ink);text-decoration:none}
+.cat-body h4 a:hover{color:var(--accent);text-decoration:underline}
+#seva .cat-what{margin:0;font-size:.86rem;color:var(--muted)}
+#seva .cat-price{margin:0;white-space:nowrap;text-align:right}
+.cat-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-weight:600;font-size:.88rem;text-decoration:none;white-space:nowrap}
+.cat-cta:hover{background:var(--accent);color:var(--on-accent)}
+@media(max-width:600px){#seva .cat-item{grid-template-columns:26px minmax(0,1fr) auto;grid-template-areas:"ic body body" ". price cta"}#seva .cat-item>.ic{grid-area:ic;align-self:start;margin-top:3px}.cat-body{grid-area:body}#seva .cat-price{grid-area:price;text-align:left}.cat-cta{grid-area:cta}}
+.seva-pro{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:20px;padding:16px 18px;border:2px solid var(--accent);border-radius:14px;background:linear-gradient(120deg,var(--soft),var(--bg))}
+.seva-pro>.ic{width:30px;height:30px;color:var(--accent);flex:none}
+.seva-pro>div{flex:1;min-width:200px}
+.seva-pro h4{margin:0;font-family:"Noto Serif Devanagari",var(--serif);font-size:1.08rem;font-weight:600}
+.seva-pro p{margin:0}
+#seva .seva-pro .cat-price{text-align:left}
+.seva-pro-kicker{font-size:.78rem;font-weight:600;letter-spacing:.06em;color:var(--accent)!important}
+.seva-pro .feature-btn{display:inline-flex;align-items:center;min-height:44px;margin:0}
+.seva-how ol{list-style:none;counter-reset:sevastep;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.seva-how li{counter-increment:sevastep;display:flex;flex-direction:column;gap:2px;padding:12px 14px 12px 50px;position:relative;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+.seva-how li::before{content:counter(sevastep);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+:root[lang="ne"] .seva-how li::before{content:counter(sevastep,devanagari)}
+.seva-how li strong{color:var(--ink)}
+.seva-how li span{font-size:.88rem;color:var(--muted)}
+@media(max-width:760px){.seva-how ol{grid-template-columns:1fr}}
+.seva-ask{margin:14px 0 0}
+.seva-ask a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+#seva.show-detail :is(.seva-feature,.seva-sub,.seva-pro,.seva-how,.seva-trust){display:none}
+@media(prefers-reduced-motion:reduce){.feat-card{transition:none}.feat-card:hover{transform:none}}
