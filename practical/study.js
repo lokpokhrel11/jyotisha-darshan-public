@@ -1,3 +1,4 @@
+import {chart} from './chart.js'
 const $=s=>document.querySelector(s)
 const {cases,P,S}=await fetch('cases.json').then(r=>r.json())
 const view=$('#view'),filter=$('select'),statusFilter=$('select:last-child'),search=$('input')
@@ -11,15 +12,6 @@ function save(){
 }
 const houses=cases.filter((_,i)=>i%10===0)
 houses.forEach(x=>filter.add(new Option(x.title,x.h)))
-function chart(x,sign,label){
- const points=[[180,90],[90,37],[36,90],[90,180],[36,270],[90,323],[180,270],[270,323],[324,270],[270,180],[324,90],[270,37]]
- return `<div><h3>${label}</h3><svg viewBox="-2 -2 364 364" role="img" aria-label="${label} · ग्रह विवरण तल तालिकामा"><path d="M0 0H360V360H0Z M0 0L360 360M360 0L0 360M180 0L360 180 180 360 0 180Z" fill="none" stroke="#9d783c" stroke-width="1.6"/>${points.map(([a,b],i)=>{
- const s=(sign[0]+i)%12
- const names=['','सू','च','मं','बु','गु','शु','श','रा','के'].filter((n,j)=>n&&sign[j]===s)
- const lines=names.join(' ').match(/(?:\S+\s*){1,3}/gu)||[]
- return `<g text-anchor="middle" transform="translate(${a},${b-lines.length*7})"><text fill="#805615" y="5">${s+1}</text>${lines.map((v,k)=>`<text y="${21+k*15}" font-size="13">${v}</text>`).join('')}</g>`
- }).join('')}</svg></div>`
-}
 function render(){
  const hash=location.hash.slice(1),x=cases.find(c=>c.id===hash)
  $('#filters').style.display=x?'none':'grid'
@@ -32,7 +24,7 @@ function render(){
  view.innerHTML=(h?`<section><h2>${h.title} भाव</h2>पहिले राशि र स्वामी पत्ता लगाउनुहोस्। त्यसपछि निवासी ग्रह, बाहिर जाने र भित्र आउने दृष्टि छुट्याउनुहोस्। तीन तहमा एउटै चिना पुनः पढ्नुहोस्।</section>`:'')+`<p role="status">${rows.length} अभ्यास चिना</p><div class="grid">${rows.map(c=>`<article><a href="#${c.id}">${c.title} · ${c.id} ${state['star'+c.id]?'★':''}<h3>${c.name}</h3></a>${c.situation}<p>${c.questions.filter(q=>state[q.id]?.trim()).length}/5 उत्तर</p></article>`).join('')}</div>`
  return
  }
- view.innerHTML=`<a href="#H${x.h}">← ${x.title} भाव</a> <button id="star">★ चिनो</button><button id="rev">पुनरावृत्ति</button>
+ view.innerHTML=`<a href="../study/#bhava-study-${x.h}">स्मरण अभ्यास</a> · <a href="#H${x.h}">← ${x.title} भाव</a> <button id="star">★ चिनो</button><button id="rev">पुनरावृत्ति</button>
  <h2>${x.situation}</h2><section>वि.सं. ${x.bs} · ई.सं. ${x.date} · ${x.weekday} · ${x.time}<br>काठमाडौँ 27.7172°N 85.3240°E · Asia/Kathmandu UTC+05:45<br>सूर्योदय ${x.sunrise} · इष्टकाल ${x.ishta}<br>लग्न ${S[x.sign[0]]} · जन्मराशि ${S[x.sign[2]]} · ${x.nak} चरण ${x.pada}<br>महादशा / अन्तर्दशा ${x.dasha} · महादशा शेष ${x.balance} वर्ष
  <details><summary>अभ्यास मिति · 2026-04-14 · 12:00 NPT</summary>गुरु ${S[Math.floor(x.transit[5]/108000000)]} · शनि ${S[Math.floor(x.transit[7]/108000000)]} · दशा / अन्तर्दशा ${x.reviewPair}</details>
  भयात ${x.elapsed.toFixed(1)} सेकेन्ड · भभोग ${x.total.toFixed(1)} सेकेन्ड<div class="grid">${chart(x,x.sign,'D1 · जन्मकुण्डली')}${chart(x,x.nav,'D9 · नवांश')}</div>

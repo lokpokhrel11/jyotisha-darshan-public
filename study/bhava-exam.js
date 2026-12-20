@@ -23,7 +23,7 @@ function refreshLibrary(){
 window.addEventListener('DOMContentLoaded',async()=>{
  refreshLibrary()
  try{
-  const {cases}=await fetch('../practical/cases.json').then(r=>r.json())
+  const {cases}=await window.practiceData
   library.push(...cases.map(c=>({title:c.id+' · '+c.name+' · '+c.title,href:'../practical/#'+c.id,
    text:[c.situation,c.nak,c.dasha,...c.questions.map(q=>q.q)].join(' ')})))
   search()
