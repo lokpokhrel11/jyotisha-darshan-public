@@ -19,3 +19,11 @@ Run from the checkout root with Python Playwright, Chromium, Node and the versio
 3. Run node tests/calculators.cjs and node tests/calculators-en.cjs. From dev/kundali with Node Playwright installed, set CHROME_PATH=/usr/bin/chromium and run npm run test:regression, test:traditional, test:ui, test:a11y and test:nav individually. Do not rewrite the expected baselines to mask differences.
 4. Create a cumulative source ZIP with git archive --prefix=jyotisha/ -o ../candidate.zip HEAD. Run python -B dev/study/archive_check.py ../candidate.zip. It verifies every member CRC and opens the reader and study pages from an intercepted local archive origin. Run this after each packaging change.
 5. For a private audit use a separate directory outside the repository. Run practical/extract.py by absolute path with the 173-page PDF, then dev/study/workbook.py by absolute path. Requires PyMuPDF 1.26.6 and openpyxl. Keep all outputs private. Table cells, typography, line continuations and image-only passages require inspection against the PDF. A link to a passage does not validate every statement in a worked answer.
+
+## RC2 checks
+
+Run python -B dev/study/integration.py ../captures chromium and repeat with firefox and webkit after Playwright browser installation. This test intercepts page resources under /jyotisha-darshan-public/ and exercises the learning navigation without reading production. TEST_BROWSER_PATH optionally points to a local browser executable. Tests compare all widths with document scroll width, then perform the cross-page interaction at the last width.
+
+The optional independent check runs with python dev/study/jpl_check.py after installing skyfield 1.55 and skyfield-data 7.0.0. It uses a bundled DE421 kernel, the IAU 2006 precession polynomial, IAU nutation, the repository's Lahiri reference epoch and the Meeus mean node. Tolerances come from the existing independent QA definitions. It checks the Kathmandu teaching sample only.
+
+After regenerating dev/study/trace.csv, run python dev/study/match.py /absolute/private/inventory.csv from the checkout, inspect any discrepancies, then rerun node dev/study/trace.mjs. This publishes short references only. Re-run the private extractor and workbook outside the repository. Never include private inputs or audit exports in the public build.

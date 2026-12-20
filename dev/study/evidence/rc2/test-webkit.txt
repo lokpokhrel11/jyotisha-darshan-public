@@ -1,0 +1,7 @@
+webkit 26.5
+360 four routes and navigation layout passed
+390 four routes and navigation layout passed
+768 four routes and navigation layout passed
+1440 four routes and navigation layout passed
+15 weekly drills, 45 answer outcomes passed
+Search handoff, case filter, Nepali digits, bookmark, theme, dashboard and week resume passed
