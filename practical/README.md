@@ -1,4 +1,4 @@
-# Phase IV review build
+# Phase IV · Integration 32 review candidate
 
 Start at /practical/ from an HTTP server at repository root. Use #H1 through #H12 for a house and #F001 through #F120 for a chart. The dashboard and both public lessons also link here. Draft answers, revision flags and bookmarks stay in localStorage on the same origin. Avoid personal data on shared devices. Clearing site storage deletes these entries. A nonblank response counts as written regardless of correctness.
 
@@ -15,9 +15,10 @@ Run from the repository root. Requires Node, Python 3, Python Playwright, /usr/b
 
 - [x] Preserve public checkout and isolate work on a separate branch.
 - [x] Calculate 120 records and provide 600 prompts with local practice state.
-- [ ] Obtain owner-supplied cumulative ZIPs and confirm whether the 173-page notes supersede the 135-page edition. Record file hashes, confirm permission to reproduce text, compare exported assets against 149db08 and recover missing modules in isolation. Reconcile existing progress keys before integrating. Do not publish private teaching material.
+- [x] Recover the 28 supplied ZIPs through Integration 26 and rebuild Integrations 27–30. Use the owner-designated 173-page source.
+- [x] Verify card cycling, exam counts and regression checks listed in RELEASE-32.md.
 - [ ] Expand each provisional page entry with one row per teaching, exception, example and question. Record page and original wording before mapping case IDs and worked answers. Keep conflicting classical readings separate with verified edition and verse. The CSV opens in a spreadsheet and is also machine-readable. Current prompts are generated editorial exercises. The repeated scaffolding, karakas and interpretations need instructor review. No coverage percentage is defensible.
-- [ ] Validate missing flashcards, exam bank, additional chapter simulations, fractional and node traditions, full strength and yoga instruction, and the recovered curriculum. Review all free-response solutions by hand. Add source-driven cases beyond the minimum.
+- [ ] Validate the academic content of flashcards and exam answers, fractional and node traditions, full strength and yoga instruction, and the reconstructed curriculum. Review all free-response solutions by hand. Add source-driven cases beyond the minimum.
 - [ ] Check against an external ephemeris, inspect dense chart labels and all templates visually, complete screen reader, keyboard, offline cache, external links, cross-browser and recovered-feature regression tests.
 - [ ] Obtain owner release approval before merging or deploying. This archive is for review only.
 
@@ -25,4 +26,4 @@ Run from the repository root. Requires Node, Python 3, Python Playwright, /usr/b
 
 The supplied PDF covers 173 pages. Local section labels are recorded where explicit. A missing badge does not imply Guruji authorship. Sources in each question apply to selected rules only. The transit, D9 and scenario reasoning remains editorial. P089.006 means PDF page 89 and extraction block 6. En dashes denote inclusive block ranges. Do not treat references as full coverage.
 
-Run extract.py by absolute path from an empty private folder with PyMuPDF and the supplied PDF path as argument. Keep the PDF and outputs outside the public checkout. The PDF fingerprint is pinned. Preserve the extraction environment and check stable IDs when changing versions. The private matrix joins extracted fragments to question IDs. Review table structure and glyphs against the PDF, split compound rules and merge continuations before estimating coverage. Review appendix corrections and unresolved items on pages 167–171 before adding interpretations. Compare the earlier edition if supplied. The 30 previous ZIPs are still missing.
+Run extract.py by absolute path from an empty private folder with PyMuPDF and the supplied PDF path as argument. Keep the PDF and outputs outside the public checkout. The PDF fingerprint is pinned. Preserve the extraction environment and check stable IDs when changing versions. The private matrix joins extracted fragments to question IDs. Review table structure and glyphs against the PDF, split compound rules and merge continuations before estimating coverage. Review appendix corrections and unresolved items on pages 167–171 before adding interpretations. The owner designated the 173-page file as authoritative. See dev/study/README.md for the revised extraction and workbook procedure.
