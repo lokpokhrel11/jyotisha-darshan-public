@@ -1,0 +1,23 @@
+*{box-sizing:border-box}
+body{margin:0;background:#faf6eb;color:#122b45;font:17px/1.75 'Noto Sans Devanagari',sans-serif}
+main,nav{max-width:1120px;margin:auto;padding:1rem}
+header,button,.active{background:#112941;color:#fff9e9}
+header{border-bottom:4px solid #c49d54}
+header a{color:#fff6de;margin-right:.4rem}
+a,.gold,summary{color:#795218;font-weight:650}
+h1,h2,h3{font-family:'Noto Serif Devanagari',serif;line-height:1.5;margin:.5em 0}
+h1{font-size:clamp(1.8rem,5vw,3rem)}
+button,input,select,textarea,.tag{font:inherit;border:1px solid #a88954;border-radius:8px;padding:.55rem .8rem;max-width:100%}
+button,summary{cursor:pointer}
+button,.tag{display:inline-block;margin:.2rem}
+:focus-visible{outline:3px solid #138691;outline-offset:2px}
+.grid,#filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:1rem}
+article,section,details{background:#fffdf7;border:1px solid #dccaa8;border-radius:14px;padding:1rem;margin:1rem 0}
+article{margin:0;border-top:4px solid #bf9850}
+article a{display:block}
+svg{width:100%;max-width:470px;display:block;margin:auto}
+textarea{display:block;width:100%;min-height:8rem}
+footer{margin-top:2rem;border-top:1px solid #bd9959;padding:1rem 0}
+table{width:100%;text-align:left;font-size:.94rem}
+td,th{border-bottom:1px solid #eadfc9}
+@media(max-width:480px){main,section{padding:.65rem}table{font-size:.82rem}}
