@@ -75,6 +75,12 @@ function draw(n){
  page=n
  const lesson=pages[n-1],s=state[entry(n)]||{}
  if(extra){
+  if(lesson.case){
+   const a=document.createElement('a')
+   a.href='../../practical/#'+lesson.case
+   a.textContent=lesson.case+' · चिना'
+   $('related').append(a,' ')
+  }
   for(const ref of new Set(lesson.ref.split(' ').map(r=>+r.slice(1,4)))){
    const a=document.createElement('a')
    a.textContent='पृ. '+ne(ref)+' '
@@ -155,6 +161,7 @@ $('file').onchange=async e=>{
  if(!file)return
  try{
   const data=JSON.parse(await file.text())
+  if(data.images&&data.rows)data.pages=data.images.map((image,i)=>({image,rows:data.rows[i]}))
   if(data.source!=='aa12309346ba0ace849ea98415f1e5b82a1324bcf8b6c470273f894f495e031b'||data.pages.length!==173)throw Error()
   const items=data.pages.map(({image,rows},i)=>{
    if(typeof image!=='string'||!rows.some(r=>r[0]===pages[i].ref))throw Error()
@@ -165,7 +172,7 @@ $('file').onchange=async e=>{
   $('tools').hidden=false
   populate()
   search()
- }catch{$('message').textContent='स्रोत खुलेन। यही संस्करणको reader.json रोज्नुहोस्।'}
+ }catch{$('message').textContent='स्रोत खुलेन। यही संस्करणको source35.json वा reader.json रोज्नुहोस्।'}
 }
 search()
 let comments={}

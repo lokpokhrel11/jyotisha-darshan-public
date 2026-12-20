@@ -196,4 +196,36 @@ add('श्लोक तुलना',seq(35,30,34),
 add('नक्षत्र तुलना',stars+seq(157,26,27)+seq(67,22),
     '२७ नक्षत्रको गण र नाडी नौ–नौ भएको कसरी परीक्षण गर्ने?',
     'पृ. १५६–१५७ मा देव, मनुष्य, राक्षस र आदि, मध्य, अन्त्य छुट्टाछुट्टै गन्दा हरेकमा ९ छन्। योनि तालिकामा १३ जोडी र नकुल एक्लो छ। अवकहडाको अभिजित प्रविष्टि थपेर २७ को गणना नबदल्ने।','तालिकाको पुनर्गणना',2)
+# The note orders the profiles by ruler. The astronomical index starts at Ashwini.
+profiles=[x.split('|') for x in Path('dev/study/moon35.txt').read_text().splitlines()]
+assert len(profiles)==27
+groups=[(157,28),(158,27),(159,27),(160,26),(161,27),(162,24),(163,25),(164,25),(165,26),(166,28)]
+keys=list(rows)
+ranges={}
+for (p,a),(end,b) in zip(groups,groups[1:]):
+    group=keys[keys.index(idof(p,a)):keys.index(idof(end,b))]
+    cuts=[i for i,k in enumerate(group) if re.match(r'^\d+\. .*°',rows[k]['ExtractedText'])]
+    assert len(cuts)==3
+    for i,j in zip(cuts,cuts[1:]+[len(group)]):
+        n=int(row(group[i])[0].split('.')[0])-1
+        ranges[n]=group[i:j]+group[:cuts[0]]
+db=json.loads(Path('practical/cases.json').read_text())
+seen=set()
+for c in db['cases']:
+    arc=c['a'][2]
+    n,rem=divmod(arc,48000000)
+    step=rem//12000000+1
+    name,question,answer=profiles[n]
+    assert name==c['nak'] and step==c['pada']
+    seen.add(n)
+    sign=db['S'][arc//108000000]
+    deg,ms=divmod(arc%108000000,3600000)
+    minute,ms=divmod(ms,60000)
+    ruler=db['P'][[9,6,1,2,3,8,5,7,4][n%9]]
+    add('नक्षत्र फलादेश',ranges[n]+seq(167,15,16),
+        f"{c['id']} · {c['name']} · चन्द्र {sign} {ne(deg)}°{ne(minute)}′{ne(ms//1000)}″। नक्षत्र र चरण निकाल्नुहोस्। "+question,
+        f"मेषबाट पूरा {ne(n)} नक्षत्र र थप {ne(step-1)} चरण बिते। १३°२०′ र ३°२०′ का खण्डले {name}, चरण {ne(step)}, स्वामी {ruler} दिन्छ। "+answer,
+        'गणितीय चिना · नोटको सम्पादकीय व्याख्या, प्रत्यक्ष श्लोकानुवाद होइन',3)
+    out[-1]['case']=c['id']
+assert len(seen)==27
 write()

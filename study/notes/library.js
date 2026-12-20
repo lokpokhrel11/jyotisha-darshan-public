@@ -12,7 +12,7 @@ function save(patch){
  try{localStorage.setItem(dbKey,JSON.stringify(state))}catch{warning()}
 }
 const conditionLinks=new Map(conditions.map((x,i)=>[x.id,'./?set=conditions&case='+x.case+'#'+(i%3+1)]))
-const controls=['query','page','kind','marked']
+const controls=['query','page','kind','marked','pending']
 const byKey=new Map(extra.map((e,i)=>[e.id,i+1]))
 for(const p of catalog)el('page').add(new Option(num(p.page),p.page))
 const initPage=Number(new URLSearchParams(location.search).get('page'))
@@ -23,16 +23,16 @@ function start(list){
  select.replaceChildren(new Option('सबै',''))
  for(const t of new Set(items.map(e=>e.kind)))select.add(new Option(t,t))
  for(const item of items){
-  item.label=item.q||item.content.join(' · ')||'मूल चित्र'
-  item.search=norm([item.label,item.key,item.ids.join(' '),item.kind,item.section,item.chapter,item.head?.join(' ')].join(' '))
+  item.label=item.q||item.content.find(Boolean)||'मूल चित्र'
+  item.search=norm([item.label,item.content?.join(" "),item.key,item.ids.join(' '),item.kind,item.section,item.chapter,item.head?.join(' ')].join(' '))
  }
  filter()
 }
 function filter(){
  const term=norm(el('query').value.trim()),p=+el('page').value,kind=el('kind').value
- results=items.filter(x=>(!p||x.page===p||x.ids.some(k=>+k.slice(1,4)===p))&&(!kind||x.kind===kind)&&(!el('marked').checked||state[x.key]?.flag)&&x.search.includes(term))
- el('pick').replaceChildren(...results.map((x,i)=>new Option(num(x.page)+' · '+x.kind+' · '+x.label.slice(0,62),i)))
- el('count').textContent=num(results.length)+' नतिजा'
+ results=items.filter(x=>(!el("pending").checked||x.pending?.length)&&(!p||x.page===p||x.ids.some(k=>+k.slice(1,4)===p))&&(!kind||x.kind===kind)&&(!el('marked').checked||state[x.key]?.flag)&&x.search.includes(term))
+ el('pick').replaceChildren(...results.map((x,i)=>new Option(num(x.page)+' · '+x.kind+' · '+(x.q||x.kind==='तालिका'?x.label.slice(0,62):x.label.split(/\s+/).slice(0,4).join(' ')+' …'),i)))
+ el('count').textContent=num(results.length)+' नतिजा'+(el('pending').checked?' · '+num(new Set(results.flatMap(x=>x.pending)).size)+' फरक खण्ड':'')
  el('card').hidden=!results.length
  show(0)
 }
@@ -62,6 +62,7 @@ function show(i){
  el('flag').checked=!!state[key]?.flag
  el('practice').hidden=false
  reveal(false)
+ if(current.pending?.length)node('p','छुट्टै अभ्यास बाँकी · '+current.pending.join(' '),lesson)
  if(q){
   const c=catalog[page-1]
   node('p',current.status,lesson)
@@ -77,9 +78,26 @@ function show(i){
    node('dt',head[j]||'स्तम्भ '+num(j+1),dl)
    node('dd',content[j],dl)
   }
- }else{
+ }else if(kind==='तालिका'){
   node('p',content.join(' · '),lesson)
   el('practice').hidden=true
+ }else{
+  const words=content.join(' ').trim().split(/\s+/)
+  const cue=words.length>9?words.slice(0,4).join(' ')+' …':section||kind
+  node('p',cue,lesson)
+  const task={
+   'चित्र अंश':'मूल चित्र खोल्नुहोस्। यो सङ्केत कुन स्थानमा छ? छेउका अङ्क भाव, राशि वा अंशमध्ये कुन हुन्? अस्पष्ट भए अनुमान नगर्नुहोस्।',
+   'चित्र विवरण':'मूल चित्र र यसको परिचय मिलाउनुहोस्। चित्रमा प्रत्यक्ष देखिने र लेखकले व्याख्या गरेको कुरा छुट्याउनुहोस्।',
+   'शीर्षक':'यस खण्डमा के सिकिन्छ? कुन भनाइ कक्षाको हो र कुन पूरक हो भनेर मूल पृष्ठबाट टिप्नुहोस्।',
+   'स्तम्भ':'तालिकाका शीर्षक र एकाइ सम्झनुहोस्। एउटा पङ्क्ति छानेर शीर्षकअनुसार पढ्नुहोस्।',
+   'मूल चित्र':'चित्रको एउटा उदाहरण छान्नुहोस्। दिइएका तथ्य, गणना र अनिश्चित भाग छुट्याउनुहोस्।',
+   'गणना':'एकाइ र आरम्भबिन्दु लेख्नुहोस्। मूल मानबाट फेरि हिसाब गरी गोलाइ जाँच्नुहोस्।',
+   'सच्याइ':'पहिलेको र सच्याइएको पाठ छुट्याउनुहोस्। परिवर्तनको आधार कुन हो?',
+   'सर्त वा भिन्न मत':'दुई पठन वा सर्त छुट्याउनुहोस्। कुन प्रमाणले कुन पठनलाई समर्थन गर्छ?'
+  }[kind]
+  node('p','स्वाध्याय · '+(task||'यस अंशको मुख्य कुरा आफ्नै शब्दमा लेख्नुहोस्। लागू हुने सर्त र अपवाद उल्लेख छन् कि छैनन्? उदाहरण दिन मिल्छ भने एउटा दिनुहोस्।'),lesson)
+  node('p',content.join(' · ')||'तलको मूल चित्र हेर्नुहोस्।',solution)
+  node('p','मूल पृष्ठसँग तुलना गर्नुहोस्। पाठमा नभएको अनुमान छुट्याउनुहोस्। यो स्वतः निकालिएको अंश हो।',solution)
  }
  link('पृष्ठको अभ्यास','./#'+page)
  if(current.case)link(current.case+' · चिना','../../practical/#'+current.case)
@@ -132,6 +150,7 @@ function loadSource(data){
  if(data.source!=='aa12309346ba0ace849ea98415f1e5b82a1324bcf8b6c470273f894f495e031b'||data.images.length!==173||new Set(data.units.flatMap(x=>x.ids)).size!==4257)throw Error()
  images=data.images
  el('load').open=false
+ el('scope').hidden=false
  el('status').textContent='निजी पाठ खुल्यो। तालिकाका उत्तर मूल चित्रसँग मिलाउनुहोस्।'
  start([...data.units,...publicItems])
 }

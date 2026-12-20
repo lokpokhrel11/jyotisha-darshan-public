@@ -103,6 +103,7 @@ for k,r in rows.items():
 for u in units:
     if not u['ids']:continue
     r=rows[u['ids'][0]]
+    u['pending']=[k for k in u['ids'] if not rows[k]['PreviousLink'] and not rows[k]['Extra']]
     u.update(page=int(r['Page']),chapter=r['Chapter'],section=r['Section'],badges=list(dict.fromkeys(rows[k]['LocalBadge'] for k in u['ids'] if rows[k]['LocalBadge'])),extra=list(dict.fromkeys(s for k in u['ids'] for s in links.get(k,[]))))
 for dest,fields in [(root/'review35.csv',list(next(iter(rows.values())))),(Path('dev/study/matrix35.csv'),'ID Page Context PreviousLink Extra Review'.split())]:
     with dest.open('w',encoding='utf-8-sig',newline='') as f:
@@ -114,4 +115,4 @@ print('No question link',sum(not r['PreviousLink'] and not r['Extra'] for r in r
 print('Images',sum(p['images'] for p in index),'tables',sum(p['tables'] for p in index))
 reader=read(root/'reader.json')
 assert reader['source']==data['sha256']
-(root/'source35.json').write_text(json.dumps(dict(source=data['sha256'],units=units,images=[p['image'] for p in reader['pages']]),ensure_ascii=False))
+(root/'source35.json').write_text(json.dumps(dict(source=data['sha256'],units=units,rows=[p['rows'] for p in reader['pages']],images=[p['image'] for p in reader['pages']]),ensure_ascii=False))
