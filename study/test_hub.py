@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME = os.environ.get('CHROME_PATH') or next((p for p in ('/usr/bin/chromium', '/usr/bin/google-chrome') if os.path.exists(p)), None)
 WEEKS = [f'week-{n}' for n in range(1, 16)]
-MODULES = ['rashi-study', 'graha-bala-study', 'nakshatra-study', 'yoga-study', 'dasha-study', 'gochar-study', 'upaya-study', 'vastu-study', 'nakkosh-study'] + [f'bhava-study-{h}' for h in range(1, 13)] + ['bhava-exam', 'source-audit']
+MODULES = ['rashi-study', 'graha-bala-study', 'nakshatra-study', 'yoga-study', 'dasha-study', 'gochar-study', 'upaya-study', 'vastu-study', 'nakkosh-study', 'nichabhanga-study'] + [f'bhava-study-{h}' for h in range(1, 13)] + ['bhava-exam', 'source-audit']
 failures = []
 
 

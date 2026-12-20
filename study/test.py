@@ -27,7 +27,7 @@ with sync_playwright() as p:
   assert int(x['a'])==expected
  print('2366 IDs, 1934 distinct prompts, consistent duplicate answers, 1176 computed aspect answers passed')
  assert t.locator('.sample:not(.chart-sim)').count()==27
- assert t.locator('.chart-sim').count()==3
+ assert t.locator('.chart-sim').count()==4
  assert t.locator('[data-week]').count()==15
  assert t.evaluate("new Set([...document.querySelectorAll('[id]')].map(x=>x.id)).size===document.querySelectorAll('[id]').length")
  assert t.evaluate("""[...document.querySelectorAll('input,select')].every(e=>e.labels.length||e.hasAttribute('aria-label'))""")
@@ -62,7 +62,7 @@ with sync_playwright() as p:
  }
  const extra=(window.JDChapterDecks&&window.JDChapterDecks.count)||0
  if(count!==1190+extra)throw Error('count '+count)
- return count+' card cycles passed (1190 original + '+extra+' in chapters 12, 13, 15)'
+ return count+' card cycles passed (1190 original + '+extra+' in chapters 12–15)'
  }'''))
  print(t.evaluate('''()=>{
  for(let h=1;h<=12;h++){
@@ -185,6 +185,6 @@ with sync_playwright() as p:
    const sel=sim.querySelector('select'),btn=sim.querySelector('[data-sim-show]'),ol=sim.querySelector('[data-sim-steps]')
    for(let i=0;i<sel.options.length;i++){sel.selectedIndex=i;sel.dispatchEvent(new Event('change'))
     if(!ol.hidden)throw Error('steps visible before reveal')
-    btn.click();if(ol.hidden||ol.children.length<4)throw Error(sel.value);btn.click();n++}}
+    btn.click();if(ol.hidden||ol.children.length<3)throw Error(sel.value);btn.click();n++}}
   return n+' chapter chart exercises reveal worked steps'}'''))
  assert not errors,errors

@@ -15,7 +15,7 @@ function updateProgress(){
  const written=Object.keys(answers).filter(k=>/^F\d{3}-[1-5]$/.test(k)&&String(answers[k]).trim()).length
  const targets=[]
  let known=0,missed=0,reverse=0
- for(const module of ['graha-bala','nakshatra','rashi','yoga','dasha','gochar','upaya','vastu','nakkosh',
+ for(const module of ['graha-bala','nakshatra','rashi','yoga','dasha','gochar','upaya','vastu','nakkosh','nichabhanga',
  ...Array.from({length:12},(_,i)=>['study-bhava'+(i+1),'navagraha-'+(i+1),'lord-'+(i+1)]).flat()]){
   const ratings=readState('jd-'+module+'-v1')
   const house=module.match(/(\d+)$/)?.[1]

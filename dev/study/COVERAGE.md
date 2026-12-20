@@ -96,3 +96,28 @@ Privately, outside the checkout: run `practical/extract.py` with PyMuPDF 1.26.6 
 | १५ नक्षत्र कोश | 155–157 | nakkosh-study | 84 | 30 | Classical summary table (देवता, स्वभाव, मुख); गण/नाडी/योनि from pp.66–67 |
 
 Still open from the notes themselves: the toilet direction (p.146) and the prayer mantras for शुक्र and मङ्गल (p.135) are not given in the source, so no card claims them. Interpretive cards on nakshatra character and vāstu are labelled as tendencies or tradition, not as predictions or building advice.
+
+## Page-by-page teaching matrix (added C12)
+
+All 173 pages were reviewed by section (145 sections, from the private extraction) and all 41 images were checked against the text beside them. Each image is a photo of Guruji's class pages or a printed Sūrya Pañcāṅga table, and each one's content is transcribed in the notes. The private matrix (teaching-matrix.csv) holds one row per section; this public summary gives status counts and page references only.
+
+Status key: exercised = a deck, exam item, chart exercise or calculator asks about it; lesson = taught with practice on the chapter 1–2 lesson pages; partial = some of the section is practised; reading only = assigned in the week plan with no practice yet; not drilled = left out on purpose; matter = front or back matter.
+
+| Status | Sections |
+|---|---|
+| exercised | 76 |
+| lesson | 11 |
+| partial | 8 |
+| reading only | 34 |
+| not drilled (on purpose) | 13 |
+| front or back matter | 7 |
+
+Reading only, grouped:
+- Chapter 4, hand calculation of इष्टकाल (pp. 37–54): the "५ ले गुणा, २ ले भाग" rule, वेलान्तर and local-sunrise methods, the district time-difference table, the three cases, Guruji's four worked examples and two exercises. The Kundali calculator computes इष्टकाल, but students cannot practise the hand method.
+- Chapter 5, hand calculation (pp. 55–62, 69–79): reading a Pañcāṅga row, the three भयात/भभोग cases with क्षय/अक्षय nakshatras, the रोहिणी and मघा examples, ग्रह स्पष्ट from the almanac, चालन, and लग्न स्पष्ट from the table.
+- Chapter 7 folk rules (pp. 91–99): Guruji's five reminders, lucky numbers, colours and directions, बार घात, सर्वघात चक्र, weekday tasks, and travel rules (चन्द्रवर्ण, चन्द्रवास, दिक्शूल).
+- Smaller items: house elements fire and water (pp. 26–28), planet gender and varṇa (pp. 29–30), height and complexion (pp. 108–110), कालपुरुष (pp. 116–117), नवपञ्चक (pp. 124–126; also missing from the Kundali match-making tool), अन्नप्राशन and व्रतबन्ध timing (p. 129), glossary (pp. 171–173).
+
+Not drilled on purpose: timing, place and manner of death (pp. 114–115) and disease (pp. 115–116), sex of children (pp. 123–124), अक्षता and झारफुक (pp. 146–147), and the per-nakshatra character descriptions (pp. 157–166, still a draft with ślokas unchecked). These stay as reading, with the caution labels already in the week plan.
+
+Closed in C12: नीचभङ्ग राजयोग (pp. 153–155) had no exercise and now has a deck and chart exercises. The opening and closing prayers of §12.3 (pp. 134–135) are now cards.
