@@ -1,0 +1,9 @@
+Preview quiz sizes [20, 20]
+Exam scoring 20/20 and 0/20 passed
+Local anchor destinations, preview answer marking and reshuffle passed
+360 case layout, labels, search and house navigation passed
+390 case layout, labels, search and house navigation passed
+768 case layout, labels, search and house navigation passed
+1440 case layout, labels, search and house navigation passed
+Progress and revision passed
+120 cases, 360 hidden solutions, hints and reveals, 360 choice outcomes, no page errors

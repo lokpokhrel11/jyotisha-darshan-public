@@ -1,0 +1,5 @@
+Syntax checks passed for preview, reader and Kundali app
+Passed the single-tool layout check and all 9 tithi cases.
+English edition: passed all 8 lunar-day cases.
+108 planet-house aspect combinations passed
+120 dates, weekdays, sunrise, D1/D9, pada, Vimshottari lord, balance and antar, house keys passed. Max angular difference in degrees 3.0821490781818284e-07
