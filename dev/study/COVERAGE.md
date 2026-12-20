@@ -1,0 +1,58 @@
+# Academic coverage report · 173-page edition
+
+Edition: ज्योतिष शास्त्र: अध्ययन नोट, 173 pages, SHA-256 `aa1230…031b`. Page numbers are PDF pages of that edition. This report holds counts and page references only. The notes, extracted passages and the item-by-item audit stay in the owner's private review folder.
+
+**Status: partial. No claim of full coverage.** Each figure below counts exam-bank items (the bank reuses the 1,190 deck cards and adds generated aspect prompts), not distinct teachings.
+
+## Exam bank by verification state (2,366 IDs)
+
+| State | Items | Meaning |
+| --- | ---: | --- |
+| Verified against a source table | 562 | Answer matches a table in the notes, read from the page image |
+| Verified by rule | 372 | Answer recomputed from a rule stated in the notes |
+| Verified, open question noted | 5 | Matches Guruji's rule; the notes leave one point open, shown in the answer |
+| Labelled supplement | 864 | Fractional aspects; shown to learners as supplementary and unconfirmed |
+| Classical supplement | 28 | Not in the notes; standard classical values; no printed edition checked, so no citation is given |
+| Flagged open question | 18 | Answer says the point awaits confirmation |
+| Partially reviewed | 46 | General yoga and transit recall |
+| Not yet reviewed | 471 | Interpretive house, house-lord and planet-in-house recall (chapters 7–10) |
+
+### Checks behind the verified rows
+
+| Category | Items | Source |
+| --- | ---: | --- |
+| राशि (number, lord, element, nature, direction, moon colour; forward and reverse) | 94 | p. 18 §2.3; p. 97 §7.11; p. 98 |
+| ग्रहबल (exaltation, debilitation, own sign, natural relationships) | 69 | p. 31 §3.4; p. 32 §3.5 (Guruji's handwritten table on p. 33 agrees) |
+| नक्षत्र (order, lord, years, gaṇa, nāḍī, yoni, 108 pada syllables and signs) | 279 | pp. 66–67 §5.6 क; p. 80 §6.1 |
+| दशा (Vimśottarī, Tribhāgī, Yoginī, 81 antardaśā lengths, rules) | 120 | pp. 80–83 §6.1–6.4 |
+| Full aspects, both directions, 12 houses × 7 planets | 312 | pp. 34–36 §3.6 |
+| साढेसाती and अढैया sign for each moon sign | 60 | p. 141 §12.7 |
+| पञ्च महापुरुष conditions | 5 | pp. 149, 152 §14.2 |
+
+The shared syllable data (`nakshatra-data.js`) also matches the notes' transcription of the Sūrya Pañcāṅga avakahaḍā table (pp. 66–67) for all 27 nakshatras. The printed pañcāṅga itself has not been compared.
+
+## Corrections made from this review
+
+| Commit | Item | Source |
+| --- | --- | --- |
+| d22c09c | Week 12: बुध and शुक्र japa counts differ (Guruji vs common text); class uses Guruji's figures | p. 132 table; Appendix A p. 169 |
+| d22c09c | Week 5 model answer: भभोग varies by nakshatra (about 54/30–66/30 ghaḍī) | Appendix A p. 167 |
+| d22c09c | 81 antardaśā answers: unsupported "360-day convention" gloss replaced by the notes' rule | p. 81 §6.2 |
+| 93957c2 | पञ्च महापुरुष: third condition (no malefic aspect) added; kendra reference marked open; relabelled as Guruji's teaching | pp. 149, 152 §14.2 |
+
+## Appendix A (pp. 167–171)
+
+Corrections already applied in the notes (pp. 167–168) were checked against the site: father's house (10th from lagna, 9th from the Sun), ear (3rd house and Saturn), Tribhāgī 80 years, Rāhu exalted in Mithuna and Ketu in Dhanu with debilitation left blank, 7th house as marriage and foreign travel, directions by sign, moon colours by sign. No exam or deck item contradicts them (the 2,366-item bank was searched for each topic; cases and week text were not exhaustively searched).
+
+The unticked (☐) questions for Guruji on pp. 168–171 remain open; the extraction marks 40 checkbox blocks there. Site items that touch them carry an unconfirmed label (for example node aspects, fractional aspects, the Kālasarpa naming order, Yoginī eight or nine, partnership and business rules in §10.5–10.7). The governing rule on p. 171 is followed: where Guruji's page and the classical view differ, the class follows Guruji and the classical view is kept as a note.
+
+## Not yet covered
+
+- Interpretive recall for the 12 houses, house lords and planets in houses (471 items) against chapters 7–10.
+- Page-by-page review of all 173 pages, including the 41 image placements, to build the teaching-level matrix (one row per teaching, exception, example and question). The 4,257 extracted blocks are extraction units, not teachings.
+- The 600 practical exercises against their cited pages (only selected rules are linked).
+- Chapters 12 (remedies), 13 (vāstu) and 15 (nakshatra descriptions), which have no interactive exercises yet.
+
+## How to reproduce
+
+Privately, outside the checkout: run `practical/extract.py` with PyMuPDF 1.26.6 on the PDF (reproduces 4,257 blocks, 74 review entries), then `dev/study/workbook.py`. The table checks are small scripts that compare the exam bank, exposed through the test-only hook in `study/test.py`, with tables transcribed from the page images. They and their transcriptions are kept with the private review files.
