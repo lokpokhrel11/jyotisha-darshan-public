@@ -1,0 +1,24 @@
+173 prompts, reveals, self-checks and answers match dataset. Widths 360/390/768/1440, bookmark filter, numeric search and draft persistence passed.
+Private source image rendered, source-only ID search passed.
+120 chart routes, 480 applied questions and reveals passed
+2366 IDs, 1934 distinct prompts, consistent duplicate answers, 1176 computed aspect answers passed
+360 expanded panels document width passed. Outlying elements 0
+390 expanded panels document width passed. Outlying elements 0
+768 expanded panels document width passed. Outlying elements 0
+1440 expanded panels document width passed. Outlying elements 0
+1190 card cycles passed
+12 houses, seven planets and both directions passed
+Week and missed-card persistence, targeted exam revision, correct and incorrect scoring, study and case search passed
+Unmodified scripts, all 27 chart selectors and week deep link passed
+729 dasha subperiod combinations and 144 Saturn transit counts passed
+Exam reshuffling passed
+Local link destinations and study fragment IDs passed
+Preview quiz sizes [20, 20]
+Exam scoring 20/20 and 0/20 passed
+Local anchor destinations, preview answer marking and reshuffle passed
+360 case layout, labels, search and house navigation passed
+390 case layout, labels, search and house navigation passed
+768 case layout, labels, search and house navigation passed
+1440 case layout, labels, search and house navigation passed
+Progress and revision passed
+120 cases, 600 hidden solutions, hints and reveals, 360 choice outcomes, no page errors
