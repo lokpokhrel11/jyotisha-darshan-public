@@ -5,16 +5,18 @@
 main,nav{max-width:880px}article,details{background:#fffdf6;padding:clamp(12px,3vw,28px);border:1px solid #dbcba9;border-radius:14px;margin:1rem 0}
 textarea,img,select{display:block;width:100%;margin:.6rem 0}button{margin:.3rem 0;cursor:pointer}
 summary{cursor:pointer}#answer{border-left:4px solid #b7934e;padding:1rem;background:#faf6eb}
-#source p{overflow-wrap:anywhere}#source img{width:100%}#topic{letter-spacing:.03em}
+#source p{overflow-wrap:anywhere}#source img{width:100%}#topic{letter-spacing:.03em;overflow-wrap:anywhere} #related{margin:.6rem 0} [hidden]{display:none!important} h2{overflow-wrap:anywhere}
 </style>
 <header><nav><a href="../../">ज्योतिष दर्शन</a> / <a href="../#curriculum">पाठ्यक्रम</a> / <a href="../../practical/">चिना अभ्यास</a></nav></header>
 <main><h1>पृष्ठगत अभ्यास</h1>
 <p>ज्योतिष अध्ययन नोट · १७३ पृष्ठ। प्रत्येक पृष्ठबाट छानिएको विषयमा सम्पादकीय प्रश्न र नमुना उत्तर। मूल पाठसँग विस्तृत तुलना जारी छ। परम्परागत मान्यता वैज्ञानिक भविष्यवाणी होइन।</p>
+<p><a href="./">पृष्ठगत अभ्यास</a> · <a href="?set=extra">उदाहरण र अपवाद</a> · <a href="?set=extra&amp;open=1">खुला प्रश्न</a> · <a href="library.html">स्रोत पुस्तकालय</a></p>
+<label hidden id="filter">अभ्यासको विषय<select id="category"><option value="">सबै विषय</option></select></label>
 <label>खोज <input id="find" type="search" placeholder="पृष्ठ वा विषय"></label>
 <label><input type="checkbox" id="only"> पुनरावृत्ति मात्र</label>
-<label>पृष्ठ रोज्नुहोस्<select id="list"></select></label>
+<label>अभ्यास रोज्नुहोस्<select id="list"></select></label>
 <div role="status" id="progress"></div>
-<div id="reader">
+<div id="related"></div><div id="reader">
 <button id="prev">← अघिल्लो</button> <button id="next">अर्को →</button>
 <article><div id="topic" class="gold"></div><h2 id="question" tabindex="-1"></h2>
 <label>आफ्नो तर्क <textarea rows="3" id="draft" placeholder="आधार, गणना र सीमा लेख्नुहोस्"></textarea></label>

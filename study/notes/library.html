@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ne"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>स्रोत पुस्तकालय · ज्योतिष दर्शन</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../../practical/study.css">
+<style>
+main{max-width:1040px}section,article,details{background:#fffdf8;padding:clamp(12px,2vw,24px);border-radius:12px;margin:1rem 0;border:1px solid #d7be8a}
+.grid35{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.7rem}
+select,textarea,input[type=search]{width:100%;display:block;min-width:0}
+button,a,summary{cursor:pointer}button{margin:.3rem 0} [hidden]{display:none!important}
+li{padding:.35rem 0} article{overflow-wrap:anywhere;border-top:4px solid #bc9144}
+#photo{overflow:auto;max-height:80vh}#photo img{display:block;width:100%}
+#photo img.zoom{width:1192px;max-width:none}
+dt{font-weight:bold;color:#724917}dd{margin:0 0 .65rem}
+#heading{line-height:1.45}#trail{font-size:.9rem}
+</style></head><body>
+<header><nav><a href="../">अध्ययन</a> · <a href="./">पृष्ठगत अभ्यास</a> · <a href="./?set=extra">थप प्रश्न</a></nav></header>
+<main>
+<p class="gold">ज्योतिष दर्शन · अध्ययन नोट</p>
+<h1>स्रोत पुस्तकालय</h1>
+<p>पृष्ठ र प्रश्न खोज्नुहोस्। स्रोतका परम्परागत कथन वैज्ञानिक निष्कर्ष होइनन्। स्वास्थ्य, सन्तान, आयु वा लगानीका निर्णय यिनका आधारमा नगर्नुहोस्।</p>
+<details id="load"><summary>निजी नोटका मूल पाना र तालिका खोल्ने</summary>
+<p>समीक्षा प्याकेजको <b>source35.json</b> छान्नुहोस्। पाठ यही ब्राउजरमा खुल्छ। पङ्क्ति र स्तम्भ स्वचालित रूपमा जोडिएका छन्। अस्पष्ट अक्षर र सूत्र मूल चित्रसँग तुलना गर्नुहोस्।</p>
+<label>निजी फाइल <input type="file" id="input" accept=".json"></label></details>
+<div id="status" role="status"></div>
+<section><div class="grid35">
+<label>खोज<input id="query" type="search" placeholder="जस्तै मघा वा P062.005"></label>
+<label>पृष्ठ<select id="page"><option value="">सबै पृष्ठ</option></select></label>
+<label>विषय वा प्रकार<select id="kind"></select></label></div>
+<label><input type="checkbox" id="marked"> फेरि हेर्ने मात्र</label>
+<p id="count" role="status"></p>
+<label>सूची<select id="pick"></select></label>
+<button id="back">← अघिल्लो</button> <button id="next">अर्को →</button>
+</section>
+<article id="card">
+<div class="gold" id="trail"></div>
+<h2 id="heading"></h2>
+<div id="lesson"></div>
+<div id="practice"><label>तपाईंको व्याख्या<textarea id="draft" rows="3" placeholder="सर्त, उदाहरण र अनिश्चितता टिप्नुहोस्।"></textarea></label>
+<button id="reveal" aria-expanded="false" aria-controls="solution">उत्तर वा मूल पाठ हेर्ने</button>
+<div id="solution" hidden></div></div>
+<label><input id="flag" type="checkbox"> फेरि हेर्ने</label>
+<p id="jump"></p>
+<details id="original" hidden><summary>पूरा मूल पृष्ठ जाँच्ने</summary>
+<button id="zoom">चित्रको आकार बदल्ने</button><div id="photo"></div></details>
+</article>
+<p>उत्तर र चिनो यस ब्राउजरमा मात्र रहन्छन्। चिनो लगाउनु शैक्षिक पुष्टि होइन।</p>
+<button id="download">आफ्ना टिप्पणी डाउनलोड</button>
+</main>
+<script type="module" src="library.js"></script>
+</body></html>

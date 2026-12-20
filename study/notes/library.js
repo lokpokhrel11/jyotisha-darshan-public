@@ -1,0 +1,131 @@
+const el=id=>document.getElementById(id)
+const num=n=>Number(n).toLocaleString('ne-NP')
+const norm=t=>t.normalize('NFC').replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c)).toLowerCase()
+const file=async name=>(await fetch(name+'.json')).json()
+const [catalog,pages,extra]=await Promise.all(['catalog','pages','extra'].map(file))
+const dbKey='jd.source35'
+let state={}, items=[],results=[],current,images
+function warning(){el('status').textContent='टिप्पणी सुरक्षित हुन सकेन। डाउनलोड गरेर राख्नुहोस्।'}
+try{state=JSON.parse(localStorage.getItem(dbKey))||{}}catch{warning()}
+function save(patch){
+ state[current.key]={...state[current.key],...patch}
+ try{localStorage.setItem(dbKey,JSON.stringify(state))}catch{warning()}
+}
+const controls=['query','page','kind','marked']
+const byKey=new Map(extra.map((e,i)=>[e.id,i+1]))
+for(const p of catalog)el('page').add(new Option(num(p.page),p.page))
+const initPage=Number(new URLSearchParams(location.search).get('page'))
+if(initPage>=1&&initPage<=173)el('page').value=initPage
+function start(list){
+ items=list
+ const select=el('kind')
+ select.replaceChildren(new Option('सबै',''))
+ for(const t of new Set(items.map(e=>e.kind)))select.add(new Option(t,t))
+ for(const item of items){
+  item.label=item.q||item.content.join(' · ')||'मूल चित्र'
+  item.search=norm([item.label,item.key,item.ids.join(' '),item.kind,item.section,item.chapter,item.head?.join(' ')].join(' '))
+ }
+ filter()
+}
+function filter(){
+ const term=norm(el('query').value.trim()),p=+el('page').value,kind=el('kind').value
+ results=items.filter(x=>(!p||x.page===p||x.ids.some(k=>+k.slice(1,4)===p))&&(!kind||x.kind===kind)&&(!el('marked').checked||state[x.key]?.flag)&&x.search.includes(term))
+ el('pick').replaceChildren(...results.map((x,i)=>new Option(num(x.page)+' · '+x.kind+' · '+x.label.slice(0,62),i)))
+ el('count').textContent=num(results.length)+' नतिजा'
+ el('card').hidden=!results.length
+ show(0)
+}
+function node(tag,s,target){
+ const elem=document.createElement(tag)
+ elem.textContent=s
+ target.append(elem)
+ return elem
+}
+function link(title,url){
+ node('a',title,el('jump')).href=url
+ el('jump').append(' ')
+}
+function show(i){
+ current=results[i]
+ el('next').disabled=!current||i===results.length-1
+ el('back').disabled=!current||!i
+ el('pick').disabled=!current
+ if(!current)return
+ el('pick').value=i
+ const {page,ids,key,q,a,head,content,kind,section,badges}=current
+ const solution=el('solution'),lesson=el('lesson')
+ for(const id of ['lesson','solution','jump','photo'])el(id).replaceChildren()
+ el('trail').textContent=['पृ. '+num(page),kind,section,...(badges||[]),ids.join(' ')||key].filter(Boolean).join(' · ')
+ el('heading').textContent=q||current.chapter||'मूल चित्र'
+ el('draft').value=state[key]?.draft||''
+ el('flag').checked=!!state[key]?.flag
+ el('practice').hidden=false
+ reveal(false)
+ if(q){
+  const c=catalog[page-1]
+  node('p',current.status,lesson)
+  if(!key.startsWith('R'))node('p',num(c.tables)+' तालिका · '+num(c.images)+' मूल चित्र',lesson)
+  node('p',a,solution)
+ }else if(kind==='तालिका'&&head.length&&content.filter(Boolean).length>=2){
+  const first=content.findIndex(Boolean)
+  const fields=content.map((v,j)=>j).filter(j=>j!==first&&content[j])
+  node('p',(head[first]||'विषय')+' — '+content[first],lesson)
+  node('p',fields.map(j=>head[j]||'स्तम्भ '+num(j+1)).join(' · ')+' सम्झेर लेख्नुहोस्।',lesson)
+  const dl=node('dl','',solution)
+  for(const j of fields){
+   node('dt',head[j]||'स्तम्भ '+num(j+1),dl)
+   node('dd',content[j],dl)
+  }
+ }else{
+  node('p',content.join(' · '),lesson)
+  el('practice').hidden=true
+ }
+ link('पृष्ठको अभ्यास','./#'+page)
+ for(const ref of (current.extra||[]))link(ref,'./?set=extra#'+byKey.get(ref))
+ el('original').hidden=!images
+ el('original').open=kind==='मूल चित्र'
+ if(el('original').open)photo()
+}
+function photo(){
+ if(!images||!current||el('photo').firstChild)return
+ const img=new Image()
+ img.alt='मूल पृष्ठ '+num(current.page)
+ img.src='data:image/jpeg;base64,'+images[current.page-1]
+ el('photo').append(img)
+}
+function reveal(open){
+ el('solution').hidden=!open
+ el('reveal').setAttribute('aria-expanded',String(open))
+ el('reveal').textContent=open?'लुकाउने':'उत्तर वा मूल पाठ हेर्ने'
+}
+el('original').ontoggle=()=>{if(el('original').open)photo()}
+el('zoom').onclick=()=>el('photo').firstChild?.classList.toggle('zoom')
+el('pick').onchange=e=>show(+e.target.value)
+el('next').onclick=()=>show(+el('pick').value+1)
+el('back').onclick=()=>show(+el('pick').value-1)
+el('reveal').onclick=()=>reveal(el('solution').hidden)
+el('draft').oninput=e=>save({draft:e.target.value})
+el('flag').onchange=e=>{save({flag:e.target.checked});if(el('marked').checked)filter()}
+for(const id of controls)el(id).oninput=filter
+el('download').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}))
+ const a=document.createElement('a')
+ a.href=url
+ a.download='source-review-notes.json'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+const publicItems=[...pages,...extra].map((e,i)=>({...e,key:e.id||'N'+(i+1),kind:e.topic,ids:e.ref.split(' '),page:+e.ref.slice(1,4)}))
+function loadSource(data){
+ if(data.source!=='aa12309346ba0ace849ea98415f1e5b82a1324bcf8b6c470273f894f495e031b'||data.images.length!==173||new Set(data.units.flatMap(x=>x.ids)).size!==4257)throw Error()
+ images=data.images
+ el('load').open=false
+ el('status').textContent='निजी पाठ खुल्यो। तालिकाका उत्तर मूल चित्रसँग मिलाउनुहोस्।'
+ start([...data.units,...publicItems])
+}
+el('input').onchange=async e=>{
+ if(!e.target.files.length)return
+ try{loadSource(JSON.parse(await e.target.files[0].text()))}
+ catch{el('status').textContent='फाइल मिलेन। स्रोत प्याकेजको source35.json छान्नुहोस्।'}
+}
+start(publicItems)

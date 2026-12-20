@@ -2,12 +2,16 @@ const $=id=>document.getElementById(id)
 const ne=n=>n.toLocaleString('ne-NP')
 const caseId=new URLSearchParams(location.search).get('case')
 const applied=/^F(00[1-9]|0[1-9]\d|1[01]\d|120)$/.test(caseId)
-const key='jd.pageReview.1'+(applied?caseId:'')
+const params=new URLSearchParams(location.search)
+const extra=!applied&&params.get('set')==='extra'
+const key='jd.pageReview.1'+(applied?caseId:extra?'.extra':'')
+const entry=n=>extra?pages[n-1].id:n
+const pageRef=n=>'P'+String(n).padStart(3,'0')+'.'
 const warn=()=>$('warning').textContent='भण्डारण उपलब्ध छैन। आफ्नो उत्तर छुट्टै राख्नुहोस्।'
 let state={},sources=[],ids=[],page
 try{state=JSON.parse(localStorage.getItem(key))||{}}catch{warn()}
 let pages
-try{pages=await (await fetch(applied?'applied.json':'pages.json')).json()}catch(e){
+try{pages=await (await fetch(applied?'applied.json':extra?'extra.json':'pages.json')).json()}catch(e){
  $('progress').textContent='पृष्ठ खुलेन। फेरि प्रयास गर्नुहोस्।'
  throw e
 }
@@ -24,8 +28,20 @@ if(applied){
  document.querySelector('details').hidden=true
  $('find').placeholder='क्रम वा विषय'
 }
+if(extra){
+ document.title='उदाहरण र अपवाद · ज्योतिष दर्शन'
+ document.querySelector('h1').textContent='उदाहरण र अपवाद'
+ document.querySelector('main>p').textContent='अध्ययन नोटका तालिका, हिसाब र फरक मतलाई तुलना गर्नुहोस्। प्रश्न सम्पादकीय हुन्। खुला प्रश्नका उत्तरले प्रमाणको सीमा जनाउँछन्। परम्परागत व्याख्या वैज्ञानिक प्रमाण होइन।'
+ $('filter').hidden=false
+ for(const t of new Set(pages.map(x=>x.topic)))$('category').add(new Option(t,t))
+ if(params.has('open'))$('category').value='खुला प्रश्न'
+ $('category').onchange=search
+ $('find').value=params.get('page')||''
+ $('find').placeholder='पृष्ठ अङ्क वा शब्द'
+ document.querySelector('details').hidden=true
+}
 function save(change){
- state[page]={...state[page],...change}
+ state[entry(page)]={...state[entry(page)],...change}
  try{localStorage.setItem(key,JSON.stringify(state))}catch{warn()}
  progress()
 }
@@ -39,9 +55,10 @@ function search(){
  $('list').replaceChildren()
  pages.forEach(({q,a,topic,ref},i)=>{
   const n=i+1
-  if($('only').checked&&!state[n]?.mark)return
-  if(term&&(/^\d+$/.test(term)?Number(term)!==n:
-    ![q,a,topic,ref,sources[i]?.text].join(' ').toLowerCase().includes(term)))return
+  if(extra&&$('category').value&&topic!==$('category').value)return
+  if($('only').checked&&!state[entry(n)]?.mark)return
+  if(term&&(/^\d+$/.test(term)?(extra?!ref.includes(pageRef(+term)):Number(term)!==n):
+    ![q,a,topic,ref,sources[i]?.text].join(' ').replace(/[०-९]/g,x=>'०१२३४५६७८९'.indexOf(x)).toLowerCase().includes(term)))return
   ids.push(n)
   $('list').add(new Option(ne(n)+' · '+topic+' · '+q,n))
  })
@@ -49,19 +66,33 @@ function search(){
 }
 function draw(n){
  $('source').replaceChildren()
+ $('related').replaceChildren()
  $('reader').hidden=!n
  progress()
  if(!n)return
  page=n
- const lesson=pages[n-1],s=state[n]||{}
+ const lesson=pages[n-1],s=state[entry(n)]||{}
+ if(extra){
+  for(const ref of new Set(lesson.ref.split(' ').map(r=>+r.slice(1,4)))){
+   const a=document.createElement('a')
+   a.textContent='पृ. '+ne(ref)+' '
+   a.href='./#'+ref
+   $('related').append(a,' ')
+  }
+ }else if(!applied){
+  const a=document.createElement('a')
+  a.href='?set=extra&page='+n
+  a.textContent='यस पृष्ठसँग सम्बन्धित थप अभ्यास खोज्नुहोस्'
+  $('related').append(a)
+ }
  $('list').value=n
  $('prev').disabled=n===ids[0]
  $('next').disabled=n===ids.at(-1)
- $('topic').textContent=(lesson.id?lesson.id+' · ':'')+lesson.ref+' · '+lesson.topic+' · '+lesson.status
+ $('topic').textContent=(lesson.id?lesson.id+' · ':'')+(extra?lesson.ref.split(' ')[0]+' · '+['','आधारभूत','मध्यम','उन्नत'][lesson.level]:lesson.ref)+' · '+lesson.topic+' · '+lesson.status
  $('question').textContent=lesson.q
  $('draft').value=s.draft||''
  $('mark').checked=!!s.mark
- $('reason').textContent=lesson.a
+ $('reason').textContent=lesson.a+(extra?' स्रोत खण्ड — '+lesson.ref:'')
  $('done').textContent=s.done?'पूरा भयो ✓ · फेरि खोल्ने':'आफ्नो उत्तर जाँचेँ'
  reveal(false)
  const source=sources[n-1]
@@ -108,7 +139,7 @@ $('mark').onchange=e=>{
  save({mark:e.target.checked})
  if($('only').checked)search()
 }
-$('done').onclick=()=>{save({done:!state[page]?.done});draw(page)}
+$('done').onclick=()=>{save({done:!state[entry(page)]?.done});draw(page)}
 $('only').onchange=$('find').oninput=search
 window.onhashchange=search
 $('file').onchange=async e=>{
