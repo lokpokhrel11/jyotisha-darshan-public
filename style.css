@@ -2503,7 +2503,8 @@ body .ac-hero{background:#21242e!important}
 :root[data-theme="dark"] .research-band p{color:#E4E1D8}
 :root[data-theme="dark"] .research-band h2{color:#fff}
 .nav-sattva{color:var(--gold)!important}
-.footer-sattva{color:#E8C790!important;font-weight:700}
+.footer-sattva{color:#795218!important;font-weight:700}
+[data-theme="dark"] .footer-sattva{color:#E8C790!important}
 @media(max-width:760px){.research-band-inner{flex-direction:column;align-items:flex-start}}
 #sattva.research-band h2{color:#fff!important}
 #sattva.research-band .eyebrow{color:#D8B878!important}

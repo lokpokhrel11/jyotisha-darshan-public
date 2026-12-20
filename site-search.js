@@ -25,7 +25,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* ---- spelling-tolerant text: ँ=ं, ी=ि, ू=ु, व=ब, न्त=ंत, digits in either script, hyphen/slash/space alike,
+  /* ---- spelling-tolerant text: ँ=ं, ी=ि, ू=ु, व=ब, श=ष=स, ण=न, न्त=ंत, digits in either script, hyphen/slash/space alike,
          Latin without diacritics. m[i] is the raw index of normalised char i. ---- */
   const VARGA = { 'ङ': 'कखगघ', 'ञ': 'चछजझ', 'ण': 'टठडढ', 'न': 'तथदध', 'म': 'पफबभ' };
   function normMap(raw) {
@@ -34,7 +34,7 @@
       let c = raw[i];
       if (c === '\u200c' || c === '\u200d' || c === '\u00ad' || c === '\u093c') continue;
       if (VARGA[c] && raw[i + 1] === '\u094d' && raw[i + 2] && VARGA[c].includes(raw[i + 2])) { s += 'ं'; m.push(i); i++; continue; }
-      if (c === 'ँ') c = 'ं'; else if (c === 'ी') c = 'ि'; else if (c === 'ू') c = 'ु'; else if (c === 'व') c = 'ब';
+      if (c === 'ँ') c = 'ं'; else if (c === 'ी') c = 'ि'; else if (c === 'ू') c = 'ु'; else if (c === 'व') c = 'ब'; else if (c === 'श' || c === 'ष') c = 'स'; else if (c === 'ण') c = 'न';
       else if (c >= '०' && c <= '९') c = String(c.charCodeAt(0) - 0x966);
       else if (/[\s\-–—‐_\/·]/.test(c)) { if (!s || s.endsWith(' ')) continue; c = ' '; }
       else if (/[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]/.test(c)) c = c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -49,7 +49,7 @@
   function load() {
     if (IDX) return Promise.resolve(IDX);
     if (LOADING) return LOADING;
-    LOADING = fetch(new URL(`search-index.${EN ? 'en' : 'ne'}.json?v=1`, BASE)).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })
+    LOADING = fetch(new URL(`search-index.${EN ? 'en' : 'ne'}.json?v=2`, BASE)).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })
       .then(d => { d.n = d.blocks.map(b => normMap(b[3]).s); IDX = d; return d; })
       .catch(e => { LOADING = null; throw e; });
     return LOADING;

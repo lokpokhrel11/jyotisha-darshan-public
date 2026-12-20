@@ -98,6 +98,9 @@ def build(lang):
     rows = []
     for f in pages:
         rows += page_blocks(os.path.join(folder, f), sec2ch, titles, lang)
+    study = os.path.join('tools', f'study-search.{lang}.json')   # from tools/extract_study_text.py
+    if os.path.exists(study):
+        rows += [tuple(r) for r in json.load(open(study, encoding='utf-8'))]
     # compact: page and label tables
     P, Pi, Lb, Li = [], {}, [], {}
     B = []
