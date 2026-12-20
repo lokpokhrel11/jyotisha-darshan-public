@@ -8,12 +8,11 @@ Edition: ज्योतिष शास्त्र: अध्ययन नो�
 
 | State | Items | Meaning |
 | --- | ---: | --- |
-| Verified against a source table | 572 | Answer matches a table in the notes, read from the page image |
+| Verified against a source table | 579 | Answer matches a table in the notes, read from the page image |
 | Verified by rule | 372 | Answer recomputed from a rule stated in the notes |
-| Verified, open question noted | 6 | Matches Guruji's rule; the notes leave one point open, shown in the answer |
 | Labelled supplement | 997 | 864 fractional aspects and 133 house-lord templates, each shown to learners as supplementary |
 | Classical supplement | 28 | Not in the notes; standard classical values; no printed edition checked, so no citation is given |
-| Flagged open question | 18 | Answer says the point awaits confirmation |
+| Flagged open question | 17 | Answer says the point awaits confirmation |
 | Partially reviewed | 46 | General yoga and transit recall |
 | Not yet reviewed | 327 | Interpretive house (219) and planet-in-house (108) recall (chapters 7–10) |
 
@@ -27,7 +26,7 @@ Edition: ज्योतिष शास्त्र: अध्ययन नो�
 | दशा (Vimśottarī, Tribhāgī, Yoginī, 81 antardaśā lengths, rules) | 120 | pp. 80–83 §6.1–6.4 |
 | Full aspects, both directions, 12 houses × 7 planets | 312 | pp. 34–36 §3.6 |
 | साढेसाती and अढैया sign for each moon sign | 60 | p. 141 §12.7 |
-| पञ्च महापुरुष conditions | 5 | pp. 149, 152 §14.2 |
+| पञ्च महापुरुष conditions (kendra from lagna, see below) | 5 | p. 149 §14.2 |
 | भावेश items attributed to Guruji (one with an uncertain chart reading) | 11 | p. 93 §7.7 table; p. 117 §10.1 table |
 
 The shared syllable data (`nakshatra-data.js`) also matches the notes' transcription of the Sūrya Pañcāṅga avakahaḍā table (pp. 66–67) for all 27 nakshatras. The printed pañcāṅga itself has not been compared.
@@ -39,8 +38,21 @@ The shared syllable data (`nakshatra-data.js`) also matches the notes' transcrip
 | d22c09c | Week 12: बुध and शुक्र japa counts differ (Guruji vs common text); class uses Guruji's figures | p. 132 table; Appendix A p. 169 |
 | d22c09c | Week 5 model answer: भभोग varies by nakshatra (about 54/30–66/30 ghaḍī) | Appendix A p. 167 |
 | d22c09c | 81 antardaśā answers: unsupported "360-day convention" gloss replaced by the notes' rule | p. 81 §6.2 |
+| (next commit) | पञ्च महापुरुष kendra from lagna; Yoginī eight with Guruji's nine as the Saṅkaṭā-split view; Siṃha-lagna chart 2nd-house planet = सूर्य | see table above |
 | 6c9eb62 | भावेश: लग्नेश-in-2nd item notes the uncertain सू/शु chart reading; द्वितीयेश in own house now gives Guruji's §10.1 reading instead of a generic template | pp. 94, 117 |
 | 93957c2 | पञ्च महापुरुष: third condition (no malefic aspect) added; kendra reference marked open; relabelled as Guruji's teaching | pp. 149, 152 §14.2 |
+
+## Open questions settled by owner direction (2026-12-20)
+
+The owner asked for these to be settled from outside sources. Each answer states its basis on the site.
+
+| Question | Settled as | Basis |
+| --- | --- | --- |
+| पञ्च महापुरुष: kendra from lagna only, or Moon as well? (p. 152) | From lagna. The Moon-based view is noted as a minority reading without a verified verse. | Standard references count from the janma lagna; the one cited source found is Mansāgarī ch. IV v. 1 (as cited in a secondary reference, not seen directly). The Moon-based attribution to Sārāvalī found online carries no citation. |
+| Yoginī: eight or nine? (p. 83) | Charts and calculation use the standard eight (36 years). Guruji's nine (Saṅkaṭā 4 + Vikaṭā 4) is shown as the view that splits Saṅkaṭā's 8 years between Rāhu and Ketu. | Standard references list eight Yoginīs with Saṅkaṭā = Rāhu 8 years; one secondary source records the opinion that the first half of Saṅkaṭā belongs to Rāhu and the second to Ketu. The printed patrikā shown in class (p. 82) also uses eight. |
+| Guruji's Siṃha-lagna chart: is the 2nd-house planet सूर्य or शुक्र? (p. 94) | सूर्य | Internal: the chart places the other eight grahas elsewhere (शुक्र is in the 10th with चन्द्र), and Guruji's own table on p. 93 sends the lagna lord सूर्य to the 2nd. |
+
+Guruji has not been consulted on these. If he gives a different reading, it takes precedence under the rule on p. 171.
 
 ## Appendix A (pp. 167–171)
 
