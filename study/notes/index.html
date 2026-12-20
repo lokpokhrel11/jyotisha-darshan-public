@@ -1,0 +1,31 @@
+<!doctype html><html lang="ne"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>पृष्ठगत अभ्यास · ज्योतिष दर्शन</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../../practical/study.css">
+<style>
+main,nav{max-width:880px}article,details{background:#fffdf6;padding:clamp(12px,3vw,28px);border:1px solid #dbcba9;border-radius:14px;margin:1rem 0}
+textarea,img,select{display:block;width:100%;margin:.6rem 0}button{margin:.3rem 0;cursor:pointer}
+summary{cursor:pointer}#answer{border-left:4px solid #b7934e;padding:1rem;background:#faf6eb}
+#source p{overflow-wrap:anywhere}#source img{width:100%}#topic{letter-spacing:.03em}
+</style>
+<header><nav><a href="../../">ज्योतिष दर्शन</a> / <a href="../#curriculum">पाठ्यक्रम</a> / <a href="../../practical/">चिना अभ्यास</a></nav></header>
+<main><h1>पृष्ठगत अभ्यास</h1>
+<p>ज्योतिष अध्ययन नोट · १७३ पृष्ठ। प्रत्येक पृष्ठबाट छानिएको विषयमा सम्पादकीय प्रश्न र नमुना उत्तर। मूल पाठसँग विस्तृत तुलना जारी छ। परम्परागत मान्यता वैज्ञानिक भविष्यवाणी होइन।</p>
+<label>खोज <input id="find" type="search" placeholder="पृष्ठ वा विषय"></label>
+<label><input type="checkbox" id="only"> पुनरावृत्ति मात्र</label>
+<label>पृष्ठ रोज्नुहोस्<select id="list"></select></label>
+<div role="status" id="progress"></div>
+<div id="reader">
+<button id="prev">← अघिल्लो</button> <button id="next">अर्को →</button>
+<article><div id="topic" class="gold"></div><h2 id="question" tabindex="-1"></h2>
+<label>आफ्नो तर्क <textarea rows="3" id="draft" placeholder="आधार, गणना र सीमा लेख्नुहोस्"></textarea></label>
+<small>यस ब्राउजरमा मात्र सुरक्षित हुन्छ। व्यक्तिगत विवरण नलेख्नुहोस्।</small><p id="warning" role="alert"></p>
+<button id="show" aria-expanded="false" aria-controls="answer">नमुना उत्तर हेर्ने</button>
+<label><input id="mark" type="checkbox"> फेरि पढ्ने</label>
+<div hidden id="answer"><strong>उत्तर र तर्क</strong><p id="reason"></p>
+<button id="done">आफ्नो उत्तर जाँचेँ</button></div></article>
+</div>
+<details><summary>मूल पृष्ठ र पाठखण्डसँग तुलना</summary>
+<p>निजी समीक्षा प्याकेजबाट reader.json छान्नुहोस्। फाइल यही उपकरणमा खुल्छ। खोजमा मूल पाठ पनि समावेश हुन्छ। चित्रमा थिचेर ठूलो पार्नुहोस्।</p>
+<label>निजी स्रोत <input type="file" accept=".json" id="file"></label>
+<p role="status" id="message"></p><div id="source"></div></details>
+</main><script type="module" src="reader.js"></script></html>
