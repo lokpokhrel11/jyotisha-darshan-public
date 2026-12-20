@@ -167,7 +167,7 @@ updateChart();
 // Chapter 2: source-aligned introductory exercises (master notes, sections 2.1–2.6).
 const meanings=['शरीर, स्वभाव','धन, आफन्त','साहस, भाइबहिनी','आमा, घर','सन्तान, विद्या','रोग, शत्रु','विवाह, विदेश','मृत्यु, अवरोध','धर्म, भाग्य','बुबा, कर्म','आय, लाभ','खर्च, विदेश'];
 for(let i=1;i<=12;i++)$('houseMeaning').add(new Option(`${i} औँ भाव`,String(i)));
-function updateHouseMeaning(){const n=Number($('houseMeaning').value);if($('housePractice'))$('housePractice').href='practical/#H'+n;$('houseMeaningResult').textContent=`${n} औँ भाव: ${meanings[n-1]}।`;}
+function updateHouseMeaning(){const n=Number($('houseMeaning').value);if($('houseStudy'))$('houseStudy').href='study/#bhava-study-'+n;if($('housePractice'))$('housePractice').href='practical/#H'+n;$('houseMeaningResult').textContent=`${n} औँ भाव: ${meanings[n-1]}।`;}
 $('houseMeaning').addEventListener('change',updateHouseMeaning);updateHouseMeaning();
 // The master notes' nine-planet exaltation teaching chart, section 2.1 (p. 12).
 // This is a synthetic exercise, NOT a natal or astronomical chart.
