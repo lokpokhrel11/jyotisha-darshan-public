@@ -40,6 +40,16 @@ with sync_playwright() as pw:
   tab.wait_for_function("document.querySelector('#source img')?.naturalWidth>0")
   tab.fill('#find','P010.002')
   assert tab.locator('#list').input_value()=='10'
+  tab.select_option('#kind','उदाहरण')
+  assert tab.locator('#blocks option').count()==110
+  tab.select_option('#blocks','P035.004')
+  assert tab.locator('#list').input_value()=='35'
+  tab.fill('#comment','४ + १० − १')
+  tab.select_option('#kind','खुला प्रश्न')
+  assert tab.locator('#blocks option').count()==40
+  tab.select_option('#kind','उदाहरण')
+  tab.select_option('#blocks','P035.004')
+  assert tab.locator('#comment').input_value()=='४ + १० − १'
   print('Private source image rendered, source-only ID search passed.')
  assert not errors,errors
  data=json.loads(Path('study/notes/applied.json').read_text())

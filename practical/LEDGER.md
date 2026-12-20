@@ -28,3 +28,8 @@ Independent checks · dev/study/jpl_check.py compared 120 stored records with JP
 - [x] Test navigation and weekly drills across Chromium, Firefox and WebKit at 360, 390, 768 and 1440 pixels.
 - [ ] Review private 173-page workbook against page images, starting with review-queue.csv. Only 195 of 4257 extracted blocks have links. Split composite teachings, check exceptions and classical editions, record unresolved variants and map uncovered teachings to new cases. Keep private text outside Git. Regenerate references with dev/study/match.py and repeat browser checks after edits.
 - [ ] Obtain owner approval before any production release. No deployment included.
+
+## Integration 34 • academic review in progress
+- d64e94c adds 173 page questions, private comparison and weekly links. 49ad208 adds 480 applied exercises to 120 chart routes and compares all 4,257 source blocks. The existing 600 questions remain separate. See dev/study/REVIEW-34.md for files, scope and outstanding work.
+- Chromium dev/study/test_pages.py passed 173 page prompts and worked answer reveals, draft and bookmark persistence, widths 360/390/768/1440, private image and source ID lookup, 110 candidate example and 40 open-question filters, annotation persistence, 120 chart routes and 480 applied reveals. UI checks compare displayed text against the data. They do not grade academic correctness. Existing study/test.py passed, including 729 subperiod combinations and 144 transit counts.
+- Open review starts with appendix exceptions, images and 3,856 blocks lacking direct question association. No production approval or deployment.

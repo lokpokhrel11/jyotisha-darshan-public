@@ -66,6 +66,13 @@ function draw(n){
  reveal(false)
  const source=sources[n-1]
  if(!source)return
+ const first=source.rows.find(r=>!$('kind').value||r[2]===$('kind').value)
+ if(!$('blocks').value.startsWith('P'+String(n).padStart(3,'0')+'.')){
+  $('blocks').value=first?.[0]||''
+  if(first)inspect(false)
+  else for(const id of ['passage','task','comment']){$(id).textContent='';$(id).value=''}
+ }
+ $('comment').disabled=!first
  const wrap=document.createElement('div'),img=new Image()
  wrap.style.overflow='auto'
  img.alt='अध्ययन नोट पृष्ठ '+ne(n)
@@ -116,7 +123,52 @@ $('file').onchange=async e=>{
   })
   sources=items
   $('message').textContent='१७३ पृष्ठ खुले। मूल चित्रसँग अक्षर र तालिका जाँच्नुहोस्।'
+  $('tools').hidden=false
+  populate()
   search()
  }catch{$('message').textContent='स्रोत खुलेन। यही संस्करणको reader.json रोज्नुहोस्।'}
 }
 search()
+let comments={}
+try{comments=JSON.parse(localStorage.getItem(key+'.comments'))||{}}catch{warn()}
+const prompts={
+ 'उदाहरण':'दिइएका मान र खोजिएको उत्तर छुट्याउनुहोस्। बीचका चरण आफैँ निकालेर मूल चित्रसँग मिलाउनुहोस्।',
+ 'प्रश्न':'पहिले आफ्नै उत्तर लेख्नुहोस्। कुन नियम वा तालिकाले उत्तरलाई आधार दिन्छ?',
+ 'खुला प्रश्न':'कुन दुई सम्भावित पढाइ छन्? गुरुजीसँग पुष्टि गर्नुपर्ने शब्द वा सर्त टिप्नुहोस्।',
+ 'स्रोत जाँच':'चित्र, तालिका र सारांश तुलना गर्नुहोस्। नमिलेका शब्द मूल पृष्ठसहित टिप्नुहोस्।',
+ 'समाधान उल्लिखित':'सच्याइअघिको दाबी र पछिको उत्तर तुलना गर्नुहोस्। कुन उदाहरणमा फरक पर्छ?'
+}
+function populate(){
+ const list=$('blocks'),kind=$('kind').value
+ const rows=sources.flatMap(s=>s.rows).filter(r=>!kind||r[2]===kind)
+ list.replaceChildren(...rows.map(([id,text])=>new Option(id+' · '+text.slice(0,55),id)))
+ inspect(false)
+}
+function inspect(move){
+ const id=$('blocks').value
+ if(!id)return
+ const n=Number(id.slice(1,4))
+ if(move){
+  $('find').value=''
+  $('only').checked=false
+  history.replaceState(null,'','#'+n)
+  search()
+ }
+ const [,text,kind]=sources[n-1].rows.find(r=>r[0]===id)
+ $('passage').textContent=id+' · '+text
+ $('task').textContent=prompts[kind]||'नियम, अपवाद र उदाहरण छुट्याउनुहोस्। तालिका भए शीर्षकसँग स्तम्भ मिलाउनुहोस्।'
+ $('comment').value=comments[id]||''
+}
+$('kind').onchange=()=>{populate();inspect(true)}
+$('blocks').onchange=()=>inspect(true)
+$('comment').oninput=e=>{
+ comments[$('blocks').value]=e.target.value
+ try{localStorage.setItem(key+'.comments',JSON.stringify(comments))}catch{warn()}
+}
+$('export').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(comments,null,2)],{type:'application/json'}))
+ a.download='jyotisha-review.json'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}

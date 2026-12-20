@@ -27,5 +27,12 @@ summary{cursor:pointer}#answer{border-left:4px solid #b7934e;padding:1rem;backgr
 <details><summary>मूल पृष्ठ र पाठखण्डसँग तुलना</summary>
 <p>निजी समीक्षा प्याकेजबाट reader.json छान्नुहोस्। फाइल यही उपकरणमा खुल्छ। खोजमा मूल पाठ पनि समावेश हुन्छ। चित्रमा थिचेर ठूलो पार्नुहोस्।</p>
 <label>निजी स्रोत <input type="file" accept=".json" id="file"></label>
-<p role="status" id="message"></p><div id="source"></div></details>
+<p role="status" id="message"></p><div id="tools" hidden>
+<label>सम्भावित पाठखण्डको प्रकार<select id="kind"><option value="">सबै</option><option>उदाहरण</option><option>प्रश्न</option><option>खुला प्रश्न</option><option>स्रोत जाँच</option><option>समाधान उल्लिखित</option><option>पाठ</option></select></label>
+<p>यस सूचीका शीर्षक र अधुरा वाक्यसमेत मूल चित्रमा हेर्नुहोस्। प्रकार स्वचालित अनुमान हो।</p>
+<label>स्रोत सूची<select id="blocks"></select></label>
+<p id="passage"></p><p id="task"></p>
+<label>तुलना र बाँकी प्रश्न<textarea rows="3" id="comment"></textarea></label>
+<button id="export">टिप्पणी डाउनलोड</button>
+</div><div id="source"></div></details>
 </main><script type="module" src="reader.js"></script></html>

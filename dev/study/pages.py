@@ -28,7 +28,7 @@ for p,(page,line) in enumerate(zip(doc,lessons),1):
   x['PageReview']=status if x['ID']==ref else 'खण्डको समीक्षा बाँकी'
   trace.append([x['ID'],p,x['PageExercise'],x['PageReview']])
  pix=page.get_pixmap(matrix=fitz.Matrix(2,2))
- private.append(dict(image=base64.b64encode(pix.tobytes('jpeg',jpg_quality=83)).decode(),rows=[[x['ID'],x['ExtractedText']] for x in r]))
+ private.append(dict(image=base64.b64encode(pix.tobytes('jpeg',jpg_quality=83)).decode(),rows=[[x['ID'],x['ExtractedText'],x['CandidateKind']] for x in r]))
 assert len(set(x['q'] for x in out))==173 and len(set(x[0] for x in trace))==len(rows)==4257
 Path('study/notes/pages.json').write_text(json.dumps(out,ensure_ascii=False,indent=1))
 with open('dev/study/page-links.csv','w') as f:
