@@ -8,14 +8,14 @@ Edition: ज्योतिष शास्त्र: अध्ययन नो�
 
 | State | Items | Meaning |
 | --- | ---: | --- |
-| Verified against a source table | 562 | Answer matches a table in the notes, read from the page image |
+| Verified against a source table | 572 | Answer matches a table in the notes, read from the page image |
 | Verified by rule | 372 | Answer recomputed from a rule stated in the notes |
-| Verified, open question noted | 5 | Matches Guruji's rule; the notes leave one point open, shown in the answer |
-| Labelled supplement | 864 | Fractional aspects; shown to learners as supplementary and unconfirmed |
+| Verified, open question noted | 6 | Matches Guruji's rule; the notes leave one point open, shown in the answer |
+| Labelled supplement | 997 | 864 fractional aspects and 133 house-lord templates, each shown to learners as supplementary |
 | Classical supplement | 28 | Not in the notes; standard classical values; no printed edition checked, so no citation is given |
 | Flagged open question | 18 | Answer says the point awaits confirmation |
 | Partially reviewed | 46 | General yoga and transit recall |
-| Not yet reviewed | 471 | Interpretive house, house-lord and planet-in-house recall (chapters 7–10) |
+| Not yet reviewed | 327 | Interpretive house (219) and planet-in-house (108) recall (chapters 7–10) |
 
 ### Checks behind the verified rows
 
@@ -28,6 +28,7 @@ Edition: ज्योतिष शास्त्र: अध्ययन नो�
 | Full aspects, both directions, 12 houses × 7 planets | 312 | pp. 34–36 §3.6 |
 | साढेसाती and अढैया sign for each moon sign | 60 | p. 141 §12.7 |
 | पञ्च महापुरुष conditions | 5 | pp. 149, 152 §14.2 |
+| भावेश items attributed to Guruji (one with an uncertain chart reading) | 11 | p. 93 §7.7 table; p. 117 §10.1 table |
 
 The shared syllable data (`nakshatra-data.js`) also matches the notes' transcription of the Sūrya Pañcāṅga avakahaḍā table (pp. 66–67) for all 27 nakshatras. The printed pañcāṅga itself has not been compared.
 
@@ -38,6 +39,7 @@ The shared syllable data (`nakshatra-data.js`) also matches the notes' transcrip
 | d22c09c | Week 12: बुध and शुक्र japa counts differ (Guruji vs common text); class uses Guruji's figures | p. 132 table; Appendix A p. 169 |
 | d22c09c | Week 5 model answer: भभोग varies by nakshatra (about 54/30–66/30 ghaḍī) | Appendix A p. 167 |
 | d22c09c | 81 antardaśā answers: unsupported "360-day convention" gloss replaced by the notes' rule | p. 81 §6.2 |
+| (this commit) | भावेश: लग्नेश-in-2nd item notes the uncertain सू/शु chart reading; द्वितीयेश in own house now gives Guruji's §10.1 reading instead of a generic template | pp. 94, 117 |
 | 93957c2 | पञ्च महापुरुष: third condition (no malefic aspect) added; kendra reference marked open; relabelled as Guruji's teaching | pp. 149, 152 §14.2 |
 
 ## Appendix A (pp. 167–171)
@@ -48,7 +50,7 @@ The unticked (☐) questions for Guruji on pp. 168–171 remain open; the extrac
 
 ## Not yet covered
 
-- Interpretive recall for the 12 houses, house lords and planets in houses (471 items) against chapters 7–10.
+- Interpretive recall for the 12 houses (219 items) and planets in houses (108 items) against chapters 7–10.
 - Page-by-page review of all 173 pages, including the 41 image placements, to build the teaching-level matrix (one row per teaching, exception, example and question). The 4,257 extracted blocks are extraction units, not teachings.
 - The 600 practical exercises against their cited pages (only selected rules are linked).
 - Chapters 12 (remedies), 13 (vāstu) and 15 (nakshatra descriptions), which have no interactive exercises yet.
