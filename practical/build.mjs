@@ -65,7 +65,7 @@ const cases=JSON.parse(read('births.json')).map((b,i)=>{
  exchange?'दुई भिन्न भावेशले एकअर्काको राशि लिएकाले परिवर्तन योगको आधार छ।':'भिन्न स्वामीको पारस्परिक राशि साटासाट छैन। युतिलाई परिवर्तन योग नमान्नुहोस्।',
  'अभ्यास मितिमा '+reviewPair+'। लग्नबाट गुरु भाव '+go(5)+' र शनि भाव '+go(7)+' मा। '+([5,7].some(n=>go(n)===h+1||aspects(n,go(n)).includes(h+1))?'कम्तीमा एक गोचर ग्रह भावमा छ वा यसलाई हेर्छ। यसलाई समीक्षा गर्ने अवसरका रूपमा लिन सकिन्छ।':'दुवैको स्थिति वा पूर्ण दृष्टिले यो भाव सिधै छुँदैन। यसलाई निषेध नमान्नुहोस्।')] }
  ].map((q,n)=>({...q,id:id+'-'+(n+1),level:n+1}))
- extend({P,S,h,house,lord,sign,id,questions,occupants,incoming,outgoing,list,years,m,ad,f})
+ extend({P,S,h,house,lord,sign,id,questions,occupants,incoming,outgoing,list,years,m,ad,f,a:b.a,nav})
  return {...b,id,h:h+1,title,name,situation,sign,nav,house,outgoing,dasha,reviewPair,balance,questions}
 })
 save('cases.json',JSON.stringify({P,S,cases},null,1))

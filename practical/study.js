@@ -32,7 +32,7 @@ function render(){
  <details><summary>सबै भावमा आउने पूर्ण दृष्टि</summary>${houses.map(c=>c.title+' ← '+(P.filter((_,n)=>x.outgoing[n].includes(c.h)).join(', ')||'छैन')).join('<br>')}</details></section>
  ${x.questions.map(q=>`<section id="${q.id}"><h3>${q.id} · ${['आधारभूत','मध्यम','उन्नत'][q.level-1]}</h3>${q.q}<br><small>अध्ययन नोट · ${q.refs.join(' · ')} (पृष्ठ.खण्ड)</small><p>${q.choices?.map(v=>`<button data-choice="${v}">${v}</button>`).join('')||''}<span role="status"></span></p>
  <label>आफ्नो तर्क<textarea></textarea></label>
- <button class="hint">सङ्केत</button><button class="show">समाधान हेर्नुहोस्</button><div class="tips"></div><div hidden><ol>${q.answer.map(a=>'<li>'+a+'</li>').join('')}</ol><strong>सामान्य भूल</strong> · ${q.mistake||['राशि अङ्कलाई भाव क्रम ठान्नु।','युति देख्दैमा फल निश्चित मान्नु।','जन्मदशालाई वर्तमान दशा मान्नु।'][q.level-1]}</div></section>`).join('')}
+ <button class="hint">सङ्केत</button><button class="show">समाधान हेर्नुहोस्</button><div class="tips"></div><div hidden><ol>${q.answer.map(a=>'<li>'+a+'</li>').join('')}</ol><p><strong>सामान्य भूल</strong> · ${q.mistake||['राशि अङ्कलाई भाव क्रम ठान्नु।','युति देख्दैमा फल निश्चित मान्नु।','जन्मदशालाई वर्तमान दशा मान्नु।'][q.level-1]}</p>${q.alt?`<p><strong>अर्को सम्भावित अर्थ</strong> · ${q.alt}</p>`:''}${q.uncertain?`<p><strong>अनिश्चितता</strong> · ${q.uncertain}</p>`:''}</div></section>`).join('')}
  <a href="#H${x.h}">भाव सूची</a> · <a href="#${cases[(cases.indexOf(x)+1)%120].id}">अर्को चिना →</a>`
  for(const id of ['star','rev']){
  const btn=$('#'+id),k=id+x.id
@@ -45,7 +45,7 @@ function render(){
  area.value=state[q.id]||''
  area.oninput=()=>{state[q.id]=area.value;save()}
  let n=0
- hint.onclick=()=>{box.querySelector('.tips').append(q.hints[n++]+' ');hint.disabled=n===2}
+ hint.onclick=()=>{box.querySelector('.tips').append(q.hints[n++]+' ');hint.disabled=n>=q.hints.length}
  box.querySelector('.show').onclick=()=>{box.lastElementChild.hidden=!box.lastElementChild.hidden}
  box.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>box.querySelector('span').textContent=b.dataset.choice===q.key?'सही। अब कारण लेख्नुहोस्।':'फेरि गन्नुहोस्।')
  }

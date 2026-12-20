@@ -80,7 +80,7 @@ The unticked (☐) questions for Guruji on pp. 168–171 remain open; the extrac
 
 - The 104 editorial planet-in-house prompts and 133 house-lord templates: keep as labelled practice, or replace with source-based items once the owner or Guruji supplies a planet-in-house table.
 - Page-by-page review of all 173 pages, including the 41 image placements, to build the teaching-level matrix (one row per teaching, exception, example and question). The 4,257 extracted blocks are extraction units, not teachings.
-- The 600 practical exercises against their cited pages (only selected rules are linked).
+- The 600 practical exercises: each now has a common mistake, an alternative reading and an explicit uncertainty tied to its chart. Their page references still link selected rules only; a full rule-by-rule mapping is part of the page-by-page review.
 - Chapters 12 (remedies), 13 (vāstu) and 15 (nakshatra descriptions), which have no interactive exercises yet.
 
 ## How to reproduce

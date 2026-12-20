@@ -69,3 +69,20 @@ for x in rows:
   assert expected==any(a.startswith(name+'को') for a in q[4]['answer'])
   yoga_count+=expected
 print('120 empty-house choices,',single_count,'single-ruler exceptions, 600 yoga eligibility checks,',yoga_count,'preliminary candidates')
+
+# Claude continuation: every exercise has a mistake, an alternative reading and an
+# explicit uncertainty; the chart-derived parts agree with the stored chart.
+import json as _json
+_d=_json.load(open('practical/cases.json')); _P,_S=_d['P'],_d['S']
+_lord=[3,6,4,2,1,4,6,3,5,7,7,5]; _ex=[0,0,0,9,5,3,11,6]; _yoga=['','','','रुचक','भद्र','हंस','मालव्य','शश']
+_ne=lambda s:''.join('०१२३४५६७८९'[int(c)] if c.isdigit() else c for c in s)
+for _c in _d['cases']:
+    _s=_c['sign']; _h=_c['h']-1
+    for _q in _c['questions']: assert _q.get('mistake') and _q.get('alt') and _q.get('uncertain'),_q['id']
+    _deg=(_c['a'][0]/3600000)%30
+    assert _ne(f'{_deg:.1f}') in _c['questions'][0]['uncertain'],_c['id']
+    _ms=(_s[2]+_h)%12
+    assert f"{_S[_ms]} राशि र स्वामी {_P[_lord[_ms]]}" in _c['questions'][0]['alt'],_c['id']
+    _cand=[n for n in [3,4,5,6,7] if (_s[n]-_s[2])%12 in (0,3,6,9) and (_lord[_s[n]]==n or _s[n]==_ex[n])]
+    assert [n for n in [3,4,5,6,7] if f"{_yoga[n]} ({_P[n]})" in _c['questions'][4]['alt']]==_cand,_c['id']
+print('600 mistakes, alternative readings and uncertainties; lagna degree, Moon-chart house and Moon-kendra candidates agree with stored charts')
