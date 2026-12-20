@@ -121,3 +121,14 @@ Reading only, grouped:
 Not drilled on purpose: timing, place and manner of death (pp. 114–115) and disease (pp. 115–116), sex of children (pp. 123–124), अक्षता and झारफुक (pp. 146–147), and the per-nakshatra character descriptions (pp. 157–166, still a draft with ślokas unchecked). These stay as reading, with the caution labels already in the week plan.
 
 Closed in C12: नीचभङ्ग राजयोग (pp. 153–155) had no exercise and now has a deck and chart exercises. The opening and closing prayers of §12.3 (pp. 134–135) are now cards.
+
+## Hand calculation, chapters 4–5 (added C13)
+
+New module हस्त-गणना अभ्यास (study/ganana.js) teaches Guruji's methods one checked step at a time:
+- घण्टा-मिनेट ↔ घडी-पला-विपला, using "५ ले गुणा, २ ले भाग" and its reverse (§4.1–4.2, pp. 38–40).
+- इष्टकाल by Guruji's वेलान्तर formula. The steps are: what to add (+०/+१२/+२४), the Gaurishankar sunrise, the rounded time difference, the subtraction, then × ५ ÷ २ (§4.3–4.6, pp. 40–54).
+- भयात, भभोग and the birth पाद from Pañcāṅga rows. The steps are: which case (१, २, or ३ for a क्षय nakshatra), the birth nakshatra, भयात, भभोग, then the पाद (§5.1–5.6, pp. 54–66).
+
+Guruji's worked examples come first (16 in all, each showing its printed answer and page). New problems are then generated and solved by the same rules. New इष्टकाल problems use 28 districts, with the Sūrya Pañcāṅga time difference stated inside each problem. The full district table is not published, and the four values the notes flag as doubtful are not used. study/test_ganana.py checks that all 16 examples reproduce the printed answers and that 1,500 generated problems agree with a separately written Python solver. It also checks that every step accepts the right answer (in Nepali digits) and refuses a wrong one, and covers storage, reload and overflow at 360/768/1440.
+
+Matrix after C13: exercised 90, lesson 11, partial 12, reading only 16, not drilled on purpose 13, front or back matter 7. Still reading only from chapters 4–5: ग्रह स्पष्ट from the almanac, चालन and लग्न स्पष्ट (pp. 69–79), which the Kundali calculator computes.

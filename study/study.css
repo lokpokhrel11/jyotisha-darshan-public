@@ -134,3 +134,25 @@
 .week-meta { font-size: .95rem; color: var(--s-muted); }
 #weeks .week-grid { margin-top: .6rem; }
 #weeks .card details { margin: .5rem 0; }
+
+/* हस्त-गणना अभ्यास */
+#ganana-study .g-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+#ganana-study .g-tabs button[aria-pressed="true"]{background:var(--s-navy);color:var(--s-cream);border-color:var(--s-navy)}
+#ganana-study .g-pick{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:.5rem 0 1rem}
+#ganana-study .g-pick select{max-width:100%}
+#ganana-study .g-given{background:var(--s-surface);border-left:3px solid var(--s-gold);padding:.6rem .8rem;border-radius:6px}
+#ganana-study .g-step{border:1px solid var(--s-line);border-radius:8px;padding:.5rem .8rem;margin:.8rem 0;min-width:0}
+#ganana-study .g-step legend{font-weight:600;padding:0 .3rem}
+#ganana-study .g-help{font-size:.92em;color:var(--s-muted);margin:.2rem 0 .5rem}
+#ganana-study .g-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}
+#ganana-study .g-f{display:flex;flex-direction:column;font-size:.9em}
+#ganana-study .g-f input{width:4.2em;min-height:44px;font-size:1.05rem;padding:.2rem .4rem}
+#ganana-study .g-c{display:flex;align-items:center;gap:.5rem;min-height:44px;width:100%;text-align:left}
+#ganana-study .g-c input{width:1.2rem;height:1.2rem;flex:none}
+#ganana-study .g-fb.ok{color:#2e6b3a}
+#ganana-study .g-fb.no{color:#9a3324}
+#ganana-study .g-t{border-collapse:collapse;margin:.4rem 0}
+#ganana-study .g-t th,#ganana-study .g-t td{border:1px solid var(--s-line);padding:.3rem .6rem;text-align:left}
+#ganana-study .g-book{font-size:.92em;color:var(--s-muted)}
+[data-theme="dark"] #ganana-study .g-fb.ok{color:#8fd19e}
+[data-theme="dark"] #ganana-study .g-fb.no{color:#f0a090}

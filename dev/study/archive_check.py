@@ -24,7 +24,7 @@ with sync_playwright() as pw:
    assert t.locator('[data-week]').count()==15
    assert t.locator('[data-ng-progress]').count()==12
    # The study-jump list was replaced by the contents column and picker (Claude continuation).
-   assert t.locator('#study-toc a').count()>=25 and t.locator('#study-picker option').count()>=25
+   assert t.locator('#study-toc a').count()>=26 and t.locator('#study-picker option').count()>=26
    t.goto('https://archive.test/practical/#F120')
    t.wait_for_selector('svg',timeout=10000)
    assert t.locator('textarea').count()==5
