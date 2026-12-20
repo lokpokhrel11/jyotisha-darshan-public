@@ -1,0 +1,176 @@
+[
+  {
+    "archive": "Jyotisha_Integration_01.zip",
+    "sha256": "8a22962809fe767aa03e06d66620f9e30787a7fa3e2af92307994f2fcaaa1377",
+    "members": 2,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_01_fixed.zip",
+    "sha256": "fce9fdea18399df58b5869941ac75d75fdbdbeed92bb39e749be26b4b530dae3",
+    "members": 2,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_02_cumulative.zip",
+    "sha256": "3bee588b4db0179f394cbaeb71bd9d4b087a805a1a365efbb9ce917d3c4ddb6e",
+    "members": 2,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_03_Dristi.zip",
+    "sha256": "50b7a1b268c41a5c8da793a4895333282c0e92ee9cebe7155d42a2b3559c0241",
+    "members": 3,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_03_cumulative.zip",
+    "sha256": "a59a7a5d4e019e5c19fc34c0f5637512a22f868efd6285df3c498c0ed4b75345",
+    "members": 2,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_04_cumulative.zip",
+    "sha256": "c4cfe7b8dec398768d3c514d6ce3a31df1ecb020eae17e5e058b487760e351c2",
+    "members": 3,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_05_cumulative.zip",
+    "sha256": "0893949f1f72e158b4fe14d3fd4de84e4a7c0e70fd01d73efc1311d81c673727",
+    "members": 3,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_06_cumulative.zip",
+    "sha256": "410cc951ac54ae193e63a05b545fad186b88d56dedec36e4a0264fc06f29d228",
+    "members": 4,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_07_cumulative.zip",
+    "sha256": "1ba1da792eb18da8d9b8064b23a5a9c84ad03371383660fdfb05bb1285fd85be",
+    "members": 4,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_08_cumulative.zip",
+    "sha256": "5c18023ebade1f7c581bbf884e32cb06a0ec0ca554a884144ba922d7f1c029b4",
+    "members": 4,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_09_cumulative.zip",
+    "sha256": "e2b0889d7fd2b25eb2c4e45e5c6938f7880809da1aaa68cc43625c4d3a53743e",
+    "members": 4,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_10_cumulative.zip",
+    "sha256": "221661b803ea8c94f287b99a21a836d2c89ec88cd7ff5a32e26b27bb0e8a210c",
+    "members": 4,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_11_cumulative.zip",
+    "sha256": "4b002053e6a1b5c1cdd796cb5b66bc7c3da063f1014cdb743f81193cdf179aa3",
+    "members": 4,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_12_cumulative.zip",
+    "sha256": "e46d85f6e6f651808813dd3165131ab1a48828d374824c68d17c38ea08919711",
+    "members": 4,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_13_cumulative.zip",
+    "sha256": "c35983e36b8b037979d88b21929d232fcdfae626e591d829fd64974bb894471d",
+    "members": 4,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_14_cumulative.zip",
+    "sha256": "af0d578cd533e30428c9f3f1d0611a8540b56a1ae48ec70889c22bc668609708",
+    "members": 4,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_15_cumulative.zip",
+    "sha256": "0cd61fc6bf0103d55a77f7f6134969fe205579675ea23f471f71fd202af13608",
+    "members": 5,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_16_cumulative.zip",
+    "sha256": "261305189ef545901c1f978521c9dd0fc9e51587b1d89e3b3ded681b4549602e",
+    "members": 6,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_17_cumulative.zip",
+    "sha256": "73e1cdbc3c854b68e9ed7227feee8ba9e13a678da94d3dc44a8f4833e7121bcd",
+    "members": 7,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_18_cumulative.zip",
+    "sha256": "2064fa3d8479c25a960f58e83fd16e18379c4882e51dbe56c23a5214a8d3bf0c",
+    "members": 8,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_19_cumulative.zip",
+    "sha256": "fbcb490a8a44d8190b5ce09f7d67580f12f30e2eb7685b348fc9e1b2732f1100",
+    "members": 9,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_20_cumulative.zip",
+    "sha256": "b42d751b96cea4ad5d4fce8ee46dbc45f4cdf5a90517379e66ee57408fb92bb7",
+    "members": 10,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_21_cumulative.zip",
+    "sha256": "208455ab9552c3fb381216f4b6a1ebcdbe2b4c74fe611b819cdced1567a26842",
+    "members": 11,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_22_cumulative.zip",
+    "sha256": "083aa20aaa97aeca9db1e3f9219af60398d22bf647f6c2aea776d1afc53f212a",
+    "members": 12,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_23_cumulative.zip",
+    "sha256": "ec5a02a4d489c425fea89275f4840b2743eb22617a7e28532c90a591a6348960",
+    "members": 13,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_24_cumulative.zip",
+    "sha256": "9c0f85e8f6f6b0fa78c121b3512eab6d46b497b6ee754b8e9e803366592e438b",
+    "members": 13,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_25_cumulative.zip",
+    "sha256": "676ad39f8e5c86903d059d762a9e641569db762d2f3b935b642b0d24ef0ccf6c",
+    "members": 14,
+    "crc": "OK"
+  },
+  {
+    "archive": "Jyotisha_Integration_26_cumulative.zip",
+    "sha256": "77d8d1fb991ed1ad99fe3cb5d32cc099edeb0a6372461ce6ec801435d0deed98",
+    "members": 16,
+    "crc": "OK"
+  },
+  {
+    "archive": "jyotisha-darshan-public-main.zip",
+    "sha256": "83cc2978e0dbfa8301559d47061d77946cd3f1d5ef8b9a50a929cb80d0a6c4e5",
+    "members": 277,
+    "crc": "OK"
+  }
+]
