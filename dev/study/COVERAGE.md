@@ -6,15 +6,17 @@ Edition: ज्योतिष शास्त्र: अध्ययन नो�
 
 ## Exam bank by verification state (2,366 IDs)
 
+Every exam ID has now been assigned a state.
+
 | State | Items | Meaning |
 | --- | ---: | --- |
 | Verified against a source table | 579 | Answer matches a table in the notes, read from the page image |
-| Verified by rule | 372 | Answer recomputed from a rule stated in the notes |
-| Labelled supplement | 997 | 864 fractional aspects and 133 house-lord templates, each shown to learners as supplementary |
-| Classical supplement | 28 | Not in the notes; standard classical values; no printed edition checked, so no citation is given |
-| Flagged open question | 17 | Answer says the point awaits confirmation |
-| Partially reviewed | 46 | General yoga and transit recall |
-| Not yet reviewed | 327 | Interpretive house (219) and planet-in-house (108) recall (chapters 7–10) |
+| Verified by rule | 434 | Answer recomputed from a rule stated in the notes (aspects, transit distances) |
+| Verified by reading | 166 | Card read against the source passage it depends on (§2.5, §7.1, ch. 8–12) |
+| Labelled supplement | 1,137 | 864 fractional aspects, 133 house-lord templates, 104 editorial planet-in-house prompts, 26 other items; each is shown to learners as supplementary or editorial |
+| Classical supplement | 29 | Not in the notes; standard classical values; no printed edition checked, so no citation is given |
+| Flagged open question | 19 | Answer says the point awaits confirmation (for example uncertain handwritten words) |
+| Partially matched | 2 | Tenth-house example taken from the earlier edition; page match pending |
 
 ### Checks behind the verified rows
 
@@ -42,6 +44,20 @@ The shared syllable data (`nakshatra-data.js`) also matches the notes' transcrip
 | 6c9eb62 | भावेश: लग्नेश-in-2nd item notes the uncertain सू/शु chart reading; द्वितीयेश in own house now gives Guruji's §10.1 reading instead of a generic template | pp. 94, 117 |
 | 93957c2 | पञ्च महापुरुष: third condition (no malefic aspect) added; kendra reference marked open; relabelled as Guruji's teaching | pp. 149, 152 §14.2 |
 
+## Interpretive review, 2026-12-20
+
+All 223 house cards were compared with the pages they rely on: 62 aspect cards recomputed, the rest read against Guruji's house chart (pp. 24–25), §7.1, chapter 8 (relations, property, siblings, home), chapter 9 (speech, ears, body), chapter 10 (effort, travel, vehicles, partnership, business, research, fortune ages), chapter 11 (education, twins, marriage, maṅgalika) and §12.5–12.6 (blessings, spiritual paths). Corrections:
+
+| Card | Change | Source |
+| --- | --- | --- |
+| r3-0 (5th house subjects) | Removed चिन्तन (belongs to the 1st); added गर्भाशय, पूर्वजन्म; उपदेश marked uncertain | pp. 24–25 |
+| r4-1 (6th house subjects) | ऋण and सैनिक marked as uncertain handwritten readings | pp. 25, 170 |
+| r2-12 (digbala in 4th) | Labelled classical supplement; not in the notes | search of the notes |
+| r3-9 (dasha for children) | Labelled supplement; no explicit rule in the notes | §11.1 |
+| ng-4-6, ng-4-8, ng-5-3, ng-5-8 (cards attributed to Guruji) | Rewritten to say only what §8.3, §8.5, §8.7, §10.8, §11.1 and §11.4 say; बुध–केतु in the 5th is काकबन्ध्या in the notes, not "delay"; added "not a definite prediction" | pp. 102–106, 121–128 |
+
+The 104 other planet-in-house prompts are editorial. The notes have no full planet-in-house table, as the panel already states.
+
 ## Open questions settled by owner direction (2026-12-20)
 
 The owner asked for these to be settled from outside sources. Each answer states its basis on the site.
@@ -62,7 +78,7 @@ The unticked (☐) questions for Guruji on pp. 168–171 remain open; the extrac
 
 ## Not yet covered
 
-- Interpretive recall for the 12 houses (219 items) and planets in houses (108 items) against chapters 7–10.
+- The 104 editorial planet-in-house prompts and 133 house-lord templates: keep as labelled practice, or replace with source-based items once the owner or Guruji supplies a planet-in-house table.
 - Page-by-page review of all 173 pages, including the 41 image placements, to build the teaching-level matrix (one row per teaching, exception, example and question). The 4,257 extracted blocks are extraction units, not teachings.
 - The 600 practical exercises against their cited pages (only selected rules are linked).
 - Chapters 12 (remedies), 13 (vāstu) and 15 (nakshatra descriptions), which have no interactive exercises yet.
