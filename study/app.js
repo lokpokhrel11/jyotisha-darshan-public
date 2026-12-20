@@ -24,7 +24,7 @@
     GROUPS = [
       { label: 'सुरु', items: [['dashboard', 'मेरो प्रगति'], ['revision', 'खोज र पुनरावृत्ति']] },
       { label: '१५ हप्ता', items: [['curriculum', 'सबै हप्ता']].concat(weekItems()) },
-      { label: 'स्मरण अभ्यास', items: [['rashi-study', 'द्वादश राशि'], ['graha-bala-study', 'ग्रहबल र ग्रहसम्बन्ध'], ['nakshatra-study', 'नक्षत्र तथा चरण'], ['yoga-study', 'ग्रह युति तथा योग'], ['dasha-study', 'दशा तथा अन्तर्दशा'], ['gochar-study', 'गोचर']] },
+      { label: 'स्मरण अभ्यास', items: [['rashi-study', 'द्वादश राशि'], ['graha-bala-study', 'ग्रहबल र ग्रहसम्बन्ध'], ['nakshatra-study', 'नक्षत्र तथा चरण'], ['yoga-study', 'ग्रह युति तथा योग'], ['dasha-study', 'दशा तथा अन्तर्दशा'], ['gochar-study', 'गोचर'], ['upaya-study', 'ग्रहशान्ति र उपाय'], ['vastu-study', 'वास्तु'], ['nakkosh-study', 'नक्षत्र कोश']] },
       { label: '१२ भाव', items: HOUSE.map((h, i) => [`bhava-study-${i + 1}`, `${ne(i + 1)}. ${h} भाव`]) },
       { label: 'परीक्षा र स्रोत', items: [['bhava-exam', 'सम्पूर्ण पाठ्यक्रम परीक्षा'], ['source-audit', 'स्रोत स्थिति']] }
     ];

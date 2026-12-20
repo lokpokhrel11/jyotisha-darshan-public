@@ -86,3 +86,13 @@ The unticked (☐) questions for Guruji on pp. 168–171 remain open; the extrac
 ## How to reproduce
 
 Privately, outside the checkout: run `practical/extract.py` with PyMuPDF 1.26.6 on the PDF (reproduces 4,257 blocks, 74 review entries), then `dev/study/workbook.py`. The table checks are small scripts that compare the exam bank, exposed through the test-only hook in `study/test.py`, with tables transcribed from the page images. They and their transcriptions are kept with the private review files.
+
+## Chapters 12, 13 and 15 (added C11)
+
+| Chapter | Pages | Exercise | Cards | Chart exercises | Basis |
+|---|---|---|---|---|---|
+| १२ ग्रहशान्ति र उपाय | 132–144, 169 | upaya-study | 42 | 30 | Guruji's table (japa: Guruji primary, common text noted) |
+| १३ वास्तु | 144–147 | vastu-study | 29 | 30 | Guruji (directions by planet, §3.7; 8th-house rule §8.7) |
+| १५ नक्षत्र कोश | 155–157 | nakkosh-study | 84 | 30 | Classical summary table (देवता, स्वभाव, मुख); गण/नाडी/योनि from pp.66–67 |
+
+Still open from the notes themselves: the toilet direction (p.146) and the prayer mantras for शुक्र and मङ्गल (p.135) are not given in the source, so no card claims them. Interpretive cards on nakshatra character and vāstu are labelled as tendencies or tradition, not as predictions or building advice.

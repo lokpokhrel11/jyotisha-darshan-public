@@ -26,7 +26,8 @@ with sync_playwright() as p:
   expected=(h-1+(d-1)*(1 if direction=='out' else -1))%12+1 if full else {3:25,10:25,4:75,8:75,5:50,9:50}[d]
   assert int(x['a'])==expected
  print('2366 IDs, 1934 distinct prompts, consistent duplicate answers, 1176 computed aspect answers passed')
- assert t.locator('.sample').count()==27
+ assert t.locator('.sample:not(.chart-sim)').count()==27
+ assert t.locator('.chart-sim').count()==3
  assert t.locator('[data-week]').count()==15
  assert t.evaluate("new Set([...document.querySelectorAll('[id]')].map(x=>x.id)).size===document.querySelectorAll('[id]').length")
  assert t.evaluate("""[...document.querySelectorAll('input,select')].every(e=>e.labels.length||e.hasAttribute('aria-label'))""")
@@ -35,7 +36,7 @@ with sync_playwright() as p:
  for w in [360,390,768,1440]:
   t.set_viewport_size(dict(width=w,height=850))
   t.evaluate("document.querySelectorAll('details').forEach(e=>e.open=true)")
-  t.wait_for_selector('.sample svg')
+  t.wait_for_selector('.sample:not(.chart-sim) svg')
   t.evaluate('document.fonts.ready')
   overflow=t.evaluate('''()=>[...document.querySelectorAll('body *')].filter(e=>!e.closest('table')&&e.getBoundingClientRect().right>innerWidth+1).map(e=>e.outerHTML.slice(0,80))''')
   assert t.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,overflow[:5])
@@ -59,8 +60,9 @@ with sync_playwright() as p:
    }
   }
  }
- if(count!==1190)throw Error('count '+count)
- return count+' card cycles passed'
+ const extra=(window.JDChapterDecks&&window.JDChapterDecks.count)||0
+ if(count!==1190+extra)throw Error('count '+count)
+ return count+' card cycles passed (1190 original + '+extra+' in chapters 12, 13, 15)'
  }'''))
  print(t.evaluate('''()=>{
  for(let h=1;h<=12;h++){
@@ -126,7 +128,7 @@ with sync_playwright() as p:
  t.wait_for_selector('#week-12[open]')
  t.wait_for_selector('.sample',state='attached')
  assert t.evaluate('''()=>{
-  for(const reader of document.querySelectorAll('.sample')){
+  for(const reader of document.querySelectorAll('.sample:not(.chart-sim)')){
    if(reader.querySelector('select').options.length!==10)return false
    const select=reader.querySelector('select')
    select.selectedIndex=9;select.dispatchEvent(new Event('change'))
@@ -175,4 +177,14 @@ with sync_playwright() as p:
   if link.startswith(url+'study/#'):
    assert t.evaluate("id=>!!document.getElementById(id)",link.split('#')[1]),link
  print('Local link destinations and study fragment IDs passed')
+ # Chapter 12, 13 and 15 chart exercises: every case option reveals worked steps.
+ t.goto(url+'study/#upaya-study')
+ t.wait_for_selector('.chart-sim select option',state='attached')
+ print(t.evaluate('''()=>{let n=0
+  for(const sim of document.querySelectorAll('.chart-sim')){
+   const sel=sim.querySelector('select'),btn=sim.querySelector('[data-sim-show]'),ol=sim.querySelector('[data-sim-steps]')
+   for(let i=0;i<sel.options.length;i++){sel.selectedIndex=i;sel.dispatchEvent(new Event('change'))
+    if(!ol.hidden)throw Error('steps visible before reveal')
+    btn.click();if(ol.hidden||ol.children.length<4)throw Error(sel.value);btn.click();n++}}
+  return n+' chapter chart exercises reveal worked steps'}'''))
  assert not errors,errors

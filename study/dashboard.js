@@ -15,7 +15,7 @@ function updateProgress(){
  const written=Object.keys(answers).filter(k=>/^F\d{3}-[1-5]$/.test(k)&&String(answers[k]).trim()).length
  const targets=[]
  let known=0,missed=0,reverse=0
- for(const module of ['graha-bala','nakshatra','rashi','yoga','dasha','gochar',
+ for(const module of ['graha-bala','nakshatra','rashi','yoga','dasha','gochar','upaya','vastu','nakkosh',
  ...Array.from({length:12},(_,i)=>['study-bhava'+(i+1),'navagraha-'+(i+1),'lord-'+(i+1)]).flat()]){
   const ratings=readState('jd-'+module+'-v1')
   const house=module.match(/(\d+)$/)?.[1]
@@ -69,7 +69,7 @@ function updateProgress(){
   links.append(button)
  }
  if(!links.children.length)links.textContent='अहिले छुटेका कार्ड वा परीक्षा प्रश्न छैनन्।'
- const metrics=[['पूरा हप्ता',completed,15],['सम्झिएका कार्ड',known,1190],['लेखिएका उत्तर',written,600]]
+ const metrics=[['पूरा हप्ता',completed,15],['सम्झिएका कार्ड',known,1190+((window.JDChapterDecks&&window.JDChapterDecks.count)||0)],['लेखिएका उत्तर',written,600]]
  dashboard.innerHTML=metrics.map(([title,n,total])=>`<label>${title} · ${n}/${total}<progress max="${total}" value="${n}"></progress></label>`).join('')+
  `<p>कार्ड पुनरावृत्ति ${missed} · उल्टो अभ्यास ${reverse} · परीक्षा सही ${sum('correct')}/${sum('total')}</p>
  <a href="${next?'#week-'+next.dataset.week:'#bhava-exam'}">${next?'हप्ता '+next.dataset.week+' खोल्नुहोस्':'परीक्षा दिनुहोस्'}</a> · <a href="../practical/">चिना अभ्यास</a>`
