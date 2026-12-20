@@ -2,7 +2,7 @@ const el=id=>document.getElementById(id)
 const num=n=>Number(n).toLocaleString('ne-NP')
 const norm=t=>t.normalize('NFC').replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c)).toLowerCase()
 const file=async name=>(await fetch(name+'.json')).json()
-const [catalog,pages,extra]=await Promise.all(['catalog','pages','extra'].map(file))
+const [catalog,pages,extra,conditions]=await Promise.all(['catalog','pages','extra','conditions'].map(file))
 const dbKey='jd.source35'
 let state={}, items=[],results=[],current,images
 function warning(){el('status').textContent='टिप्पणी सुरक्षित हुन सकेन। डाउनलोड गरेर राख्नुहोस्।'}
@@ -11,6 +11,7 @@ function save(patch){
  state[current.key]={...state[current.key],...patch}
  try{localStorage.setItem(dbKey,JSON.stringify(state))}catch{warning()}
 }
+const conditionLinks=new Map(conditions.map((x,i)=>[x.id,'./?set=conditions&case='+x.case+'#'+(i%3+1)]))
 const controls=['query','page','kind','marked']
 const byKey=new Map(extra.map((e,i)=>[e.id,i+1]))
 for(const p of catalog)el('page').add(new Option(num(p.page),p.page))
@@ -64,7 +65,7 @@ function show(i){
  if(q){
   const c=catalog[page-1]
   node('p',current.status,lesson)
-  if(!key.startsWith('R'))node('p',num(c.tables)+' तालिका · '+num(c.images)+' मूल चित्र',lesson)
+  if(/^N[0-9]/.test(key))node('p',num(c.tables)+' तालिका · '+num(c.images)+' मूल चित्र',lesson)
   node('p',a,solution)
  }else if(kind==='तालिका'&&head.length&&content.filter(Boolean).length>=2){
   const first=content.findIndex(Boolean)
@@ -81,7 +82,18 @@ function show(i){
   el('practice').hidden=true
  }
  link('पृष्ठको अभ्यास','./#'+page)
- for(const ref of (current.extra||[]))link(ref,'./?set=extra#'+byKey.get(ref))
+ if(current.case)link(current.case+' · चिना','../../practical/#'+current.case)
+ if(current.kind==='श्लोक तुलना')link('संस्करण','editions.html')
+ const related=current.extra||[]
+ for(const ref of related.filter(r=>byKey.has(r)))link(ref,'./?set=extra#'+byKey.get(ref))
+ const cases=related.filter(r=>conditionLinks.has(r))
+ if(cases.length){
+  const chooser=node('select','',el('jump'))
+  chooser.setAttribute('aria-label','सम्बन्धित चिना अभ्यास')
+  chooser.add(new Option('सम्बन्धित चिना अभ्यास ('+num(cases.length)+')',''))
+  for(const id of cases)chooser.add(new Option(id,conditionLinks.get(id)))
+  chooser.onchange=()=>{if(chooser.value)location.assign(chooser.value)}
+ }
  el('original').hidden=!images
  el('original').open=kind==='मूल चित्र'
  if(el('original').open)photo()
@@ -115,7 +127,7 @@ el('download').onclick=()=>{
  a.click()
  setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
-const publicItems=[...pages,...extra].map((e,i)=>({...e,key:e.id||'N'+(i+1),kind:e.topic,ids:e.ref.split(' '),page:+e.ref.slice(1,4)}))
+const publicItems=[...pages,...extra,...conditions].map((e,i)=>({...e,key:e.id||'N'+(i+1),kind:e.topic,ids:e.ref.split(' '),page:+e.ref.slice(1,4)}))
 function loadSource(data){
  if(data.source!=='aa12309346ba0ace849ea98415f1e5b82a1324bcf8b6c470273f894f495e031b'||data.images.length!==173||new Set(data.units.flatMap(x=>x.ids)).size!==4257)throw Error()
  images=data.images

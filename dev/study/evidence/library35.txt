@@ -1,0 +1,4 @@
+All 481 extra prompts and answer visibility match the dataset
+794 table rows have active recall with reveal
+Private import, exercise filters, page image, notes, bookmarks, image count and 360/390/768/1440 widths passed
+120 conditional case routes, 360 reveals and editions layout passed

@@ -9,6 +9,8 @@ grid=read(root/'grid.json')
 assert data['sha256']=='aa12309346ba0ace849ea98415f1e5b82a1324bcf8b6c470273f894f495e031b'
 rows={r['ID']:r for r in csv.DictReader((root/'academic-review.csv').open(encoding='utf-8-sig'))}
 extra=read(Path('study/notes/extra.json'))
+from charts35 import build
+extra+=build(rows)
 links=collections.defaultdict(list)
 for i,e in enumerate(extra,1):
     for k in e['ref'].split():

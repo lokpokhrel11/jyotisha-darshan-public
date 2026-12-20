@@ -1,0 +1,28 @@
+158.003 BJ 16.01ab BS 100.01ab surūpaḥ svarūpaḥ
+159.003 BJ 16.01cd BS 100.01cd bharaṇīṣu bharaṇīṣu
+160.003 BJ 16.02ab BS 100.02ab kṛttikāsu kṛttikāsu
+161.003 BJ 16.02cd BS 100.02cd sthira.matiḥ sthiraḥ
+162.002 BJ 16.03ab BS 100.03ab mṛge mṛge
+163.001 BJ 16.03cd BS 100.03cd garvitaḥ caṇḍa
+164.001 BJ 16.04 BS 100.04 punarvasau punarvasau
+165.001 BJ 16.05ab BS 100.05ab saṃsṛtaḥ saṃśritaḥ
+166.003 BJ 16.05cd BS 100.05cd sarva.bhakṣa bhakṣakṣya
+158.013 BJ 16.06ab BS 100.06ab bhṛtya.dhano bhṛtya^dhanī
+159.012 BJ 16.06cd BS 100.06cd bhāgye bhāgye
+160.013 BJ 16.07ab BS 100.07ab dvitīya.phālgunyām dvitīyaphalgunyām
+161.012 BJ 16.07cd BS 100.07cd ghṛṇī +aghṛṇī
+162.010 BJ 16.08ab BS 100.08ab bhavati citrāyām
+163.011 BJ 16.08cd BS 100.08cd kṛpāluḥ tṛṣāluḥ
+164.010 BJ 16.09ab BS 100.09ab īrṣyur īrṣur
+165.010 BJ 16.09cd BS 100.09cd videśa.vāsī videśavāsī
+166.013 BJ 16.10ab BS 100.10ab jyeṣṭhāsu jyeṣṭhāsu
+158.021 BJ 16.10cd BS 100.10cd na.hiṃsraḥ na hiṃsraḥ
+159.021 BJ 16.11ab BS 100.11ab mānī vīro
+160.021 BJ 16.11cd BS 100.11cd vaiśve vaiśve
+161.021 BJ 16.12ab BS 100.12ab chravaṇe śravaṇe
+162.018 BJ 16.12cd BS 100.12cd śūro śūra
+163.019 BJ 16.13ab BS 100.13ab vyasanī vyasanī
+164.019 BJ 16.13cd BS 100.13cd dvi.ganaḥ udvignaḥ
+165.020 BJ 16.14ab BS 100.14ab dvitīyāsu dvitīyāsu
+166.022 BJ 16.14cd BS 100.14cd pauṣṇe pauṣṇe
+27 paired passage markers plus chapter names, deity, tithi, karana, planetary categories, aspects and taste markers passed

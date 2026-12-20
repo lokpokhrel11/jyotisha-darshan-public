@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     t.wait_for_function("document.querySelector('#category').value==='खुला प्रश्न'")
     t.goto(root+'library.html')
     t.wait_for_selector('#pick option',state='attached')
-    assert t.locator('#pick option').count()==len(bank)+173
+    assert t.locator('#pick option').count()==len(bank)+173+360
     check()
     t.fill('#query','P062.005')
     assert t.locator('#pick option').count()
@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     t.set_input_files('#input',str(private/'source35.json'))
     t.wait_for_function("document.querySelector('#status').textContent.startsWith('निजी पाठ')",timeout=60000)
     n=len(json.load(open(private/'library.json'))['units'])
-    assert t.locator('#pick option').count()==n+len(bank)+173
+    assert t.locator('#pick option').count()==n+len(bank)+173+360
     t.select_option('#kind','तालिका')
     check()
     count=t.evaluate("""()=>Array.from(document.querySelector('#pick').options,opt=>{
@@ -77,5 +77,24 @@ with sync_playwright() as pw:
     assert t.locator('#pick option').count()==41
     assert not errors,errors
     print('Private import, exercise filters, page image, notes, bookmarks, image count and 360/390/768/1440 widths passed')
+    rules=json.loads(Path('study/notes/conditions.json').read_text())
+    for i in range(120):
+        ident=f'F{i+1:03}'
+        t.goto(root+'?set=conditions&case='+ident)
+        t.wait_for_selector('#list option',state='attached')
+        outcomes=t.evaluate("""()=>Array.from(document.querySelector('#list').options,opt=>{
+            const el=id=>document.getElementById(id)
+            el('list').value=opt.value;el('list').dispatchEvent(new Event('change'))
+            if(!el('answer').hidden)throw Error('visible')
+            el('show').click()
+            if(el('answer').hidden)throw Error('invisible')
+            return [el('question').textContent,el('reason').textContent]
+        })""")
+        assert outcomes==[[r['q'],r['a']] for r in rules[i*3:i*3+3]]
+    check()
+    t.goto(root+'editions.html')
+    check()
+    assert not errors,errors
+    print('120 conditional case routes, 360 reveals and editions layout passed')
     b.close()
 http.shutdown()

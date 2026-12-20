@@ -3,15 +3,16 @@ const ne=n=>n.toLocaleString('ne-NP')
 const caseId=new URLSearchParams(location.search).get('case')
 const applied=/^F(00[1-9]|0[1-9]\d|1[01]\d|120)$/.test(caseId)
 const params=new URLSearchParams(location.search)
+const conditional=params.get('set')==='conditions'&&applied
 const extra=!applied&&params.get('set')==='extra'
-const key='jd.pageReview.1'+(applied?caseId:extra?'.extra':'')
+const key='jd.pageReview.1'+(conditional?'rules.'+caseId:applied?caseId:extra?'.extra':'')
 const entry=n=>extra?pages[n-1].id:n
 const pageRef=n=>'P'+String(n).padStart(3,'0')+'.'
 const warn=()=>$('warning').textContent='भण्डारण उपलब्ध छैन। आफ्नो उत्तर छुट्टै राख्नुहोस्।'
 let state={},sources=[],ids=[],page
 try{state=JSON.parse(localStorage.getItem(key))||{}}catch{warn()}
 let pages
-try{pages=await (await fetch(applied?'applied.json':extra?'extra.json':'pages.json')).json()}catch(e){
+try{pages=await (await fetch(conditional?'conditions.json':applied?'applied.json':extra?'extra.json':'pages.json')).json()}catch(e){
  $('progress').textContent='पृष्ठ खुलेन। फेरि प्रयास गर्नुहोस्।'
  throw e
 }
@@ -34,6 +35,7 @@ if(extra){
  document.querySelector('main>p').textContent='अध्ययन नोटका तालिका, हिसाब र फरक मतलाई तुलना गर्नुहोस्। प्रश्न सम्पादकीय हुन्। खुला प्रश्नका उत्तरले प्रमाणको सीमा जनाउँछन्। परम्परागत व्याख्या वैज्ञानिक प्रमाण होइन।'
  $('filter').hidden=false
  for(const t of new Set(pages.map(x=>x.topic)))$('category').add(new Option(t,t))
+ if(params.has('verses'))$('category').value='श्लोक तुलना'
  if(params.has('open'))$('category').value='खुला प्रश्न'
  $('category').onchange=search
  $('find').value=params.get('page')||''
@@ -81,9 +83,15 @@ function draw(n){
   }
  }else if(!applied){
   const a=document.createElement('a')
-  a.href='?set=extra&page='+n
-  a.textContent='यस पृष्ठसँग सम्बन्धित थप अभ्यास खोज्नुहोस्'
+  a.href='library.html?page='+n
+  a.textContent='यस पृष्ठको स्रोत र अभ्यास'
   $('related').append(a)
+ }
+ if(extra&&lesson.topic==='श्लोक तुलना'){
+  const anchor=document.createElement('a')
+  anchor.href='editions.html'
+  anchor.textContent='संस्करण विवरण'
+  $('related').append(anchor)
  }
  $('list').value=n
  $('prev').disabled=n===ids[0]

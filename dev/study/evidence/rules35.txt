@@ -1,0 +1,1 @@
+360 chart checks from longitudes {'single ruler': 31, 'neither': 86, 'other': 110, 'boundary': 20, 'dual ruler': 89, 'broad only': 22, 'both flanks': 10, 'strict': 12}
