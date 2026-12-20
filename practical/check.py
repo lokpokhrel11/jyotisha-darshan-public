@@ -4,7 +4,7 @@ flags=swe.FLG_SIDEREAL|swe.FLG_MOSEPH|swe.FLG_SPEED
 data=json.load(open('practical/cases.json'))
 rows=data['cases']
 assert len(set(x['date'] for x in rows))==120
-assert len(set(q['id'] for x in rows for q in x['questions']))==360
+assert len(set(q['id'] for x in rows for q in x['questions']))==600
 assert all(sum(x['h']==i for x in rows)==10 for i in range(1,13))
 def moon(t):return swe.calc_ut(t,1,flags)[0][0]
 def boundary(t,angle):
@@ -54,3 +54,18 @@ for x in rows:
  assert data['P'][[3,6,4,2,1,4,6,3,5,7,7,5][(x['sign'][0]+x['h']-1)%12]]==x['questions'][0]['key']
 assert max(errors)<.0001
 print('120 dates, weekdays, sunrise, D1/D9, pada, Vimshottari lord, balance and antar, house keys passed. Max angular difference in degrees',max(errors))
+single_count=yoga_count=0
+for x in rows:
+ q=x['questions']
+ assert [r['level'] for r in q]==[1,2,3,2,3]
+ assert all(r['refs'] and len(r['hints'])==2 and r['answer'] for r in q)
+ vacant=min(set(range(1,13))-set(x['house'][1:]),key=lambda h:(h-x['h'])%12)
+ assert f'खाली भाव {vacant} हो' in q[3]['answer'][0]
+ single=(x['sign'][0]+vacant-1)%12 in (3,4)
+ assert single==('अर्को राशि छैन' in q[3]['answer'][1])
+ single_count+=single
+ for i,(name,signs) in enumerate(zip(['रुचक','भद्र','हंस','मालव्य','शश'],[{0,7,9},{2,5},{8,11,3},{1,6,11},{9,10,6}]),3):
+  expected=x['house'][i]%3==1 and x['sign'][i] in signs
+  assert expected==any(a.startswith(name+'को') for a in q[4]['answer'])
+  yoga_count+=expected
+print('120 empty-house choices,',single_count,'single-ruler exceptions, 600 yoga eligibility checks,',yoga_count,'preliminary candidates')

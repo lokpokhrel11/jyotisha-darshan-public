@@ -1,3 +1,4 @@
+import {extend,topics as keywords} from './lessons.mjs'
 import fs from 'node:fs'
 const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8').trim()
 const save=(f,v)=>fs.writeFileSync(new URL(f,import.meta.url),v)
@@ -64,9 +65,22 @@ const cases=JSON.parse(read('births.json')).map((b,i)=>{
  exchange?'दुई भिन्न भावेशले एकअर्काको राशि लिएकाले परिवर्तन योगको आधार छ।':'भिन्न स्वामीको पारस्परिक राशि साटासाट छैन। युतिलाई परिवर्तन योग नमान्नुहोस्।',
  'अभ्यास मितिमा '+reviewPair+'। लग्नबाट गुरु भाव '+go(5)+' र शनि भाव '+go(7)+' मा। '+([5,7].some(n=>go(n)===h+1||aspects(n,go(n)).includes(h+1))?'कम्तीमा एक गोचर ग्रह भावमा छ वा यसलाई हेर्छ। यसलाई समीक्षा गर्ने अवसरका रूपमा लिन सकिन्छ।':'दुवैको स्थिति वा पूर्ण दृष्टिले यो भाव सिधै छुँदैन। यसलाई निषेध नमान्नुहोस्।')] }
  ].map((q,n)=>({...q,id:id+'-'+(n+1),level:n+1}))
+ extend({P,S,h,house,lord,sign,id,questions,occupants,incoming,outgoing,list,years,m,ad,f})
  return {...b,id,h:h+1,title,name,situation,sign,nav,house,outgoing,dasha,reviewPair,balance,questions}
 })
 save('cases.json',JSON.stringify({P,S,cases},null,1))
-const rows=cases.map(x=>['सम्पादकीय अभ्यास','topics.txt L'+x.h,x.situation,x.title,x.id,x.questions.map(q=>q.id).join(', '),'1–3','cases.json '+x.id+' questions[].answer','मस्यौदा','कारक र व्याख्या जाँच बाँकी'])
-rows.unshift(['गुरुजीका कक्षामा आधारित अध्ययन नोट','1–135','स्रोत अप्राप्त','सबै','—','—','—','—','अपूर्ण','प्रत्येक शिक्षाको पहिचान बाँकी'])
+const descriptions={
+ 'P034.005–006':'मङ्गल र बृहस्पतिको विशेष दृष्टि',
+ 'P035.032–034':'सात ग्रहका पूर्ण दृष्टि · राहु–केतुको अर्थ खुला',
+ 'P089.004–005':'ग्रहको स्थिति र सम्बन्ध',
+ 'P068.018':'जन्म नक्षत्र र महादशा',
+ 'P069.001–003':'दशा शेषको अनुपात',
+ 'P081.001–003':'अन्तर्दशाको अवधि',
+ 'P089.006–010':'खाली भाव र एकराशि स्वामीको अपवाद',
+ 'P149.002–010':'पञ्च महापुरुष योगका सर्त र सीमा',
+ 'P150.001–021':'योग तालिका (पृ. १५०–१५१)'
+}
+const source='ज्योतिष अध्ययन नोट · 173 पृष्ठ'
+const rows=cases.flatMap(x=>x.questions.flatMap(q=>q.refs.map(ref=>[source,ref,descriptions[ref]||keywords[x.h-1],x.title,x.id,q.id,q.level,'cases.json '+q.id+' answer','आंशिक','सम्पादकीय प्रयोग · सम्पूर्ण उत्तरको स्रोत होइन'])))
+for(let i=1;i<=173;i++)rows.push([source,'P'+String(i).padStart(3,'0'),'पृष्ठको पूर्ण समीक्षा बाँकी','—','—','—','—','—','अपूर्ण','चित्र र पाठ जाँच्ने'])
 save('coverage.csv','\ufeff'+[['Source','Location','Teaching or prompt','House','Case','Questions','Levels','Worked answers','Status','Issue'],...rows].map(r=>r.map(v=>'"'+v+'"').join(',')).join('\n'))

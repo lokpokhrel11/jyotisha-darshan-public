@@ -40,3 +40,26 @@ with open('review.html','w') as f:
   f.write('<article data-kind="'+r[6]+'"><small>'+html.escape(' · '.join(filter(None,[r[0],*r[3:6]])))+'</small><br>'+html.escape(r[7])+'</article>')
  f.write('''<script>const a=[...document.querySelectorAll('article')],q=document.querySelector('input'),k=document.querySelector('select');function filter(){let n=0;for(let e of a){e.hidden=!!((k.value&&k.value!==e.dataset.kind)||!e.textContent.includes(q.value));if(!e.hidden)n++}document.querySelector('output').value=n}q.oninput=k.onchange=filter;filter()</script></html>''')
 print(len(rows),'text blocks',len(set(r[2] for r in rows)),'pages with text',sum(len(p['images']) for p in pages),'image placements',sum(r[6]=='खुला प्रश्न' for r in rows),'checkbox blocks')
+# Join private source fragments to the public question index.
+from collections import defaultdict
+links=defaultdict(list)
+with open(Path(__file__).with_name('coverage.csv'),encoding='utf-8-sig') as f:
+ for row in list(csv.reader(f))[1:]:
+  if row[4]=='—':continue
+  pg,suffix=row[1].split('.')
+  a,*z=suffix.split('–')
+  for i in range(int(a),int(z[0] if z else a)+1):
+   links[f'{pg}.{i:03}'].append(row)
+assert links.keys()<=set(r[0] for r in rows)
+assert len({r[5] for group in links.values() for r in group})==600
+with open('matrix.csv','w',encoding='utf-8-sig') as f:
+ w=csv.writer(f)
+ w.writerow('ID Source Page Chapter Section LocalBadge CandidateKind ExtractedText Case Question Level Answer Status Issue'.split())
+ for r in rows:
+  if r[0] in links:
+   ref=links[r[0]]
+   for i in range(3):r[8+i]=' '.join(dict.fromkeys(item[4+i] for item in ref))
+   r[11]='cases.json → cases[].questions[] → id → answer'
+   r[12]='आंशिक सन्दर्भ'
+  w.writerow(r)
+print(len(links),'referenced blocks including table headings and continuations')

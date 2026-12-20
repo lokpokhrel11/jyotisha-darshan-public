@@ -38,7 +38,7 @@ with sync_playwright() as p:
   t.evaluate('document.fonts.ready')
   assert t.evaluate('document.documentElement.scrollWidth<=innerWidth'),w
   assert t.locator('svg[aria-label]').count()==2
-  assert t.get_by_role('textbox').count()==3
+  assert t.get_by_role('textbox').count()==5
   print(w,'case layout, labels, search and house navigation passed')
   t.fill('textarea','तर्क')
   t.click('#rev')
@@ -81,4 +81,4 @@ with sync_playwright() as p:
     return true
   }''',x),x['id']
  assert not errors,errors
- print('120 cases, 360 hidden solutions, hints and reveals, 360 choice outcomes, no page errors')
+ print('120 cases, 600 hidden solutions, hints and reveals, 360 choice outcomes, no page errors')

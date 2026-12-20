@@ -6,4 +6,4 @@ Local anchor destinations, preview answer marking and reshuffle passed
 768 case layout, labels, search and house navigation passed
 1440 case layout, labels, search and house navigation passed
 Progress and revision passed
-120 cases, 360 hidden solutions, hints and reveals, 360 choice outcomes, no page errors
+120 cases, 600 hidden solutions, hints and reveals, 360 choice outcomes, no page errors
