@@ -20,6 +20,7 @@ if __name__=='__main__':
     page.route('**/v2/app.js',lambda r:r.fulfill(body=pathlib.Path('kundali/assets/v2/app.js').read_text()+'''
     window.generateCases=async()=>{
       const rows=[]
+      const sample=await computeChart({mode:'auto',calendar:'ad',date:'2026-04-14',time:'12:00:00',zone:'Asia/Kathmandu',lat:'27.7172',lon:'85.3240',ayan:'lahiri',node:'mean',riseMode:'auto'},'काठमाडौँ')
       for(let i=0;rows.length<120 && i<3000;i++){
         const h=Math.floor(rows.length/10), slot=rows.length%10
         const date=isoDate(new Date(Date.UTC(1987,0,1+((i*137)%6701))))
@@ -33,7 +34,7 @@ if __name__=='__main__':
         if(slot>=7&&s[rulers[target]+1]===d9Sign(a[rulers[target]+1]))continue
         if(calendars({calendar:'bs',bsDate:dates.bs}).ad!==date)throw Error(date)
         const step=Math.floor(a[2]/padaSize)
-        rows.push({date,time,bs:dates.bs,weekday:weekdays[new Date(dates.day).getUTCDay()],sunrise:formatClockAscii(rise.local),ishta:duration(rise.elapsed),a,nak:nakshatras[Math.floor(step/4)].name,pada:step%4+1,elapsed:period.elapsed,total:period.total})
+        rows.push({transit:sample.position,date,time,bs:dates.bs,weekday:weekdays[new Date(dates.day).getUTCDay()],sunrise:formatClockAscii(rise.local),ishta:duration(rise.elapsed),a,nak:nakshatras[Math.floor(step/4)].name,pada:step%4+1,elapsed:period.elapsed,total:period.total})
       }
       return rows
     }''',content_type='text/javascript'))

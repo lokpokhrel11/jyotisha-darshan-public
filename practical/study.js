@@ -34,6 +34,7 @@ function render(){
  }
  view.innerHTML=`<a href="#H${x.h}">← ${x.title} भाव</a> <button id="star">★ चिनो</button><button id="rev">पुनरावृत्ति</button>
  <h2>${x.situation}</h2><section>वि.सं. ${x.bs} · ई.सं. ${x.date} · ${x.weekday} · ${x.time}<br>काठमाडौँ 27.7172°N 85.3240°E · Asia/Kathmandu UTC+05:45<br>सूर्योदय ${x.sunrise} · इष्टकाल ${x.ishta}<br>लग्न ${S[x.sign[0]]} · जन्मराशि ${S[x.sign[2]]} · ${x.nak} चरण ${x.pada}<br>महादशा / अन्तर्दशा ${x.dasha} · महादशा शेष ${x.balance} वर्ष
+ <details><summary>अभ्यास मिति · 2026-04-14 · 12:00 NPT</summary>गुरु ${S[Math.floor(x.transit[5]/108000000)]} · शनि ${S[Math.floor(x.transit[7]/108000000)]} · दशा / अन्तर्दशा ${x.reviewPair}</details>
  <div class="grid">${chart(x,x.sign,'D1 · जन्मकुण्डली')}${chart(x,x.nav,'D9 · नवांश')}</div>
  <table><thead><tr><th>ग्रह</th><th>D1 राशि</th><th>भाव</th><th>D9</th><th>दृष्टि → भाव</th></tr></thead><tbody>${P.map((p,i)=>`<tr><th>${p}</th><td>${S[x.sign[i]]} ${(x.a[i]%108000000/3600000).toFixed(4)}°</td><td>${x.house[i]}</td><td>${S[x.nav[i]]}</td><td>${x.outgoing[i].join(', ')||'—'}</td></tr>`).join('')}</tbody></table>
  <details><summary>सबै भावमा आउने पूर्ण दृष्टि</summary>${houses.map(c=>c.title+' ← '+(P.filter((_,n)=>x.outgoing[n].includes(c.h)).join(', ')||'छैन')).join('<br>')}</details></section>
