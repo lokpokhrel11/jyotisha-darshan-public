@@ -131,3 +131,6 @@
 #weeks label:has(> input[type=checkbox]) { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; font-weight: 600; cursor: pointer; }
 #weeks input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--s-navy); margin: 0; }
 @media (min-width: 1024px) { #study-main { margin: 0; } }
+.week-meta { font-size: .95rem; color: var(--s-muted); }
+#weeks .week-grid { margin-top: .6rem; }
+#weeks .card details { margin: .5rem 0; }
