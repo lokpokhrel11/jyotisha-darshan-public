@@ -81,6 +81,6 @@ const descriptions={
  'P150.001–021':'योग तालिका (पृ. १५०–१५१)'
 }
 const source='ज्योतिष अध्ययन नोट · 173 पृष्ठ'
-const rows=cases.flatMap(x=>x.questions.flatMap(q=>q.refs.map(ref=>[source,ref,descriptions[ref]||keywords[x.h-1],x.title,x.id,q.id,q.level,'cases.json '+q.id+' answer','आंशिक','सम्पादकीय प्रयोग · सम्पूर्ण उत्तरको स्रोत होइन'])))
+const rows=cases.flatMap(x=>x.questions.flatMap(q=>q.refs.map(ref=>[source,ref,descriptions[ref]||(ref===x.questions[0].refs[0]?keywords[x.h-1]:'विस्तृत भाव चार्ट · वैकल्पिक अर्थ'),x.title,x.id,q.id,q.level,'cases.json '+q.id+' answer','आंशिक','सम्पादकीय प्रयोग · सम्पूर्ण उत्तरको स्रोत होइन'])))
 for(let i=1;i<=173;i++)rows.push([source,'P'+String(i).padStart(3,'0'),'पृष्ठको पूर्ण समीक्षा बाँकी','—','—','—','—','—','अपूर्ण','चित्र र पाठ जाँच्ने'])
 save('coverage.csv','\ufeff'+[['Source','Location','Teaching or prompt','House','Case','Questions','Levels','Worked answers','Status','Issue'],...rows].map(r=>r.map(v=>'"'+v+'"').join(',')).join('\n'))

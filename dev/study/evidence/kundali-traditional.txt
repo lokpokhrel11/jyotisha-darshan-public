@@ -1,0 +1,15 @@
+
+> test:traditional
+> node tests/traditional/run.cjs
+
+PASS T1 vimshottari-balance-rohini  got "Moon · balance at birth | 7 y 4 m 17 d | AD 2034-04-11 (BS 2090-12-28) · age 7 y 4 m"
+PASS T2 vimshottari-order-lengths  Mars 7 y 0 m 0 d ; Rāhu 18 y 0 m 0 d ; Jupiter 16 y 0 m 0 d
+PASS T3 ishtakala-units  record "Nepalgunj · AD 1980-08-15 · 10:00:04"
+PASS T3b ishtakala-roundtrip  shown "11 ghaṭī 12 pala 40 vipala"
+PASS T4 navamsha-rule  all entered planets match
+PASS T5 whole-sign-houses  all houses match
+PASS T-china offset-1983  "One explanation fits every value filled in: “UTC offset +05:45”. Confirm it in the original record."
+PASS T-china tradition-1990  "One explanation fits every value filled in: “Ayanāṃśa Raman”. Confirm it in the original record."
+PASS T-china unresolved-1961  "No single change matches all the chart's values, so the cause is unresolved. The table below shows which value each change matches."
+PASS T-errors no-page-errors  none
+PASS: 10 of 10

@@ -24,7 +24,7 @@ for page in doc:
    section=''
   elif round(head['size'],1)==15 and head['color']==0x1d4f6e:section=text
   tags=' / '.join(dict.fromkeys(s['text'].strip() for s in spans if s['size']<10 and s['text'].strip() in ['गुरुजी','शास्त्रीय','पञ्चाङ्ग','मूल कापी','गणना','पुष्टि भयो','सम्भवतः','पुष्टि गर्नुपर्ने']))
-  kind='खुला प्रश्न' if '☐' in text else 'स्रोत जाँच' if 'पुष्टि गर्नुपर्ने' in text else 'उदाहरण' if 'उदाहरण' in text else 'प्रश्न' if '?' in text else 'पाठ'
+  kind='समाधान उल्लिखित' if 'समाधान भयो' in text else 'खुला प्रश्न' if '☐' in text else 'स्रोत जाँच' if 'पुष्टि गर्नुपर्ने' in text else 'उदाहरण' if 'उदाहरण' in text else 'प्रश्न' if '?' in text else 'पाठ'
   rows.append([f'P{p:03}.{n:03}',src.name,p,chapter,section,tags,kind,text,'','','','','जाँच बाँकी','चित्र, तालिका र जोडिएका पङ्क्ति मूलसँग जाँच्ने'])
 assert len(doc)==173
 Path('layout.json').write_text(json.dumps(dict(sha256=digest,pages=pages),ensure_ascii=False))
@@ -63,3 +63,24 @@ with open('matrix.csv','w',encoding='utf-8-sig') as f:
    r[12]='आंशिक सन्दर्भ'
   w.writerow(r)
 print(len(links),'referenced blocks including table headings and continuations')
+# Weekly exercises and generated full-aspect prompts. No implied attribution for
+# unaudited recall or fractional prompts. Keep the raw page inventory intact.
+trace=Path(__file__).resolve().parents[1]/'dev/study/trace.csv'
+with trace.open(encoding='utf-8-sig') as f:
+ extra=list(csv.DictReader(f))
+lookup={r[0]:r for r in rows}
+for e in extra:
+ if not e['Source block']:continue
+ pg,rng=e['Source block'].split('.')
+ bounds=rng.split('–')
+ for n in range(int(bounds[0]),int(bounds[-1])+1):
+  r=lookup[f'{pg}.{n:03}']
+  r[9]=(r[9]+' '+e['ID']).strip()
+  if 'trace.csv' not in r[11]:r[11]=(r[11]+' · dev/study/trace.csv ID → Answer').strip(' ·')
+  r[12]='आंशिक सन्दर्भ'
+with open('matrix.csv','r',encoding='utf-8-sig') as f:
+ headings=next(csv.reader(f))
+for name,records in [('matrix',rows),('review-queue',[r for r in rows if r[6] in ('खुला प्रश्न','स्रोत जाँच')])]:
+ with open(name+'.csv','w',encoding='utf-8-sig') as f:
+  w=csv.writer(f);w.writerow(headings);w.writerows(records)
+print(sum(bool(r[9]) for r in rows),'blocks with at least one question reference')
