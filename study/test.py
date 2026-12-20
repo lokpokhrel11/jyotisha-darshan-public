@@ -30,6 +30,8 @@ with sync_playwright() as p:
  assert t.locator('[data-week]').count()==15
  assert t.evaluate("new Set([...document.querySelectorAll('[id]')].map(x=>x.id)).size===document.querySelectorAll('[id]').length")
  assert t.evaluate("""[...document.querySelectorAll('input,select')].every(e=>e.labels.length||e.hasAttribute('aria-label'))""")
+ # The hub shows one view at a time; for the full-document width check reveal every view.
+ t.evaluate("document.querySelectorAll('.study-view,#weeks>details,#curriculum,#curriculum+p').forEach(e=>e.hidden=false)")
  for w in [360,390,768,1440]:
   t.set_viewport_size(dict(width=w,height=850))
   t.evaluate("document.querySelectorAll('details').forEach(e=>e.open=true)")
@@ -89,14 +91,18 @@ with sync_playwright() as p:
  t.evaluate("""()=>{document.querySelector('[data-week]').click();const p=document.querySelector('#bhava-study-1');for(let a of ['reveal','missed'])p.querySelector('[data-action='+a+']').click()}""")
  t.reload()
  assert t.locator('[data-week]').first.is_checked()
+ t.evaluate("location.hash='revision'")
  assert t.locator('#review-links button').count()==1
  t.click('#review-links button')
  assert t.locator('#bhava-study-1').evaluate('e=>e.open')
+ assert t.locator('#bhava-study-1').is_visible()
+ t.evaluate("location.hash='revision'")
  t.fill('#find','लग्नेश')
  assert t.locator('#results > *').count()>0
  t.fill('#find','F025')
  t.wait_for_selector('#results a[href="../practical/#F025"]')
  t.fill('#find','')
+ t.evaluate("location.hash='bhava-exam'")
  t.evaluate("""()=>{const exam=document.querySelector('#bhava-exam');exam.open=true;exam.querySelector('[data-mode]').value='पूर्ण दृष्टि'}""")
  exam=t.locator('#bhava-exam')
  exam.locator('[data-start]').click()
@@ -109,6 +115,7 @@ with sync_playwright() as p:
  incorrect=next(n for n in exam.locator('[data-options] button').all() if n.inner_text()!=answers[second.split(' [')[0]])
  incorrect.click()
  t.reload()
+ t.evaluate("location.hash='revision'")
  t.locator('#review-links button').last.click()
  assert second==exam.locator('[data-question]').inner_text()
  assert not errors,errors

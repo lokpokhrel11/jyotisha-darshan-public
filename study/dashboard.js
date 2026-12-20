@@ -38,6 +38,7 @@ function updateProgress(){
   const topic={'ng-':'नवग्रह','l-':direction==='reverse'?'भावेश उल्टो':'भावेश','':'भाव','r-':''}[prefix]
   button.textContent=panel.querySelector('summary').textContent+' · '+topic+' ('+count+')'
   button.onclick=()=>{
+   if(window.JDStudyShow)window.JDStudyShow(panel.id)
    panel.open=true
    if(direction){
     const select=panel.querySelector('[data-l-mode]')
@@ -57,6 +58,7 @@ function updateProgress(){
   const button=document.createElement('button')
   button.textContent='परीक्षाका छुटेका प्रश्न ('+failed.length+')'
   button.onclick=()=>{
+   if(window.JDStudyShow)window.JDStudyShow('bhava-exam')
    const exam=document.querySelector('#bhava-exam')
    exam.open=true
    exam.querySelector('[data-mode]').value='mixed'
