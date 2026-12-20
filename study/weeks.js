@@ -20,7 +20,7 @@ curriculum.innerHTML=weeks.map(([name,pages,href,label,q,a],i)=>`
 <details id="week-${i+1}" class="study-panel">
 <summary>हप्ता ${i+1} · ${name}</summary>
 <p>अध्ययन नोट · अध्याय ${i+1} · पृ. ${pages}</p>
-<a href="notes/#${pages.split("–")[0]}">पृष्ठगत अभ्यास</a> ·
+<a href="notes/#${[3,14,28,38,55,79,85,100,108,117,124,133,145,148,156][i]}">पृष्ठगत अभ्यास</a> ·
 <a href="${href}">${label} →</a>
 <p>${q}</p><details><summary>नमुना उत्तर हेर्नुहोस्</summary><p>${a}</p></details>
 <label><input type="checkbox" data-week="${i+1}"> पढेर अभ्यास गरेँ</label>

@@ -49,6 +49,7 @@ function render(){
  भयात ${x.elapsed.toFixed(1)} सेकेन्ड · भभोग ${x.total.toFixed(1)} सेकेन्ड<div class="grid">${chart(x,x.sign,'D1 · जन्मकुण्डली')}${chart(x,x.nav,'D9 · नवांश')}</div>
  <table><thead><tr><th>ग्रह</th><th>D1 राशि</th><th>भाव</th><th>D9</th><th>दृष्टि → भाव</th></tr></thead><tbody>${P.map((p,i)=>`<tr><th>${p}</th><td>${S[x.sign[i]]} ${(x.a[i]%108000000/3600000).toFixed(4)}°</td><td>${x.house[i]}</td><td>${S[x.nav[i]]}</td><td>${x.outgoing[i].join(', ')||'—'}</td></tr>`).join('')}</tbody></table>
  <details><summary>सबै भावमा आउने पूर्ण दृष्टि</summary>${houses.map(c=>c.title+' ← '+(P.filter((_,n)=>x.outgoing[n].includes(c.h)).join(', ')||'छैन')).join('<br>')}</details></section>
+ <p><a href="../study/notes/?case=${x.id}">थप चार अभ्यास · तिथि, ग्रहबल, नाता र नक्षत्र →</a></p>
  ${x.questions.map(q=>`<section id="${q.id}"><h3>${q.id} · ${['आधारभूत','मध्यम','उन्नत'][q.level-1]}</h3>${q.q}<br><small>अध्ययन नोट · ${q.refs.join(' · ')} (पृष्ठ.खण्ड)</small><p>${q.choices?.map(v=>`<button data-choice="${v}">${v}</button>`).join('')||''}<span role="status"></span></p>
  <label>आफ्नो तर्क<textarea></textarea></label>
  <button class="hint">सङ्केत</button><button class="show">समाधान हेर्नुहोस्</button><div class="tips"></div><div hidden><ol>${q.answer.map(a=>'<li>'+a+'</li>').join('')}</ol><strong>सामान्य भूल</strong> · ${q.mistake||['राशि अङ्कलाई भाव क्रम ठान्नु।','युति देख्दैमा फल निश्चित मान्नु।','जन्मदशालाई वर्तमान दशा मान्नु।'][q.level-1]}</div></section>`).join('')}

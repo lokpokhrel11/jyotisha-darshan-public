@@ -42,3 +42,20 @@ with sync_playwright() as pw:
   assert tab.locator('#list').input_value()=='10'
   print('Private source image rendered, source-only ID search passed.')
  assert not errors,errors
+ data=json.loads(Path('study/notes/applied.json').read_text())
+ for i in range(120):
+  case=f'F{i+1:03}'
+  tab.goto('http://127.0.0.1:8187/study/notes/?case='+case)
+  tab.wait_for_selector('#list option',state='attached')
+  assert tab.locator('#list option').count()==4
+  result=tab.evaluate("""()=>[1,2,3,4].map(i=>{
+   const el=id=>document.getElementById(id)
+   el('list').value=i;el('list').dispatchEvent(new Event('change'))
+   if(!el('answer').hidden)throw Error('answer')
+   el('show').click()
+   if(el('answer').hidden)throw Error('hidden')
+   return [el('question').textContent,el('reason').textContent]
+  })""")
+  assert result==[[r['q'],r['a']] for r in data[i*4:i*4+4]]
+ assert not errors,errors
+ print('120 chart routes, 480 applied questions and reveals passed')

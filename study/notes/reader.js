@@ -1,13 +1,28 @@
 const $=id=>document.getElementById(id)
 const ne=n=>n.toLocaleString('ne-NP')
-const key='jd.pageReview.1'
+const caseId=new URLSearchParams(location.search).get('case')
+const applied=/^F(00[1-9]|0[1-9]\d|1[01]\d|120)$/.test(caseId)
+const key='jd.pageReview.1'+(applied?caseId:'')
 const warn=()=>$('warning').textContent='भण्डारण उपलब्ध छैन। आफ्नो उत्तर छुट्टै राख्नुहोस्।'
 let state={},sources=[],ids=[],page
 try{state=JSON.parse(localStorage.getItem(key))||{}}catch{warn()}
 let pages
-try{pages=await (await fetch('pages.json')).json()}catch(e){
+try{pages=await (await fetch(applied?'applied.json':'pages.json')).json()}catch(e){
  $('progress').textContent='पृष्ठ खुलेन। फेरि प्रयास गर्नुहोस्।'
  throw e
+}
+if(applied){
+ pages=pages.filter(x=>x.id.startsWith(caseId+'-'))
+ document.querySelector('h1').textContent=caseId+' · चिना र स्रोत'
+ document.querySelector('main>p').textContent='गणना र परम्परागत तालिकाको तुलना गर्नुहोस्। यी अभ्यासबाट वास्तविक घटना निश्चित हुँदैनन्।'
+ const link=document.createElement('a')
+ link.href='../../practical/#'+caseId
+ link.textContent='जन्म विवरण र चिना खोल्ने ↗'
+ link.target='_blank'
+ link.rel='noopener'
+ document.querySelector('main>p').append(' ',link)
+ document.querySelector('details').hidden=true
+ $('find').placeholder='क्रम वा विषय'
 }
 function save(change){
  state[page]={...state[page],...change}
@@ -16,7 +31,7 @@ function save(change){
 }
 function progress(){
  const count=Object.values(state).filter(x=>x.done).length
- $('progress').textContent=ne(ids.length)+' पृष्ठ भेटिए · जम्मा '+ne(count)+' / १७३ स्वमूल्याङ्कन पूरा'
+ $('progress').textContent=ne(ids.length)+' अभ्यास भेटिए · जम्मा '+ne(count)+' / '+ne(pages.length)+' स्वमूल्याङ्कन पूरा'
 }
 function search(){
  const term=$('find').value.trim().replace(/[०-९]/g,x=>'०१२३४५६७८९'.indexOf(x)).toLowerCase()
@@ -42,7 +57,7 @@ function draw(n){
  $('list').value=n
  $('prev').disabled=n===ids[0]
  $('next').disabled=n===ids.at(-1)
- $('topic').textContent=lesson.ref+' · '+lesson.topic+' · '+lesson.status
+ $('topic').textContent=(lesson.id?lesson.id+' · ':'')+lesson.ref+' · '+lesson.topic+' · '+lesson.status
  $('question').textContent=lesson.q
  $('draft').value=s.draft||''
  $('mark').checked=!!s.mark
