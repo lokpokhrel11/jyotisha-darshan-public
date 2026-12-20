@@ -1,0 +1,39 @@
+
+> test:ui
+> node tests/ui/run.cjs
+
+PASS time-picker 12h to 24h  14:20:15, 00:20:15
+PASS time-picker value to selects  11 05 09 pm
+PASS sample chart renders
+PASS no page errors (inputs)
+PASS credit line [ne]  5A9A-E8CC-D5E2 | कुण्डली कक्ष (प्रस्तोता: लोक पोख्रेल) 2026.12.06-p0 · प्रयोगकर्ताका ग्रहस्पष्ट | BS 2083-08-08 → AD 202
+PASS credit line [en]  868C-B11D-1E6F | Kundali Kaksha (developed by Lok Pokhrel) 2026.12.06-p0 · user-entered longitudes | BS 2083-08-08 → AD
+PASS credit line [hi]  DEEB-5227-1D2E | कुंडली कक्ष (प्रस्तुतकर्ता: लोक पोख्रेल) 2026.12.06-p0 · उपयोगकर्ता के भोगांश | BS 2083-08-08 → AD 2026
+PASS no horizontal overflow at 360px [ne]  scrollWidth 360, viewport 360
+PASS no horizontal overflow at 360px [en]  scrollWidth 360, viewport 360
+PASS tested-range caution 1850-06-01 shown everywhere  [true,true,true,true,true]
+PASS tested-range caution 2200-06-01 shown everywhere  [true,true,true,true,true]
+PASS tested-range caution 1950-06-01 absent everywhere  [false,false,false,false,true]
+PASS tested-range caution 2080-12-31 absent everywhere  [false,false,false,false,true]
+PASS key usable during the visit
+PASS key not in localStorage
+PASS key not in sessionStorage
+PASS key not in cookies
+PASS key not in case record
+PASS key not in exported case file  1385 bytes
+PASS key gone after reload  field ""
+PASS key not in console output  1 lines
+PASS no page errors (security)
+PASS read disabled until consent is given  disabled true
+PASS read enabled after consent  disabled false
+PASS rejected key message does not show the key  The API key was not accepted. Check the key.
+PASS request holds only the photo and the instructions  image,text
+PASS no birth details in the request  none
+PASS key sent only in the x-api-key header  2 requests
+PASS no page errors (photo)
+PASS no birth details in browser storage  ["jyotisha-kundali-lang"]
+PASS no IndexedDB, cookies or app caches with service worker blocked  {"ls":[["jyotisha-kundali-lang","en"]],"ss":[],"caches":[],"idb":[],"cookie":""}
+PASS legacy stored key removed on load  none left
+PASS key entry disabled when framed  {"disabled":true,"readOnly":false}
+PASS framed: no API request even with controls forced on  0 requests
+PASS: 34 of 34

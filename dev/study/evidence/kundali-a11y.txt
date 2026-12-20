@@ -1,0 +1,35 @@
+
+> test:a11y
+> node tests/ui/a11y.cjs
+
+PASS no page-level horizontal overflow 320px [ne], all sections open  {"sw":320,"iw":320,"wide":["A:338","A:449","navCheck:541"]}
+PASS form text at least 16 px on phones (no iPhone zoom on focus) 320px [ne]  all fields
+PASS no page errors 320px [ne]  none
+PASS no page-level horizontal overflow 360px [ne], all sections open  {"sw":360,"iw":360,"wide":["A:449","navCheck:541"]}
+PASS form text at least 16 px on phones (no iPhone zoom on focus) 360px [ne]  all fields
+PASS form controls have accessible names 360px  31 controls
+PASS targets at least 24 px (WCAG 2.5.8) 360px  all
+PASS targets under 44 px (recommended size) 360px  1 of 31
+PASS text contrast at least 4.5:1 (3:1 large) 360px light theme  65 text elements
+PASS no page errors 360px [ne]  none
+PASS no page-level horizontal overflow 390px [en], all sections open  {"sw":390,"iw":390,"wide":["A:412","A:484","A:651","navCheck:773"]}
+PASS form text at least 16 px on phones (no iPhone zoom on focus) 390px [en]  all fields
+PASS no page errors 390px [en]  none
+PASS no page-level horizontal overflow 390px [hi], all sections open  {"sw":390,"iw":390,"wide":["A:466","navCheck:565"]}
+PASS form text at least 16 px on phones (no iPhone zoom on focus) 390px [hi]  all fields
+PASS no page errors 390px [hi]  none
+PASS no page-level horizontal overflow 1280px [ne], all sections open  {"sw":1280,"iw":1280,"wide":[]}
+PASS form controls have accessible names 1280px  109 controls
+PASS targets at least 24 px (WCAG 2.5.8) 1280px  all
+PASS targets under 44 px (recommended size) 1280px  19 of 109
+PASS text contrast at least 4.5:1 (3:1 large) 1280px light theme  309 text elements
+PASS no page errors 1280px [ne]  none
+PASS text contrast at least 4.5:1 dark theme  309 text elements
+PASS keyboard: focus moves through the page  59 stops
+PASS keyboard: every focus stop shows a focus indicator  all
+PASS keyboard: Enter on the generate button submits the form  shows validation or a chart
+PASS Devanagari fonts load from the app (no system fallback needed)  [["Noto Sans Devanagari",true],["Noto Serif Devanagari",true]]
+PASS Devanagari faces actually used on the page  ["Noto Serif Devanagari 500","Noto Serif Devanagari 600","Noto Sans Devanagari 400","Noto Sans Devanagari 600","Tiro Devanagari Sanskrit 400","Tiro Devanagari Sanskrit 400"]
+PASS print: A4 PDF produced  4 pages, 890 KB
+PASS print: input form and tools are not printed  [["#chartForm","none"],["#check","none"],["header","none"],["#updateNote","none"]]
+PASS: no critical failures (30 checks)
