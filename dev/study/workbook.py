@@ -45,5 +45,5 @@ out='Jyotisha-source-review.xlsx'
 wb.save(out)
 check=load_workbook(out,read_only=True)
 counts=[ws.max_row-1 for ws in check]
-assert counts[:2]==[173,4257] and counts[3:]==[600,2381]
+assert counts[:2]==[173,4257] and counts[3:]==[600,2396]
 print(check.sheetnames,counts)

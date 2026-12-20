@@ -25,7 +25,7 @@ with sync_playwright() as pw:
    assert t.locator('[data-ng-progress]').count()==12
    assert t.locator('#study-jump option').count()>=21
    t.goto('https://archive.test/practical/#F120')
-   t.wait_for_selector('svg',timeout=10000)
+   t.wait_for_selector('#view svg',timeout=10000)
    assert t.locator('textarea').count()==5
    assert not errors,errors
    print(path.split('/')[-1],'CRC and Chromium startup passed',flush=True)

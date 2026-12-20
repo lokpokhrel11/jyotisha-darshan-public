@@ -21,3 +21,15 @@ footer{margin-top:2rem;border-top:1px solid #bd9959;padding:1rem 0}
 table{width:100%;text-align:left;font-size:.94rem}
 td,th{border-bottom:1px solid #eadfc9}
 @media(max-width:480px){main,section{padding:.65rem}table{font-size:.82rem}}
+:root[data-theme=dark]{color-scheme:dark}
+[data-theme=dark] body{background:#101b29;color:#fff8ec}
+[data-theme=dark] :is(article,section,details){background:#1c2a3b;border-color:#796342}
+[data-theme=dark] :is(a,.gold,summary){color:#f3d29a}
+[data-theme=dark] :is(input,select,textarea){background:#101b29;color:#fff8ec}
+[data-theme=dark] svg text{fill:#fff4d9}
+[data-theme=dark] svg text:first-child{fill:#efc98a}
+[data-theme=dark] :is(.study-panel .result,.case-link,#progress){background:#29394c}
+[data-theme=dark] td,[data-theme=dark] th{border-color:#576679}
+button,input,select{min-height:44px}
+input[type=checkbox]{min-height:auto;width:1.2rem;height:1.2rem;vertical-align:middle}
+h1,h2,h3,article,section,details{overflow-wrap:anywhere}

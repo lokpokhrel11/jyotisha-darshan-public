@@ -16,7 +16,7 @@ with sync_playwright() as pw:
      t.locator(target+' .sample summary').click()
      target+='+chart'
      t.wait_for_selector('.sample svg')
-   else:t.wait_for_selector('svg')
+   else:t.wait_for_selector('#view svg')
    t.evaluate('document.fonts.ready')
    t.evaluate("s=>document.querySelector(s).scrollIntoView()",target.replace('+chart',' .sample'))
    t.screenshot(path=out/(str(width)+'-'+target.strip('#')+'.png'))

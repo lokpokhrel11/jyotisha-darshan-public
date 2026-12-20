@@ -34,7 +34,7 @@ with sync_playwright() as p:
   t.fill('input','F001')
   assert t.locator('article').count()==1
   t.click('article a')
-  t.wait_for_selector('svg')
+  t.wait_for_selector('#view svg')
   t.evaluate('document.fonts.ready')
   assert t.evaluate('document.documentElement.scrollWidth<=innerWidth'),w
   assert t.locator('svg[aria-label]').count()==2
@@ -46,7 +46,7 @@ with sync_playwright() as p:
   t.reload()
   t.wait_for_selector('textarea')
   assert t.locator('textarea').first.input_value()=='तर्क'
-  t.click('nav a:last-child')
+  t.click('#allCases')
   t.select_option('select:last-child',index=2)
   assert t.locator('article').count()==1
   t.goto(url)
@@ -58,9 +58,9 @@ with sync_playwright() as p:
   t.evaluate('id=>location.hash=id',x['id'])
   t.wait_for_selector('#'+x['id']+'-1')
   assert t.evaluate('''x=>{
-    if(document.querySelectorAll('svg').length!==2)return false
+    if(document.querySelectorAll('#view svg').length!==2)return false
     for(const [i,sign] of [x.sign,x.nav].entries()){
-      const groups=document.querySelectorAll('svg')[i].querySelectorAll('g')
+      const groups=document.querySelectorAll('#view svg')[i].querySelectorAll('g')
       for(let n=1;n<=9;n++){
         const g=groups[(sign[n]-sign[0]+12)%12]
         if(+g.firstElementChild.textContent!==sign[n]+1||!g.textContent.includes(['','सू','च','मं','बु','गु','शु','श','रा','के'][n]))return false

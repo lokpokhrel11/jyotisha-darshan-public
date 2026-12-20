@@ -2,7 +2,10 @@ const dashboard=document.querySelector('#progress')
 const checks=Array.from(document.querySelectorAll('[data-week]'))
 const weekKey='jd-weeks-173-v1'
 function readState(key,fallback={}){
- try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
+ try{
+  const data=JSON.parse(localStorage.getItem(key))
+  return data&&typeof data==='object'&&Array.isArray(data)===Array.isArray(fallback)?data:fallback
+ }catch{return fallback}
 }
 function updateProgress(){
  const weekly=readState(weekKey)
@@ -66,8 +69,37 @@ function updateProgress(){
   }
   links.append(button)
  }
+ for(const [prefix,label] of [['star','चिनो'],['rev','पुनरावृत्ति']]){
+  const ids=Object.keys(answers).filter(k=>k.startsWith(prefix)&&/^F(0[0-9]{2}|1[01][0-9]|120)$/.test(k.slice(prefix.length))&&answers[k]===true)
+  if(!ids.length)continue
+  const group=document.createElement('details')
+  const summary=document.createElement('summary')
+  summary.textContent=label+' · चिना '+ids.length
+  group.append(summary)
+  for(const key of ids){
+   const a=document.createElement('a')
+   a.className='tag'
+   a.textContent=key.slice(prefix.length)
+   a.href='../practical/#'+a.textContent
+   group.append(a)
+  }
+  links.append(group)
+ }
  if(!links.children.length)links.textContent='अहिले छुटेका कार्ड वा परीक्षा प्रश्न छैनन्।'
- const metrics=[['पूरा हप्ता',completed,15],['सम्झिएका कार्ड',known,1190],['लेखिएका उत्तर',written,600]]
+ const attempts=labAttempts()
+ const passed=checks.filter(c=>attempts[c.dataset.week]===true).length
+ const repeat=checks.filter(c=>attempts[c.dataset.week]===false)
+ if(repeat.length){
+  if(!links.children.length)links.replaceChildren()
+  for(const c of repeat){
+   const a=document.createElement('a')
+   a.className='tag'
+   a.href='#week-'+c.dataset.week
+   a.textContent='हप्ता '+c.dataset.week+' फेरि प्रयास गर्नुहोस्'
+   links.append(a)
+  }
+ }
+ const metrics=[['पूरा हप्ता',completed,15],['साप्ताहिक प्रश्न सही',passed,15],['सम्झिएका कार्ड',known,1190],['लेखिएका उत्तर',written,600]]
  dashboard.innerHTML=metrics.map(([title,n,total])=>`<label>${title} · ${n}/${total}<progress max="${total}" value="${n}"></progress></label>`).join('')+
  `<p>कार्ड पुनरावृत्ति ${missed} · उल्टो अभ्यास ${reverse} · परीक्षा सही ${sum('correct')}/${sum('total')}</p>
  <a href="${next?'#week-'+next.dataset.week:'#bhava-exam'}">${next?'हप्ता '+next.dataset.week+' खोल्नुहोस्':'परीक्षा दिनुहोस्'}</a> · <a href="../practical/">चिना अभ्यास</a>`

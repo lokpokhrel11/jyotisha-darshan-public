@@ -214,6 +214,16 @@
       html += '</ul>' + (items.length > 8 ? `<button type="button" class="jd-more">${T.more(items.length - 8)}</button>` : '');
     }
     res.innerHTML = html;
+    if (!EN) {
+      const link = document.createElement('a');
+      const path = new URL('study/', BASE);
+      path.searchParams.set('q', q);
+      path.hash = 'revision';
+      link.href = path.href;
+      link.textContent = 'स्मरण कार्ड, परीक्षा र चिना अभ्यासमा पनि खोज्नुहोस् →';
+      link.style.cssText = 'display:block;padding:12px;text-decoration:underline;color:inherit';
+      res.prepend(link);
+    }
     $$('.jd-more', res).forEach(m => m.addEventListener('click', () => { $$('li[hidden]', m.previousElementSibling).forEach(li => li.hidden = false); m.remove(); }));
     $$('.jd-list li', res).forEach(li => {
       const go = () => openHit(+li.dataset.i);

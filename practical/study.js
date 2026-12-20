@@ -1,13 +1,32 @@
 import {chart} from './chart.js'
 const $=s=>document.querySelector(s)
-const {cases,P,S}=await fetch('cases.json').then(r=>r.json())
+async function loadCases(){
+ try{
+  const response=await fetch('cases.json')
+  if(!response.ok)throw Error('Unavailable')
+  return await response.json()
+ }catch{
+  $('#view').innerHTML='<p role="alert">चिना सूची खुल्न सकेन। इन्टरनेट जाँच्नुहोस्।</p><button>पुनः प्रयास गर्नुहोस्</button>'
+  $('#view button').onclick=()=>location.reload()
+  return {cases:[]}
+ }
+}
+const {cases,P,S}=await loadCases()
 const view=$('#view'),filter=$('select'),statusFilter=$('select:last-child'),search=$('input')
 const key='jd-practical-v1'
 let state={}
-try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
-const summary=()=>$('#summary').textContent='लेखिएका उत्तर '+cases.flatMap(x=>x.questions).filter(q=>state[q.id]?.trim()).length+' / 600 · यही उपकरणमा मात्र'
-function save(){
- try{localStorage.setItem(key,JSON.stringify(state))}catch{$('#notice').textContent='उत्तर सुरक्षित भएन।'}
+function stored(){
+ try{
+  const data=JSON.parse(localStorage.getItem(key))
+  if(data&&typeof data==='object'&&!Array.isArray(data))return data
+ }catch{}
+ return {}
+}
+state=stored()
+const written=id=>typeof state[id]==='string'&&state[id].trim()
+const summary=()=>$('#summary').textContent='लेखिएका उत्तर '+cases.flatMap(x=>x.questions).filter(q=>written(q.id)).length+' / 600 · यही उपकरणमा मात्र'
+function save(id){
+ try{localStorage.setItem(key,JSON.stringify({...stored(),[id]:state[id]}))}catch{$('#notice').textContent='उत्तर सुरक्षित भएन।'}
  summary()
 }
 const houses=cases.filter((_,i)=>i%10===0)
@@ -18,10 +37,10 @@ function render(){
  $('h1').textContent=x?x.id+' · '+x.name:'व्यावहारिक फलादेश'
  summary()
  if(!x){
- if(/^H\d+$/.test(hash))filter.value=hash.slice(1)
- const rows=cases.filter(c=>(!filter.value||c.h==filter.value)&&(c.id+' '+c.title+' '+c.situation).toLowerCase().includes(search.value.trim().toLowerCase())&&[true,state['star'+c.id],state['rev'+c.id],c.questions.some(q=>!state[q.id]?.trim())][statusFilter.selectedIndex])
+ filter.value=/^H\d+$/.test(hash)?hash.slice(1):''
+ const rows=cases.filter(c=>(!filter.value||c.h==filter.value)&&studyText([c.id,c.title,c.situation,c.nak,c.dasha,...c.questions.map(q=>q.q)].join(' ')).includes(studyText(search.value))&&[true,state['star'+c.id],state['rev'+c.id],c.questions.some(q=>!written(q.id))][statusFilter.selectedIndex])
  const h=houses[filter.value-1]
- view.innerHTML=(h?`<section><h2>${h.title} भाव</h2>पहिले राशि र स्वामी पत्ता लगाउनुहोस्। त्यसपछि निवासी ग्रह, बाहिर जाने र भित्र आउने दृष्टि छुट्याउनुहोस्। तीन तहमा एउटै चिना पुनः पढ्नुहोस्।</section>`:'')+`<p role="status">${rows.length} अभ्यास चिना</p><div class="grid">${rows.map(c=>`<article><a href="#${c.id}">${c.title} · ${c.id} ${state['star'+c.id]?'★':''}<h3>${c.name}</h3></a>${c.situation}<p>${c.questions.filter(q=>state[q.id]?.trim()).length}/5 उत्तर</p></article>`).join('')}</div>`
+ view.innerHTML=(h?`<section><h2>${h.title} भाव</h2>पहिले राशि र स्वामी पत्ता लगाउनुहोस्। त्यसपछि निवासी ग्रह, बाहिर जाने र भित्र आउने दृष्टि छुट्याउनुहोस्। तीन तहमा एउटै चिना पुनः पढ्नुहोस्।</section>`:'')+`<p role="status">${rows.length} अभ्यास चिना</p><div class="grid">${rows.map(c=>`<article><a href="#${c.id}">${c.title} · ${c.id} ${state['star'+c.id]?'★':''}<h3>${c.name}</h3></a>${c.situation}<p>${c.questions.filter(q=>written(q.id)).length}/5 उत्तर</p></article>`).join('')}</div>`
  return
  }
  view.innerHTML=`<a href="../study/#bhava-study-${x.h}">स्मरण अभ्यास</a> · <a href="#H${x.h}">← ${x.title} भाव</a> <button id="star">★ चिनो</button><button id="rev">पुनरावृत्ति</button>
@@ -38,19 +57,28 @@ function render(){
  const btn=$('#'+id),k=id+x.id
  const sync=()=>{btn.setAttribute('aria-pressed',!!state[k]);btn.style.background=state[k]?'#805615':''}
  sync()
- btn.onclick=()=>{state[k]=!state[k];save();sync()}
+ btn.onclick=()=>{state[k]=!state[k];save(k);sync()}
  }
  for(const q of x.questions){
  const box=document.getElementById(q.id),area=box.querySelector('textarea'),hint=box.querySelector('.hint')
  area.value=state[q.id]||''
- area.oninput=()=>{state[q.id]=area.value;save()}
+ area.oninput=()=>{state[q.id]=area.value;save(q.id)}
  let n=0
  hint.onclick=()=>{box.querySelector('.tips').append(q.hints[n++]+' ');hint.disabled=n===2}
- box.querySelector('.show').onclick=()=>{box.lastElementChild.hidden=!box.lastElementChild.hidden}
+ const reveal=box.querySelector('.show')
+ reveal.setAttribute('aria-expanded','false')
+ reveal.onclick=()=>{
+  const solution=box.lastElementChild
+  solution.hidden=!solution.hidden
+  reveal.textContent=solution.hidden?'समाधान हेर्नुहोस्':'समाधान बन्द गर्नुहोस्'
+  reveal.setAttribute('aria-expanded',String(!solution.hidden))
+ }
  box.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>box.querySelector('span').textContent=b.dataset.choice===q.key?'सही। अब कारण लेख्नुहोस्।':'फेरि गन्नुहोस्।')
  }
 }
+$('#allCases').onclick=()=>{filter.value='';search.value='';statusFilter.selectedIndex=0;if(!location.hash)render()}
 search.oninput=statusFilter.onchange=render
 filter.onchange=()=>{history.replaceState(null,'','#H'+filter.value);render()}
-window.onhashchange=()=>{render();window.scrollTo(0,0);$('h1').focus({preventScroll:true})}
-render()
+window.onhashchange=()=>{if(cases.length)render();window.scrollTo(0,0);$('h1').focus({preventScroll:true})}
+if(cases.length)render()
+window.addEventListener('pageshow',e=>{if(e.persisted&&cases.length){state=stored();render()}})

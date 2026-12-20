@@ -353,12 +353,3 @@ renderChapter2Exam();
  document.getElementById('openLesson').setAttribute('aria-expanded','true');
  requestAnimationFrame(()=>document.getElementById('tithiCalculate').scrollIntoView({block:'center'}));
 })();
-
-window.addEventListener('pageshow',()=>{
- if(!$('caseProgress'))return;
- try {
-  const answers=JSON.parse(localStorage.getItem('jd-practical-v1')||'{}');
-  const done=Object.entries(answers).filter(([key,value])=>/^F[0-9]{3}-[12345]$/.test(key)&&String(value).trim()).length;
-  $('caseProgress').textContent='यस उपकरणमा लेखिएका उत्तर '+done+' / 600';
- } catch { $('caseProgress').textContent='प्रगति पढ्न सकिएन।'; }
-});
