@@ -38,7 +38,7 @@ The shared syllable data (`nakshatra-data.js`) also matches the notes' transcrip
 | d22c09c | Week 12: बुध and शुक्र japa counts differ (Guruji vs common text); class uses Guruji's figures | p. 132 table; Appendix A p. 169 |
 | d22c09c | Week 5 model answer: भभोग varies by nakshatra (about 54/30–66/30 ghaḍī) | Appendix A p. 167 |
 | d22c09c | 81 antardaśā answers: unsupported "360-day convention" gloss replaced by the notes' rule | p. 81 §6.2 |
-| (next commit) | पञ्च महापुरुष kendra from lagna; Yoginī eight with Guruji's nine as the Saṅkaṭā-split view; Siṃha-lagna chart 2nd-house planet = सूर्य | see table above |
+| 7356d29 | पञ्च महापुरुष kendra from lagna; Yoginī eight with Guruji's nine as the Saṅkaṭā-split view; Siṃha-lagna chart 2nd-house planet = सूर्य | see table above |
 | 6c9eb62 | भावेश: लग्नेश-in-2nd item notes the uncertain सू/शु chart reading; द्वितीयेश in own house now gives Guruji's §10.1 reading instead of a generic template | pp. 94, 117 |
 | 93957c2 | पञ्च महापुरुष: third condition (no malefic aspect) added; kendra reference marked open; relabelled as Guruji's teaching | pp. 149, 152 §14.2 |
 
