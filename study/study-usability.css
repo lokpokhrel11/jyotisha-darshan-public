@@ -11,3 +11,5 @@ button:disabled{opacity:.65;cursor:default}
 .study-panel table{border-collapse:collapse}
 .study-panel :is(td,th){padding:.45rem}
 .study-panel input{box-sizing:border-box;max-width:100%}
+#progress label{display:inline-block;min-width:30%;margin-right:1rem}
+progress{display:block;width:100%;accent-color:#926829}
