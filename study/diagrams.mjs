@@ -26,27 +26,62 @@ function draw(){
 }
 planet.onchange=house.onchange=draw;
 draw();
-for(const [deck,title] of [['rashi','राशि'],['nakshatra','नक्षत्र']]){
-  const rows=JD.data[deck], step=360/rows.length;
-  const panel=document.createElement('section');
-  panel.className='jd-panel';
-  panel.innerHTML=`<h3>${title} चक्र</h3><svg viewBox="-150 -150 300 300" aria-hidden="true">
-    ${rows.map((row,i)=>`<g data-index="${i}" transform="rotate(${i*step})">
-    <path d="M0 0 L0 -144 A144 144 0 0 1 ${144*Math.sin(step*Math.PI/180)} ${-144*Math.cos(step*Math.PI/180)}Z" stroke="var(--s-gold)"/>
-    <text transform="rotate(${step/2}) translate(0 -121) rotate(${-i*step-step/2})" text-anchor="middle" y="5">${ne(i+1)}</text></g>`).join('')}
-    <circle r="83" fill="var(--s-surface)"/><text text-anchor="middle" y="5" fill="currentColor"></text></svg>
-    <label>${title} <select>${options(rows.map(r=>ne(r[0])+' · '+r[1]))}</select></label><p aria-live="polite"></p>`;
-  root.querySelector('.jd-wheels').append(panel);
-  const select=panel.querySelector('select');
-  select.onchange=()=>{
-    const row=rows[+select.value];
-    panel.querySelectorAll('g').forEach((g,i)=>g.classList.toggle('selected',i===+select.value));
-    panel.querySelector('svg > text').textContent=row[1];
-    panel.querySelector('p').textContent=ne(row.slice(2,7).join(' · '));
-  };
-  panel.querySelectorAll('g').forEach((g,i)=>g.onclick=()=>{select.value=i;select.onchange()});
-  select.onchange();
+// One pada is 1/108 of the circle. A sign spans nine, a nakshatra four.
+const wheel=root.querySelector('.jd-wheels');
+const signs=JD.data.rashi, stars=JD.data.nakshatra;
+function point(radius,index){
+  const theta=index*Math.PI/54;
+  return [radius*Math.sin(theta),-radius*Math.cos(theta)];
 }
+function band(inner,outer,index,size){
+  return `M${point(inner,index)} L${point(outer,index)} A${outer} ${outer} 0 0 1 ${point(outer,index+size)} L${point(inner,index+size)} A${inner} ${inner} 0 0 0 ${point(inner,index)} Z`;
+}
+function ring(rows,size,inner,outer){
+  return rows.map((row,i)=>{
+    const [x,y]=point((inner+outer)/2,i*size+size/2);
+    return `<g data-part="${i*size}"><path d="${band(inner,outer,i*size,size)}" stroke="var(--s-gold)"/>
+      <text x="${x}" y="${y+5}" text-anchor="middle">${ne(i+1)}</text></g>`;
+  }).join('');
+}
+const names=rows=>options(rows.map(r=>ne(r[0])+' · '+r[1]));
+wheel.innerHTML=`<section class="jd-panel"><h3>एउटै चक्र · १२ राशि र २७ नक्षत्र</h3>
+  <p>भित्र राशि, बाहिर नक्षत्र। हरेक सानो धर्साले एउटा चरण छुट्याउँछ। पुनर्वसुको तेस्रोबाट चौथो चरणमा गएर राशि दाँज्नुहोस्।</p>
+  <div class="work-space"><svg viewBox="-168 -168 336 336" aria-hidden="true">
+  ${ring(signs,9,57,103)}${ring(stars,4,104,150)}
+  ${Array.from({length:108},(_,i)=>`<path data-pada="${i}" d="${band(151,165,i,1)}" stroke="var(--s-surface)"/>`).join('')}
+  <text y="-4" text-anchor="middle" fill="currentColor"></text><text y="17" text-anchor="middle" fill="currentColor"></text></svg>
+  <div><label>राशि <select>${names(signs)}</select></label>
+  <label>नक्षत्र <select>${names(stars)}</select></label>
+  <label>चरण <select>${options(['१','२','३','४'])}</select></label>
+  <button type="button">← अघिल्लो चरण</button><button type="button">अर्को चरण →</button>
+  <p aria-live="polite"></p>
+  <details><summary>पहिले सम्झेर गुण र नामाक्षर जाँच्नुहोस्</summary><div></div></details></div></div>
+  <a href="#week-15">चरणबाट राशि निकाल्ने अभ्यास →</a></section>`;
+const [signPicker,starPicker,padaPicker]=wheel.querySelectorAll('select');
+let current;
+function setPada(index){
+  current=(index+108)%108;
+  const si=Math.floor(current/9),ni=Math.floor(current/4),pi=current%4;
+  const r=signs[si],s=stars[ni];
+  signPicker.value=si;
+  starPicker.value=ni;
+  padaPicker.value=pi;
+  wheel.querySelectorAll('g').forEach((el,i)=>el.classList.toggle('selected',i===si||i===12+ni));
+  wheel.querySelectorAll('[data-pada]').forEach((el,i)=>el.setAttribute('fill',i===current?'var(--s-maroon)':'var(--s-gold)'));
+  const [top,bottom]=wheel.querySelectorAll('svg > text');
+  top.textContent=r[1];
+  wheel.querySelector('[aria-live]').textContent=`${s[1]} · चरण ${ne(pi+1)} → ${r[1]} · ${r[3]} तत्त्व`;
+  const reveal=wheel.querySelector('details');
+  reveal.open=false;
+  reveal.querySelector('div').textContent=`राशिस्वामी ${r[2]} · ${r[4]} · ${r[5]}। नक्षत्रस्वामी ${s[2]} · नाडी ${s[5]} · नामाक्षर ${s[7][pi]}।`;
+  bottom.textContent='चरण '+ne(pi+1);
+}
+signPicker.onchange=()=>setPada(+signPicker.value*9);
+starPicker.onchange=()=>setPada(+starPicker.value*4);
+padaPicker.onchange=()=>setPada(+starPicker.value*4+ +padaPicker.value);
+wheel.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>setPada(current+(i?1:-1)));
+wheel.querySelectorAll('[data-part],[data-pada]').forEach(el=>el.onclick=()=>setPada(Number(el.dataset.part??el.dataset.pada)));
+setPada(26);
 const {g,y}=JD.data.dasha,line=root.querySelector('.jd-line');
 let elapsed=0;
 g.forEach((name,i)=>{

@@ -29,13 +29,13 @@ function related(root,items){
   const panel=document.createElement('details');
   panel.className='related-problems';
   panel.innerHTML=`<summary>प्रश्नबाट चिना पढौँ · ${ne(items.length)} पाठ</summary>${items.map(link).join('')}`;
-  root.querySelector('summary').after(panel);
+  (root.querySelector('.course-sources')||root.querySelector('summary')).after(panel);
 }
 for(let i=1;i<=12;i++){
   const items=lessons.filter(l=>l.houses.includes(i));
   if(items.length) related(document.getElementById('bhava-study-'+i),items);
 }
-for(const [n,items] of [[7,lessons],[10,lessons.slice(-2)],[11,lessons.slice(0,11)]])
+for(const [n,items] of [[7,lessons.filter(l=>l.id==="study"||l.id==="contact")],[10,lessons.slice(-2)],[11,lessons.slice(0,11)]])
   related(document.getElementById('week-'+n),items);
 
 function quiz(node,id,task){

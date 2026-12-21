@@ -59,7 +59,7 @@
   }
 
   function buildNav() {
-    const OPEN = ['home', 'recall', 'lab', 'exam', 'progress'];   // पाठ्यक्रम (27 items) folds unless current
+    const OPEN = ['home', 'lab'];
     $('#study-toc').innerHTML = AREAS.map(([area, label], ai) => {
       const gs = GROUPS.filter((g) => g.area === area);
       const lists = gs.map((g) => `${gs.length > 1 ? `<p class="toc-sub">${esc(g.label)}</p>` : ''}<ul>${g.items.map(([id, l]) => `<li><a href="#${id}" data-target="${id}">${esc(l)}</a></li>`).join('')}${(g.links || []).map(([h, l]) => `<li><a href="${h}" class="toc-out">${esc(l)} ↗</a></li>`).join('')}</ul>`).join('');
@@ -92,9 +92,13 @@
     const nDone = weeks.filter(([id]) => done[id.slice(5)] === true).length;
     let last = ''; try { last = localStorage.getItem(LAST) || ''; } catch (e) { last = ''; }
     const next = (weeks.find(([id]) => done[id.slice(5)] !== true) || weeks[0] || ['week-1'])[0];
-    const resume = last && LABEL[last] && last !== 'dashboard'
-      ? `<a class="home-btn primary" href="#${last}">जहाँ छोड्नुभयो: ${esc(LABEL[last])} →</a><a class="home-btn" href="#${next}">अर्को हप्ता: ${esc(LABEL[next] || '')}</a>`
-      : `<a class="home-btn primary" href="#week-1">हप्ता १ बाट सुरु गर्नुहोस् →</a><a class="home-btn" href="#curriculum">पूरा योजना हेर्नुहोस्</a>`;
+    const studyWeek = /^week-\d+$/.test(last) && LABEL[last] && !done[last.slice(5)] ? last : next;
+    const active = window.coursePath[Number(studyWeek.slice(5))-1];
+    const learning = last && LABEL[last] && !['dashboard','my-progress','revision','curriculum','source-audit'].includes(last);
+    const resume = `<a class="home-btn primary" href="#${studyWeek}">${nDone===weeks.length?'पुनरावृत्ति':last===studyWeek?'जारी राख्नुहोस्':'पाठ खोल्नुहोस्'} →</a>
+      <a class="home-btn" href="#curriculum">सबै पाठ</a>`;
+    const back = learning && last!==studyWeek && !last.startsWith('week-') ?
+      `<a href="#${last}">अघिल्लो अभ्यास · ${esc(LABEL[last])}</a>` : '';
     let known = 0, total = 0;
     const deckTiles = DECKS.map(([id, key]) => {
       const r = read(`jd-${key}-v1`), k = Object.values(r).filter((v) => v === true).length, t = deckTotal(id);
@@ -102,24 +106,13 @@
       const pct = t ? Math.round((k / t) * 100) : 0;
       return `<a class="tile" href="#${id}"><strong>${esc(LABEL[id] || id)}</strong><span class="bar" aria-hidden="true"><i style="width:${pct}%"></i></span><small>${t ? `${ne(k)}/${ne(t)} सम्झिएका` : 'अभ्यास'}</small></a>`;
     }).join('');
-    const path = [
-      ['#curriculum', 'पढ्नुहोस्', '१५ हप्ताका पाठ, उदाहरण र आत्मजाँच', `${ne(nDone)}/${ne(weeks.length)} हप्ता पूरा`],
-      ['#rashi-study', 'सम्झनुहोस्', 'फ्ल्यासकार्ड: राशि, ग्रह, नक्षत्र, दशा, योग, उपाय', total ? `${ne(known)}/${ne(total)} कार्ड` : 'कार्ड अभ्यास'],
-      ['#ganana-study', 'हिसाब गर्नुहोस्', 'इष्टकाल, भयात, भभोग र चरण, चरण-चरण जाँचसहित', 'गुरुजीका उदाहरण'],
-      ['../practical/', 'चिना पढ्नुहोस्', '१२० वास्तविक चिनामा ६०० प्रश्न', 'चिना अभ्यास'],
-      ['#bhava-exam', 'आफूलाई जाँच्नुहोस्', 'सम्पूर्ण पाठ्यक्रमको परीक्षा', 'परीक्षा']
-    ].map(([h, t, d, m], i) => `<li><a href="${h}"><span class="step">${ne(i + 1)}</span><span class="txt"><strong>${t}</strong><span>${d}</span></span><em>${m}</em></a></li>`).join('');
-    const grid = weeks.map(([id, label]) => {
-      const n = id.slice(5), ok = done[n] === true;
-      return `<a class="wk${ok ? ' done' : ''}${id === next ? ' next' : ''}" href="#${id}"><b>${ne(n)}</b><span>${esc(label.replace(/^[०-९]+\.\s*/, ''))}</span>${ok ? '<i aria-label="पूरा">✓</i>' : ''}</a>`;
-    }).join('');
     box.innerHTML = `
-      <div class="home-hero"><svg class="home-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="42"/><circle cx="60" cy="60" r="22"/><line x1="82.0" y1="60.0" x2="102.0" y2="60.0"/><line x1="79.1" y1="71.0" x2="96.4" y2="81.0"/><line x1="71.0" y1="79.1" x2="81.0" y2="96.4"/><line x1="60.0" y1="82.0" x2="60.0" y2="102.0"/><line x1="49.0" y1="79.1" x2="39.0" y2="96.4"/><line x1="40.9" y1="71.0" x2="23.6" y2="81.0"/><line x1="38.0" y1="60.0" x2="18.0" y2="60.0"/><line x1="40.9" y1="49.0" x2="23.6" y2="39.0"/><line x1="49.0" y1="40.9" x2="39.0" y2="23.6"/><line x1="60.0" y1="38.0" x2="60.0" y2="18.0"/><line x1="71.0" y1="40.9" x2="81.0" y2="23.6"/><line x1="79.1" y1="49.0" x2="96.4" y2="39.0"/></g><g stroke="currentColor" stroke-width="1"><line x1="106.0" y1="60.0" x2="110.0" y2="60.0"/><line x1="104.8" y1="70.6" x2="108.7" y2="71.5"/><line x1="101.1" y1="80.6" x2="104.7" y2="82.4"/><line x1="95.2" y1="89.6" x2="98.3" y2="92.1"/><line x1="87.5" y1="96.9" x2="89.9" y2="100.1"/><line x1="78.2" y1="102.2" x2="79.8" y2="105.9"/><line x1="68.0" y1="105.3" x2="68.7" y2="109.2"/><line x1="57.3" y1="105.9" x2="57.1" y2="109.9"/><line x1="46.8" y1="104.1" x2="45.7" y2="107.9"/><line x1="37.0" y1="99.8" x2="35.0" y2="103.3"/><line x1="28.4" y1="93.5" x2="25.7" y2="96.4"/><line x1="21.6" y1="85.3" x2="18.2" y2="87.5"/><line x1="16.8" y1="75.7" x2="13.0" y2="77.1"/><line x1="14.3" y1="65.3" x2="10.3" y2="65.8"/><line x1="14.3" y1="54.7" x2="10.3" y2="54.2"/><line x1="16.8" y1="44.3" x2="13.0" y2="42.9"/><line x1="21.6" y1="34.7" x2="18.2" y2="32.5"/><line x1="28.4" y1="26.5" x2="25.7" y2="23.6"/><line x1="37.0" y1="20.2" x2="35.0" y2="16.7"/><line x1="46.8" y1="15.9" x2="45.7" y2="12.1"/><line x1="57.3" y1="14.1" x2="57.1" y2="10.1"/><line x1="68.0" y1="14.7" x2="68.7" y2="10.8"/><line x1="78.2" y1="17.8" x2="79.8" y2="14.1"/><line x1="87.5" y1="23.1" x2="89.9" y2="19.9"/><line x1="95.2" y1="30.4" x2="98.3" y2="27.9"/><line x1="101.1" y1="39.4" x2="104.7" y2="37.6"/><line x1="104.8" y1="49.4" x2="108.7" y2="48.5"/></g><circle cx="60" cy="60" r="7" class="sun"/><circle cx="79.9" cy="34.9" r="4" class="moon"/></svg><p class="home-lead">पञ्चाङ्गदेखि चिना पढ्नेसम्म, आफ्नै गतिमा। हरेक पाठ अध्ययन नोटमा आधारित छ।</p>
-        <div class="home-cta">${resume}</div></div>
-      <a class="problem-entry" href="#problems"><strong>प्रश्नबाट चिना पढौँ →</strong><span>विवाह, परिवार, पढाइ र व्यापार · १३ पाठ</span></a>
-      <h2 class="home-h">सिकाइको बाटो</h2><ol class="path">${path}</ol>
-      <h2 class="home-h">१५ हप्ता <small>${ne(nDone)}/${ne(weeks.length)} पूरा</small></h2><div class="week-grid">${grid}</div>
-      <h2 class="home-h">स्मरण अभ्यास</h2><div class="tile-grid">${deckTiles}<a class="tile" href="#bhava-study-1"><strong>१२ भाव</strong><small>हरेक भावका कार्ड, नवग्रह र भावेश</small></a></div>`;
+      <div class="home-hero"><svg class="home-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="42"/><circle cx="60" cy="60" r="22"/><line x1="82.0" y1="60.0" x2="102.0" y2="60.0"/><line x1="79.1" y1="71.0" x2="96.4" y2="81.0"/><line x1="71.0" y1="79.1" x2="81.0" y2="96.4"/><line x1="60.0" y1="82.0" x2="60.0" y2="102.0"/><line x1="49.0" y1="79.1" x2="39.0" y2="96.4"/><line x1="40.9" y1="71.0" x2="23.6" y2="81.0"/><line x1="38.0" y1="60.0" x2="18.0" y2="60.0"/><line x1="40.9" y1="49.0" x2="23.6" y2="39.0"/><line x1="49.0" y1="40.9" x2="39.0" y2="23.6"/><line x1="60.0" y1="38.0" x2="60.0" y2="18.0"/><line x1="71.0" y1="40.9" x2="81.0" y2="23.6"/><line x1="79.1" y1="49.0" x2="96.4" y2="39.0"/></g><g stroke="currentColor" stroke-width="1"><line x1="106.0" y1="60.0" x2="110.0" y2="60.0"/><line x1="104.8" y1="70.6" x2="108.7" y2="71.5"/><line x1="101.1" y1="80.6" x2="104.7" y2="82.4"/><line x1="95.2" y1="89.6" x2="98.3" y2="92.1"/><line x1="87.5" y1="96.9" x2="89.9" y2="100.1"/><line x1="78.2" y1="102.2" x2="79.8" y2="105.9"/><line x1="68.0" y1="105.3" x2="68.7" y2="109.2"/><line x1="57.3" y1="105.9" x2="57.1" y2="109.9"/><line x1="46.8" y1="104.1" x2="45.7" y2="107.9"/><line x1="37.0" y1="99.8" x2="35.0" y2="103.3"/><line x1="28.4" y1="93.5" x2="25.7" y2="96.4"/><line x1="21.6" y1="85.3" x2="18.2" y2="87.5"/><line x1="16.8" y1="75.7" x2="13.0" y2="77.1"/><line x1="14.3" y1="65.3" x2="10.3" y2="65.8"/><line x1="14.3" y1="54.7" x2="10.3" y2="54.2"/><line x1="16.8" y1="44.3" x2="13.0" y2="42.9"/><line x1="21.6" y1="34.7" x2="18.2" y2="32.5"/><line x1="28.4" y1="26.5" x2="25.7" y2="23.6"/><line x1="37.0" y1="20.2" x2="35.0" y2="16.7"/><line x1="46.8" y1="15.9" x2="45.7" y2="12.1"/><line x1="57.3" y1="14.1" x2="57.1" y2="10.1"/><line x1="68.0" y1="14.7" x2="68.7" y2="10.8"/><line x1="78.2" y1="17.8" x2="79.8" y2="14.1"/><line x1="87.5" y1="23.1" x2="89.9" y2="19.9"/><line x1="95.2" y1="30.4" x2="98.3" y2="27.9"/><line x1="101.1" y1="39.4" x2="104.7" y2="37.6"/><line x1="104.8" y1="49.4" x2="108.7" y2="48.5"/></g><circle cx="60" cy="60" r="7" class="sun"/><circle cx="79.9" cy="34.9" r="4" class="moon"/></svg><div class="home-lead"><small>${esc(LABEL[studyWeek])} · ${ne(nDone)}/${ne(weeks.length)} हप्ता पूरा</small><h2>${esc(active.title)}</h2></div>
+        <div class="home-cta">${resume}</div>${back}</div>
+      <details class="shelf"><summary>विषयअनुसार स्मरण र चिना अभ्यास</summary>
+      <a class="problem-entry" href="#problems">प्रश्नबाट चिना पढौँ →</a>
+      <div class="tile-grid">${deckTiles}<a class="tile" href="#bhava-study-1"><strong>१२ भाव</strong><small>नवग्रह र भावेश</small></a></div>
+      <a href="../practical/">काल्पनिक चिना अभ्यास →</a></details>`;
   }
 
   // ---- मेरो प्रगति: honest summary, backup and restore ----
@@ -201,7 +194,7 @@
     if (view.hasAttribute('data-single')) {
       const weeks = $$('#weeks > details[id^="week-"]');
       const single = /^week-\d+$/.test(id);
-      weeks.forEach((w) => { w.hidden = single && w.id !== id; if (single && w.id === id) w.open = true; });
+      weeks.forEach((w) => { w.hidden = single && w.id !== id; if (single && w.id === id) { w.open = true; w.activate(); } });
       $('#curriculum').hidden = single;
       const intro = $('#curriculum + p'); if (intro) intro.hidden = single;
     }

@@ -37,7 +37,7 @@ window.addEventListener('DOMContentLoaded',async()=>{
    [4,'घरको नक्साबिना दिशाबारे के भन्न सकिन्छ?'],[10,'केन्द्रमा स्व वा उच्च ग्रह खोज्नुहोस्।'],
    [11,'जन्मनक्षत्रको चरणसँग चन्द्रको अंश जाँच्नुहोस्।']
   ]
-  assignments.forEach(([h,task],i)=>embed(document.querySelector('#week-'+(i+1)),cases.filter(c=>c.h===h),task))
+  assignments.forEach(([h,task],i)=>embed(document.querySelector('#week-'+(i+1)+' .course-sources'),cases.filter(c=>c.h===h),task))
  }catch{
   document.getElementById('curriculum').insertAdjacentText('afterend','चिना खुल्न सकेन। पुनः प्रयास गर्नुहोस्।')
  }
