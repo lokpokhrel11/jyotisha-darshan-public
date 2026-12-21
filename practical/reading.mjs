@@ -76,10 +76,11 @@ export function guide(root,x,P,S,state,save){
  const buttons=[...root.querySelectorAll('[data-house]')]
  function show(h){
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i+1===h))
-  root.closest('.work')?.querySelectorAll('.maps > div > svg g').forEach((g,i)=>g.classList.toggle('tracked',i===h-1))
+  const map=root.closest('.work')?.querySelector('.maps svg')
+  map?.querySelectorAll('g').forEach((g,i)=>g.classList.toggle('tracked',i===h-1))
   const main=!demo&&h===x.h
   const [title,compare,ref,reason,spoken]=readings[h-1]
-  const [j,action]=main?situation(x):[compare,'']
+  const [j,action,prompt]=main?situation(x):[compare,'']
   const f=facts(x,h),g=facts(x,j),p=f.p,q=g.p
   const other=f.occupants.length?'यहाँ बसेका ग्रहको गुण पनि जोडौँ।':f.other?
    '§७.३ · '+P[p]+'को अर्को घर '+addr(f.other)+' मा ग्रह '+(f.also.length?'छन्। '+list(f.also)+'को प्रभाव पनि जाँचौँ।':'छैन। त्यसैले त्यहाँबाट थप ग्रह जोडिँदैन।'):
@@ -109,13 +110,13 @@ export function guide(root,x,P,S,state,save){
    '§१०.१ · लाभेश '+addr(f.to)+' मा छ। बचतका लागि धनेश '+P[facts(x,2).p]+' बसेको '+addr(facts(x,2).to)+' हेर्नुहोस्।',
    '§१०.१ · खर्चको बाटो '+addr(f.to)+' हो। बचतका लागि धनेश '+P[facts(x,2).p]+'को स्थान '+addr(facts(x,2).to)+' सँग हिसाब मिलाउनुहोस्।'
   ][h-1]
-  const talk=demo?spoken:'यस प्रश्नमा '+(tied?focus[h-1]+' र '+focus[j-1]+' एकअर्कासँग जोडिएका छन्। ':focus[h-1]+' र '+focus[j-1]+'लाई छुट्टाछुट्टै बुझौँ। ')+questions[f.to-1]+(f.to===g.to?'':(' '+questions[g.to-1]))
+  const talk=demo?spoken:(tied?'दुवै विषय जोडिएकाले निर्णय गर्दा '+focus[j-1]+'को पक्ष पनि सँगै हेरौँ। ':'यी दुई विषयको छुट्टै हिसाब गरौँ। ')+(prompt||questions[f.to-1])
   const draft='reading:'+x.id+':'+h
   const quiz=(prompt,answer,options)=>`<fieldset><legend>${prompt}</legend>${options.map(n=>`<button data-ok="${n===answer}">${ne(n)}</button>`).join('')}<div role="status"></div></fieldset>`
   const options=[...new Set([h,f.to,g.to,((f.to+5)%12)+1,...nums])].slice(0,3).sort((a,b)=>a-b)
   box.innerHTML=`<h3 tabindex="-1">${ne(h)} · ${topics[h-1]}</h3>
    <p>${demo?title:main?x.situation:'यस भावलाई '+addr(j)+' सँग दाँज्दा के फरक देखिन्छ?'}</p>
-   <div class="rail" role="group" aria-label="पाठका चरण">${['खोजौँ','जाँचौँ','जोडौँ','बताऔँ'].map((s,i)=>`<button>${ne(i+1)} ${s}</button>`).join('')}</div>
+   <button class="peek">चिनामा यो भाव हेर्नुहोस् ↑</button><div class="rail" role="group" aria-label="पाठका चरण">${['खोजौँ','जाँचौँ','जोडौँ','बताऔँ'].map((s,i)=>`<button>${ne(i+1)} ${s}</button>`).join('')}</div>
    <div class="panel"><b>§७.१ · लग्नबाट ${ne(h)} गन्नुहोस्।</b>
    <p>${S[f.sign]} · ${element[f.sign%4]} तत्त्व · बसेका ग्रह — ${list(f.occupants)}।</p>
    ${quiz('यस राशिको स्वामी कुन भावमा छ?',f.to,options)}
@@ -135,6 +136,7 @@ export function guide(root,x,P,S,state,save){
    <small>सम्पादकीय अभ्यास · ${demo?ref:'§७.१–७.३'}। स्रोतका नियम र अभ्यासका सुझाव छुट्याउनुहोस्।</small></details>
    <a href="${demo?'#H'+h:'#mithun-'+h}">${demo?'यही भावका दस चिना अभ्यास गर्नुहोस्':'नमुना चिनामा यही भाव हेर्नुहोस्'} →</a></div>
    <button class="advance"></button>`
+  box.querySelector('.peek').onclick=()=>map?.scrollIntoView({block:'center'})
   const area=box.querySelector('textarea')
   const slot=document.createComment('draft')
   area.replaceWith(slot)

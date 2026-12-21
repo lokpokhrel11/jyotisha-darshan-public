@@ -33,7 +33,14 @@ with sync_playwright() as pw:
       assert(String(facts(model,5).incoming)==='1,2,5','5th')
       assert(String(facts(model,7).also)==='4','empty 7')
       assert(String(facts(model,10).incoming)==='7','10th')
-      const seen=new Set()
+      const seen=new Set(),prompts=new Set()
+      const {situation}=await import('./reading-topics.mjs')
+      for(const x of cases){
+        const [j,action,prompt]=situation(x)
+        assert(j!==x.h&&action&&prompt&&!prompt.includes('undefined'),x.id)
+        prompts.add(prompt)
+      }
+      assert(prompts.size===120,'case prompts')
       for(const x of [model,...cases]){
         guide(root,x,P,S,{},()=>{})
         const home=root.querySelector('.lesson')

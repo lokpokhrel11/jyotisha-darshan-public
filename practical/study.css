@@ -58,3 +58,4 @@ td,th{border-bottom:1px solid #eadfc9}
  .guide [aria-pressed=true],.advance{background:#126961;color:#fff}
 }
 .maps .tracked text:first-child{fill:#fff;stroke:#12645d;stroke-width:14px;stroke-linejoin:round;paint-order:stroke; font-weight:bold}
+@media(min-width:801px){.guide .peek{display:none}}
