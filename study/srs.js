@@ -133,6 +133,28 @@ window.JD = (() => {
     }
   }
   function sourceLink(parent,id,label,origin) {
+    const step=/^course:(\d+):(\d+)$/.exec(id);
+    if(step){
+      const week=document.getElementById('week-'+step[1]);
+      if(!week?.activate)return;
+      const a=element(parent,'a',label);
+      a.href='#'+week.id;
+      a.onclick=e=>{
+        e.preventDefault();
+        window.JDStudyShow(week.id);
+        week.activate(2);
+        const row=week.querySelectorAll('.step-input')[Number(step[2])];
+        const target=row?.hidden?[...week.querySelectorAll('.step-input:not([hidden])')].at(-1):row;
+        if(target===row) row?.retry?.();
+        target?.querySelector('input')?.focus();
+      };
+      return;
+    }
+    if(/^problem-[a-z]+:[01]$/.test(id)) {
+      const a=element(parent,'a',label);
+      a.href='#'+id.split(':')[0];
+      return;
+    }
     const card=cards.get(id);
     const calc=/^calc:[abc][1-5]$/.test(id);
     if(!card&&!calc&&!id.startsWith('exam:')) return;
@@ -175,7 +197,7 @@ window.JD = (() => {
     const count=key=>ne(all.filter(s=>s[key]).length);
     element(panel,'p','स्वमूल्याङ्कन · सम्झिएका '+count('known')+' कार्ड । ७ दिन वा बढीको अन्तरपछि सम्झिएका '+count('retained')+' कार्ड।');
     element(panel,'p','स्वचालित जाँच · परीक्षा र हिसाबका सही उत्तर '+ne(checked)+' / '+ne(total));
-    element(panel,'strong','थप अभ्यास चाहिने विषय · कम्तीमा ५ प्रयास');
+    if(topics.length) element(panel,'strong','थप अभ्यास चाहिने विषय · कम्तीमा ५ प्रयास');
     if(!topics.length) element(panel,'p','परीक्षा वा हस्त-गणना गरेपछि यहाँ नतिजा देखिन्छ।');
     for(const [name,ratio,route,k] of topics.sort((a,b)=>a[1]-b[1]).slice(0,3)) {
       const a=element(element(panel,'div',''),'a',name+' · '+ne(Math.round(100*ratio))+'% →');
@@ -203,7 +225,10 @@ window.JD = (() => {
     const panel=document.createElement('section');
     panel.className='jd-panel';
     home.querySelector('.home-hero').after(panel);
-    element(panel,'h2','आजको योजना');
+    element(panel,'h2','आजको अभ्यास');
+    if(!Object.keys(states).length && !Object.keys(read(M)).length && !Object.keys(read(N)).length){
+      element(panel,'p','पाठ हेरेपछि उत्तर छोपेर सम्झनुहोस्। त्यसपछि आफैँ हिसाब वा चिना जाँच्नुहोस्।');
+    }
     const session=element(panel,'div','');
     session.tabIndex=-1;
     session.setAttribute('aria-live','polite');
@@ -237,9 +262,15 @@ window.JD = (() => {
     }
     const title='आज दोहोर्‍याउनुपर्ने '+ne(queue.length)+' कार्ड';
     if(queue.length) element(session,'button',title+' →',()=>{draw();session.focus()});
-    else element(session,'p',title+' · पाठमा कार्ड अभ्यास गरेपछि यहाँ पालो आउँछ।');
-    const practice=element(panel,'a','चित्र अभ्यास →');
-    practice.href='#diagrams';
+    else if(Object.keys(states).length) element(session,'p','अहिलेलाई कार्डको पुनरावृत्ति सकियो।');
+    const weekly=read('jd-course-v1');
+    window.coursePath.forEach((l,i)=>{
+      const id='week-'+(i+1);
+      if(weekly[id+':recall']!==0 && !(weekly[id+':schedule']?.due<=Date.now()))return;
+      const a=element(element(panel,'div',''),'a','फेरि सम्झौँ · '+l.recall[0]);
+      a.href='#'+id;
+      a.onclick=()=>document.getElementById(id).activate(1);
+    });
     const library=element(panel,'div','');
     function lists() {
       library.replaceChildren();
@@ -257,7 +288,7 @@ window.JD = (() => {
       }
     }
     lists();
-    mastery(panel);
+    if(Object.keys(states).length || Object.keys(read('jd-checked-v1')).length || Object.keys(read('jd-ganana-v1')).length) mastery(panel);
   }
   function exam(x,ok) {
     result('exam:'+x.id,ok,x.q);

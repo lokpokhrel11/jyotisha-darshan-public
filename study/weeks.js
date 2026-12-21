@@ -42,39 +42,180 @@ ${d.gap?`<section class="card gap" role="note"><h3>अझै नबनेको 
 <nav class="pager" aria-label="हप्ताबीच सर्नुहोस्">${n>1?`<a href="#week-${n-1}">← हप्ता ${nd(n-1)}</a>`:''}${n<15?`<a href="#week-${n+1}">हप्ता ${nd(n+1)} →</a>`:'<a href="#revision">पुनरावृत्ति →</a>'}</nav></div>
 </details>`}).join('')
 
-// Group the existing verified material without replacing its anchors or controls.
-for(const week of curriculum.querySelectorAll('.week')){
- const grid=week.querySelector('.week-grid'), parts=[...grid.children]
- const recap=document.createElement('section')
- recap.className='card'
- recap.innerHTML='<h3>सारांश</h3>'
- recap.append(parts[3].querySelector('p').cloneNode(true),parts[3].querySelector('details p').cloneNode(true))
- const units=[[parts[0],parts[1]],[parts[2]],[parts[3],parts[4]],[recap,...parts.slice(5)]]
- const labels=['उद्देश्य','उदाहरण','अभ्यास','सारांश']
- const steps=document.createElement('div')
- steps.className='jd-steps'
- grid.before(steps)
- let current=0
- const key='jd-unit-'+week.id
- try {current=Number(localStorage.getItem(key))||0} catch {}
- function show(i,persist=true){
-   if(!units[i]) i=0
-   current=i
-   units.forEach((unit,k)=>unit.forEach(el=>{el.hidden=k!==i}))
-   Array.from(steps.children).forEach((button,k)=>button.setAttribute('aria-pressed',k===i))
-   next.hidden=i===3
-   if(persist) try {localStorage.setItem(key,String(i))} catch {}
- }
- labels.forEach((label,i)=>{
-   const b=document.createElement('button')
-   b.textContent=nd(i+1)+' · '+label
-   b.onclick=()=>show(i)
-   steps.append(b)
- })
- grid.append(recap)
- const next=document.createElement('button')
- next.textContent='अर्को खण्ड →'
- next.onclick=()=>{show(current+1);steps.children[current].focus()}
- grid.after(next)
- show(current,false)
+// Keep the former reading lists and links as optional references. The four
+// positions retain jd-unit-week-N and the original completion checkboxes.
+const courseKey='jd-course-v1'
+function courseRead(){
+ try { return JSON.parse(localStorage.getItem(courseKey))||{} } catch { return {} }
 }
+function courseWrite(key,value){
+ try {localStorage.setItem(courseKey,JSON.stringify({...courseRead(),[key]:value}))}
+ catch {document.querySelector('#weeks .week[open] [data-warning]')?.replaceChildren('उत्तर यस उपकरणमा सुरक्षित भएन।')}
+}
+const normalizeAnswer=s=>s.trim().normalize('NFC').replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d))
+ .replace(/\s+/g,' ').replace(/\s*[/।:]\s*/g,'/').replace(/\/$/,'')
+const stageNames=['बुझौँ','सम्झौँ','प्रयोग गरौँ','आफैँ जाँचौँ']
+const pathWeeks=[...curriculum.querySelectorAll('.week')]
+function worksheet(week,n,lesson){
+ const stage=week.querySelector('[data-stage="2"]')
+ const form=stage.querySelector('.attempts')
+ const fields=[]
+ const progress=stage.querySelector('output')
+ const saved=courseRead()
+ const key=i=>'week-'+n+':'+i
+ function refresh(){
+   let count=0
+   for(const row of fields){
+     row.el.hidden=count<row.i
+     if(!row.el.hidden && row.correct) count++
+   }
+   progress.textContent=count===fields.length?'सबै चरण मिले। अब आफ्नो तर्क लेख्नुहोस्।':
+     'चरण '+nd(count+1)+' / '+nd(fields.length)
+ }
+ lesson.practice.forEach(([prompt,accepted,hint],i)=>{
+   const el=document.createElement('div')
+   el.className='step-input'
+   el.innerHTML=`<label>${nd(i+1)} · ${esc(prompt)}<input type="text" autocomplete="off"></label>
+     <button type="button">जाँच्नुहोस्</button><p role="status"></p>
+     <details hidden><summary>समाधान हेर्नुहोस्</summary><p>${nd(esc(accepted.split('|')[0]))}</p></details>`
+   form.append(el)
+   const input=el.querySelector('input'), message=el.querySelector('[role=status]')
+   const matches=value=>{
+     let answer=normalizeAnswer(value)
+     if(prompt.includes('भाव')) answer=answer.replace(/(?:औँ|ौँ)?\s*भाव(?:मा)?$/,'')
+     if(prompt.includes('अंश')) answer=answer.replace(/\s*(?:°|अंश)$/,'')
+     return accepted.split('|').some(x=>normalizeAnswer(x)===answer)
+   }
+   const record=saved[key(i)]
+   const row={i,el,correct:false}
+   fields.push(row)
+   if(typeof record?.value==='string'){
+     input.value=record.value
+     row.correct=record.ok===true&&matches(input.value)
+     if(row.correct) message.textContent='✓ मिल्यो।'
+   }
+   const reveal=el.querySelector('details')
+   // A notebook retry starts blank without overwriting the saved attempt on navigation.
+   el.retry=()=>{
+     input.value=''
+     row.correct=false
+     message.textContent=''
+     reveal.open=false
+     reveal.hidden=true
+     refresh()
+   }
+   input.oninput=()=>{
+     row.correct=false
+     message.textContent=''
+     reveal.open=false
+     reveal.hidden=true
+     courseWrite(key(i),{value:input.value,ok:false})
+     refresh()
+   }
+   function check(){
+     if(!input.value.trim()){message.textContent='पहिले आफ्नो उत्तर लेख्नुहोस्।';return}
+     if(row.correct)return
+     row.correct=matches(input.value)
+     message.textContent=row.correct?'✓ मिल्यो।':'फेरि सोच्नुहोस्। '+hint
+     reveal.hidden=row.correct
+     reveal.open=false
+     courseWrite(key(i),{value:input.value,ok:row.correct})
+     JD.result('course:'+n+':'+i,row.correct,'हप्ता '+nd(n)+' · '+prompt)
+     refresh()
+     if(row.correct) fields[i+1]?.el.querySelector('input').focus()
+   }
+   el.querySelector('button').onclick=check
+   input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();check()}}
+ })
+ refresh()
+}
+function carry(week,n){
+ if(n!==5&&n!==6)return
+ const saved=courseRead()
+ const previous=window.coursePath[n-2].practice.map((_,i)=>saved['week-'+(n-1)+':'+i])
+ const ready=previous.every(r=>r?.ok&&typeof r.value==='string')
+ const text=ready?(n===5?'तपाईंको इष्टकाल · '+nd(previous[3].value)+' → यहाँ ३० विपला छोडेर २२/५२ लिऊँ।':
+   'तपाईंले निकालेको भयात '+nd(previous[2].value)+' पला र भभोग '+nd(previous[3].value)+' पला।'):
+   'अघिल्लो हिसाब बाँकी छ भने यहाँ दिइएका मानबाट पनि सुरु गर्न सकिन्छ।'
+ week.querySelector('.carry span').textContent=text
+}
+pathWeeks.forEach((week,i)=>{
+ const n=i+1,lesson=window.coursePath[i]
+ const grid=week.querySelector('.week-grid')
+ const resources=document.createElement('details')
+ resources.className='course-sources'
+ resources.innerHTML='<summary>थप अध्ययन, पुराना अभ्यास र स्रोत</summary>'
+ grid.before(resources)
+ resources.append(grid)
+ const block=document.createElement('div')
+ block.className='lesson-flow'
+ block.innerHTML=`
+   <div class="jd-steps">${stageNames.map((label,k)=>`<button type="button">${nd(k+1)} · ${label}</button>`).join('')}</div>
+   <p data-warning role="alert"></p>
+   <section data-stage="0">
+     <small>${lesson.ref}</small><h3>${lesson.title}</h3>
+     <p>${lesson.teach}</p><div class="worked"><b>उदाहरण</b><p>${lesson.example}</p></div>
+   </section>
+   <section data-stage="1">
+     <small>पाठ नहेरी भन्नुहोस्</small><h3>${lesson.recall[0]}</h3>
+     <details><summary>सम्झेको कुरा दाँज्नुहोस्</summary><p>${lesson.recall[1]}</p></details>
+     <div class="recall-state"><button type="button">फेरि सम्झने</button> <button type="button">सम्झिएँ</button><p role="status"></p></div>
+   </section>
+   <section data-stage="2">
+     <h3>${lesson.given}</h3>
+     ${n===5||n===6?`<p class="carry"><span></span> <a href="#week-${n-1}">अघिल्लो हिसाब</a></p>`:''}
+     <div class="work-space"><div class="visual-aid"></div>
+     <div class="attempts"><output aria-live="polite"></output></div></div>
+     <a href="${lesson.tool[0]}">${lesson.tool[1]} →</a>
+   </section>
+   <section data-stage="3">
+     <small>अब कारण खुलाउनुहोस्</small><h3>${lesson.explain}</h3>
+     <label>मेरो उत्तर<textarea rows="4" placeholder="के देखियो? कसरी जाँचेँ?"></textarea></label>
+     <small>यो उत्तर यही उपकरण र ब्याकअपमा रहन्छ।</small>
+     <details><summary>उत्तरको तर्क हेर्नुहोस्</summary><p>${lesson.model}</p></details>
+   </section>
+   <div class="stage-nav"><button type="button">← अघिल्लो</button><button type="button"></button></div>`
+ resources.before(block)
+ const textarea=block.querySelector('textarea')
+ textarea.value=courseRead()[week.id+':written']||''
+ textarea.oninput=()=>courseWrite(week.id+':written',textarea.value)
+ const recall=block.querySelector('.recall-state')
+ const recallKey=week.id+':recall'
+ function paintRating(value){
+   recall.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===value)))
+   recall.querySelector('p').textContent=value===0?'आजको योजनामा थपियो।':value===1?'सम्झिएको भनी टिपियो।':''
+ }
+ paintRating(courseRead()[recallKey])
+ recall.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{
+   const k=week.id+':schedule'
+   courseWrite(k,JD.schedule(courseRead()[k],j?3:1))
+   courseWrite(recallKey,j)
+   paintRating(j)
+ })
+ worksheet(week,n,lesson)
+ const steps=block.querySelectorAll('.jd-steps button')
+ const [prev,next]=block.querySelectorAll('.stage-nav button')
+ const unitKey='jd-unit-'+week.id
+ let current=0
+ function show(index,persist=true){
+   current=Number.isInteger(index)&&index>=0&&index<4?index:0
+   steps.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===current)))
+   block.querySelectorAll('[data-stage]').forEach((s,j)=>s.hidden=j!==current)
+   prev.hidden=current===0
+   next.hidden=current===3
+   next.textContent=(stageNames[current+1]||'')+' →'
+   carry(week,n)
+   if(persist) try{localStorage.setItem(unitKey,String(current))}catch{}
+ }
+ steps.forEach((b,j)=>b.onclick=()=>show(j))
+ function move(by){show(current+by);steps[current].focus();block.scrollIntoView({block:'start'})}
+ next.onclick=()=>move(1)
+ prev.onclick=()=>move(-1)
+ week.activate=stage=>{
+   if(stage!==undefined)show(stage)
+   else carry(week,n)
+ }
+ try {current=Number(localStorage.getItem(unitKey))}catch{}
+ show(current,false)
+ week.addEventListener('toggle',()=>{if(week.open)carry(week,n)})
+})

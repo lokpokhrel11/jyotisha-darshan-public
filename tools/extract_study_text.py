@@ -29,9 +29,13 @@ with sync_playwright() as p:
       const label = el => clean((el.querySelector(':scope > summary') || el.querySelector('h2,h3') || {}).textContent).slice(0, 80);
       // weeks
       document.querySelectorAll('#weeks > details').forEach((d, i) => {
-        const n = i + 1, txt = clean(d.textContent);
+        const n = i + 1, lesson = window.coursePath[i];
+        const reading = [...d.querySelectorAll('.week-goals li, .week-grid .chips li')].map(el => el.textContent);
+        const txt = clean([lesson.title, lesson.ref, ...reading, lesson.teach, lesson.given, lesson.recall[0]].join(' '));
         if (txt) rows.push([`study/#week-${n}`, 'अध्ययन कक्ष', label(d) || `हप्ता ${n}`, txt.slice(0, 1600)]);
       });
+      for (const el of document.querySelectorAll('#problems [data-reading]'))
+        rows.push(['study/#'+el.id, 'अध्ययन कक्ष', 'प्रश्नबाट चिना पढौँ', clean(el.dataset.reading)]);
       // decks: one row per card
       for (const panel of document.querySelectorAll('.study-panel[id]')) {
         if (panel.id === 'bhava-exam' || panel.id === 'source-audit') continue;

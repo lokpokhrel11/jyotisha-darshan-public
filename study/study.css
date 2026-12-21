@@ -283,3 +283,65 @@ html[data-theme="dark"] .study-page #study-main :is(#progress, .case-link, .stud
   color: var(--s-text);
   box-shadow: inset 0 0 0 1px var(--s-line);
 }
+
+/* Guided reading, application and chart comparison */
+#study-main .problem-entry {display:grid;gap:.25rem;background:var(--s-surface);padding:1rem;border:1px solid var(--s-line);border-left:4px solid var(--s-gold);border-radius:12px}
+.problem-entry span {color:var(--s-muted)}
+#problems select,#problems button {display:block;width:100%;max-width:100%;min-height:46px;margin:.45rem 0;padding:.55rem .8rem;border:1px solid var(--s-gold);background:var(--s-surface);color:var(--s-text);font:inherit;text-align:left;border-radius:10px;white-space:normal}
+#problems button:not(:disabled):hover {background:var(--s-cream)}
+#problems fieldset {min-width:0;border:0;padding:0;margin:0}
+#problems legend {font-weight:600;margin-bottom:.5rem}
+#problems textarea {padding:.65rem}
+#problems summary,.related-problems summary,.related-problems a {display:block;cursor:pointer;min-height:44px;padding:.6rem 0;color:var(--s-gold-text)}
+#problems summary,.related-problems summary {display:list-item}
+#problems .reason {display:flex;gap:.85rem}
+.reason b {color:var(--s-gold-text)}
+.bhava-links,.case-pair {display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.bhava-links a {display:inline-flex;align-items:center;padding:.4rem .75rem;border:1px solid var(--s-line);border-radius:12px;min-height:44px}
+.case-pair {align-items:start;margin-bottom:1.2rem}
+.case-pair section {flex:1 1 270px;min-width:0}
+.case-pair svg {display:block;width:100%;max-width:380px;margin:auto}
+.case-pair svg text {fill:var(--s-text)}
+.case-pair svg text:first-child {fill:var(--s-gold-text);font-weight:700}
+.evidence>div {border-top:1px solid var(--s-line);padding:.5rem 0}
+#problems .model {border-left:3px solid var(--s-gold);padding-left:.8rem}
+#problems li {margin-bottom:.75rem}
+
+/* One working surface per lesson. */
+#study-main :is(.shelf,.course-sources,.related-problems)>summary {
+  cursor:pointer; min-height:46px; padding:.75rem 0; color:var(--s-gold-text); font-weight:600;
+}
+#home .home-lead h2 {font-size:clamp(1.3rem,3vw,1.85rem);margin:.4rem 0}
+#home .home-hero>a {grid-column:1;padding-top:.65rem}
+#home .home-hero small,.lesson-flow small {color:var(--s-muted)}
+#weeks .lesson-flow {scroll-margin-top:7rem;margin:1rem 0}
+#weeks .lesson-flow [data-stage] {padding:clamp(.75rem,2vw,1.4rem);background:var(--s-surface);border:1px solid var(--s-line);border-radius:15px;line-height:1.85}
+#weeks .lesson-flow h3 {font-size:1.22rem;margin:.5rem 0 .85rem;line-height:1.6}
+.lesson-flow .worked,.carry {border-left:3px solid var(--s-gold);background:var(--s-cream);padding:.9rem}
+.lesson-flow .worked p,.step-input p {margin:.3rem 0}
+.lesson-flow .stage-nav {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+#weeks .stage-nav button:last-child {margin-left:auto;background:var(--s-maroon);color:var(--s-on-maroon);border-color:var(--s-maroon)}
+.lesson-flow .work-space {display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+.visual-aid {flex:1 1 230px;max-width:360px;min-width:0}
+.visual-aid svg {display:block;width:100%}
+.visual-aid svg text {fill:var(--s-text);font-size:16px}
+.visual-aid svg text:first-child {fill:var(--s-gold-text)}
+.attempts {flex:1 1 260px;min-width:0}
+.attempts output {color:var(--s-gold-text);font-weight:600}
+.step-input {margin:.5rem 0;padding:.55rem 0;border-top:1px solid var(--s-line)}
+#weeks .step-input input,#weeks textarea {display:block;width:100%;min-height:46px;background:var(--s-cream);color:var(--s-text);padding:.5rem;font:inherit;border:1px solid var(--s-gold);border-radius:8px}
+#weeks .step-input input {margin:.4rem 0}
+.floor-plan {display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.floor-plan div {padding:1rem .15rem;text-align:center;background:var(--s-cream);border:1px solid var(--s-line)}
+.sequence {padding-left:1.5rem}
+.sequence li {padding:.5rem;border-bottom:1px solid var(--s-line)}
+.lesson-flow summary {color:var(--s-gold-text)}
+#weeks .recall-state [aria-pressed="true"] {background:var(--s-navy);color:var(--s-cream)}
+@media(max-width:620px){#weeks .jd-steps {grid-template-columns:1fr 1fr}}
+#diagrams .jd-wheels {display:block}
+.jd-wheels .work-space {display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.jd-wheels .work-space > * {flex:1 1 260px;min-width:0}
+.jd-wheels label {display:block}
+.jd-wheels [data-pada] {cursor:pointer}
+#home .jd-panel {box-shadow:none}
+.lesson-flow :is(input,textarea,button),.lesson-flow summary {scroll-margin-block:6rem}
