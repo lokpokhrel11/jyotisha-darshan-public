@@ -21,7 +21,7 @@ function render(){
  if(/^H\d+$/.test(hash))filter.value=hash.slice(1)
  const rows=cases.filter(c=>(!filter.value||c.h==filter.value)&&(c.id+' '+c.title+' '+c.situation).toLowerCase().includes(search.value.trim().toLowerCase())&&[true,state['star'+c.id],state['rev'+c.id],c.questions.some(q=>!state[q.id]?.trim())][statusFilter.selectedIndex])
  const h=houses[filter.value-1]
- view.innerHTML=(h?`<section><h2>${h.title} भाव</h2>पहिले राशि र स्वामी पत्ता लगाउनुहोस्। त्यसपछि निवासी ग्रह, बाहिर जाने र भित्र आउने दृष्टि छुट्याउनुहोस्। तीन तहमा एउटै चिना पुनः पढ्नुहोस्।</section>`:'')+`<p role="status">${rows.length} अभ्यास चिना</p><div class="grid">${rows.map(c=>`<article><a href="#${c.id}">${c.title} · ${c.id} ${state['star'+c.id]?'★':''}<h3>${c.name}</h3></a>${c.situation}<p>${c.questions.filter(q=>state[q.id]?.trim()).length}/5 उत्तर</p></article>`).join('')}</div>`
+ view.innerHTML=(h?`<section><h2>${h.title} भाव</h2>पहिले राशि र स्वामी पत्ता लगाउनुहोस्। त्यसपछि निवासी ग्रह, बाहिर जाने र भित्र आउने दृष्टि छुट्याउनुहोस्। तीन तहमा एउटै चिना पुनः पढ्नुहोस्।</section>`:'')+`<p role="status">${rows.length} अभ्यास चिना</p><div class="grid">${rows.map(c=>`<article id="${c.id}">${houses[c.h-1]===c?`<span id="H${c.h}"></span>`:''}<a href="#${c.id}">${c.title} · ${c.id} ${state['star'+c.id]?'★':''}<h3>${c.name}</h3></a>${c.situation}<p>${c.questions.filter(q=>state[q.id]?.trim()).length}/5 उत्तर</p></article>`).join('')}</div>`
  return
  }
  view.innerHTML=`<a href="../study/#bhava-study-${x.h}">स्मरण अभ्यास</a> · <a href="#H${x.h}">← ${x.title} भाव</a> <button id="star">★ चिनो</button><button id="rev">पुनरावृत्ति</button>
