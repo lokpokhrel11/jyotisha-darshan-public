@@ -68,6 +68,8 @@ const cases=JSON.parse(read('births.json')).map((b,i)=>{
  extend({P,S,h,house,lord,sign,id,questions,occupants,incoming,outgoing,list,years,m,ad,f,a:b.a,nav})
  return {...b,id,h:h+1,title,name,situation,sign,nav,house,outgoing,dasha,reviewPair,balance,questions}
 })
+const SEC=JSON.parse(read('sections.json'))
+for(const x of cases)for(const q of x.questions)q.secs=[...new Set(q.refs.map(r=>SEC[r.split('–')[0]]).filter(Boolean))]
 save('cases.json',JSON.stringify({P,S,cases},null,1))
 const descriptions={
  'P034.005–006':'मङ्गल र बृहस्पतिको विशेष दृष्टि',
@@ -78,9 +80,9 @@ const descriptions={
  'P081.001–003':'अन्तर्दशाको अवधि',
  'P089.006–010':'खाली भाव र एकराशि स्वामीको अपवाद',
  'P149.002–010':'पञ्च महापुरुष योगका सर्त र सीमा',
- 'P150.001–021':'योग तालिका (पृ. १५०–१५१)'
+ 'P150.001–021':'योग तालिका'
 }
-const source='ज्योतिष अध्ययन नोट · 173 पृष्ठ'
+const source='ज्योतिष अध्ययन नोट'
 const rows=cases.flatMap(x=>x.questions.flatMap(q=>q.refs.map(ref=>[source,ref,descriptions[ref]||(ref===x.questions[0].refs[0]?keywords[x.h-1]:'विस्तृत भाव चार्ट · वैकल्पिक अर्थ'),x.title,x.id,q.id,q.level,'cases.json '+q.id+' answer','आंशिक','सम्पादकीय प्रयोग · सम्पूर्ण उत्तरको स्रोत होइन'])))
 for(let i=1;i<=173;i++)rows.push([source,'P'+String(i).padStart(3,'0'),'पृष्ठको पूर्ण समीक्षा बाँकी','—','—','—','—','—','अपूर्ण','चित्र र पाठ जाँच्ने'])
 save('coverage.csv','\ufeff'+[['Source','Location','Teaching or prompt','House','Case','Questions','Levels','Worked answers','Status','Issue'],...rows].map(r=>r.map(v=>'"'+v+'"').join(',')).join('\n'))
