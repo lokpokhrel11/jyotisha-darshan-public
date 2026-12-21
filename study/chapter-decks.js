@@ -161,6 +161,9 @@
     try { ratings = JSON.parse(localStorage.getItem(d.key) || '{}') || {}; } catch (e) { ratings = {}; }
     if (typeof ratings !== 'object' || Array.isArray(ratings)) ratings = {};
     let pool = cards.map((_, i) => i), pos = 0, shown = false;
+    JD.mount(root,d.key,cards,()=>pool[pos],()=>shown,'r-',j=>{
+      pool=cards.map((_,k)=>k);pos=j;shown=false;render();
+    });
     function render() {
       const id = pool[pos];
       $('[data-r-progress]').textContent = `कार्ड ${pos + 1}/${pool.length} · सम्झिएका ${Object.values(ratings).filter((x) => x === true).length}/${cards.length}`;

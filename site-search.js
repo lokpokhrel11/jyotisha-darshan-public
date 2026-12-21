@@ -49,7 +49,7 @@
   function load() {
     if (IDX) return Promise.resolve(IDX);
     if (LOADING) return LOADING;
-    LOADING = fetch(new URL(`search-index.${EN ? 'en' : 'ne'}.json?v=2`, BASE)).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })
+    LOADING = fetch(new URL(`search-index.${EN ? 'en' : 'ne'}.json?v=3`, BASE)).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })
       .then(d => { d.n = d.blocks.map(b => normMap(b[3]).s); IDX = d; return d; })
       .catch(e => { LOADING = null; throw e; });
     return LOADING;

@@ -1,4 +1,4 @@
-import {aspects} from './build.mjs'
+import {aspects} from './aspect-rule.mjs'
 import assert from 'node:assert/strict'
 for(let h=1;h<=12;h++){
  for(let p=1;p<=9;p++){
