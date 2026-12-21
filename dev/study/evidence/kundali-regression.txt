@@ -1,0 +1,10 @@
+
+> test:regression
+> node tests/regression/run.cjs
+
+browser 156.0.8078.79 (expected files written with 153.0.8010.12)
+births [ne] cases 240 · changed 0 · page errors 0
+births [en] cases 240 · changed 0 · page errors 0
+features [ne] cases 26 · changed 0 · page errors 0
+features [en] cases 26 · changed 0 · page errors 0
+PASS: zero differences

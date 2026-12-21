@@ -1,0 +1,21 @@
+
+> test:nav
+> node tests/ui/nav.cjs
+
+PASS opens on Home  home
+PASS both primary actions visible on a 390x844 screen
+PASS tab kundali shows its view  kundali
+PASS tab seva shows its view  seva
+PASS tab learn shows its view  learn
+PASS tab more shows its view  more
+PASS tab home shows its view  home
+PASS back returns to the previous view  more
+PASS a service detail opens  {"tab":"seva","hash":"#proInfo","detail":true,"kview":"","show":"overview"}
+PASS back closes the detail  {"tab":"seva","hash":"#seva","detail":false,"kview":"","show":"overview"}
+PASS a finished chart opens on its summary  {"tab":"kundali","hash":"#kundali","detail":false,"kview":"results","show":"overview"}
+PASS phone shows one results section at a time
+PASS chinā check is its own view  check
+PASS back returns to the results section  {"tab":"kundali","hash":"#secDasha","detail":false,"kview":"results","show":"dasha"}
+PASS no horizontal overflow at 390px  390
+PASS no page errors
+PASS: 16 of 16

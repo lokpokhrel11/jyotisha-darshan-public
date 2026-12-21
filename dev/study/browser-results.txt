@@ -1,0 +1,12 @@
+2366 IDs, 1934 distinct prompts, consistent duplicate answers, 1176 computed aspect answers passed
+360 expanded panels document width passed. Outlying elements 0
+390 expanded panels document width passed. Outlying elements 0
+768 expanded panels document width passed. Outlying elements 0
+1440 expanded panels document width passed. Outlying elements 0
+1190 card cycles passed
+12 houses, seven planets and both directions passed
+Week and missed-card persistence, targeted exam revision, correct and incorrect scoring, study and case search passed
+Unmodified scripts, all 27 chart selectors and week deep link passed
+729 dasha subperiod combinations and 144 Saturn transit counts passed
+Exam reshuffling passed
+Local link destinations and study fragment IDs passed
