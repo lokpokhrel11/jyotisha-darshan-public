@@ -114,7 +114,7 @@ async function linksSection(browser, url, root) {
       const abs = path.join(root, file);
       if (!fs.existsSync(abs)) { findings.links.push({page: p, link: l.replace(url, ''), problem: 'missing file'}); continue; }
       if (u.hash && u.hash.length > 1 && file.endsWith('.html')) {
-        if (!idsOf[file]) { const pg2 = await ctx.newPage(); await pg2.goto(url + file, {waitUntil: 'networkidle'}).catch(() => {}); // pages such as practical/ draw their anchors after fetching data idsOf[file] = new Set(await pg2.evaluate(() => [...document.querySelectorAll('[id]')].map(e => e.id))); await pg2.close(); }
+        if (!idsOf[file]) { const pg2 = await ctx.newPage(); await pg2.goto(url + file, {waitUntil: 'networkidle'}).catch(() => {}); /* practical/ draws its anchors after fetching data */ idsOf[file] = new Set(await pg2.evaluate(() => [...document.querySelectorAll('[id]')].map(e => e.id))); await pg2.close(); }
         const id = decodeURIComponent(u.hash.slice(1));
         if (!idsOf[file].has(id)) findings.links.push({page: p, link: l.replace(url, ''), problem: 'missing anchor #' + id});
       }
