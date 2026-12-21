@@ -10,10 +10,8 @@ const S='मेष वृष मिथुन कर्कट सिंह कन
 const lord=[3,6,4,2,1,4,6,3,5,7,7,5]
 const order=[9,6,1,2,3,8,5,7,4], years=[7,20,6,10,7,18,16,19,17]
 const wrap=x=>(x+12)%12
-export function aspects(i,h){
- const distances=[[],[7],[7],[4,7,8],[7],[5,7,9],[7],[3,7,10],[],[]]
- return distances[i].map(d=>wrap(h+d-2)+1)
-}
+import {aspects} from './aspect-rule.mjs'
+export {aspects}
 const cases=JSON.parse(read('births.json')).map((b,i)=>{
  const h=Math.floor(i/10), j=i%10, [title,k,other,...stories]=topics[h]
  const id='F'+String(i+1).padStart(3,'0'), name=names[j]+' '+last[h]

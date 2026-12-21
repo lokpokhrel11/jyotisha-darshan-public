@@ -181,6 +181,18 @@
   }
   const choice = (id, opts) => opts.map(([v, t]) => `<label class="g-c"><input type="radio" name="${id}-${tab}" value="${v}" data-in="${id}"> ${t}</label>`).join(' ');
 
+  // Recreate generated exercises from a seed, never render imported markup.
+  let seed=null;
+  function generate(n) {
+    seed=n;
+    $('[data-ex]').value='';
+    const random=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);
+    render(({A:makeA,B:makeB,C:makeC})[tab](random));
+  }
+  JD.retryCalc=origin=>{
+    if(Number.isInteger(origin?.seed)) generate(origin.seed);
+    else if(Number.isInteger(origin?.index)&&EX[tab][origin.index]) loadExample(origin.index);
+  };
   function render(q, ex) {
     cur = q; firstTry = {};
     const S = { A: solveA, B: solveB, C: solveC }[tab];
@@ -272,7 +284,7 @@
       root.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', String(b === t)));
       fillExamples(); loadExample(0); renderScore(); return;
     }
-    if (t.hasAttribute('data-new')) { $('[data-ex]').value = ''; render(({ A: makeA, B: makeB, C: makeC })[tab](Math.random)); return; }
+    if (t.hasAttribute('data-new')) { generate(Math.floor(Math.random()*4294967296)); return; }
     const id = t.dataset.check || t.dataset.show;
     if (!id) return;
     const fb = root.querySelector(`[data-fb="${id}"]`);
@@ -280,7 +292,8 @@
     const { want, got } = readStep(id);
     if (Object.values(got).some((v) => Number.isNaN(v))) { fb.textContent = 'सबै कोठामा अङ्क लेख्नुहोस् वा एउटा छान्नुहोस्।'; fb.className = 'g-fb'; return; }
     const ok = Object.keys(want).every((k) => got[k] === want[k]);
-    if (!(id in firstTry)) { firstTry[id] = ok; bump(tab, ok); }
+    if (!(id in firstTry)) { firstTry[id] = ok; bump(tab, ok);
+      JD.result('calc:'+id,ok,t.closest('fieldset').querySelector('legend').textContent,{seed,index:Number($('[data-ex]').value)}); }
     fb.textContent = ok ? 'सही। ' + explain(id) : 'मिलेन। फेरि हेर्नुहोस्, वा "उत्तर देखाउनुहोस्" थिच्नुहोस्।';
     fb.className = 'g-fb ' + (ok ? 'ok' : 'no');
   });
@@ -288,7 +301,7 @@
     const sel = $('[data-ex]');
     sel.innerHTML = '<option value="">— नयाँ अभ्यास चलिरहेको —</option>' + EX[tab].map((x, i) => `<option value="${i}">${esc(x.label)}</option>`).join('');
   }
-  function loadExample(i) { $('[data-ex]').value = String(i); render(EX[tab][i], EX[tab][i]); }
+  function loadExample(i) { seed=null; $('[data-ex]').value = String(i); render(EX[tab][i], EX[tab][i]); }
   $('[data-ex]').addEventListener('change', (e) => { if (e.target.value !== '') loadExample(+e.target.value); });
   fillExamples(); loadExample(0); renderScore();
 

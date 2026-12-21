@@ -247,3 +247,32 @@
   html:has(body.study-page) { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }   /* keep focused and scrolled-to items clear of the bar */
 }
 @media (max-width: 359px) { .study-tabbar a { font-size: .64rem; } }
+
+.study-page .jd-panel {
+  background:var(--s-surface); border:1px solid var(--s-line); border-radius:16px;
+  padding:clamp(14px,3vw,26px); margin:1rem 0; overflow-wrap:anywhere;
+}
+.jd-panel .jd-panel { border:0; border-top:1px solid var(--s-line); padding:1rem 0 0; margin-bottom:0; border-radius:0 }
+.jd-panel :is(h2,h3):first-child { margin-top:0 }
+.jd-panel small { display:block; color:var(--s-muted) }
+.jd-panel details { margin-top:.75rem }
+.study-page .jd-panel :is(button,select),.study-page .jd-steps button { min-height:44px; margin:4px; max-width:100%; white-space:normal }
+.study-page textarea { width:100%; max-width:100%; box-sizing:border-box; min-height:5em; font:inherit; color:inherit; background:var(--s-surface) }
+.jd-steps,.jd-wheels { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); gap:.6rem }
+.jd-steps {grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:0}
+.study-page :is(.jd-steps,.jd-line) button[aria-pressed=true] {background:#112941;color:white;box-shadow:inset 0 -4px #c49d54}
+.study-page .week .card[hidden] {display:none}
+.study-page .week .card:only-of-type,.week .week-grid > .card:nth-child(3) {grid-column:1/-1}
+#diagrams svg {display:block;margin:1rem auto;width:100%;max-width:400px;font-size:14px}
+.jd-wheels g {fill:var(--s-surface);cursor:pointer}
+.jd-wheels g text {fill:currentColor}
+.jd-wheels g.selected,.jd-wheels g:hover {fill:#ead096;color:#112941}
+.jd-line button {display:block;width:100%;text-align:left;position:relative}
+.jd-line button::after {content:"";position:absolute;bottom:0;left:0;height:4px;background:var(--s-gold);width:var(--duration)}
+#weeks .week-grid {grid-template-columns:minmax(0,1fr)}
+#study-main nav.view-pager {position:static;display:grid;width:auto;background:none;box-shadow:none;padding:1rem 0}
+#study-main .jd-panel summary {cursor:pointer; padding:.5rem 0}
+#study-main .jd-panel a {display:inline-block; padding:.4rem 0}
+#study-main .jd-panel details p {border-top:1px solid var(--s-line);padding-top:.4rem}
+#study-main .jd-panel small {white-space:pre-wrap}
+#study-main .jd-panel h2 {font-size:1.3rem}

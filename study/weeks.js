@@ -41,3 +41,40 @@ ${d.gap?`<section class="card gap" role="note"><h3>अझै नबनेको 
 <div class="week-actions"><label><input type="checkbox" data-week="${n}"> पढेर अभ्यास गरेँ</label>
 <nav class="pager" aria-label="हप्ताबीच सर्नुहोस्">${n>1?`<a href="#week-${n-1}">← हप्ता ${nd(n-1)}</a>`:''}${n<15?`<a href="#week-${n+1}">हप्ता ${nd(n+1)} →</a>`:'<a href="#revision">पुनरावृत्ति →</a>'}</nav></div>
 </details>`}).join('')
+
+// Group the existing verified material without replacing its anchors or controls.
+for(const week of curriculum.querySelectorAll('.week')){
+ const grid=week.querySelector('.week-grid'), parts=[...grid.children]
+ const recap=document.createElement('section')
+ recap.className='card'
+ recap.innerHTML='<h3>सारांश</h3>'
+ recap.append(parts[3].querySelector('p').cloneNode(true),parts[3].querySelector('details p').cloneNode(true))
+ const units=[[parts[0],parts[1]],[parts[2]],[parts[3],parts[4]],[recap,...parts.slice(5)]]
+ const labels=['उद्देश्य','उदाहरण','अभ्यास','सारांश']
+ const steps=document.createElement('div')
+ steps.className='jd-steps'
+ grid.before(steps)
+ let current=0
+ const key='jd-unit-'+week.id
+ try {current=Number(localStorage.getItem(key))||0} catch {}
+ function show(i,persist=true){
+   if(!units[i]) i=0
+   current=i
+   units.forEach((unit,k)=>unit.forEach(el=>{el.hidden=k!==i}))
+   Array.from(steps.children).forEach((button,k)=>button.setAttribute('aria-pressed',k===i))
+   next.hidden=i===3
+   if(persist) try {localStorage.setItem(key,String(i))} catch {}
+ }
+ labels.forEach((label,i)=>{
+   const b=document.createElement('button')
+   b.textContent=nd(i+1)+' · '+label
+   b.onclick=()=>show(i)
+   steps.append(b)
+ })
+ grid.append(recap)
+ const next=document.createElement('button')
+ next.textContent='अर्को खण्ड →'
+ next.onclick=()=>{show(current+1);steps.children[current].focus()}
+ grid.after(next)
+ show(current,false)
+}

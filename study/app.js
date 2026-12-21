@@ -43,7 +43,7 @@
       { area: 'course', label: '१५ हप्ता', items: [['curriculum', 'सबै हप्ता']].concat(weekItems()) },
       { area: 'course', label: '१२ भाव', items: HOUSE.map((h, i) => [`bhava-study-${i + 1}`, `${ne(i + 1)}. ${h} भाव`]) },
       { area: 'recall', label: 'स्मरण अभ्यास', items: [['rashi-study', 'द्वादश राशि'], ['graha-bala-study', 'ग्रहबल र ग्रहसम्बन्ध'], ['nakshatra-study', 'नक्षत्र तथा चरण'], ['yoga-study', 'ग्रह युति तथा योग'], ['dasha-study', 'दशा तथा अन्तर्दशा'], ['gochar-study', 'गोचर'], ['upaya-study', 'ग्रहशान्ति र उपाय'], ['vastu-study', 'वास्तु'], ['nichabhanga-study', 'नीचभङ्ग राजयोग'], ['nakkosh-study', 'नक्षत्र कोश']] },
-      { area: 'lab', label: 'प्रयोगशाला', items: [['ganana-study', 'हस्त-गणना: इष्टकाल, भयात']],
+      { area: 'lab', label: 'प्रयोगशाला', items: [['diagrams','चित्र अभ्यास'], ['ganana-study', 'हस्त-गणना: इष्टकाल, भयात']],
         links: [['../practical/', 'चिना अभ्यास · १२० चिना'], ['../kundali/', 'कुण्डली कक्ष (गणक)'], ['../akshara-chakra.html', 'अक्षरचक्र']] },
       { area: 'exam', label: 'परीक्षा', items: [['bhava-exam', 'सम्पूर्ण पाठ्यक्रम परीक्षा']] },
       { area: 'progress', label: 'मेरो प्रगति', items: [['my-progress', 'प्रगति र ब्याकअप'], ['revision', 'खोज र पुनरावृत्ति'], ['source-audit', 'स्रोत स्थिति']] }
@@ -136,11 +136,11 @@
       <div class="stat-grid">
         <div class="stat"><b>${ne(nDone)}/${ne(weeks)}</b><span>पूरा भनिएका हप्ता</span></div>
         <div class="stat"><b>${ne(known)}/${ne(total)}</b><span>"सम्झिएँ" भनिएका कार्ड</span></div>
-        <div class="stat"><b>${pct(ec, et)}</b><span>परीक्षामा सही (${ne(ec)}/${ne(et)})</span></div>
+        <div class="stat"><b>${pct(ec, et)}</b><span>परीक्षा · स्वमूल्याङ्कनसहित (${ne(ec)}/${ne(et)})</span></div>
         <div class="stat"><b>${pct(gc, gt)}</b><span>हिसाबका चरण पहिलो प्रयासमै सही (${ne(gc)}/${ne(gt)})</span></div>
         <div class="stat"><b>${ne(written)}</b><span>चिना अभ्यासमा लेखिएका उत्तर</span></div>
       </div>
-      <p class="note">पहिलो दुई अङ्क तपाईंले आफैँ भन्नुभएको हो; परीक्षा र हिसाबका अङ्क जाँचबाट आएका हुन्। दुवैलाई छुट्टाछुट्टै हेर्नुहोस्।</p>
+      <p class="note">पहिलो दुई अङ्क तपाईंले आफैँ भन्नुभएको हो; पुरानो परीक्षा विवरणमा स्वमूल्याङ्कन पनि छ। स्वचालित जाँचको छुट्टै हिसाब तल छ।</p>
       <details class="deck-table"><summary>स्मरण अभ्यास, डेकअनुसार</summary><table><tbody>${rows}</tbody></table></details>`;
   }
   function backupSave() {
@@ -212,8 +212,8 @@
     const cur = $(`#study-toc a[data-target="${key}"]`);
     if (cur) cur.closest('details').open = true;
     if (key !== 'dashboard' && ALL.includes(key)) { try { localStorage.setItem(LAST, key); } catch (e) { /* storage unavailable */ } }
-    if (key === 'dashboard') renderHome();
-    if (key === 'my-progress') renderProgress();
+    if (key === 'dashboard') { renderHome(); JD.plan($('#home')); }
+    if (key === 'my-progress') { renderProgress(); JD.mastery($('#progress-summary')); }
     const area = AREA_OF[key] || 'home';
     $$('.study-tabbar a').forEach((a) => { if (a.dataset.area === area) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (area === 'recall') { const t = $('.study-tabbar a[data-area="recall"]'); if (t) t.setAttribute('href', '#' + key); }
