@@ -56,7 +56,7 @@
 <main id="main-content" class="svc-page" tabindex="-1">
 <h1>सेवा र शुल्क</h1>
 <p class="svc-lead">कुण्डली कक्षका सेवा, व्यक्तिगत परामर्श र पाठ्यक्रमका शुल्क। यहाँका दर कुण्डली कक्षमा देखिएका दरसँग उस्तै छन्।</p>
-<p class="svc-notice"><strong>अहिले खुला:</strong> जन्मपत्रिका, मिलान र वर्षफल PDF, परामर्श, नामकरण, चिना समीक्षा, मुहूर्त, पुनर्लेखन, शुभकामना कार्ड र ज्योतिषी लाइसेन्स, सबै कुण्डली कक्षबाट। पाठ्यक्रम सदस्यता र गुरुकुल समूह पर्याप्त चासो आएपछि खुल्नेछन्।</p>
+<p class="svc-notice"><strong>अहिले खुला:</strong> जन्मपत्रिका, मिलान र वर्षफल PDF, परामर्श, नामकरण, चिना समीक्षा, मुहूर्त, पुनर्लेखन, शुभकामना कार्ड र ज्योतिषी लाइसेन्स, सबै कुण्डली कक्षबाट। पाठ्यक्रम सदस्यता र गुरुकुल समूहको भर्ना पनि खुला छ: भुक्तानीपछि कक्षाको लिङ्क इमेलमा आउँछ।</p>
 <div class="svc-jump" role="navigation" aria-label="यस पृष्ठका खण्ड"><a href="#about">परिचय</a><a href="#pricing">शुल्क</a><a href="#methods">भुक्तानीका माध्यम</a><a href="#how">कसरी बुक गर्ने</a><a href="#donate">सहयोग</a></div>
 <div class="svc-donate" role="region" id="donate" aria-labelledby="donate-h">
 <h2 id="donate-h">परियोजनालाई स्वैच्छिक सहयोग</h2>
@@ -147,13 +147,24 @@
     {id:'lokta', name:'हस्तलिखित लोक्ता जन्मपत्रिका', what:'नेपाली लोक्ता कागजमा हातले लेखिएको, उपहार सेटसहित; उत्तर अमेरिकामा हुलाकबाट', np:'', in:'', other:'CA$१५० / CA$८०', href:'kundali/#lokta', only:'other'},
     {id:'card', name:'शुभकामना कार्ड', what:'व्रतबन्ध, विवाह, न्वारन आदिका लागि संस्कृत श्लोकसहित', np:'रु २००', in:'भा.रु. १५०', other:'CA$५', href:'kundali/#cards'},
     {id:'pro', name:'ज्योतिषीका लागि वार्षिक लाइसेन्स', what:'सबै PDF खुल्ला, तपाईंकै नाम र छापसहित, असीमित कुण्डली', np:'रु ८,००० / वर्ष', in:'भा.रु. ६,००० / वर्ष', other:'CA$१९९ / वर्ष', href:'kundali/#proInfo'},
-    {id:'member', name:'पाठ्यक्रम सदस्य, वार्षिक', what:'सबै १५ अध्याय, भिडियो, पूरा हल भएका अभ्यास, मासिक प्रश्नोत्तर', np:'रु ३,०००', in:'CA$९९', other:'CA$९९', href:''},
-    {id:'cohort', name:'गुरुकुल समूह, १२ हप्ता', what:'साप्ताहिक प्रत्यक्ष कक्षा, जाँचिएको गृहकार्य, आफ्नै चिना समीक्षा, प्रमाणपत्र', np:'रु १२,०००', in:'CA$२९९', other:'CA$२९९', href:''}
+    {id:'member', name:'पाठ्यक्रम सदस्य, वार्षिक', what:'रेकर्ड गरिएका भिडियो पाठ, मासिक प्रत्यक्ष प्रश्नोत्तर, जाँचिएको गृहकार्य। (१५ अध्यायका पाठ र अभ्यास अध्ययन कक्षमा निःशुल्क छन्।)', np:'रु ३,०००', in:'CA$९९', other:'CA$९९', href:'', enrol:true},
+    {id:'cohort', name:'गुरुकुल समूह, १२ हप्ता', what:'साप्ताहिक प्रत्यक्ष कक्षा, जाँचिएको गृहकार्य, आफ्नै चिना समीक्षा, प्रमाणपत्र', np:'रु १२,०००', in:'CA$२९९', other:'CA$२९९', href:'', enrol:true}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const btn = (url, label, main) => url
     ? `<a class="${main ? 'main' : 'alt'}" href="${esc(url)}" rel="noopener">${esc(label)}</a>`
     : '';
+  // Courses: pay first, then the class link and recordings are sent by email before class.
+  // Same payment routes as the Kundali room (kundali/assets/v2/patrika.js).
+  const CLASS_PAYPAL = 'https://www.paypal.com/qrcodes/managed/076045b8-ec3f-4296-ba52-5d5ab527da40';
+  const CLASS_EMAIL = 'lokpokhrel11@yahoo.com';
+  function enrolBtns(s, price, r) {
+    const body = `नमस्ते,\n\nम "${s.name}" (${price}) मा भर्ना हुन चाहन्छु।\nनाम:\nदेश:\nभुक्तानी विधि (PayPal / eSewa / Khalti / बैंक):\nPayPal मा तिरेको भए कारोबार नम्बर:\n\nधन्यवाद।`;
+    const mail = `mailto:${CLASS_EMAIL}?subject=${encodeURIComponent('भर्ना: ' + s.name)}&body=${encodeURIComponent(body)}`;
+    const pay = r === 'np' ? btn(mail, 'eSewa, Khalti वा बैंकबाट तिर्न इमेल गर्नुहोस्', true)
+                           : btn(CLASS_PAYPAL, 'PayPal बाट तिर्नुहोस्', true) + btn(mail, 'भुक्तानीपछि इमेल गर्नुहोस्', false);
+    return pay + `<p class="note">भुक्तानी पुष्टि भएपछि कक्षा सुरु हुनुअघि Zoom वा Google Meet लिङ्क र रेकर्डिङ तपाईंको इमेलमा पठाइन्छ। PayPal को टिप्पणीमा कार्यक्रमको नाम लेख्नुहोस्।</p>`;
+  }
   const cards = document.getElementById('svc-cards');
   const npr = document.getElementById('svc-npr');
   const cnote = document.getElementById('svc-crypto-note');
@@ -161,7 +172,7 @@
   function render(r) {
     cards.innerHTML = services.filter(s => !s.only || s.only === r).map(s => {
       const price = s[r] || s.other;
-      const btns = s.href ? btn(s.href, 'कुण्डली कक्षमा हेर्नुहोस्', true) : '';
+      const btns = s.href ? btn(s.href, 'कुण्डली कक्षमा हेर्नुहोस्', true) : (s.enrol ? enrolBtns(s, price, r) : '');
       return `<article class="svc-card${s.feature ? ' feature' : ''}"><h3>${esc(s.name)}</h3><p class="what">${esc(s.what)}</p><p class="price">${esc(price)}</p>${btns ? `<div class="svc-btns">${btns}</div>` : ''}</article>`;
     }).join('') + (r === 'other' ? `<p class="note svc-cad">मूल्य क्यानेडियन डलर (CAD) मा। अन्य देशबाट PayPal मा तिर्दा आफ्नै मुद्रामा बदलिन्छ।</p>` : '');
     npr.style.display = r === 'np' ? 'block' : 'none';
