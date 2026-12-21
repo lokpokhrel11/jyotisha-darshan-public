@@ -133,6 +133,11 @@ window.JD = (() => {
     }
   }
   function sourceLink(parent,id,label,origin) {
+    if(/^problem-[a-z]+:[01]$/.test(id)) {
+      const a=element(parent,'a',label);
+      a.href='#'+id.split(':')[0];
+      return;
+    }
     const card=cards.get(id);
     const calc=/^calc:[abc][1-5]$/.test(id);
     if(!card&&!calc&&!id.startsWith('exam:')) return;

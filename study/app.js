@@ -43,7 +43,7 @@
       { area: 'course', label: '१५ हप्ता', items: [['curriculum', 'सबै हप्ता']].concat(weekItems()) },
       { area: 'course', label: '१२ भाव', items: HOUSE.map((h, i) => [`bhava-study-${i + 1}`, `${ne(i + 1)}. ${h} भाव`]) },
       { area: 'recall', label: 'स्मरण अभ्यास', items: [['rashi-study', 'द्वादश राशि'], ['graha-bala-study', 'ग्रहबल र ग्रहसम्बन्ध'], ['nakshatra-study', 'नक्षत्र तथा चरण'], ['yoga-study', 'ग्रह युति तथा योग'], ['dasha-study', 'दशा तथा अन्तर्दशा'], ['gochar-study', 'गोचर'], ['upaya-study', 'ग्रहशान्ति र उपाय'], ['vastu-study', 'वास्तु'], ['nichabhanga-study', 'नीचभङ्ग राजयोग'], ['nakkosh-study', 'नक्षत्र कोश']] },
-      { area: 'lab', label: 'प्रयोगशाला', items: [['diagrams','चित्र अभ्यास'], ['ganana-study', 'हस्त-गणना: इष्टकाल, भयात']],
+      { area: 'lab', label: 'प्रयोगशाला', items: [['problems','प्रश्नबाट चिना पढौँ'], ['diagrams','चित्र अभ्यास'], ['ganana-study', 'हस्त-गणना: इष्टकाल, भयात']],
         links: [['../practical/', 'चिना अभ्यास · १२० चिना'], ['../kundali/', 'कुण्डली कक्ष (गणक)'], ['../akshara-chakra.html', 'अक्षरचक्र']] },
       { area: 'exam', label: 'परीक्षा', items: [['bhava-exam', 'सम्पूर्ण पाठ्यक्रम परीक्षा']] },
       { area: 'progress', label: 'मेरो प्रगति', items: [['my-progress', 'प्रगति र ब्याकअप'], ['revision', 'खोज र पुनरावृत्ति'], ['source-audit', 'स्रोत स्थिति']] }
@@ -116,6 +116,7 @@
     box.innerHTML = `
       <div class="home-hero"><svg class="home-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="42"/><circle cx="60" cy="60" r="22"/><line x1="82.0" y1="60.0" x2="102.0" y2="60.0"/><line x1="79.1" y1="71.0" x2="96.4" y2="81.0"/><line x1="71.0" y1="79.1" x2="81.0" y2="96.4"/><line x1="60.0" y1="82.0" x2="60.0" y2="102.0"/><line x1="49.0" y1="79.1" x2="39.0" y2="96.4"/><line x1="40.9" y1="71.0" x2="23.6" y2="81.0"/><line x1="38.0" y1="60.0" x2="18.0" y2="60.0"/><line x1="40.9" y1="49.0" x2="23.6" y2="39.0"/><line x1="49.0" y1="40.9" x2="39.0" y2="23.6"/><line x1="60.0" y1="38.0" x2="60.0" y2="18.0"/><line x1="71.0" y1="40.9" x2="81.0" y2="23.6"/><line x1="79.1" y1="49.0" x2="96.4" y2="39.0"/></g><g stroke="currentColor" stroke-width="1"><line x1="106.0" y1="60.0" x2="110.0" y2="60.0"/><line x1="104.8" y1="70.6" x2="108.7" y2="71.5"/><line x1="101.1" y1="80.6" x2="104.7" y2="82.4"/><line x1="95.2" y1="89.6" x2="98.3" y2="92.1"/><line x1="87.5" y1="96.9" x2="89.9" y2="100.1"/><line x1="78.2" y1="102.2" x2="79.8" y2="105.9"/><line x1="68.0" y1="105.3" x2="68.7" y2="109.2"/><line x1="57.3" y1="105.9" x2="57.1" y2="109.9"/><line x1="46.8" y1="104.1" x2="45.7" y2="107.9"/><line x1="37.0" y1="99.8" x2="35.0" y2="103.3"/><line x1="28.4" y1="93.5" x2="25.7" y2="96.4"/><line x1="21.6" y1="85.3" x2="18.2" y2="87.5"/><line x1="16.8" y1="75.7" x2="13.0" y2="77.1"/><line x1="14.3" y1="65.3" x2="10.3" y2="65.8"/><line x1="14.3" y1="54.7" x2="10.3" y2="54.2"/><line x1="16.8" y1="44.3" x2="13.0" y2="42.9"/><line x1="21.6" y1="34.7" x2="18.2" y2="32.5"/><line x1="28.4" y1="26.5" x2="25.7" y2="23.6"/><line x1="37.0" y1="20.2" x2="35.0" y2="16.7"/><line x1="46.8" y1="15.9" x2="45.7" y2="12.1"/><line x1="57.3" y1="14.1" x2="57.1" y2="10.1"/><line x1="68.0" y1="14.7" x2="68.7" y2="10.8"/><line x1="78.2" y1="17.8" x2="79.8" y2="14.1"/><line x1="87.5" y1="23.1" x2="89.9" y2="19.9"/><line x1="95.2" y1="30.4" x2="98.3" y2="27.9"/><line x1="101.1" y1="39.4" x2="104.7" y2="37.6"/><line x1="104.8" y1="49.4" x2="108.7" y2="48.5"/></g><circle cx="60" cy="60" r="7" class="sun"/><circle cx="79.9" cy="34.9" r="4" class="moon"/></svg><p class="home-lead">पञ्चाङ्गदेखि चिना पढ्नेसम्म, आफ्नै गतिमा। हरेक पाठ अध्ययन नोटमा आधारित छ।</p>
         <div class="home-cta">${resume}</div></div>
+      <a class="problem-entry" href="#problems"><strong>प्रश्नबाट चिना पढौँ →</strong><span>विवाह, परिवार, पढाइ र व्यापार · १३ पाठ</span></a>
       <h2 class="home-h">सिकाइको बाटो</h2><ol class="path">${path}</ol>
       <h2 class="home-h">१५ हप्ता <small>${ne(nDone)}/${ne(weeks.length)} पूरा</small></h2><div class="week-grid">${grid}</div>
       <h2 class="home-h">स्मरण अभ्यास</h2><div class="tile-grid">${deckTiles}<a class="tile" href="#bhava-study-1"><strong>१२ भाव</strong><small>हरेक भावका कार्ड, नवग्रह र भावेश</small></a></div>`;
@@ -212,6 +213,7 @@
     const cur = $(`#study-toc a[data-target="${key}"]`);
     if (cur) cur.closest('details').open = true;
     if (key !== 'dashboard' && ALL.includes(key)) { try { localStorage.setItem(LAST, key); } catch (e) { /* storage unavailable */ } }
+    if (key === 'problems') window.renderProblem(id);
     if (key === 'dashboard') { renderHome(); JD.plan($('#home')); }
     if (key === 'my-progress') { renderProgress(); JD.mastery($('#progress-summary')); }
     const area = AREA_OF[key] || 'home';

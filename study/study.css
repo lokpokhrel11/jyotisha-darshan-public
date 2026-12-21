@@ -283,3 +283,26 @@ html[data-theme="dark"] .study-page #study-main :is(#progress, .case-link, .stud
   color: var(--s-text);
   box-shadow: inset 0 0 0 1px var(--s-line);
 }
+
+/* Guided reading, application and chart comparison */
+#study-main .problem-entry {display:grid;gap:.25rem;background:var(--s-surface);padding:1rem;border:1px solid var(--s-line);border-left:4px solid var(--s-gold);border-radius:12px}
+.problem-entry span {color:var(--s-muted)}
+#problems select,#problems button {display:block;width:100%;max-width:100%;min-height:46px;margin:.45rem 0;padding:.55rem .8rem;border:1px solid var(--s-gold);background:var(--s-surface);color:var(--s-text);font:inherit;text-align:left;border-radius:10px;white-space:normal}
+#problems button:not(:disabled):hover {background:var(--s-cream)}
+#problems fieldset {min-width:0;border:0;padding:0;margin:0}
+#problems legend {font-weight:600;margin-bottom:.5rem}
+#problems textarea {padding:.65rem}
+#problems summary,.related-problems summary,.related-problems a {display:block;cursor:pointer;min-height:44px;padding:.6rem 0;color:var(--s-gold-text)}
+#problems summary,.related-problems summary {display:list-item}
+#problems .reason {display:flex;gap:.85rem}
+.reason b {color:var(--s-gold-text)}
+.bhava-links,.case-pair {display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.bhava-links a {display:inline-flex;align-items:center;padding:.4rem .75rem;border:1px solid var(--s-line);border-radius:12px;min-height:44px}
+.case-pair {align-items:start;margin-bottom:1.2rem}
+.case-pair section {flex:1 1 270px;min-width:0}
+.case-pair svg {display:block;width:100%;max-width:380px;margin:auto}
+.case-pair svg text {fill:var(--s-text)}
+.case-pair svg text:first-child {fill:var(--s-gold-text);font-weight:700}
+.evidence>div {border-top:1px solid var(--s-line);padding:.5rem 0}
+#problems .model {border-left:3px solid var(--s-gold);padding-left:.8rem}
+#problems li {margin-bottom:.75rem}
