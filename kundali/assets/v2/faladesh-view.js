@@ -95,6 +95,7 @@ export function setupReading(d,navAsc,ready){
     x.sign.slice(1).forEach((s,i)=>add(ul,'li',report.planet(i+1)+' · नवांश '+S[x.nav[i+1]]))
     add(yogas,'small','राशिगत अवस्था मात्र। षड्बल गणना गरिएको छैन। राहु–केतुको दृष्टि र नीचभङ्गको तेस्रो सर्त पुष्टि हुन बाँकी छन्।')
     const time=fold(box,'दशा, गोचर र ऐच्छिक उपाय')
+    time.className='fp-timing'
     const automatic=Boolean(d.metadata?.utc)
     const label=add(time,'label','हेर्ने मिति · ई.सं. (१२ बजे UTC) ')
     const date=add(label,'input')

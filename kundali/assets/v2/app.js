@@ -1,3 +1,4 @@
+import {inspector} from './chart-inspector.js';
 import {setupReading} from './faladesh-view.js';
 import './tabs.js';
 import './results-sections.js';
@@ -438,6 +439,7 @@ let chartStyle = (() => { try { const s = localStorage.getItem(STYLE_KEY); if ([
 const southCells = [[1,0],[2,0],[3,0],[3,1],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1],[0,0]];
 const eastSpots = [[360,128,1],[167,89,0],[89,167,0],[128,360,1],[89,553,0],[167,631,0],[360,592,1],[553,631,0],[631,553,0],[592,360,1],[631,167,0],[553,89,0]];
 const drawn = {};
+const inspectors = Object.fromEntries(['chart','navamsa'].map(id=>[id,inspector(byId(id),redrawCharts)]));
 function chartGraphic(houses, id='chart') {
   drawn[id] = houses;
   const canvas = byId(id), ctx = canvas.getContext('2d');
@@ -446,7 +448,7 @@ function chartGraphic(houses, id='chart') {
   const face = lang==='en' ? 'Inter,system-ui,sans-serif' : '"Noto Sans Devanagari",Inter,system-ui,sans-serif';
   // Keep planet labels at least ~12 CSS px however small the chart is drawn.
   const shown = canvas.clientWidth || 505, grow = Math.min(1.9, Math.max(1, 12*720/shown/20));
-  const planetPx = Math.round(20*grow), signPx = Math.round(24*Math.min(grow,1.6)), lineGap = Math.round(planetPx*1.08);
+  const planetPx = Math.round(20*grow), signPx = Math.round(24*Math.min(grow,1.6));
   const fit = n => Math.max(2, Math.floor(n/grow));
   ctx.fillStyle = color('--chart-bg','#FFFCF6');
   ctx.fillRect(0,0,720,720);
@@ -455,21 +457,16 @@ function chartGraphic(houses, id='chart') {
   ctx.strokeRect(12,12,696,696);
   const path = points => { ctx.beginPath(); ctx.moveTo(...points[0]); for (const point of points.slice(1)) ctx.lineTo(...point); ctx.stroke(); };
   ctx.textAlign = 'center';
+  const cells=[];
   // One cell: optional lagna label, sign number, then planets in rows.
   const cell = (x, y, house, perLine, width, isLagna) => {
     let top = y;
     if (isLagna && chartStyle !== 'north') {
       ctx.fillStyle = color('--chart-sign','#8E2C1F');
       ctx.font = '600 17px '+face;
-      ctx.fillText(L('लग्न','Asc','लग्न'), x, top-26, width);
+      ctx.fillText(L('लग्न','Asc','लग्न'), x, top-48, width);
     }
-    ctx.fillStyle = color('--chart-sign','#8E2C1F');
-    ctx.font = '600 '+signPx+'px '+face;
-    ctx.fillText(nep(house.sign+1),x,top,width);
-    ctx.fillStyle = color('--chart-text','#1F2430');
-    ctx.font = (lang==='en' ? '500 ' : '400 ')+planetPx+'px '+face;
-    const per = fit(perLine);
-    for (let j=0;j<house.planets.length;j+=per) ctx.fillText(house.planets.slice(j,j+per).map(p=>planetShort[p.index]).join(grow>1.2?' ':'  '),x,top+signPx*0.2+planetPx+Math.floor(j/per)*lineGap,width);
+    cells.push({x,y,width,house,h:houses.indexOf(house),per:fit(perLine)});
   };
   if (chartStyle === 'south') {
     for (const [a,b] of [[[186,12],[186,708]],[[534,12],[534,708]],[[12,186],[708,186]],[[12,534],[708,534]],[[360,12],[360,186]],[[360,534],[360,708]],[[12,360],[186,360]],[[534,360],[708,360]]]) path([a,b]);
@@ -488,6 +485,7 @@ function chartGraphic(houses, id='chart') {
     for (const points of [[[12,12],[708,708]],[[12,708],[708,12]],[[360,12],[708,360],[360,708],[12,360],[360,12]]]) path(points);
     for (const [i,[x,y]] of centers.entries()) cell(x, y - (grow>1.3 && houses[i].planets.length>2 ? 14 : 0), houses[i], 5, 148, i === 0);
   }
+  inspectors[id].draw(ctx,cells,face,planetPx,signPx,color('--chart-sign','#8E2C1F'));
   canvas.setAttribute('aria-label', chartText(houses, id));
   if (chartStyle !== 'north') {
     ctx.fillStyle = color('--chart-line','#B89A6A');
@@ -666,12 +664,16 @@ function display(record, dates, position, rise, period, metadata, relabel=false)
     addText(div,'strong',value);
     metrics.append(div);
   }
+  const inspection={all,asc:position[0],metadata,signs,planets,short:planetShort,inSign,naks:nakshatras,order:dashaOrder};
+  inspectors.chart.reset({...inspection,houses});
   chartGraphic(houses);
   const d9Asc=d9Sign(position[0]);
-  chartGraphic(Array.from({length:12},(_,i)=>{
+  const navHouses=Array.from({length:12},(_,i)=>{
     const sign=(d9Asc+i)%12;
     return {sign,planets:all.filter(p=>p.navamsa===sign)};
-  }),'navamsa');
+  });
+  inspectors.navamsa.reset({...inspection,houses:navHouses});
+  chartGraphic(navHouses,'navamsa');
   rows(byId('planetRows'),all.map(p=>[
     planets[p.index]+(p.index>=2&&p.index<=6&&metadata?.speeds?.[p.index]<0?L(' · वक्री',' · retrograde',' · वक्री'):''),
     inSign(p.value),signs[p.sign],nep(p.house),signs[p.navamsa],
@@ -818,6 +820,7 @@ async function computeChart(record, birthplaceLabel) {
 
 function invalidate() {
   current=null; patrika=null;
+  for(const item of Object.values(inspectors))item.reset(null);
   setupReading(null,0,sweReady);
   showResultsLayout(null);
   byId('results').hidden=true;
