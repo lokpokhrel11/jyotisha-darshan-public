@@ -22,6 +22,7 @@ function button(parent,label,fn){
 function printReport(source){
   const copy=source.cloneNode(true)
   copy.id='faladesh-print'
+  for(const el of copy.querySelectorAll('.fp-proof:not([open])'))el.remove()
   for(const el of copy.querySelectorAll('button,.fp-screen,input,label'))el.remove()
   for(const el of copy.querySelectorAll('[hidden]'))el.hidden=false
   for(const el of copy.querySelectorAll('details'))el.open=true
@@ -51,7 +52,13 @@ export function setupReading(d,navAsc,ready){
     add(header,'p',d.mansion.name+' · चरण '+ne(d.pada+1)+'　/　'+d.tithiText+'　/　नवांश लग्न '+S[navAsc])
     add(header,'p','यो परम्परागत अध्ययन हो। स्वास्थ्य, विवाह वा आर्थिक निर्णयमा वास्तविक अवस्था र सम्बन्धित विशेषज्ञको सल्लाहलाई प्राथमिकता दिनुहोस्।','hint')
     add(box,'h3','एक नजरमा')
-    add(box,'p',report.houses[9].meaning+' '+report.houses[1].meaning)
+    const overview=add(box,'div',null,'fp-overview')
+    for(const [title,text,why] of report.overview){
+      const part=add(overview,'div')
+      add(part,'strong',title)
+      add(part,'p',text)
+      add(part,'small',why)
+    }
     const controls=add(box,'div',null,'fp-controls fp-screen')
     const mode=button(controls,'विद्यार्थी विधि',()=>{
       const on=mode.getAttribute('aria-pressed')!=='true'
@@ -67,16 +74,32 @@ export function setupReading(d,navAsc,ready){
       Array.from(picker.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===h-1)))
       Array.from(panels.children).forEach((el,i)=>el.hidden=i!==h-1)
     }
+    const periodNotes=[]
     for(const row of report.houses){
       button(picker,ne(row.h)+' '+row.label,()=>choose(row.h))
       const panel=add(panels,'div',null,'fp-house')
       add(panel,'h3',ne(row.h)+' · '+row.title)
-      add(panel,'p',row.meaning)
-      add(panel,'p',row.ask,'fp-question')
-      const proof=fold(panel,'यो निष्कर्ष कसरी आयो?')
+      add(panel,'small',row.scope.name+' भाव · '+row.scope.topics+' '+row.scope.ref,'fp-scope')
+      add(panel,'p',row.meaning,'fp-lead')
+      add(panel,'p',row.reason,'fp-reason')
+      add(panel,'h4',['मन र व्यवहार','कमाइ र खर्च','भाइबहिनीसँगको सम्बन्ध','गृहसुख र निर्माण','उच्च अध्ययन','काम र परिश्रम','दाम्पत्य र साझेदारी','पेशामा प्रभाव','अवसर र पेशा','विद्या र मार्गदर्शन','धन सञ्चय','खर्च र आय'][row.h-1])
+      add(panel,'p',row.interpretation)
+      add(panel,'p',row.basis,'fp-reason')
+      for(const text of row.context)add(panel,'p',text)
+      const facets=add(panel,'div',null,'fp-facets')
+      for(const item of row.facets){
+        const block=add(facets,'div')
+        add(block,'h4',item.title)
+        add(block,'p',item.text)
+        add(block,'small',item.ref)
+      }
+      periodNotes.push(add(panel,'p',null,'fp-period'))
+      add(panel,'small','अध्ययन सन्दर्भ · '+row.ref+' · पूर्ण दृष्टि §३.६ · राशिस्वामी र ग्रहस्थिति · बृहज्जातक १.६, १.१३')
+      const proof=fold(panel,'ग्रह, भावेश र दृष्टिको विस्तृत विवरण')
       proof.className='fp-proof'
+      add(proof,'p','कालपुरुष · '+row.scope.body+' (§९.१० क)। शरीरका भाग सम्झने परम्परागत नक्सा हो, रोगको निदान होइन।')
       for(const text of row.evidence)add(proof,'p',text)
-      add(proof,'small','सन्दर्भ '+row.ref+' · पूर्ण दृष्टि §३.६')
+
     }
     choose(1)
     const career=fold(box,'पेशा · नवांशका तीन बाटा')
@@ -110,6 +133,7 @@ export function setupReading(d,navAsc,ready){
     async function update(){
       const token=++run
       output.replaceChildren()
+      periodNotes.forEach(note=>note.replaceChildren())
       printButton.disabled=false
       if(!date.value||!date.validity.valid){add(output,'p','ई.सं. १९००–२०८० भित्रको मिति छान्नुहोस्।');return}
       const at=date.valueAsNumber+432e5
@@ -119,6 +143,10 @@ export function setupReading(d,navAsc,ready){
       const pair=activePeriod(Math.floor(d.step/4),fraction,birth,at)
       if(automatic)add(output,'h4',ne(date.value)+' · १२:०० UTC')
       if(pair){
+        report.houses.forEach((row,i)=>{
+          const lines=[pair.major,pair.minor].map((p,j)=>row.dashaLinks[p]?P[p]+(j?' अन्तर्दशा':' महादशा')+' — '+row.dashaLinks[p]:'').filter(Boolean)
+          if(lines.length)periodNotes[i].textContent='दशासँग सम्बन्ध · '+ne(date.value)+' · '+lines.join('। ')+'।'
+        })
         add(output,'p','विंशोत्तरी · '+P[pair.major]+' महादशा / '+P[pair.minor]+' अन्तर्दशा। अन्तर्दशा सकिने मिति करिब '+ne(new Date(pair.end).toISOString().slice(0,10))+' (UTC)।')
         for(const p of new Set([pair.major,pair.minor]))add(output,'p',P[p]+' बसेको भाव '+ne(x.house[p])+' · '+report.houses[x.house[p]-1].title+'।')
         add(output,'small','गणकको ३६५.२५ दिनको वर्ष। '+(d.period?'नक्षत्रमा बितेको समयबाट':'चन्द्रको अंशबाट अनुमानित')+'। यो त्रिभागी वा योगिनी दशा होइन।')
@@ -144,7 +172,7 @@ export function setupReading(d,navAsc,ready){
     date.onchange=update
     update()
     const sources=fold(box,'स्रोत र व्याख्याको सीमा')
-    add(sources,'p','§ ले अध्ययन सामग्रीको खण्ड जनाउँछ। संवादका प्रश्न र विषय जोड्ने नेपाली वाक्य अभ्यासका लागि लेखिएका हुन्।')
+    add(sources,'p','§ ले अध्ययन सामग्रीको खण्ड जनाउँछ। फलादेशमा विभिन्न भाव र ग्रहस्थितिलाई मिलाएर व्याख्या गरिएको छ। सन्दर्भले आधारभूत नियम जनाउँछ, व्यक्तिगत निष्कर्ष ग्रन्थको उद्धरण होइन।')
     add(sources,'p','वराहमिहिर, बृहज्जातक · १.६ राशिस्वामी, १.१३ उच्च–नीच, २.१ कारक, २.१३ दृष्टि, २.१६–१७ नैसर्गिक मित्रता, १०.१–३ कर्म र नवांश। पूर्ण दृष्टि गणना §३.६ अनुसार।')
     add(sources,'small','Oriental Books Reprint Corporation, 2nd ed. 1979 · GRETIL, Mizue Sugita · sa_varAhamihira-bRhajjAtaka.xml')
   }
