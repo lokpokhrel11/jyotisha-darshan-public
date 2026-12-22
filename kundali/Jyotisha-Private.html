@@ -1170,6 +1170,7 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .ci-card details{padding:.45rem 0;background:transparent;border:0;border-top:1px solid var(--border);border-radius:0;margin:.25rem 0}
 .ci-card summary{color:var(--accent);cursor:pointer}
 @media print{.ci-card,.ci-tools{display:none!important}}
+.ci-meaning{margin:.35rem 0;padding-bottom:.5rem;border-bottom:1px solid var(--border);line-height:1.7}
 </style>
 <script>// Course reference transcription; original print verification pending.
 window.JyotishaNakshatra = {"data":[{"name":"अश्विनी","syll":["चु","चे","चो","ला"],"lord":"केतु","signs":["मेष"]},{"name":"भरणी","syll":["ली","लु","ले","लो"],"lord":"शुक्र","signs":["मेष"],"alternatives":{"2":["लू"]}},{"name":"कृत्तिका","syll":["अ","इ","उ","ए"],"lord":"सूर्य","signs":["मेष","वृष"],"alternatives":{"2":["ई"]}},{"name":"रोहिणी","syll":["ओ","वा","वी","वु"],"lord":"चन्द्र","signs":["वृष"]},{"name":"मृगशिरा","syll":["वे","वो","का","की"],"lord":"मङ्गल","signs":["वृष","मिथुन"]},{"name":"आर्द्रा","syll":["कु","घ","ङ","छ"],"lord":"राहु","signs":["मिथुन"]},{"name":"पुनर्वसु","syll":["के","को","हा","ही"],"lord":"बृहस्पति","signs":["मिथुन","कर्कट"]},{"name":"पुष्य","syll":["हु","हे","हो","डा"],"lord":"शनि","signs":["कर्कट"]},{"name":"आश्लेषा","syll":["डी","डु","डे","डो"],"lord":"बुध","signs":["कर्कट"],"alternatives":{"2":["डू"]}},{"name":"मघा","syll":["मा","मी","मु","मे"],"lord":"केतु","signs":["सिंह"],"alternatives":{"3":["मू"]}},{"name":"पूर्वाफाल्गुनी","syll":["मो","टा","टी","टु"],"lord":"शुक्र","signs":["सिंह"],"alternatives":{"4":["टू"]}},{"name":"उत्तराफाल्गुनी","syll":["टे","टो","पा","पी"],"lord":"सूर्य","signs":["सिंह","कन्या"]},{"name":"हस्त","syll":["पु","ष","ण","ठ"],"lord":"चन्द्र","signs":["कन्या"],"alternatives":{"1":["पू"]}},{"name":"चित्रा","syll":["पे","पो","रा","री"],"lord":"मङ्गल","signs":["कन्या","तुला"]},{"name":"स्वाती","syll":["रु","रे","रो","ता"],"lord":"राहु","signs":["तुला"],"alternatives":{"1":["रू"]}},{"name":"विशाखा","syll":["ती","तु","ते","तो"],"lord":"बृहस्पति","signs":["तुला","वृश्चिक"],"alternatives":{"2":["तू"]}},{"name":"अनुराधा","syll":["ना","नी","नु","ने"],"lord":"शनि","signs":["वृश्चिक"],"alternatives":{"3":["नू"]}},{"name":"ज्येष्ठा","syll":["नो","या","यी","यु"],"lord":"बुध","signs":["वृश्चिक"],"alternatives":{"4":["यू"]}},{"name":"मूल","syll":["ये","यो","भा","भी"],"lord":"केतु","signs":["धनु"]},{"name":"पूर्वाषाढा","syll":["भु","धा","फा","ढा"],"lord":"शुक्र","signs":["धनु"],"alternatives":{"1":["भू"]}},{"name":"उत्तराषाढा","syll":["भे","भो","जा","जी"],"lord":"सूर्य","signs":["धनु","मकर"]},{"name":"श्रवण","syll":["खी","खु","खे","खो"],"lord":"चन्द्र","signs":["मकर"],"alternatives":{"2":["खू"]}},{"name":"धनिष्ठा","syll":["गा","गी","गु","गे"],"lord":"मङ्गल","signs":["मकर","कुम्भ"]},{"name":"शतभिषा","syll":["गो","सा","सी","सु"],"lord":"राहु","signs":["कुम्भ"],"alternatives":{"4":["सू"]}},{"name":"पूर्वाभाद्रपदा","syll":["से","सो","दा","दी"],"lord":"बृहस्पति","signs":["कुम्भ","मीन"]},{"name":"उत्तराभाद्रपदा","syll":["दु","थ","झ","ञ"],"lord":"शनि","signs":["मीन"]},{"name":"रेवती","syll":["दे","दो","चा","ची"],"lord":"बुध","signs":["मीन"]}],"signs":["मेष","वृष","मिथुन","कर्कट","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुम्भ","मीन"],"lords":["मङ्गल","शुक्र","बुध","चन्द्र","सूर्य","बुध","शुक्र","मङ्गल","बृहस्पति","शनि","शनि","बृहस्पति"],"source":"सूर्य पञ्चाङ्ग, अवकहडा चक्र, अध्ययन नोट §५.६ क, पृ. ६०–६१ को प्रतिलिपि; मूल छापाको अक्षरशः पुष्टि बाँकी।","supplementary":{"name":"अभिजित","syll":["जु","जे","जो","ख"],"includedIn108":false}};
@@ -4285,6 +4286,21 @@ function facts(x, h2) {
 }
 
 // v2/chart-inspector.js
+var names2 = "\u092A\u094D\u0930\u0925\u092E \u0926\u094D\u0935\u093F\u0924\u0940\u092F \u0924\u0943\u0924\u0940\u092F \u091A\u0924\u0941\u0930\u094D\u0925 \u092A\u091E\u094D\u091A\u092E \u0937\u0937\u094D\u0920 \u0938\u092A\u094D\u0924\u092E \u0905\u0937\u094D\u091F\u092E \u0928\u0935\u092E \u0926\u0936\u092E \u090F\u0915\u093E\u0926\u0936 \u0926\u094D\u0935\u093E\u0926\u0936".split(" ");
+var meanings = [
+  "\u0938\u094D\u0935\u092D\u093E\u0935, \u0938\u094B\u091A\u093E\u0907, \u0935\u093F\u0935\u0947\u0915, \u0936\u093E\u0930\u0940\u0930\u093F\u0915 \u092C\u0928\u094B\u091F \u0930 \u092C\u0932\u0964",
+  "\u0927\u0928 \u0938\u091E\u094D\u091A\u092F, \u092C\u094B\u0932\u0940, \u0906\u092B\u0928\u094D\u0924, \u0938\u0902\u0938\u094D\u0915\u093E\u0930 \u0930 \u092A\u0948\u0924\u0943\u0915 \u0938\u092E\u094D\u092A\u0924\u094D\u0924\u093F\u0964",
+  "\u0938\u093E\u0939\u0938, \u092A\u0930\u093F\u0936\u094D\u0930\u092E, \u092D\u093E\u0907\u092C\u0939\u093F\u0928\u0940, \u0932\u0947\u0916\u0928 \u0930 \u091B\u094B\u091F\u094B \u092F\u093E\u0924\u094D\u0930\u093E\u0964",
+  "\u0906\u092E\u093E, \u0918\u0930, \u0938\u0941\u0916, \u0938\u0935\u093E\u0930\u0940 \u0930 \u0938\u092E\u094D\u092A\u0924\u094D\u0924\u093F\u0964",
+  "\u0935\u093F\u0926\u094D\u092F\u093E, \u0938\u0928\u094D\u0924\u093E\u0928, \u092A\u094D\u0930\u0947\u092E, \u0906\u0928\u0928\u094D\u0926, \u0915\u0932\u093E \u0930 \u092E\u0928\u094D\u0924\u094D\u0930\u0964",
+  "\u0930\u094B\u0917, \u0936\u0924\u094D\u0930\u0941, \u092A\u094D\u0930\u0924\u093F\u0938\u094D\u092A\u0930\u094D\u0927\u093E, \u0938\u0947\u0935\u093E \u0930 \u091C\u093E\u0917\u093F\u0930\u0964",
+  "\u0935\u093F\u0935\u093E\u0939, \u0926\u093E\u092E\u094D\u092A\u0924\u094D\u092F, \u0938\u093E\u091D\u0947\u0926\u093E\u0930\u0940, \u0935\u094D\u092F\u093E\u092A\u093E\u0930 \u0930 \u0935\u093F\u0926\u0947\u0936\u0964",
+  "\u0906\u092F\u0941, \u0905\u0935\u0930\u094B\u0927, \u091A\u093F\u0928\u094D\u0924\u093E, \u0930\u0939\u0938\u094D\u092F, \u091C\u0940\u0935\u0928 \u092C\u093F\u092E\u093E \u0930 \u0905\u0928\u0941\u0938\u0928\u094D\u0927\u093E\u0928\u0964",
+  "\u0927\u0930\u094D\u092E, \u092D\u093E\u0917\u094D\u092F, \u0917\u0941\u0930\u0941 \u0930 \u0909\u091A\u094D\u091A \u0905\u0927\u094D\u092F\u092F\u0928\u0964",
+  "\u092C\u0941\u092C\u093E, \u0915\u0930\u094D\u092E, \u092A\u0947\u0936\u093E \u0930 \u091C\u093F\u092E\u094D\u092E\u0947\u0935\u093E\u0930\u0940\u0964",
+  "\u0906\u092E\u094D\u0926\u093E\u0928\u0940 \u0930 \u0932\u093E\u092D\u0964 \u092C\u091A\u0924\u0915\u093E \u0932\u093E\u0917\u093F \u0926\u094D\u0935\u093F\u0924\u0940\u092F \u092D\u093E\u0935 \u092A\u0928\u093F \u0939\u0947\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964",
+  "\u0916\u0930\u094D\u091A, \u0935\u093F\u0926\u0947\u0936, \u090F\u0915\u093E\u0928\u094D\u0924 \u0930 \u092A\u0930\u093F\u0935\u0930\u094D\u0924\u0928\u0964"
+];
 var colors = ["#a0440b", "#27588a", "#a02933", "#12604b", "#815413", "#773879", "#394995", "#524177", "#765032"];
 var night = ["#ffb06e", "#a4d6ff", "#ff9ba1", "#82dec2", "#ffda83", "#f2aff1", "#aebaff", "#d4b7ff", "#eec29c"];
 var el = (parent, tag, text) => {
@@ -4364,7 +4380,7 @@ function inspector(canvas, redraw) {
     card.replaceChildren();
     const head = el(card, "div");
     head.className = "ci-head";
-    el(head, "strong", kind + " \xB7 " + (planet ? planets3[i2] : house + " " + num(index + 1) + (lang === "ne" ? " \xB7 " + topics[index] : "")));
+    el(head, "strong", kind + " \xB7 " + (planet ? planets3[i2] : lang === "ne" ? names2[index] + " \u092D\u093E\u0935 \xB7 " + signs2[sign] : house + " " + num(index + 1)));
     const dismiss = action(head, "\xD7", () => {
       close();
       picker.focus({ preventScroll: true });
@@ -4374,13 +4390,15 @@ function inspector(canvas, redraw) {
       el(dl, "dt", k);
       el(dl, "dd", v);
     }
+    const explain = !planet && lang === "ne";
+    if (explain) el(card, "p", meanings[index]).className = "ci-meaning";
     const info = el(card, "dl");
     const prefix = d9 ? "D1 \xB7 " : "";
     if (planet) {
       field(info, prefix + L("\u0905\u0902\u0936", "Longitude in sign", "\u0905\u0902\u0936"), inSign2(natal.value));
       field(info, house, num(index + 1));
     } else if (!index && !d9) field(info, L("\u0932\u0917\u094D\u0928\u093E\u0902\u0936", "Ascendant", "\u0932\u0917\u094D\u0928\u093E\u0902\u0936"), inSign2(data.asc));
-    field(info, L("\u0930\u093E\u0936\u093F", "Sign", "\u0930\u093E\u0936\u093F"), signs2[sign]);
+    if (!explain) field(info, L("\u0930\u093E\u0936\u093F", "Sign", "\u0930\u093E\u0936\u093F"), signs2[sign]);
     if (planet) {
       const speed = metadata?.speeds?.[Math.min(i2, 7)];
       field(info, prefix + L("\u0917\u0924\u093F", "Motion", "\u0917\u0924\u093F"), !Number.isFinite(speed) ? L("\u0909\u092A\u0932\u092C\u094D\u0927 \u091B\u0948\u0928", "Unavailable", "\u0909\u092A\u0932\u092C\u094D\u0927 \u0928\u0939\u0940\u0902") : speed < 0 ? L("\u0935\u0915\u094D\u0930\u0940", "Retrograde", "\u0935\u0915\u094D\u0930\u0940") : speed === 0 ? L("\u0938\u094D\u0925\u093F\u0930", "Stationary", "\u0938\u094D\u0925\u093F\u0930") : L("\u092E\u093E\u0930\u094D\u0917\u0940", "Direct", "\u092E\u093E\u0930\u094D\u0917\u0940"));
@@ -6817,10 +6835,10 @@ function indexPlaces(places, countries) {
   const placeIndex = /* @__PURE__ */ new Map();
   for (const place of places) {
     const [name, region, country, , , , alternatives] = place;
-    const names2 = /* @__PURE__ */ new Set([...keys(name), ...alternatives.map(compact)]);
+    const names3 = /* @__PURE__ */ new Set([...keys(name), ...alternatives.map(compact)]);
     const districts = region ? keys(region) : [];
     const nations = [...keys(countries[country] || country), compact(country)];
-    for (const nameKey of names2) {
+    for (const nameKey of names3) {
       const fullNames = [nameKey, ...districts.map((d) => nameKey + d), ...nations.map((n2) => nameKey + n2)];
       for (const d of districts) for (const n2 of nations) fullNames.push(nameKey + d + n2);
       for (const key of new Set(fullNames)) {
@@ -9893,8 +9911,8 @@ function initPatrika(E2) {
       printDoc(P.build(d));
     };
     if (ok) body.append(download, el2("p", "pj-note-small", L('\u092A\u094D\u0930\u093F\u0928\u094D\u091F \u0935\u093F\u0928\u094D\u0921\u094B\u092E\u093E "Save as PDF" \u091B\u093E\u0928\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964', 'In the print window, choose "Save as PDF".', '\u092A\u094D\u0930\u093F\u0902\u091F \u0935\u093F\u0902\u0921\u094B \u092E\u0947\u0902 "Save as PDF" \u091A\u0941\u0928\u0947\u0902\u0964')));
-    const names2 = el2("fieldset", "pj-names");
-    names2.append(el2("legend", null, P.legend()));
+    const names3 = el2("fieldset", "pj-names");
+    names3.append(el2("legend", null, P.legend()));
     const store = P.extra(d);
     let shown = preview(P.build(d));
     let timer = null;
@@ -9914,10 +9932,10 @@ function initPatrika(E2) {
         }, 250);
       });
       lab.append(label2, inp);
-      names2.append(lab);
+      names3.append(lab);
     }
-    names2.append(el2("p", "pj-note-small", L("\u092F\u0940 \u0928\u093E\u092E \u0924\u092A\u093E\u0908\u0902\u0915\u094B \u0909\u092A\u0915\u0930\u0923\u092E\u0948 \u0930\u0939\u0928\u094D\u091B\u0928\u094D; \u0915\u0924\u0948 \u092A\u0920\u093E\u0907\u0901\u0926\u0948\u0928\u0928\u094D\u0964 \u0916\u093E\u0932\u0940 \u091B\u093E\u0921\u0947 \u0906\u0935\u0930\u0923\u092E\u093E \u0939\u093E\u0924\u0932\u0947 \u0932\u0947\u0916\u094D\u0928\u0947 \u0930\u0947\u0916\u093E \u0930\u0939\u0928\u094D\u091B\u0964", "These names stay on your device and are not sent anywhere. Leave one empty to keep a blank line for writing by hand.", "\u092F\u0947 \u0928\u093E\u092E \u0906\u092A\u0915\u0947 \u0909\u092A\u0915\u0930\u0923 \u092A\u0930 \u0939\u0940 \u0930\u0939\u0924\u0947 \u0939\u0948\u0902, \u0915\u0939\u0940\u0902 \u092D\u0947\u091C\u0947 \u0928\u0939\u0940\u0902 \u091C\u093E\u0924\u0947\u0964 \u0916\u093E\u0932\u0940 \u091B\u094B\u0921\u093C\u0928\u0947 \u092A\u0930 \u0906\u0935\u0930\u0923 \u092A\u0930 \u0939\u093E\u0925 \u0938\u0947 \u0932\u093F\u0916\u0928\u0947 \u0915\u0940 \u0930\u0947\u0916\u093E \u0930\u0939\u0924\u0940 \u0939\u0948\u0964")));
-    dialog.append(close, title, intro, names2, shown, body);
+    names3.append(el2("p", "pj-note-small", L("\u092F\u0940 \u0928\u093E\u092E \u0924\u092A\u093E\u0908\u0902\u0915\u094B \u0909\u092A\u0915\u0930\u0923\u092E\u0948 \u0930\u0939\u0928\u094D\u091B\u0928\u094D; \u0915\u0924\u0948 \u092A\u0920\u093E\u0907\u0901\u0926\u0948\u0928\u0928\u094D\u0964 \u0916\u093E\u0932\u0940 \u091B\u093E\u0921\u0947 \u0906\u0935\u0930\u0923\u092E\u093E \u0939\u093E\u0924\u0932\u0947 \u0932\u0947\u0916\u094D\u0928\u0947 \u0930\u0947\u0916\u093E \u0930\u0939\u0928\u094D\u091B\u0964", "These names stay on your device and are not sent anywhere. Leave one empty to keep a blank line for writing by hand.", "\u092F\u0947 \u0928\u093E\u092E \u0906\u092A\u0915\u0947 \u0909\u092A\u0915\u0930\u0923 \u092A\u0930 \u0939\u0940 \u0930\u0939\u0924\u0947 \u0939\u0948\u0902, \u0915\u0939\u0940\u0902 \u092D\u0947\u091C\u0947 \u0928\u0939\u0940\u0902 \u091C\u093E\u0924\u0947\u0964 \u0916\u093E\u0932\u0940 \u091B\u094B\u0921\u093C\u0928\u0947 \u092A\u0930 \u0906\u0935\u0930\u0923 \u092A\u0930 \u0939\u093E\u0925 \u0938\u0947 \u0932\u093F\u0916\u0928\u0947 \u0915\u0940 \u0930\u0947\u0916\u093E \u0930\u0939\u0924\u0940 \u0939\u0948\u0964")));
+    dialog.append(close, title, intro, names3, shown, body);
     document.body.append(dialog);
     dialog.addEventListener("close", () => dialog.remove());
     dialog.showModal();
@@ -11348,21 +11366,21 @@ function dashaChart(step, moon, period, birthWall, calendar) {
     return ad;
   };
   const periods = {};
-  function render(id, start2, names3, years) {
+  function render(id, start2, names4, years) {
     let sum = 0;
     const list = [];
-    rows(byId(id), Array.from({ length: names3.length }, (_2, i2) => {
-      const index = (i2 + start2) % names3.length, span = years[index] * (i2 === 0 ? 1 - fraction : 1);
+    rows(byId(id), Array.from({ length: names4.length }, (_2, i2) => {
+      const index = (i2 + start2) % names4.length, span = years[index] * (i2 === 0 ? 1 - fraction : 1);
       sum += span;
-      list.push({ name: names3[index], end: birthWall + sum * 365.25 * dayMs, endText: endDate(sum), span: ymd(span), startText: i2 === 0 ? endDate(0) : list[i2 - 1].endText });
-      return [names3[index] + (i2 === 0 ? L(" \xB7 \u092D\u094B\u0917\u094D\u092F \u0926\u0936\u093E", " \xB7 balance at birth", " \xB7 \u092D\u094B\u0917\u094D\u092F \u0926\u0936\u093E") : ""), ymd(span), endDate(sum) + L(" \xB7 \u0909\u092E\u0947\u0930 ", " \xB7 age ", " \xB7 \u0906\u092F\u0941 ") + ym(sum)];
+      list.push({ name: names4[index], end: birthWall + sum * 365.25 * dayMs, endText: endDate(sum), span: ymd(span), startText: i2 === 0 ? endDate(0) : list[i2 - 1].endText });
+      return [names4[index] + (i2 === 0 ? L(" \xB7 \u092D\u094B\u0917\u094D\u092F \u0926\u0936\u093E", " \xB7 balance at birth", " \xB7 \u092D\u094B\u0917\u094D\u092F \u0926\u0936\u093E") : ""), ymd(span), endDate(sum) + L(" \xB7 \u0909\u092E\u0947\u0930 ", " \xB7 age ", " \xB7 \u0906\u092F\u0941 ") + ym(sum)];
     }));
     periods[id] = list;
   }
-  const names2 = dashaOrder.map((index) => planets2[index]);
-  render("dashaRows", lord2, names2, dashaYears);
+  const names3 = dashaOrder.map((index) => planets2[index]);
+  render("dashaRows", lord2, names3, dashaYears);
   drawDashaTimeline(byId("dashaTimeline"), periods.dashaRows, birthWall);
-  render("triRows", lord2, names2, dashaYears.map((years) => years * 2 / 3));
+  render("triRows", lord2, names3, dashaYears.map((years) => years * 2 / 3));
   const yogini = names().yoginis;
   const yoginiLords = [1, 0, 4, 2, 3, 6, 5, 7];
   render("yoginiRows", (Math.floor(step / 4) + 3) % 8, yogini.map((name, i2) => name + " \xB7 " + planets2[yoginiLords[i2]]), yogini.map((_2, i2) => i2 + 1));

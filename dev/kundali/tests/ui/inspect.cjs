@@ -29,6 +29,14 @@ const H=require('../lib/harness.cjs'),assert=require('node:assert/strict')
       assert.ok(await card.isHidden())
     }
     await t.locator('.ci-tools input').first().check()
+    for(const fig of await t.locator('.chart-fig').all()){
+      for(let i=0;i<12;i++){
+        await fig.locator('.ci-tools select').selectOption('h'+i)
+        assert.ok(await fig.locator('.ci-meaning').innerText())
+        if(i===7)assert.match(await fig.locator('.ci-card').innerText(),/अष्टम भाव.*[\s\S]*जीवन बिमा र अनुसन्धान/)
+      }
+      await fig.locator('.ci-tools select').selectOption('')
+    }
     await picker.selectOption('h9')
     assert.match(await card.innerText(),/सूर्य/)
     await picker.press('Escape')

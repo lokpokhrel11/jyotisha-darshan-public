@@ -979,3 +979,4 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .ci-card details{padding:.45rem 0;background:transparent;border:0;border-top:1px solid var(--border);border-radius:0;margin:.25rem 0}
 .ci-card summary{color:var(--accent);cursor:pointer}
 @media print{.ci-card,.ci-tools{display:none!important}}
+.ci-meaning{margin:.35rem 0;padding-bottom:.5rem;border-bottom:1px solid var(--border);line-height:1.7}
