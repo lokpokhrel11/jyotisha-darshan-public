@@ -20,7 +20,7 @@ window.addEventListener('DOMContentLoaded',async()=>{
      <p>सूर्योदय ${c.sunrise} · इष्टकाल ${c.ishta} · ${c.nak} चरण ${c.pada} · दशा ${c.dasha}</p>
      ${chart(c,c.sign,'D1 · '+c.id)}
      <p>${P.map((p,i)=>p+' '+S[c.sign[i]]+' (भाव '+c.house[i]+')').join(' · ')}</p>
-     <a href="../practical/#${c.id}">पूरा चिना, नवांश र पाँच प्रश्न खोल्नुहोस् →</a>`
+     <a href="../practical/#${c.id}">चरणबद्ध फलादेश र पाँच प्रश्न →</a> · <a href="../practical/#mithun-${c.h}">यही भावको नमुना हेर्नुहोस्</a>`
    }
    select.onchange=show
    reader.ontoggle=()=>{if(reader.open)show()}

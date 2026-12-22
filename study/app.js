@@ -44,7 +44,7 @@
       { area: 'course', label: '१२ भाव', items: HOUSE.map((h, i) => [`bhava-study-${i + 1}`, `${ne(i + 1)}. ${h} भाव`]) },
       { area: 'recall', label: 'स्मरण अभ्यास', items: [['rashi-study', 'द्वादश राशि'], ['graha-bala-study', 'ग्रहबल र ग्रहसम्बन्ध'], ['nakshatra-study', 'नक्षत्र तथा चरण'], ['yoga-study', 'ग्रह युति तथा योग'], ['dasha-study', 'दशा तथा अन्तर्दशा'], ['gochar-study', 'गोचर'], ['upaya-study', 'ग्रहशान्ति र उपाय'], ['vastu-study', 'वास्तु'], ['nichabhanga-study', 'नीचभङ्ग राजयोग'], ['nakkosh-study', 'नक्षत्र कोश']] },
       { area: 'lab', label: 'प्रयोगशाला', items: [['problems','प्रश्नबाट चिना पढौँ'], ['diagrams','चित्र अभ्यास'], ['ganana-study', 'हस्त-गणना: इष्टकाल, भयात']],
-        links: [['../practical/', 'चिना अभ्यास · १२० चिना'], ['../kundali/', 'कुण्डली कक्ष (गणक)'], ['../akshara-chakra.html', 'अक्षरचक्र']] },
+        links: [['../practical/#mithun', 'नमुना फलादेश · बाह्रै भाव'], ['../practical/', 'चिना अभ्यास · १२० चिना'], ['../kundali/', 'कुण्डली कक्ष (गणक)'], ['../akshara-chakra.html', 'अक्षरचक्र']] },
       { area: 'exam', label: 'परीक्षा', items: [['bhava-exam', 'सम्पूर्ण पाठ्यक्रम परीक्षा']] },
       { area: 'progress', label: 'मेरो प्रगति', items: [['my-progress', 'प्रगति र ब्याकअप'], ['revision', 'खोज र पुनरावृत्ति'], ['source-audit', 'स्रोत स्थिति']] }
     ];
@@ -112,7 +112,7 @@
       <details class="shelf"><summary>विषयअनुसार स्मरण र चिना अभ्यास</summary>
       <a class="problem-entry" href="#problems">प्रश्नबाट चिना पढौँ →</a>
       <div class="tile-grid">${deckTiles}<a class="tile" href="#bhava-study-1"><strong>१२ भाव</strong><small>नवग्रह र भावेश</small></a></div>
-      <a href="../practical/">काल्पनिक चिना अभ्यास →</a></details>`;
+      <a href="../practical/#mithun">नमुना फलादेश →</a> <a href="../practical/">काल्पनिक चिना अभ्यास →</a></details>`;
   }
 
   // ---- मेरो प्रगति: honest summary, backup and restore ----
