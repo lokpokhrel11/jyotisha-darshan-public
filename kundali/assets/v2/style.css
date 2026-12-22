@@ -934,7 +934,6 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .fp p{margin:.55rem 0}
 .fp .fp-head,.fp-house{padding:.75rem 1rem;background:var(--soft);border-radius:12px;margin:.75rem 0}
 .fp .fp-head h2,.fp-house h3{margin-top:0}
-.fp .fp-question{border-inline-start:3px solid var(--gold);padding:.4rem .7rem;font-weight:600}
 .fp details{padding:.75rem 0;margin:.3rem 0;border:0;border-top:1px solid var(--border);background:none;color:var(--ink)}
 .fp summary{font-weight:600;color:var(--accent);cursor:pointer}
 .fp small,.fp .hint{font-size:.9rem;color:var(--muted)}
@@ -956,7 +955,6 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 @media print{
  #faladesh-print .fp-house p,#faladesh-print .fp-head p{margin:.15rem 0}
  #faladesh-print .fp-house details{margin:0;padding:.25rem 0}
- #faladesh-print .fp-question{padding:.1rem .5rem}
  #faladesh-print>details{break-inside:avoid}
  #faladesh-print>details:has(ul){break-inside:auto}
 }
@@ -980,3 +978,22 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .ci-card summary{color:var(--accent);cursor:pointer}
 @media print{.ci-card,.ci-tools{display:none!important}}
 .ci-meaning{margin:.35rem 0;padding-bottom:.5rem;border-bottom:1px solid var(--border);line-height:1.7}
+.fp-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem}
+.fp-overview>div{padding:.85rem;border:1px solid var(--border);border-radius:12px}
+.fp-overview strong,.fp-house h4{color:var(--accent)}
+.fp .fp-overview p,.fp .fp-house p{margin:.4rem 0;line-height:1.72}
+.fp .fp-lead{font-weight:650;font-size:1.08rem}
+.fp .fp-reason{border-inline-start:3px solid var(--gold);padding:.4rem .75rem;background:var(--panel)}
+.fp .fp-house small,.fp .fp-overview small{display:block;font-size:.92rem;margin:.55rem 0;line-height:1.6}
+.fp .fp-controls{margin-block:1rem}
+@media print{.fp-overview>div,.fp-reason{break-inside:avoid}}
+.fp-period:empty{display:none}
+.fp .fp-period:not(:empty){border-block-start:1px solid var(--border);padding-top:.55rem;font-weight:600}
+@media print{
+ #faladesh-print .fp-overview{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+ #faladesh-print .fp-overview>div{padding:.4rem}
+ #faladesh-print .fp-house{padding:.4rem 0;margin:.35rem 0}
+ #faladesh-print .fp-house p,#faladesh-print .fp-overview p{font-size:10.5pt;line-height:1.5}
+ #faladesh-print .fp-house small,#faladesh-print .fp-overview small{font-size:9.5pt;margin:.2rem 0}
+ #faladesh-print .fp-house h4{margin-top:.25rem}
+}
