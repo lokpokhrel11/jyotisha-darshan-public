@@ -43,7 +43,7 @@ const load = ref => { fs.rmSync(tmp, {recursive: true, force: true}); fs.mkdirSy
     caches: await caches.keys(), version: (document.documentElement.innerHTML.match(/2026\.12\.06-p0/) || [''])[0]}), KEY);
   await page.click('#sample'); await page.waitForTimeout(2000);
   const shown = await page.evaluate(() => (document.getElementById('caseRecord').innerText.match(/\d{4}\.\d{2}\.\d{2}-[\w.-]+/) || [''])[0]);
-  check('after upgrade: P0 version runs', shown === '2026.12.06-p0', shown);
+  check('after upgrade: current version runs', shown === '2026.12.21-f1', shown);
   check('after upgrade: stored key removed', after.stored.length === 0 && after.field === '', JSON.stringify(after.stored));
   check('after upgrade: remember option gone, consent box present', !after.remember && after.consent, '');
   check('after upgrade: old cache deleted, one cache left', after.caches.length === 1 && !before.caches.includes(after.caches[0]), JSON.stringify(after.caches));

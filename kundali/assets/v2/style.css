@@ -925,3 +925,58 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .seva-ask a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 #seva.show-detail :is(.seva-feature,.seva-sub,.seva-pro,.seva-how,.seva-trust){display:none}
 @media(prefers-reduced-motion:reduce){.feat-card{transition:none}.feat-card:hover{transform:none}}
+
+/* Chart interpretation · reuses the manuscript palette. */
+#faladesh{margin:1rem 0;border:1px solid var(--gold);border-radius:14px;padding:.85rem;background:var(--panel)}
+#faladesh>summary{color:var(--accent);font:700 1.16rem/1.7 var(--serif)}
+.fp{overflow-wrap:anywhere;line-height:1.8}
+.fp h2,.fp h3,.fp h4{margin:.8rem 0 .35rem;color:var(--accent)}
+.fp p{margin:.55rem 0}
+.fp .fp-head,.fp-house{padding:.75rem 1rem;background:var(--soft);border-radius:12px;margin:.75rem 0}
+.fp .fp-head h2,.fp-house h3{margin-top:0}
+.fp .fp-question{border-inline-start:3px solid var(--gold);padding:.4rem .7rem;font-weight:600}
+.fp details{padding:.75rem 0;margin:.3rem 0;border:0;border-top:1px solid var(--border);background:none;color:var(--ink)}
+.fp summary{font-weight:600;color:var(--accent);cursor:pointer}
+.fp small,.fp .hint{font-size:.9rem;color:var(--muted)}
+.fp-controls{display:flex;flex-wrap:wrap;gap:.45rem}
+.fp-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:.38rem}
+.fp button{min-height:44px;font-size:.98rem;white-space:normal;line-height:1.6;padding:.42rem;border:1px solid var(--field);border-radius:9px}
+.fp button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.fp input{max-width:100%;min-width:0}
+#faladesh-print{display:none}
+@media(max-width:520px){.fp-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.fp-picker button{font-size:.92rem;padding:.3rem}}
+@media print{
+ #faladesh{display:none!important}
+ body:has(>#faladesh-print)>*:not(#faladesh-print){display:none!important}
+ body>#faladesh-print{display:block!important;color:#172331;background:white;font:11pt/1.5 var(--sans);padding:0}
+ #faladesh-print .fp-house,#faladesh-print .fp-head{break-inside:avoid;background:white;margin:0;border-bottom:1px solid #999}
+ #faladesh-print :is(h2,h3,h4,summary,small,p){color:#222}
+ #faladesh-print :is(summary,h3,h4,b){break-after:avoid}
+}
+@media print{
+ #faladesh-print .fp-house p,#faladesh-print .fp-head p{margin:.15rem 0}
+ #faladesh-print .fp-house details{margin:0;padding:.25rem 0}
+ #faladesh-print .fp-question{padding:.1rem .5rem}
+ #faladesh-print>details{break-inside:avoid}
+ #faladesh-print>details:has(ul){break-inside:auto}
+}
+
+/* Chart detail cards stay below the chart, outside the printable canvas. */
+.chart-fig{min-width:0}
+.chart-fig canvas{cursor:pointer;touch-action:manipulation}
+.ci-tools,.ci-head{display:flex;align-items:center;gap:.55rem;justify-content:space-between}
+.ci-tools,.ci-card{max-width:505px;margin:.5rem auto}
+.ci-tools select{min-width:0;flex:1;min-height:44px;font-size:max(16px,1rem);padding:.4rem}
+.ci-tools label:not([hidden]){display:flex;align-items:center;gap:.2rem;cursor:pointer;min-height:44px}
+.ci-tools input[type=checkbox]{min-width:26px;width:26px;height:26px;accent-color:var(--accent)}
+.ci-card{border:1px solid var(--gold);border-radius:14px;background:var(--panel);padding:.7rem 1rem;box-shadow:0 6px 18px #251a0f12;scroll-margin-bottom:6rem;overflow-wrap:anywhere}
+.ci-head{color:var(--accent);font:700 1.1rem/1.6 var(--serif)}
+.ci-card button{font-size:.9rem;min-width:44px;min-height:44px;margin:.25rem .35rem .1rem 0;padding:.35rem .6rem;white-space:normal}
+.ci-head button{font-size:1.3rem;border:0;background:var(--soft);border-radius:50%;padding:0;margin:0}
+.ci-card dl{display:grid;grid-template-columns:1fr 1.2fr;gap:.25rem .4rem;margin:.55rem 0}
+.ci-card dt{color:var(--muted)}
+.ci-card dd{margin:0;text-align:end;font-weight:600}
+.ci-card details{padding:.45rem 0;background:transparent;border:0;border-top:1px solid var(--border);border-radius:0;margin:.25rem 0}
+.ci-card summary{color:var(--accent);cursor:pointer}
+@media print{.ci-card,.ci-tools{display:none!important}}
+.ci-meaning{margin:.35rem 0;padding-bottom:.5rem;border-bottom:1px solid var(--border);line-height:1.7}
