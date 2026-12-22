@@ -966,9 +966,9 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .chart-fig canvas{cursor:pointer;touch-action:manipulation}
 .ci-tools,.ci-head{display:flex;align-items:center;gap:.55rem;justify-content:space-between}
 .ci-tools,.ci-card{max-width:505px;margin:.5rem auto}
-.ci-tools select{min-width:0;flex:1;min-height:44px;font-size:.94rem;padding:.4rem}
+.ci-tools select{min-width:0;flex:1;min-height:44px;font-size:max(16px,1rem);padding:.4rem}
 .ci-tools label:not([hidden]){display:flex;align-items:center;gap:.2rem;cursor:pointer;min-height:44px}
-.ci-tools input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.ci-tools input[type=checkbox]{min-width:26px;width:26px;height:26px;accent-color:var(--accent)}
 .ci-card{border:1px solid var(--gold);border-radius:14px;background:var(--panel);padding:.7rem 1rem;box-shadow:0 6px 18px #251a0f12;scroll-margin-bottom:6rem;overflow-wrap:anywhere}
 .ci-head{color:var(--accent);font:700 1.1rem/1.6 var(--serif)}
 .ci-card button{font-size:.9rem;min-width:44px;min-height:44px;margin:.25rem .35rem .1rem 0;padding:.35rem .6rem;white-space:normal}
