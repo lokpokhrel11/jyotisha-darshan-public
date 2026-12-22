@@ -1,3 +1,4 @@
+import {scope} from '../kundali/assets/v2/house-scope.mjs'
 import {readings} from './model.mjs'
 import {situation} from './reading-topics.mjs'
 const ne=x=>String(x).replace(/\d/g,d=>'०१२३४५६७८९'[d])
@@ -24,13 +25,45 @@ function synthesis(x,P){
  <p><b>ग्रहण योग · §१४.१</b> · ${eclipsed.length?eclipsed.map(p=>P[p]+'सँग '+P[x.house[p]===x.house[8]?8:9]+' एउटै भावमा छ।').join(' '):'सूर्य र चन्द्र दुवै राहु र केतुभन्दा अलग भावमा छन्।'}</p>
  <p><b>कालसर्प · §१२.४</b> · राहु ${ne(x.house[8])} र केतु ${ne(x.house[9])}। ${split?'दुवैतिर ग्रह छन्। एकातिर मात्र हुनुपर्ने सर्त मिलेन।':axis.some(d=>d===0||d===6)?'सीमाकै भावमा ग्रह छ। राहु र केतुका अंशसँग त्यसको अंश दाँज्नुहोस्।':'सातै ग्रह एकातिर छन्।'}</p></details>`
 }
-const questions=[
-'आफैँले निर्णय लिनुपर्ने काम कुन हो?', 'परिवारको साझा रकम र आफ्नै बचत कति छुट्याउनुभएको छ?',
-'आफैँले पहल गरेको पछिल्लो काम के थियो?', 'यसले घरको दिनचर्यामा के फरक पार्छ?',
-'यसमा पहिल्यै सिकेको कुन सीप काम लाग्छ?', 'कुन जिम्मेवारीमा नियमित परिश्रम सबैभन्दा बढी पर्छ?',
-'अर्को पक्षसँग कुन कुरामा सहमति चाहिन्छ?', 'अचानक फेरिएको अवस्थाले कुन योजना बदलियो?',
-'कसको मार्गदर्शन वा कुन अध्ययनले बाटो खोल्यो?', 'यसले कामको जिम्मेवारी कसरी बदल्छ?',
-'अपेक्षित लाभ र अहिलेसम्म पाएको लाभमा कति अन्तर छ?', 'कुन खर्च नियमित हो र कुन एकपटक मात्र पर्छ?']
+// Only fixed training charts have worked answers. Load on demand.
+let collected
+async function answerFor(x,h,target){
+ try{
+  collected??=fetch(new URL('./worked.json',import.meta.url)).then(r=>{
+   if(!r.ok)throw Error('examples')
+   return r.json()
+  })
+  const example=(await collected)[x.id]
+  if(!example||String(example.sign)!==String(x.sign)||String(example.nav)!==String(x.nav))throw Error('chart')
+  const row=example.rows[h-1]
+  target.replaceChildren()
+  const write=(tag,text)=>{
+   const el=document.createElement(tag)
+   el.textContent=text
+   target.append(el)
+  }
+  write('b','निष्कर्ष')
+  write('p',row.conclusion)
+  write('b','चिनाको आधार')
+  write('p',row.why)
+  write('b','अरू भावसँग दाँज्दा')
+  write('p',row.compare)
+  write('p',row.interpret)
+  if(row.checks.length){
+   write('b','कुन कुराले साथ दिन्छ वा सीमा तोक्छ?')
+   for(const text of row.checks)write('p',text)
+  }
+  write('small',row.ref+' · पूर्ण दृष्टि §३.६')
+  for(const item of row.examples){
+   write('h4',item.title)
+   write('p',item.text)
+   write('small',item.ref)
+  }
+ }catch{
+  collected=null
+  target.textContent='नमुना उत्तर खुलेन। इन्टरनेट जाँचेर फेरि खोल्नुहोस्।'
+ }
+}
 
 export function guide(root,x,P,S,state,save){
  const demo=x.id==='mithun'
@@ -57,8 +90,8 @@ export function guide(root,x,P,S,state,save){
   const map=root.closest('.work')?.querySelector('.maps svg')
   map?.querySelectorAll('g').forEach((g,i)=>g.classList.toggle('tracked',i===h-1))
   const main=!demo&&h===x.h
-  const [title,compare,ref,reason,spoken]=readings[h-1]
-  const [j,action,prompt]=main?situation(x):[compare,'']
+  const [title,compare,ref,reason]=readings[h-1]
+  const [j,action]=main?situation(x):[compare,'']
   const f=facts(x,h),g=facts(x,j),p=f.p,q=g.p
   const other=f.occupants.length?'यहाँ बसेका ग्रहको गुण पनि जोडौँ।':f.other?
    '§७.३ · '+P[p]+'को अर्को घर '+addr(f.other)+' मा ग्रह '+(f.also.length?'छन्। '+list(f.also)+'को प्रभाव पनि जाँचौँ।':'छैन। त्यसैले त्यहाँबाट थप ग्रह जोडिँदैन।'):
@@ -88,11 +121,17 @@ export function guide(root,x,P,S,state,save){
    '§१०.१ · लाभेश '+addr(f.to)+' मा छ। बचतका लागि धनेश '+P[facts(x,2).p]+' बसेको '+addr(facts(x,2).to)+' हेर्नुहोस्।',
    '§१०.१ · खर्चको बाटो '+addr(f.to)+' हो। बचतका लागि धनेश '+P[facts(x,2).p]+'को स्थान '+addr(facts(x,2).to)+' सँग हिसाब मिलाउनुहोस्।'
   ][h-1]
-  const talk=demo?spoken:(tied?'दुवै विषय जोडिएकाले निर्णय गर्दा '+focus[j-1]+'को पक्ष पनि सँगै हेरौँ। ':'यी दुई विषयको छुट्टै हिसाब गरौँ। ')+(prompt||questions[f.to-1])
+  const common=f.incoming.filter(i=>facts(x,f.to).incoming.includes(i))
+  const same=f.to===h
+  const correct=same?0:common.length?1:2
+  const feedback=same?'भावेश आफ्नै भावमा छ। एउटै दृष्टिलाई दुई प्रमाण नगन्नुहोस्।':
+   common.length?list(common)+'ले दुवै स्थानलाई हेर्छ। एउटै ग्रहले दिने दुई दृष्टिको गन्तव्य छुट्याउनुहोस्।':
+   'दुवै सूचीमा एउटै ग्रह छैन। भावमा परेको दृष्टिलाई भावेशमाथिको दृष्टि भन्न मिल्दैन।'
   const draft='reading:'+x.id+':'+h
   const quiz=(prompt,answer,options)=>`<fieldset><legend>${prompt}</legend>${options.map(n=>`<button data-ok="${n===answer}">${ne(n)}</button>`).join('')}<div role="status"></div></fieldset>`
   const options=[...new Set([h,f.to,g.to,((f.to+5)%12)+1,...nums])].slice(0,3).sort((a,b)=>a-b)
-  box.innerHTML=`<h3 tabindex="-1">${ne(h)} · ${topics[h-1]}</h3>
+  box.innerHTML=`<h3 tabindex="-1">${ne(h)} · ${scope[h-1].name} भाव</h3>
+   <small>${scope[h-1].topics} ${scope[h-1].ref}</small>
    <p>${demo?title:main?x.situation:'यस भावलाई '+addr(j)+' सँग दाँज्दा के फरक देखिन्छ?'}</p>
    <button class="peek">चिनामा यो भाव हेर्नुहोस् ↑</button><div class="rail" role="group" aria-label="पाठका चरण">${['खोजौँ','जाँचौँ','जोडौँ','बताऔँ'].map((s,i)=>`<button>${ne(i+1)} ${s}</button>`).join('')}</div>
    <div class="panel"><b>§७.१ · लग्नबाट ${ne(h)} गन्नुहोस्।</b>
@@ -101,20 +140,34 @@ export function guide(root,x,P,S,state,save){
    <details><summary>सङ्केत</summary>पहिले ${S[f.sign]}को स्वामी ${P[p]} खोज्नुहोस्। अङ्कले राशि जनाउँछ। माथिको बीचको कोठाबाट बायाँतिर भाव गन्नुहोस्।</details></div>
    <div class="panel"><b>भावेश · ${planet(p)}</b>
    <p>भावलाई हेर्ने ग्रह — ${list(f.incoming)}। भावेशसँगै — ${list(facts(x,f.to).occupants.filter(i=>i!==p))}। भावेशलाई हेर्ने ग्रह — ${list(facts(x,f.to).incoming)}।</p>
-   <p>${other}</p><p>अभ्यासको कारक · ${planet(karaka[h-1])}।</p>
+   <p>${other}</p>
+   <fieldset class="weigh"><legend>यी दुई सूचीबाट के निष्कर्ष निस्कन्छ?</legend>
+   ${['भाव र भावेशको स्थान एउटै छ।','स्थान फरक छन् तर दुवैलाई हेर्ने ग्रह छ।','स्थान फरक छन् र दुवैलाई हेर्ने साझा ग्रह छैन।'].map((t,i)=>'<button data-weigh="'+i+'">'+t+'</button>').join('')}
+   <div role="status"></div></fieldset>
+   <details><summary>नवांशसँग दाँज्नुहोस्</summary>
+   <p>भावेशको नवांश · ${S[x.nav[p]]}। ${x.nav[p]===x.sign[p]?'जन्म र नवांशमा राशि एउटै छ।':'जन्मराशि र नवांश राशि फरक छन्।'}</p></details><p>अभ्यासको कारक · ${planet(karaka[h-1])}।</p>
    <small>§३.६ · ${P[p]}को स्थानलाई १ मानेर गन्दा दृष्टि पर्ने भाव — ${ne(x.outgoing[p].join(', '))}।</small></div>
    <div class="panel"><b>${addr(h)} र ${addr(j)}</b><p>${S[f.sign]} र ${S[g.sign]}का स्वामी खोजेर उनीहरू बसेको भाव जाँच्नुहोस्।</p>
    ${quiz('यी दुई भावका स्वामीको सम्बन्ध कुन हो?',p===q?'एउटै स्वामी':f.to===g.to?'युति':x.outgoing[p].includes(g.to)||x.outgoing[q].includes(f.to)?'दृष्टि':'युति र दृष्टि दुवै छैनन्',['एउटै स्वामी','युति','दृष्टि','युति र दृष्टि दुवै छैनन्'])}
    <details><summary>सम्बन्ध जाँच्नुहोस्</summary>${specific} ${link}
    ${demo?'<p>'+reason+'</p><small>'+ref+'</small>':'<p>'+method+'</p>'}</details></div>
-   <div class="panel"><label>जातकलाई दुई वाक्यमा के भन्नुहुन्छ? एउटा आधार र एउटा प्रश्न लेख्नुहोस्।<textarea></textarea></label>
+   <div class="panel"><label>दुई वा तीन वाक्यमा फलादेश लेख्नुहोस्।<textarea placeholder="के देखिन्छ? कुन दुई आधार मिल्छन्? कुन कुराले निष्कर्ष बदल्न सक्छ?"></textarea></label>
+   <p>आधार लिनुहोस् · ${planet(p)}। ${specific}</p>
    <small>यसै उपकरणमा सुरक्षित हुन्छ। व्यक्तिगत विवरण नलेख्नुहोस्।</small>
-   <details><summary>नमुना उत्तरसँग दाँज्नुहोस्</summary><b>आधार</b><p>${demo?reason:specific+' '+method}</p>
-   <b>जातकसँग संवाद</b><p>${talk}</p>${action?'<b>व्यावहारिक सुझाव</b><p>'+action+'</p>':''}
-   <small>सम्पादकीय अभ्यास · ${demo?ref:'§७.१–७.३'}। स्रोतका नियम र अभ्यासका सुझाव छुट्याउनुहोस्।</small></details>
+   <details class="worked"><summary>आफ्नो उत्तर नमुनासँग दाँज्नुहोस्</summary>
+   <div class="example" aria-live="polite">उत्तर खुल्दै छ…</div>
+   ${action?'<b>यस पात्रको निर्णयमा प्रयोग</b><p>'+action+'</p>':''}
+   <fieldset class="review"><legend>आफ्नो तर्क जाँच्नुहोस्</legend>
+   ${['भावेश र स्थानको प्रमाण दिएँ।','सम्बन्धित भाव र दृष्टि दाँजेँ।','साथ दिने र सीमित गर्ने आधार छुट्याएर निचोड लेखेँ।'].map(t=>'<label><input type="checkbox"> '+t+'</label>').join('')}
+   </fieldset></details>
    <a href="${demo?'#H'+h:'#mithun-'+h}">${demo?'यही भावका दस चिना अभ्यास गर्नुहोस्':'नमुना चिनामा यही भाव हेर्नुहोस्'} →</a></div>
    <button class="advance"></button>`
   box.querySelector('.peek').onclick=()=>map?.scrollIntoView({block:'center'})
+  for(const b of box.querySelectorAll('[data-weigh]'))b.onclick=()=>{
+   box.querySelector('.weigh [role=status]').textContent=(Number(b.dataset.weigh)===correct?'मिल्यो। ':'फेरि दाँज्नुहोस्। ')+feedback
+  }
+  const worked=box.querySelector('.worked')
+  worked.ontoggle=()=>{if(worked.open)answerFor(x,h,worked.querySelector('.example'))}
   const area=box.querySelector('textarea')
   const slot=document.createComment('draft')
   area.replaceWith(slot)

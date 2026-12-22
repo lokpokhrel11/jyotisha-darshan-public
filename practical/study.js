@@ -1,4 +1,4 @@
-import {guide} from './reading.mjs'
+import {guide} from './reading.mjs?v=3'
 import {model} from './model.mjs'
 import {chart} from './chart.js'
 const $=s=>document.querySelector(s)
@@ -22,7 +22,7 @@ function render(){
  summary()
  if(sample){
   $('h1').textContent='मिथुन लग्न · नमुना फलादेश'
-  view.innerHTML=`<a href="#">← अभ्यास सूची</a><p>पहिले लग्नबाट भाव गन्नुहोस्। त्यसपछि भावेश, बल र दृष्टि जाँचेर आफ्नो भाषामा उत्तर दिनुहोस्।</p>
+  view.innerHTML=`<a href="#">← अभ्यास सूची</a><p>यो अभ्यास तोकिएका नमुना चिनाका लागि हो। भाव खोज्नुहोस्, ग्रहबल र दृष्टि जाँच्नुहोस्, अर्को भावसँग जोड्नुहोस् अनि आफ्नो फलादेश लेखेर नमुनासँग दाँज्नुहोस्।</p>
   <div class="work"><div class="maps">${chart(model,model.sign,'जन्मकुण्डली · D1')}<details><summary>नवांशसँग दाँज्नुहोस्</summary>${chart(model,model.nav,'नवांश · D9')}${P.map((p,i)=>p+' · '+S[model.nav[i]]).join(' / ')}</details></div><section class="guide"></section></div>
   <details><summary>समग्र फलादेश · एकैपटक कसरी सुनाउने?</summary>
   <p>तपाईंको चिनामा सिकाइ, काम र आफ्नै पहलबाट आएको कमाइ आपसमा जोडिएका छन्। पढेको विषय कहाँ काम लाग्यो र आफैँ अघि सरेर कुन अवसर पाउनुभयो? प्रतिस्पर्धामा तयारीका लागि नियमित समय छुट्याउने र घरमा जिम्मेवारी बाँड्ने विषय सँगै हेरौँ। सम्बन्धमा आफ्नै रोजाइ र साझा निर्णय दुवैबारे कुरा गरौँ।</p>

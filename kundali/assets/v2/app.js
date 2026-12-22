@@ -1,5 +1,4 @@
 import {inspector} from './chart-inspector.js';
-import {setupReading} from './faladesh-view.js';
 import './tabs.js';
 import './results-sections.js';
 import './services-view.js';
@@ -27,7 +26,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.22-f2';
+const APP_VERSION = '2026.12.22-c1';
 // Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
 // against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
 const TESTED_FROM = 1900, TESTED_TO = 2080;
@@ -743,7 +742,7 @@ function display(record, dates, position, rise, period, metadata, relabel=false)
   requestAnimationFrame(redrawCharts);
   renderPrintSummary(record, dates, position, periods, metadata);
   patrika = {record,dates,position,all,houses,moon,step,mansion,pada,tithiText,weekday,yoga,karana,lunar,saka,rise,period,metadata,periods,signPos:signPos(position[0])};
-  setupReading(patrika,d9Asc,sweReady);
+
   labelTables(byId('results'));
   const previous = relabel ? current : null;
   current = {format:'jyotisha-private-chart',version:2,inputs:record,dates:{ad:dates.ad,bs:dates.bs},positionsMas:position,astronomy:metadata,sunrise:rise,nakshatraTiming:period};
@@ -821,7 +820,7 @@ async function computeChart(record, birthplaceLabel) {
 function invalidate() {
   current=null; patrika=null;
   for(const item of Object.values(inspectors))item.reset(null);
-  setupReading(null,0,sweReady);
+
   showResultsLayout(null);
   byId('results').hidden=true;
   byId('empty').hidden=false;

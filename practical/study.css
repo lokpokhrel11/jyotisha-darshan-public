@@ -59,3 +59,8 @@ td,th{border-bottom:1px solid #eadfc9}
 }
 .maps .tracked text:first-child{fill:#fff;stroke:#12645d;stroke-width:14px;stroke-linejoin:round;paint-order:stroke; font-weight:bold}
 @media(min-width:801px){.guide .peek{display:none}}
+.example{border-inline-start:3px solid currentColor;margin-block:1rem;padding-inline-start:.9rem;line-height:1.75}
+.example p,.example h4{margin:.3rem 0 .7rem}
+.review label{display:flex;align-items:center;gap:.6rem;min-height:44px}
+.review input[type=checkbox]{width:24px;height:24px;flex-shrink:0}
+.weigh button{display:block;text-align:start;width:100%;margin:.35rem 0;white-space:normal}
