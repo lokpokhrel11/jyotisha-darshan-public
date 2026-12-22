@@ -76,7 +76,7 @@ export function setupReading(d,navAsc,ready){
       const proof=fold(panel,'यो निष्कर्ष कसरी आयो?')
       proof.className='fp-proof'
       for(const text of row.evidence)add(proof,'p',text)
-      add(proof,'small','गुरुजीको नोट '+row.ref+' · पूर्ण दृष्टि §३.६')
+      add(proof,'small','सन्दर्भ '+row.ref+' · पूर्ण दृष्टि §३.६')
     }
     choose(1)
     const career=fold(box,'पेशा · नवांशका तीन बाटा')
@@ -125,7 +125,7 @@ export function setupReading(d,navAsc,ready){
       }else add(output,'p',Number.isFinite(birth)?'यो मिति गणना गरिएको दशाक्रमबाहिर छ।':'हातैले ग्रह राख्दा जन्मको UTC समय र अयनांश पुष्टि हुँदैन। मितिअनुसार दशा र गोचर हेर्न स्वचालित गणना रोज्नुहोस्।')
       const sky=automatic?add(output,'p','गोचर गणना हुँदै छ…'):null
       const options=remedies(x,pair)
-      add(output,'h4','गुरुजीको नोट §१२.१–१२.२ · परम्परागत विकल्प')
+      add(output,'h4','§१२.१–१२.२ · परम्परागत विकल्प')
       add(output,'p','नीच राशि वा ६, ८, १२ मा बसेका ग्रह जाँचेर दशा उपलब्ध हुँदा सम्बन्धित ग्रह पहिले देखाइन्छ। नीचभङ्ग भए माथिको योग पनि पढ्नुहोस्।')
       if(!options.length)add(output,'p','यी दुई आधारमा कुनै ग्रह छानिएन।')
       for(const o of options)add(output,'p',P[o.p]+' · '+o.reason+(o.priority===2?' · महादशा':o.priority===1?' · अन्तर्दशा':'')+' — '+o.option+'।')
@@ -144,8 +144,8 @@ export function setupReading(d,navAsc,ready){
     date.onchange=update
     update()
     const sources=fold(box,'स्रोत र व्याख्याको सीमा')
-    add(sources,'p','§ ले गुरुजीको अध्ययन नोट जनाउँछ। संवादका प्रश्न र विषय जोड्ने नेपाली वाक्य अभ्यासका लागि लेखिएका हुन्।')
-    add(sources,'p','वराहमिहिर, बृहज्जातक · १.६ राशिस्वामी, १.१३ उच्च–नीच, २.१ कारक, २.१३ दृष्टि, २.१६–१७ नैसर्गिक मित्रता, १०.१–३ कर्म र नवांश। पूर्ण दृष्टि गणना नोट §३.६ अनुसार।')
+    add(sources,'p','§ ले अध्ययन सामग्रीको खण्ड जनाउँछ। संवादका प्रश्न र विषय जोड्ने नेपाली वाक्य अभ्यासका लागि लेखिएका हुन्।')
+    add(sources,'p','वराहमिहिर, बृहज्जातक · १.६ राशिस्वामी, १.१३ उच्च–नीच, २.१ कारक, २.१३ दृष्टि, २.१६–१७ नैसर्गिक मित्रता, १०.१–३ कर्म र नवांश। पूर्ण दृष्टि गणना §३.६ अनुसार।')
     add(sources,'small','Oriental Books Reprint Corporation, 2nd ed. 1979 · GRETIL, Mizue Sugita · sa_varAhamihira-bRhajjAtaka.xml')
   }
 }
