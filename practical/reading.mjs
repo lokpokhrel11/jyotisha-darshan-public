@@ -1,30 +1,8 @@
 import {readings} from './model.mjs'
 import {situation} from './reading-topics.mjs'
 const ne=x=>String(x).replace(/\d/g,d=>'०१२३४५६७८९'[d])
-const lord=[3,6,4,2,1,4,6,3,5,7,7,5]
-const exalt=[null,0,1,9,5,3,11,6,2,8]
-const friends=['','235','14','125','16','123','47','46']
-const enemies=['','67','','4','2','46','12','123']
-const topics=['स्वभाव र निर्णय','बचत, वाणी र परिवार','पहल, संवाद र भाइबहिनी','आमा, घर र सवारी','विद्या, प्रेम र सन्तान','सेवा, ऋण र प्रतिस्पर्धा','विवाह र साझेदारी','परिवर्तन र अवरोध','गुरु, धर्म र उच्च अध्ययन','पेशा र जिम्मेवारी','आय र लाभ','खर्च र विदेश']
-const focus=['स्वभाव','सञ्चय','पहल','गृहसुख','विद्या','प्रतिस्पर्धा','साझेदारी','परिवर्तन','भाग्य','काम','लाभ','खर्च']
-const karaka=[1,5,3,2,5,3,6,7,5,1,5,7]
-const nums=topics.map((_,i)=>i+1)
-const planets=nums.slice(0,9)
-const element=['अग्नि','पृथ्वी','वायु','जल']
-function strength(p,s){
- if(exalt[p]===s)return p===4?'उच्च र स्वगृही':'उच्च'
- if(p>7)return 'उच्चबाहेक बल वर्गीकरण रोकिएको'
- if((exalt[p]+6)%12===s)return 'नीच'
- const k=lord[s]
- return k===p?'स्वगृही':friends[p].includes(k)?'मित्र राशि':enemies[p].includes(k)?'शत्रु राशि':'सम राशि'
-}
-export function facts(x,h){
- const sign=(x.sign[0]+h-1)%12,p=lord[sign]
- const residents=n=>planets.filter(i=>x.house[i]===n)
- const other=nums.find(n=>n!==h&&lord[(x.sign[0]+n-1)%12]===p)
- return {sign,p,to:x.house[p],occupants:residents(h),other,also:other?residents(other):[],
- incoming:planets.filter(i=>x.outgoing[i].includes(h))}
-}
+import {topics,focus,karaka,nums,planets,element,exalt,strength,facts} from '../kundali/assets/v2/chart-facts.mjs'
+export {facts}
 // Trace a few testable links, keeping incoming and outgoing aspects distinct.
 function synthesis(x,P){
  const a=n=>facts(x,n)
