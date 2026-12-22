@@ -997,3 +997,10 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
  #faladesh-print .fp-house small,#faladesh-print .fp-overview small{font-size:9.5pt;margin:.2rem 0}
  #faladesh-print .fp-house h4{margin-top:.25rem}
 }
+.fp .fp-house .fp-scope{margin:0 0 .8rem;line-height:1.55}
+.fp-facets{margin-block:.8rem;display:grid;gap:.65rem}
+.fp-facets>div{border-inline-start:2px solid var(--border);padding-inline-start:.8rem;break-inside:avoid}
+.fp .fp-facets h4,.fp .fp-facets p,.fp .fp-facets small{margin:0}
+@media print{#faladesh-print .fp-facets{gap:.25rem;margin:.35rem 0}
+ #faladesh-print .fp-facets small{display:inline}
+ #faladesh-print .fp-facets p{display:inline;margin-inline-end:.5rem}}

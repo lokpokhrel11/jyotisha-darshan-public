@@ -2,22 +2,8 @@ import {L,lang,num} from './i18n.js'
 import {aspects} from './aspects.mjs'
 import {lord,strength,element,karaka} from './chart-facts.mjs'
 
-// Short study prompts from study/bhava-study.js, in house order.
+import {scope} from './house-scope.mjs'
 const names='प्रथम द्वितीय तृतीय चतुर्थ पञ्चम षष्ठ सप्तम अष्टम नवम दशम एकादश द्वादश'.split(' ')
-const meanings=[
-  'स्वभाव, सोचाइ, विवेक, शारीरिक बनोट र बल।',
-  'धन सञ्चय, बोली, आफन्त, संस्कार र पैतृक सम्पत्ति।',
-  'साहस, परिश्रम, भाइबहिनी, लेखन र छोटो यात्रा।',
-  'आमा, घर, सुख, सवारी र सम्पत्ति।',
-  'विद्या, सन्तान, प्रेम, आनन्द, कला र मन्त्र।',
-  'रोग, शत्रु, प्रतिस्पर्धा, सेवा र जागिर।',
-  'विवाह, दाम्पत्य, साझेदारी, व्यापार र विदेश।',
-  'आयु, अवरोध, चिन्ता, रहस्य, जीवन बिमा र अनुसन्धान।',
-  'धर्म, भाग्य, गुरु र उच्च अध्ययन।',
-  'बुबा, कर्म, पेशा र जिम्मेवारी।',
-  'आम्दानी र लाभ। बचतका लागि द्वितीय भाव पनि हेर्नुहोस्।',
-  'खर्च, विदेश, एकान्त र परिवर्तन।'
-]
 const colors=['#a0440b','#27588a','#a02933','#12604b','#815413','#773879','#394995','#524177','#765032']
 const night=['#ffb06e','#a4d6ff','#ff9ba1','#82dec2','#ffda83','#f2aff1','#aebaff','#d4b7ff','#eec29c']
 const el=(parent,tag,text)=>{
@@ -106,7 +92,11 @@ export function inspector(canvas,redraw){
       el(dl,'dd',v)
     }
     const explain=!planet&&lang==='ne'
-    if(explain)el(card,'p',meanings[index]).className='ci-meaning'
+    if(explain){
+      const topic=scope[index]
+      el(card,'p',topic.name+' भाव — '+topic.topics).className='ci-meaning'
+      el(card,'small',topic.ref)
+    }
     const info=el(card,'dl')
     const prefix=d9?'D1 · ':''
     if(planet){

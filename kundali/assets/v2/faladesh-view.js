@@ -79,16 +79,25 @@ export function setupReading(d,navAsc,ready){
       button(picker,ne(row.h)+' '+row.label,()=>choose(row.h))
       const panel=add(panels,'div',null,'fp-house')
       add(panel,'h3',ne(row.h)+' · '+row.title)
+      add(panel,'small',row.scope.name+' भाव · '+row.scope.topics+' '+row.scope.ref,'fp-scope')
       add(panel,'p',row.meaning,'fp-lead')
       add(panel,'p',row.reason,'fp-reason')
-      add(panel,'h4',['मन र व्यवहार','कमाइ र खर्च','भाइबहिनी र पहल','गृहसुख र निर्माण','उच्च अध्ययन','काम र परिश्रम','दाम्पत्य र साझेदारी','पेशामा प्रभाव','अवसर र पेशा','विद्या र मार्गदर्शन','धन सञ्चय','खर्च र आय'][row.h-1])
+      add(panel,'h4',['मन र व्यवहार','कमाइ र खर्च','भाइबहिनीसँगको सम्बन्ध','गृहसुख र निर्माण','उच्च अध्ययन','काम र परिश्रम','दाम्पत्य र साझेदारी','पेशामा प्रभाव','अवसर र पेशा','विद्या र मार्गदर्शन','धन सञ्चय','खर्च र आय'][row.h-1])
       add(panel,'p',row.interpretation)
       add(panel,'p',row.basis,'fp-reason')
       for(const text of row.context)add(panel,'p',text)
+      const facets=add(panel,'div',null,'fp-facets')
+      for(const item of row.facets){
+        const block=add(facets,'div')
+        add(block,'h4',item.title)
+        add(block,'p',item.text)
+        add(block,'small',item.ref)
+      }
       periodNotes.push(add(panel,'p',null,'fp-period'))
       add(panel,'small','अध्ययन सन्दर्भ · '+row.ref+' · पूर्ण दृष्टि §३.६ · राशिस्वामी र ग्रहस्थिति · बृहज्जातक १.६, १.१३')
       const proof=fold(panel,'ग्रह, भावेश र दृष्टिको विस्तृत विवरण')
       proof.className='fp-proof'
+      add(proof,'p','कालपुरुष · '+row.scope.body+' (§९.१० क)। शरीरका भाग सम्झने परम्परागत नक्सा हो, रोगको निदान होइन।')
       for(const text of row.evidence)add(proof,'p',text)
 
     }
