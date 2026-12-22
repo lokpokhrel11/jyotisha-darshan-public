@@ -18,18 +18,6 @@ function action(parent,title,fn){
   b.onclick=fn
   return b
 }
-function jump(h,remedy){
-  const report=document.getElementById('faladesh')
-  report.open=true
-  report.ontoggle()
-  report.querySelectorAll('.fp-picker button')[h-1].click()
-  const target=remedy?report.querySelector('.fp-timing'):report.querySelector('.fp-house:not([hidden])')
-  if(remedy)target.open=true
-  target.tabIndex=-1
-  target.focus({preventScroll:true})
-  target.scrollIntoView({block:'center'})
-}
-
 export function inspector(canvas,redraw){
   const d9=canvas.id==='navamsa',kind=d9?'D9':'D1'
   const tools=el(canvas.parentElement,'div')
@@ -131,11 +119,6 @@ export function inspector(canvas,redraw){
       if(!planet&&!d9)field(extra,'अभ्यासको कारक',planets[karaka[index]-1])
     }
     el(more,'small',L('§३.६ · पूर्ण दृष्टि मात्र। राहु–केतुको दृष्टि समावेश छैन।','§3.6 · Full aspects only. Node aspects excluded.','§३.६ · केवल पूर्ण दृष्टि। राहु–केतु की दृष्टि शामिल नहीं है।'))
-    if(lang==='ne'){
-      const h=d9?(planet?natal.house:data.all[ruler].house):index+1
-      action(card,(d9&&!planet?'D1 · '+planets[ruler]+' रहेको भाव ':'D1 · भाव ')+num(h)+' को फलादेश',()=>jump(h,false))
-      action(card,'दशा र उपाय',()=>jump(h,true))
-    }
     if(card.getBoundingClientRect().bottom>innerHeight-90)card.scrollIntoView({block:'end'})
   }
   picker.onchange=()=>select(picker.value)

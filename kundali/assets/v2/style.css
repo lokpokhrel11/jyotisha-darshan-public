@@ -926,39 +926,6 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 #seva.show-detail :is(.seva-feature,.seva-sub,.seva-pro,.seva-how,.seva-trust){display:none}
 @media(prefers-reduced-motion:reduce){.feat-card{transition:none}.feat-card:hover{transform:none}}
 
-/* Chart interpretation · reuses the manuscript palette. */
-#faladesh{margin:1rem 0;border:1px solid var(--gold);border-radius:14px;padding:.85rem;background:var(--panel)}
-#faladesh>summary{color:var(--accent);font:700 1.16rem/1.7 var(--serif)}
-.fp{overflow-wrap:anywhere;line-height:1.8}
-.fp h2,.fp h3,.fp h4{margin:.8rem 0 .35rem;color:var(--accent)}
-.fp p{margin:.55rem 0}
-.fp .fp-head,.fp-house{padding:.75rem 1rem;background:var(--soft);border-radius:12px;margin:.75rem 0}
-.fp .fp-head h2,.fp-house h3{margin-top:0}
-.fp details{padding:.75rem 0;margin:.3rem 0;border:0;border-top:1px solid var(--border);background:none;color:var(--ink)}
-.fp summary{font-weight:600;color:var(--accent);cursor:pointer}
-.fp small,.fp .hint{font-size:.9rem;color:var(--muted)}
-.fp-controls{display:flex;flex-wrap:wrap;gap:.45rem}
-.fp-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:.38rem}
-.fp button{min-height:44px;font-size:.98rem;white-space:normal;line-height:1.6;padding:.42rem;border:1px solid var(--field);border-radius:9px}
-.fp button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
-.fp input{max-width:100%;min-width:0}
-#faladesh-print{display:none}
-@media(max-width:520px){.fp-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.fp-picker button{font-size:.92rem;padding:.3rem}}
-@media print{
- #faladesh{display:none!important}
- body:has(>#faladesh-print)>*:not(#faladesh-print){display:none!important}
- body>#faladesh-print{display:block!important;color:#172331;background:white;font:11pt/1.5 var(--sans);padding:0}
- #faladesh-print .fp-house,#faladesh-print .fp-head{break-inside:avoid;background:white;margin:0;border-bottom:1px solid #999}
- #faladesh-print :is(h2,h3,h4,summary,small,p){color:#222}
- #faladesh-print :is(summary,h3,h4,b){break-after:avoid}
-}
-@media print{
- #faladesh-print .fp-house p,#faladesh-print .fp-head p{margin:.15rem 0}
- #faladesh-print .fp-house details{margin:0;padding:.25rem 0}
- #faladesh-print>details{break-inside:avoid}
- #faladesh-print>details:has(ul){break-inside:auto}
-}
-
 /* Chart detail cards stay below the chart, outside the printable canvas. */
 .chart-fig{min-width:0}
 .chart-fig canvas{cursor:pointer;touch-action:manipulation}
@@ -978,29 +945,3 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .ci-card summary{color:var(--accent);cursor:pointer}
 @media print{.ci-card,.ci-tools{display:none!important}}
 .ci-meaning{margin:.35rem 0;padding-bottom:.5rem;border-bottom:1px solid var(--border);line-height:1.7}
-.fp-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem}
-.fp-overview>div{padding:.85rem;border:1px solid var(--border);border-radius:12px}
-.fp-overview strong,.fp-house h4{color:var(--accent)}
-.fp .fp-overview p,.fp .fp-house p{margin:.4rem 0;line-height:1.72}
-.fp .fp-lead{font-weight:650;font-size:1.08rem}
-.fp .fp-reason{border-inline-start:3px solid var(--gold);padding:.4rem .75rem;background:var(--panel)}
-.fp .fp-house small,.fp .fp-overview small{display:block;font-size:.92rem;margin:.55rem 0;line-height:1.6}
-.fp .fp-controls{margin-block:1rem}
-@media print{.fp-overview>div,.fp-reason{break-inside:avoid}}
-.fp-period:empty{display:none}
-.fp .fp-period:not(:empty){border-block-start:1px solid var(--border);padding-top:.55rem;font-weight:600}
-@media print{
- #faladesh-print .fp-overview{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
- #faladesh-print .fp-overview>div{padding:.4rem}
- #faladesh-print .fp-house{padding:.4rem 0;margin:.35rem 0}
- #faladesh-print .fp-house p,#faladesh-print .fp-overview p{font-size:10.5pt;line-height:1.5}
- #faladesh-print .fp-house small,#faladesh-print .fp-overview small{font-size:9.5pt;margin:.2rem 0}
- #faladesh-print .fp-house h4{margin-top:.25rem}
-}
-.fp .fp-house .fp-scope{margin:0 0 .8rem;line-height:1.55}
-.fp-facets{margin-block:.8rem;display:grid;gap:.65rem}
-.fp-facets>div{border-inline-start:2px solid var(--border);padding-inline-start:.8rem;break-inside:avoid}
-.fp .fp-facets h4,.fp .fp-facets p,.fp .fp-facets small{margin:0}
-@media print{#faladesh-print .fp-facets{gap:.25rem;margin:.35rem 0}
- #faladesh-print .fp-facets small{display:inline}
- #faladesh-print .fp-facets p{display:inline;margin-inline-end:.5rem}}

@@ -16,7 +16,10 @@ with sync_playwright() as pw:
         for i in range(4):
             t.locator('.rail button').nth(i).click()
             assert t.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,i)
-        assert 'नमुना परीक्षामा' in t.inner_text('.panel:visible')
+        t.wait_for_selector('.worked .example h4')
+        assert 'प्रतिस्पर्धा' in t.inner_text('.panel:visible')
+        assert 'निष्कर्ष' in t.inner_text('.panel:visible')
+        assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
         if w==1280:
             t.locator('.work').screenshot(path='/tmp/view11.png')
     t.fill('.panel textarea','आफ्नो अभ्यास')
@@ -24,6 +27,7 @@ with sync_playwright() as pw:
     t.locator('.rail button').last.click()
     assert t.input_value('.panel textarea')=='आफ्नो अभ्यास'
     assert t.evaluate("""async()=>{
+      const examples=await fetch('worked.json').then(r=>r.json())
       const {model}=await import('./model.mjs')
       const {facts,guide}=await import('./reading.mjs')
       const {cases,P,S}=await fetch('cases.json').then(r=>r.json())
@@ -42,15 +46,24 @@ with sync_playwright() as pw:
       }
       assert(prompts.size===120,'case prompts')
       for(const x of [model,...cases]){
+        const frozen=examples[x.id]
+        assert(String(frozen.sign)===String(x.sign)&&String(frozen.nav)===String(x.nav),x.id)
         guide(root,x,P,S,{},()=>{})
         const home=root.querySelector('.lesson')
         if(x!==model)seen.add(home.querySelector('.panel:last-of-type details p:last-of-type').textContent)
         for(const b of root.querySelectorAll('[data-house]')){
           b.click()
           const h=+b.dataset.house
+          const lesson=frozen.rows[h-1]
+          assert(lesson.conclusion&&lesson.why&&lesson.compare&&lesson.interpret&&lesson.ref&&lesson.examples.length,x.id+' evidence '+h)
+          assert(!JSON.stringify(lesson).includes('undefined'),x.id)
           const p=[3,6,4,2,1,4,6,3,5,7,7,5][(x.sign[0]+h-1)%12]
           assert(home.querySelector('fieldset [data-ok=true]').textContent===String(x.house[p]).replace(/\\d/g,d=>'०१२३४५६७८९'[d]),x.id+h)
           assert(home.querySelectorAll('[data-ok=true]').length===2,'two answers')
+          const first=facts(x,h),lord=facts(x,first.to)
+          const k=first.to===h?0:first.incoming.some(p=>lord.incoming.includes(p))?1:2
+          home.querySelectorAll('[data-weigh]')[k].click()
+          assert(home.querySelector('.weigh [role=status]').textContent.startsWith('मिल्यो'),x.id+' weighing '+h)
           assert(!home.textContent.includes('undefined'),x.id+h)
         }
       }
