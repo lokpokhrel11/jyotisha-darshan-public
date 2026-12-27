@@ -37,7 +37,7 @@ Charts can be drawn in North Indian (houses fixed), South Indian (signs fixed, A
 - Phones: every table becomes labelled cards, so no column is hidden off-screen. Desktop: D1 and D9 sit side by side above the facts, and the birth form stays in view beside the results.
 - Positions read as राशि अंश°कला′विकला″; daśā lengths as years/months/days with the end date (AD, with BS in brackets inside the BS table) and the age. The birth time is a 24-hour field that accepts 1420, 14.20 or 14:20:00 in either script. Chart labels stay at least about 12 px on small screens. The nakṣatra card labels the नामाक्षर.
 - Print: page 1 carries the name, birth details, place, offset, lagna, Moon sign and nakṣatra, current mahādaśā, method, both charts and the key facts, with the record code, app version and print date. Planets and houses follow, then daśā; KP and the calculation notes come last. The check sheet no longer cuts off columns.
-- Accessibility: mobile buttons and menus target 44 px; compact desktop controls and inline links may be smaller, 14 px labels, keyboard-reachable table regions with names, a named logo link, and a text description of each chart for screen readers. Photo reading puts the privacy note before the button and offers a jump to the filled values.
+- Accessibility: mobile buttons and menus target 44 px; compact desktop controls and inline links may be smaller, 14 px labels, keyboard-reachable table regions with names, a named logo link, and a text description of each chart for screen readers.
 - Wording: स्पष्ट for planetary positions (देशान्तर kept for the birthplace), एपको गणना instead of यो गणक, जन्म विवरणको फरक, माथिको फरकको असर, भोग्य दशा, गणनाको अभिलेख, वार (सूर्योदयअनुसार / मध्यरातअनुसार), भावारम्भ and उप-नक्षत्र स्वामी for KP, चान्द्र वि.सं. for the lunar year, थप विकल्प, and clearer labels for the header buttons and nakṣatra day fields.
 
 ## Practice cases
@@ -62,9 +62,9 @@ Three invented cases for teaching open from a link: `?case=offset-1983` (a clock
 
 After a chart is made in automatic mode, the चिना जाँच panel takes values from an existing चिना, a student's worksheet, another app or a printed पञ्चाङ्ग (any subset): BS date, UTC offset, sunrise, इष्टकाल, लग्न and नवांश लग्न (time chain), and चन्द्र स्पष्ट, नक्षत्र–पाउ, भयात–भभोग and दशा (Moon chain). It reports the first step where each chain diverges, labels each difference (input, method, arithmetic slip, follows from an earlier step, or unresolved), and re-runs the chart with one setting changed at a time (UTC offset, ayanāṃśa, sunrise convention, the चिना's own इष्टकाल) to show which single change reproduces the चिना. The comparison prints as its own sheet and is saved with the chart file. Code: `assets/v2/check.js`.
 
-### Reading a चिना photo (optional)
+### No AI and no outside service
 
-The चिना जाँच panel can take or attach a photo and send it to Claude (Anthropic API, model `claude-sonnet-5-5`, set in `assets/v2/photo.js`) with the user's own API key, only when the user presses the read button. The image is reduced to at most 1600 px before sending. Each value returned is checked against the same formats as typed input before it fills a field, and filled fields are outlined in yellow until edited. Explicit consent is required before sending the image to Anthropic. The API key is held only for the active page session, is cleared on page exit, and is not saved in browser storage or chart exports. Legacy stored keys are removed on startup. Photo reading is disabled when framed. The Content Security Policy permits connections to `https://api.anthropic.com` for this optional feature. Chart calculation does not require an external API. Review every returned value against the original photo; real handwriting accuracy has not been validated.
+The optional photo reading, which used the Anthropic API, was removed on 26 December 2026. चिना values are typed in by hand. The Content Security Policy allows connections only to the app's own site. A key saved by an older version is cleared on startup.
 
 ## Install on iPhone or Android
 

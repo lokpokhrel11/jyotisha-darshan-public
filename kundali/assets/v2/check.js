@@ -1,12 +1,11 @@
-import {initPhoto} from './photo.js';
 import {L, names} from './i18n.js';
 // चिना जाँच: compare an existing चिना (handwritten, another app or a पञ्चाङ्ग) with this chart, step by step.
 export function initCheck(E) {
   const {byId, nep, ascii, signs, planets, nakshatras, dashaOrder, dashaYears, unit, cycle, signSize, padaSize, d9Sign, duration, formatClock} = E;
   const section = byId('check'), form = byId('checkForm'), out = byId('checkOut'), error = byId('checkError');
   if (!section) return;
-  initPhoto(E);
-  form.addEventListener('input', event => event.target.classList?.remove('from-photo'));
+  // Older versions could save an API key for photo reading (since removed) under this name; clear it if it is still there.
+  try { localStorage.removeItem('jyotisha-kundali-anthropic-key'); sessionStorage.removeItem('jyotisha-kundali-anthropic-key'); } catch (_) {}
   const deg = mas => mas / unit;
   const ang = d => ((d % 360) + 360) % 360;
   const dmsText = d => { const s = Math.floor(ang(d) / 30), r = ang(d) - s * 30; let a = Math.floor(r), m = Math.round((r - a) * 60); if (m === 60) { a += 1; m = 0; } return signs[s] + ' ' + nep(a) + '°' + nep(String(m).padStart(2, '0')) + '′'; };

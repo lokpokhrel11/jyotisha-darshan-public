@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ALLOWED_STYLE_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];   // stylesheets and fonts only, never script
-const ALLOWED_CONNECT = ['api.anthropic.com'];                               // the optional photo reading, by user action
+const ALLOWED_CONNECT = [];                                                  // the app contacts no outside service
 const roots = process.argv.slice(2).length ? process.argv.slice(2) : ['.'];
 const SKIP = new Set(['node_modules', '.git', 'out', 'test-results']);
 

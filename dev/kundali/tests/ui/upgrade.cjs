@@ -39,13 +39,13 @@ const load = ref => { fs.rmSync(tmp, {recursive: true, force: true}); fs.mkdirSy
   check('upgrade completes in the background on the first visit after deployment', done, `${((Date.now() - t0) / 1000).toFixed(1)} s after the page loaded`);
   await page.reload({waitUntil: 'networkidle'}); await ready();
   const after = await page.evaluate(async k => ({stored: Object.entries(localStorage).filter(([, v]) => v.includes(k)).map(([n]) => n),
-    remember: !!document.getElementById('cApiRemember'), consent: !!document.getElementById('cConsent'), field: document.getElementById('cApiKey').value,
+    remember: !!document.getElementById('cApiRemember'), keyField: !!document.getElementById('cApiKey'),
     caches: await caches.keys(), version: (document.documentElement.innerHTML.match(/2026\.12\.06-p0/) || [''])[0]}), KEY);
   await page.click('#sample'); await page.waitForTimeout(2000);
   const shown = await page.evaluate(() => (document.getElementById('caseRecord').innerText.match(/\d{4}\.\d{2}\.\d{2}-[\w.-]+/) || [''])[0]);
-  check('after upgrade: current version runs', shown === '2026.12.22-c1', shown);
-  check('after upgrade: stored key removed', after.stored.length === 0 && after.field === '', JSON.stringify(after.stored));
-  check('after upgrade: remember option gone, consent box present', !after.remember && after.consent, '');
+  check('after upgrade: current version runs', shown === '2026.12.26-c2', shown);
+  check('after upgrade: stored key removed', after.stored.length === 0, JSON.stringify(after.stored));
+  check('after upgrade: key field and remember option gone', !after.remember && !after.keyField, '');
   check('after upgrade: old cache deleted, one cache left', after.caches.length === 1 && !before.caches.includes(after.caches[0]), JSON.stringify(after.caches));
   await b.close(); await srv.close(); fs.rmSync(tmp, {recursive: true, force: true});
   console.log(results.every(Boolean) ? `PASS: ${results.length} of ${results.length}` : 'FAIL');

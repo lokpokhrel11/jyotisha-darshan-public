@@ -69,77 +69,23 @@ const want = g => !only.length || only.includes(g);
   }
 
   if (want('security')) {
-    // Key must never reach persistent browser storage, the case record, the export, or the console.
-    const KEY = 'sk-ant-test-0000000000000000000000000000';
-    const {ctx, page, errors} = await H.openApp(browser, srv.url, 'en');
-    const consoleLines = []; page.on('console', m => consoleLines.push(m.text()));
-    const hasKeyUi = await page.locator('#cApiKey').count();
-    if (hasKeyUi) {
-      // Enter the key the way a person does (type, tick "remember" if offered, leave the field).
-      await page.evaluate(k => {
-        const key = document.getElementById('cApiKey'), rem = document.getElementById('cApiRemember');
-        key.value = k; key.dispatchEvent(new Event('input', {bubbles: true}));
-        if (rem && !rem.disabled) { rem.checked = true; rem.dispatchEvent(new Event('change', {bubbles: true})); }
-        key.dispatchEvent(new Event('change', {bubbles: true})); key.dispatchEvent(new Event('blur'));
-      }, KEY);
-      check('key usable during the visit', await page.evaluate(() => document.getElementById('cApiKey').value.length > 0), '');
-    }
-    await page.click('#sample'); await page.waitForTimeout(2000);
-    const dump = async () => page.evaluate(async () => {
-      const ls = JSON.stringify({...localStorage}), ss = JSON.stringify({...sessionStorage});
-      let idb = '';
-      try { const dbs = await indexedDB.databases(); idb = JSON.stringify(dbs); } catch (_) {}
-      return {ls, ss, idb, cookie: document.cookie, record: document.getElementById('caseRecord').innerText};
-    });
-    let d = await dump();
-    check('key not in localStorage', !d.ls.includes(KEY), '');
-    check('key not in sessionStorage', !d.ss.includes(KEY), '');
-    check('key not in cookies', !d.cookie.includes(KEY), '');
-    check('key not in case record', !d.record.includes(KEY), '');
-    const dl = page.waitForEvent('download', {timeout: 5000}).catch(() => null);
-    await page.click('#save').catch(() => {});
-    const file = await dl; let exported = '';
-    if (file) { const p = await file.path(); exported = p ? fs.readFileSync(p, 'utf8') : ''; }
-    check('key not in exported case file', file && !exported.includes(KEY), file ? `${exported.length} bytes` : 'no download');
-    await page.reload({waitUntil: 'networkidle'});
-    d = await dump();
-    const keyField = await page.evaluate(() => document.getElementById('cApiKey')?.value || '');
-    check('key gone after reload', !d.ls.includes(KEY) && !d.ss.includes(KEY) && keyField !== KEY, `field "${keyField.slice(0, 8)}"`);
-    check('key not in console output', !consoleLines.join('\n').includes(KEY), `${consoleLines.length} lines`);
-    check('no page errors (security)', errors.length === 0, errors.join(' | '));
-    await ctx.close();
-
-    // Explicit consent before transmission, and only the photo and the reading instructions are sent.
+    // No AI and no outside service: the photo reading is gone, and a whole visit contacts only the app's own site.
     {
       const {ctx, page, errors} = await H.openApp(browser, srv.url, 'en');
-      const sent = [];
-      await page.route('https://api.anthropic.com/**', async route => {
-        const req = route.request(); sent.push({headers: req.headers(), body: req.postData() || ''});
-        const status = sent.length === 1 ? 401 : 200;
-        await route.fulfill({status, contentType: 'application/json', body: status === 401 ? '{"error":{"type":"authentication_error"}}' : JSON.stringify({content: [{type: 'text', text: '{"pada": 2}'}]})});
-      });
-      await page.click('#sample'); await page.waitForTimeout(2000);
-      const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==', 'base64');
-      await page.setInputFiles('#cPhoto', {name: 'china.png', mimeType: 'image/png', buffer: png});
-      await page.evaluate(k => { const el = document.getElementById('cApiKey'); el.value = k; el.dispatchEvent(new Event('input', {bubbles: true})); }, KEY);
-      await page.waitForTimeout(500);
-      const before = await page.evaluate(() => document.getElementById('cPhotoRead').disabled);
-      check('read disabled until consent is given', before === true, `disabled ${before}`);
-      await page.evaluate(() => { const c = document.getElementById('cConsent'); c.checked = true; c.dispatchEvent(new Event('change', {bubbles: true})); });
-      const after = await page.evaluate(() => document.getElementById('cPhotoRead').disabled);
-      check('read enabled after consent', after === false, `disabled ${after}`);
-      await page.evaluate(() => document.getElementById('cPhotoRead').click()); await page.waitForTimeout(1500);
-      const msg401 = await page.evaluate(() => document.getElementById('cPhotoMsg').textContent);
-      check('rejected key message does not show the key', !msg401.includes(KEY) && /not accepted/i.test(msg401), msg401.slice(0, 80));
-      await page.evaluate(() => document.getElementById('cPhotoRead').click()); await page.waitForTimeout(1500);
-      const body = sent[0] ? JSON.parse(sent[0].body) : null;
-      const parts = body ? body.messages[0].content.map(c => c.type) : [];
-      const birth = await page.evaluate(() => { const f = document.getElementById('chartForm'); return [f.elements.bsDate.value, f.elements.place.value, f.elements.time.value]; });
-      const leaks = birth.filter(v => v && sent.some(x => x.body.includes(v)));
-      check('request holds only the photo and the instructions', body && parts.join(',') === 'image,text' && Object.keys(body).sort().join(',') === 'max_tokens,messages,model', parts.join(','));
-      check('no birth details in the request', leaks.length === 0, leaks.join(', ') || 'none');
-      check('key sent only in the x-api-key header', sent.every(x => x.headers['x-api-key'] === KEY && !x.body.includes(KEY)), `${sent.length} requests`);
-      check('no page errors (photo)', errors.length === 0, errors.join(' | '));
+      const own = new URL(srv.url).origin, outside = [];
+      page.on('request', r => { const u = r.url(); if (/^(https?|wss?):/i.test(u) && new URL(u).origin !== own) outside.push(u); });
+      await page.reload({waitUntil: 'networkidle'});
+      const left = await page.evaluate(() => ['cPhoto', 'cApiKey', 'cConsent', 'cPhotoRead'].filter(id => document.getElementById(id)));
+      check('photo reading and API key fields are gone', left.length === 0, left.join(', ') || 'none');
+      const csp = await page.evaluate(() => document.querySelector('meta[http-equiv="Content-Security-Policy"]').content);
+      check('security policy allows connections only to the app itself', /connect-src 'self';/.test(csp), (csp.match(/connect-src[^;]*/) || [''])[0]);
+      await H.fillForm(page, {calendar: 'ad', date: '1977-03-09', time: '04:31:17', place: 'Pokhara', zone: 'Asia/Kathmandu', lat: '28.2096', lon: '83.9856'});
+      await H.generate(page);
+      await page.evaluate(() => { const f = document.getElementById('checkForm'); f.elements.cPada.value = '1'; f.elements.cIshta.value = '1/13/15'; document.getElementById('checkRun').click(); });
+      await page.waitForTimeout(3000);
+      check('typed-in chinā check still gives a result', await page.evaluate(() => { const r = document.getElementById('checkOut'); return !!r && !r.hidden && r.textContent.trim().length > 50; }), '');
+      check('no request leaves the app during a full visit', outside.length === 0, outside.join(' | ') || 'none');
+      check('no page errors (no-AI visit)', errors.length === 0, errors.join(' | '));
       await ctx.close();
     }
 
@@ -161,34 +107,13 @@ const want = g => !only.length || only.includes(g);
     }
 
     // A key saved by an older version is removed on first load.
+    const KEY = 'sk-ant-test-0000000000000000000000000000';
     const c2 = await browser.newContext({serviceWorkers: 'block'}); const p2 = await c2.newPage();
     await p2.addInitScript(k => { if (!sessionStorage.getItem('__seeded')) { sessionStorage.setItem('__seeded', '1'); for (const n of ['jyotisha-kundali-anthropic-key']) localStorage.setItem(n, k); } }, KEY);
     await p2.goto(srv.url, {waitUntil: 'networkidle'}); await p2.waitForTimeout(500);
     const left = await p2.evaluate(k => Object.entries(localStorage).filter(([, v]) => v.includes(k)).map(([n]) => n), KEY);
     check('legacy stored key removed on load', left.length === 0, left.join(', ') || 'none left');
     await c2.close();
-
-    // Framed: key entry disabled.
-    const c3 = await browser.newContext({serviceWorkers: 'block'}); const p3 = await c3.newPage();
-    await p3.setContent(`<iframe id="f" src="${srv.url}" width="1200" height="900"></iframe>`);
-    await p3.waitForTimeout(3000);
-    const fr = p3.frames().find(f => f.url().startsWith(srv.url));
-    const framed = fr ? await fr.evaluate(() => { const k = document.getElementById('cApiKey'); return k ? {disabled: k.disabled, readOnly: k.readOnly} : null; }) : null;
-    check('key entry disabled when framed', framed && (framed.disabled || framed.readOnly), JSON.stringify(framed));
-    // Even if a script forces the controls on, the framed app sends nothing to the API.
-    let framedCalls = 0;
-    await c3.route('https://api.anthropic.com/**', r => { framedCalls++; r.abort(); });
-    if (fr) {
-      const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==', 'base64');
-      await fr.setInputFiles('#cPhoto', {name: 'c.png', mimeType: 'image/png', buffer: png}).catch(() => {});
-      await fr.evaluate(k => { for (const id of ['cApiKey', 'cConsent', 'cPhotoRead']) document.getElementById(id).disabled = false;
-        const key = document.getElementById('cApiKey'); key.value = k; key.dispatchEvent(new Event('input'));
-        const c = document.getElementById('cConsent'); c.checked = true; c.dispatchEvent(new Event('change'));
-        document.getElementById('cPhotoRead').disabled = false; document.getElementById('cPhotoRead').click(); }, KEY);
-      await p3.waitForTimeout(1500);
-    }
-    check('framed: no API request even with controls forced on', fr && framedCalls === 0, `${framedCalls} requests`);
-    await c3.close();
   }
 
   await browser.close(); await srv.close();

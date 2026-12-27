@@ -65,7 +65,7 @@ wasm = base64.b64encode(open(os.path.join(A, 'vendor', 'wasm', 'swisseph.wasm'),
 
 html = open(os.path.join(SRC, 'index.html')).read()
 csp = ("default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:; "
-       "script-src 'unsafe-inline' 'wasm-unsafe-eval'; connect-src data: https://api.anthropic.com; base-uri 'none'; form-action 'none'")
+       "script-src 'unsafe-inline' 'wasm-unsafe-eval'; connect-src data:; base-uri 'none'; form-action 'none'")
 html = re.sub(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">',
               '<meta http-equiv="Content-Security-Policy" content="' + csp + '">', html)
 html = html.replace('<script src="assets/v2/theme.js"></script>', '<script>' + open(os.path.join(A, 'theme.js')).read() + '</script>')

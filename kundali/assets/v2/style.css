@@ -105,15 +105,9 @@ thead th{background:var(--ink);color:var(--bg);font-weight:600}
 .whatif td.hit{background:color-mix(in srgb,#2E6B45 14%,transparent);color:var(--ink)}
 @media print{body.print-check .output,body.print-check .layout>form,body.print-check .trust,body.print-check .sources{display:none!important}body.print-check .check{display:block!important;border:0;padding:0}body.print-check .check>p:not(.kicker),body.print-check #checkForm{display:none!important}body.print-check .whatif td.hit{background:#e6f1ea}.check-table td.chain{background:#eee}}
 @media print{body:not(.print-check) .check{display:none!important}}
-.photo-read{border:1px dashed var(--field);border-radius:6px;padding:10px 14px;margin:6px 0 4px}
-.photo-read summary{font-family:var(--serif);font-size:1.12rem}
-.photo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
-.photo-grid img{width:100%;max-height:420px;object-fit:contain;border:1px solid var(--border);border-radius:6px;background:var(--bg)}
 label.inline{display:flex;align-items:center;gap:8px;font-weight:400}
 label.inline input{width:auto;min-height:0;margin:0}
 input[type=file]{padding:8px}
-form .from-photo{border-color:#C9A227!important;box-shadow:0 0 0 3px rgba(201,162,39,.25)}
-@media(max-width:760px){.photo-grid{grid-template-columns:1fr}}
 
 
 .date-preview{grid-column:1/-1;margin:-4px 0 4px;color:var(--accent);font-weight:600}

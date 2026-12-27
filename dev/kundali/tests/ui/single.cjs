@@ -13,7 +13,7 @@ const results = []; const check = (id, ok, d) => { results.push(ok); console.log
   await H.fillForm(page, {calendar: 'ad', date: '1988-02-14', time: '07:40:00', place: 'Ghorahi'}); await H.generate(page);
   const r = await H.extract(page);
   check('single file: automatic chart with the bundled birthplace list', !r.error && /Ghorahi/.test(r.record), r.error || r.record);
-  check('single file: consent box present, remember-key box absent', await page.evaluate(() => !!document.getElementById('cConsent') && !document.getElementById('cApiRemember')), '');
+  check('single file: no photo reading or key field', await page.evaluate(() => !document.getElementById('cConsent') && !document.getElementById('cApiKey')), '');
   check('single file: no script errors', errs.length === 0, errs.join(' | '));
   await b.close();
   process.exit(results.every(Boolean) ? 0 : 1);
