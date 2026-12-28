@@ -958,3 +958,14 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .jhalak-note{margin:12px 0 0;font-size:.9rem;color:var(--muted)}
 .jhalak[hidden]{display:none}
 @media print{.jhalak{display:none!important}}
+.share-card{margin:0 0 16px;padding:12px 16px;border:1px solid var(--border);border-radius:8px}
+.share-card[hidden]{display:none}
+.share-card summary{min-height:32px}
+.share-body{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;margin-top:12px;align-items:start}
+.share-body canvas{width:100%;height:auto;border-radius:6px}
+.share-btns{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:12px}
+@media(max-width:620px){.share-body{grid-template-columns:1fr}.share-body canvas{max-width:340px;margin:0 auto}.share-btns{align-items:stretch;text-align:center}}
+@media print{.share-card{display:none!important}}
+.share-side label{display:block}
+.share-side input{display:block;width:100%;max-width:340px;min-height:44px;margin-top:4px;padding:8px 10px;box-sizing:border-box;font:inherit;font-size:16px;color:var(--ink);background:var(--input);border:1px solid var(--field);border-radius:6px}
+.share-btns button.feature-btn:not(.ghost):hover{background:var(--accent);color:var(--on-accent);filter:brightness(1.12)}

@@ -161,3 +161,6 @@ The services list now says the code comes by email, usually within 24 hours (it 
 
 ## 2026.12.28-p7 · One question, one answer
 A short written answer from Lok to a single question, requested by email (CA$15, NPR 700, INR 500); the fee comes off a consultation booked later.
+
+## 2026.12.28-p8 · Card to share, link preview
+`share-card.js` makes a square picture with the lagna, nakṣatra and one line, plus an optional typed name. No birth date, time, place or chart on it. Buttons share or save the picture and open WhatsApp or Facebook with the app's link. `index.html` now has a title, description and picture (`share-preview.jpg`) for link previews.

@@ -8,6 +8,14 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://api.anthropic.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>कुण्डली कक्ष · Private chart builder</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ज्योतिष दर्शन · Jyotisha Darshan">
+<meta property="og:title" content="कुण्डली कक्ष · निःशुल्क जन्मकुण्डली">
+<meta property="og:description" content="जन्म मिति, समय र स्थानबाट लग्न, नक्षत्र, नवांश र दशा। Free birth chart in Nepali, English and Hindi.">
+<meta property="og:url" content="https://lokpokhrel11.github.io/jyotisha-darshan-public/kundali/">
+<meta property="og:image" content="https://lokpokhrel11.github.io/jyotisha-darshan-public/kundali/share-preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script src="assets/v2/theme.js"></script>
 <link rel="icon" href="assets/v2/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/v2/icons/apple-touch-icon.png">
@@ -171,6 +179,7 @@
       </div>
       <p data-rsec="overview" class="lock-teaser lock-vargas">होरा (D2), द्रेष्काण (D3), सप्तांश (D7), दशांश (D10), द्वादशांश (D12) र त्रिंशांश (D30) कुण्डली, चन्द्र कुण्डली र अवकहडा चक्र जन्मपत्रिका PDF मा छन्। <button type="button" class="link-btn" data-open-patrika>नमुना हेर्नुहोस्</button></p><p class="hint" id="chartHintFixed" hidden></p><p class="hint" id="chartHint">चार्टमा अङ्कले राशि जनाउँछ (१ = मेष, ६ = कन्या)। माथिको बीचको कोठा लग्न हो। ग्रहहरू सू. (सूर्य), च. (चन्द्र), मं. (मङ्गल), बु. (बुध), गु. (बृहस्पति), शु. (शुक्र), श. (शनि), रा. (राहु), के. (केतु) का रूपमा लेखिएका छन्।</p>
       <section id="jhalak" class="jhalak" data-rsec="overview" data-no-i18n aria-labelledby="jhalakTitle" hidden></section>
+      <details id="shareCard" class="share-card" data-rsec="overview" data-no-i18n hidden></details>
       <div data-rsec="overview" class="next-steps" id="nextSteps"><p><strong>अब के गर्ने?</strong></p><button type="button" class="feature-btn" data-open-patrika>जन्मपत्रिका PDF हेर्नुहोस्</button><button type="button" class="feature-btn" data-open-varsha>यस वर्षको वर्षफल PDF</button><a class="feature-btn ghost" href="#chartConsult">परामर्श लिनुहोस् ↓</a><a class="feature-btn ghost" href="#check">पुरानो चिनासँग मिलाउनुहोस् ↓</a></div><div data-rsec="overview" id="metrics" class="metrics"></div>
       <details data-rsec="planets" open id="secPlanets" class="sec"><summary>ग्रह स्थिति</summary><div class="table"><table><thead><tr><th>ग्रह</th><th>स्पष्ट</th><th>राशि</th><th>भाव</th><th>नवांश</th><th>नक्षत्र / पाउ</th></tr></thead><tbody id="planetRows"></tbody></table></div></details>
       <details data-rsec="planets" data-lock><summary>१२ भाव र भावेश</summary><p class="lock-teaser">यो विवरण जन्मपत्रिका PDF लिँदा यस कुण्डलीमा खुल्छ। <button type="button" class="link-btn" data-open-patrika>जन्मपत्रिका PDF हेर्नुहोस्</button></p><div class="table"><table><thead><tr><th>भाव</th><th>राशि</th><th>भावेश</th><th>भावेश बसेको भाव</th><th>ग्रह</th></tr></thead><tbody id="houseRows"></tbody></table></div></details>
