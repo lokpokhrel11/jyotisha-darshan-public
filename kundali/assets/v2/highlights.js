@@ -109,9 +109,11 @@ export function initHighlights({byId, nep, unit, signSize, dashaOrder, getPatrik
     // Fees come from the consultation card, so they follow the chosen region.
     const fee = el('p', 'jhalak-fee'), price = min => { const e = el('span', null, document.querySelector(`#chartConsult [data-price-consult="${min}"]`)?.textContent); e.dataset.priceConsult = min; return e; };
     fee.append(L('लोकराज पोख्रेलसँग Zoom मा · ४५ मिनेट ', 'With Lok Raj Pokhrel on Zoom · 45 minutes ', 'लोकराज पोख्रेल के साथ Zoom पर · 45 मिनट '), price('45'), L(' · ६० मिनेट ', ' · 60 minutes ', ' · 60 मिनट '), price('60'), L(', जन्मपत्रिका PDF सहित', ' with the janmapatrikā PDF', ', जन्मपत्रिका PDF सहित'));
-    const pdf = el('p', 'jhalak-fee'), pdfLink = el('a', null, L('वा लिखित फलादेश PDF', 'Or a written faladeśa PDF', 'या लिखित फलादेश PDF')), pdfPrice = el('span', null, document.querySelector('#writtenReading [data-price-reading]')?.textContent);
-    pdfLink.href = '#writtenReading'; pdfPrice.dataset.priceReading = ''; pdf.append(pdfLink, ' · ', pdfPrice);
-    more.append(go, fee, pdf); box.append(more);
+    const small = el('p', 'jhalak-fee');
+    const option = (id, key, text) => { const a = el('a', null, text), n = el('span', null, document.querySelector(`#${id} [data-${key.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}]`)?.textContent); a.href = '#' + id; n.dataset[key] = ''; small.append(a, ' ', n); };
+    option('oneQuestion', 'priceQuestion', L('एउटा प्रश्न मात्र', 'Just one question', 'केवल एक प्रश्न')); small.append(' · ');
+    option('writtenReading', 'priceReading', L('लिखित फलादेश PDF', 'Written faladeśa PDF', 'लिखित फलादेश PDF'));
+    more.append(go, fee, small); box.append(more);
 
     const deg = p.position[0] / unit % 30, edge = deg < NEAR || deg > 30 - NEAR;
     box.append(el('p', 'jhalak-note', L('परम्परागत मान्यता, निश्चित भविष्यवाणी होइन।', 'Traditional associations, not fixed predictions.', 'पारंपरिक मान्यताएँ, निश्चित भविष्यवाणी नहीं।')

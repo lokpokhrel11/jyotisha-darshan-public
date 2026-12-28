@@ -38,7 +38,7 @@ async function shot(page, name, full) {
     const tag = `${w} ${lang} ${theme}`;
     let g = await read(page);
     check(`${tag}: three main services with prices`, g.feats.length === 3 && g.feats.every(f => /\d|[०-९]/.test(f.price) && f.btnH >= 44), JSON.stringify(g.feats));
-    check(`${tag}: nine rows, each with a price and one action of 44 px or more`, g.rows.length === 9 && g.rows.every(r => /\d|[०-९]/.test(r.price) && r.ctaH >= 44 && r.ctaW >= 44), JSON.stringify(g.rows.map(r => [r.name, r.price, r.ctaH])));
+    check(`${tag}: ten rows, each with a price and one action of 44 px or more`, g.rows.length === 10 && g.rows.every(r => /\d|[०-९]/.test(r.price) && r.ctaH >= 44 && r.ctaW >= 44), JSON.stringify(g.rows.map(r => [r.name, r.price, r.ctaH])));
     check(`${tag}: request buttons open a filled email`, g.rows.filter(r => r.order).every(r => /^mailto:.+\?subject=.+&body=/.test(r.href)), JSON.stringify(g.rows.filter(r => r.order).map(r => r.href.slice(0, 40))));
     check(`${tag}: licence strip and ordering steps shown`, g.pro && g.how, '');
     check(`${tag}: no horizontal overflow`, g.sw <= g.vw, String(g.sw));

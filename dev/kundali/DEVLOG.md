@@ -158,3 +158,6 @@ A 3 to 4 page reading that Lok writes himself, requested by email (CA$45, NPR 2,
 
 ## 2026.12.28-p6 · Delivery time for the janmapatrikā PDF
 The services list now says the code comes by email, usually within 24 hours (it said right after payment).
+
+## 2026.12.28-p7 · One question, one answer
+A short written answer from Lok to a single question, requested by email (CA$15, NPR 700, INR 500); the fee comes off a consultation booked later.
