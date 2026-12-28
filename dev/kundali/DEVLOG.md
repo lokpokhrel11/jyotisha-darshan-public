@@ -146,3 +146,6 @@ Classical cross-check: Varāhamihira, Bṛhajjātaka, Oriental Books Reprint Cor
 - "New York", "Vancouver, BC, Canada", "Dallas, TX" and "London, UK" are found; states and countries are read in full or short form, and common cities in Nepali. A differing spelling is confirmed by the person.
 - Fixes a fault of p1: "New York" was offered the municipalities of Gorkha, because York and Gorkha sound alike. A sound-alike district must now start with the same sound, and a state or country abroad is not read as a misspelt district.
 - Known limit: where a state has two towns of one name, the larger is taken. Very small places (under about 1,000 people) are not listed; use a nearby town. The calculation is unchanged.
+
+## 2026.12.28-p3 · Missing translation
+The line on personal readings under the charts was Nepali in every language. English and Hindi added.
