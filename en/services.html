@@ -66,7 +66,7 @@
 <div hidden="" id="donate-ppqr"><img alt="QR code for donations through PayPal" src=""/><p class="note">On a computer? Scan this code with your phone camera or the PayPal app to give any amount through PayPal.</p></div>
 <div hidden="" id="donate-qr"><img alt="QR code for donations from within Nepal" src=""/><p class="note">From Nepal: scan the QR code with eSewa, Khalti or your bank and send any amount you wish. Please write "donation" in the remarks.</p></div>
 <p class="note" hidden="" id="donate-crypto">Crypto: crypto transactions are illegal in Nepal, so crypto donations are not accepted from residents of Nepal.</p>
-<p class="note" hidden="" id="donate-none">Donation options are being set up. If you would like to give now, please write to lokpokhrel11+jyotisha [at] gmail.com.</p>
+<p class="note" hidden="" id="donate-none">Donation options are being set up. If you would like to give now, please write to <a href="mailto:lokpokhrel11@yahoo.com">lokpokhrel11@yahoo.com</a>.</p>
 <p class="note">A donation is a gift, not a fee for any service, and it does not come with any service or promised outcome. It is not a tax-deductible charitable donation.</p>
 </div>
 <div aria-labelledby="about-h" class="svc-sec" id="about" role="region">
@@ -93,8 +93,7 @@
 <div class="svc-npr" id="svc-npr">
 <img alt="QR code for payment within Nepal" hidden="" id="svc-qr" src=""/>
 <p><strong>Payment from Nepal (eSewa / Khalti / bank)</strong></p>
-<p class="note">Scan the QR code and pay the amount shown above. Write your name and the service in the remarks, then attach a screenshot of the payment to the client details form.</p>
-<div class="svc-btns" id="svc-npr-btn"></div>
+<p class="note">First send your request by email; the payment details come in the reply. After paying, send a screenshot of the payment to <a href="mailto:lokpokhrel11@yahoo.com">lokpokhrel11@yahoo.com</a> with your name and the service.</p>
 <div style="clear:both"></div>
 </div>
 </div>
@@ -103,7 +102,7 @@
 <table>
 <thead><tr><th>Method</th><th>For</th><th>Notes</th></tr></thead>
 <tbody>
-<tr><td data-l="Method">NPR: eSewa, Khalti, bank</td><td data-l="For">Residents of Nepal</td><td data-l="Notes">By QR code or bank details; proof through the form</td></tr>
+<tr><td data-l="Method">NPR: eSewa, Khalti, bank</td><td data-l="For">Residents of Nepal</td><td data-l="Notes">Details by email; proof of payment by email too</td></tr>
 <tr><td data-l="Method">CAD: PayPal</td><td data-l="For">India and all other countries</td><td data-l="Notes">PayPal converts to your own currency</td></tr>
 <tr><td data-l="Method">INR: bank</td><td data-l="For">Living in India</td><td data-l="Notes">PayPal also works</td></tr>
 <tr><td data-l="Method">CAD: card, Interac e-Transfer</td><td data-l="For">Canada</td><td data-l="Notes">Also for in-person sessions in Surrey</td></tr>
@@ -115,14 +114,14 @@
 <div aria-labelledby="how-h" class="svc-sec" id="how" role="region">
 <h2 id="how-h">How to book</h2>
 <ol class="svc-steps">
-<li>Fill in the client details form (12 questions, 3–4 minutes).</li>
-<li>Pay using the option for your region above.</li>
-<li>Within 24 hours you will receive a confirmation by email or WhatsApp, with a link to choose a session time.</li>
+<li>Make the chart in <a href="../kundali/#chartForm">Kundali Kaksha</a> and press the button for the service you want.</li>
+<li>Fill in the email that opens and send it.</li>
+<li>The reply tells you how to pay and arranges the time.</li>
 </ol>
-<div class="svc-btns" id="svc-form-btn"></div>
+<p>The janmapatrikā, matching and varṣaphala PDFs need no request by email. Pay as shown in the app; the PDF opens when you enter the code sent to you by email.</p>
 <p><strong>Cancellations and refunds:</strong> you can reschedule a session free of charge with 24 hours' notice. Once written work has begun, the fee is not refundable.</p>
 <p class="note">Jyotiṣa offers traditional guidance. For decisions about health, law and investment, please also consult a qualified professional. Your details are kept confidential; see the <a href="privacy.html">privacy page</a>.</p>
-<p>Contact: lokpokhrel11+jyotisha [at] gmail.com</p>
+<p>Contact: <a href="mailto:lokpokhrel11@yahoo.com">lokpokhrel11@yahoo.com</a></p>
 </div>
 <p class="note">Updated · <time datetime="2026-12-28">28 December 2026</time></p>
 </main>
@@ -179,8 +178,6 @@
   }
   document.querySelectorAll('.svc-region button').forEach(b => b.addEventListener('click', () => render(b.dataset.r)));
   if (LINKS.qr) { const q = document.getElementById('svc-qr'); q.src = /^(https?:|\/)/.test(LINKS.qr) ? LINKS.qr : '../' + LINKS.qr; q.hidden = false; }
-  document.getElementById('svc-npr-btn').innerHTML = btn(LINKS.form, 'Send the form and proof of payment', true) || `<p class="note">The client details form opens when bookings open.</p>`;
-  document.getElementById('svc-form-btn').innerHTML = btn(LINKS.form, 'Fill in the client details form', true) || `<p class="note">The client details form opens when bookings open.</p>`;
   let start = 'other';
   try { start = localStorage.getItem('jd-region') || 'other'; } catch (e) {}
   render(['np', 'in', 'other'].includes(start) ? start : 'other');
