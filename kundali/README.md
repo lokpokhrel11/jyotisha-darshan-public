@@ -19,6 +19,7 @@ Open http://127.0.0.1:8765/kundali/ in Safari or Chrome. The local server lets t
 - `assets/v2/start.js` loads the app and reports startup errors.
 - `assets/v2/birthplace.js` looks up coordinates and time zones. The place data is in `assets/v2/vendor/birthplaces.json`, with smaller towns worldwide in `assets/v2/vendor/birthplaces-world.json`.
 - `assets/v2/place-names.mjs` compares place names by sound, so Nepali script and small spelling slips reach the right place.
+- `assets/v2/foreign-names.mjs` lists countries, states and well-known cities abroad as people write them (BC, USA, बेलायत, New York).
 - `assets/v2/nakshatra-data.js` contains the lunar mansion and naming tables.
 - `assets/v2/style.css` controls the layout, light and dark themes, mobile presentation and print view. `assets/v2/theme.js` remembers the chosen theme.
 - `assets/v2/fonts.css` and `assets/v2/fonts/` hold the self-hosted fonts (EB Garamond, Inter, Noto Serif and Noto Sans Devanagari, and for the janmapatrikā PDF Jaini (Ek Type), Tiro Devanagari Sanskrit (Tiro Typeworks), and Tillana and Great Vibes for the signature; all SIL Open Font License).

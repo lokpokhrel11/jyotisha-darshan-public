@@ -141,3 +141,8 @@ Classical cross-check: Varāhamihira, Bṛhajjātaka, Oriental Books Reprint Cor
 - Before: the search needed the exact listed spelling. इटहरी, "Itshari Sunsari", "Itahari Sunsari District" and "Itahari-4" all failed; 1,826 Nepal records had no district.
 - Now: Nepali script, ward numbers, words such as जिल्ला, and small spelling slips are accepted. A differing spelling is always confirmed by the person. If a village is not listed, its district's local levels are offered. All 753 local levels and 77 districts are included, with former names where the boundary data has them.
 - The calculation is unchanged. Test: `npm run test:places` (add `-- --all` for every listed village).
+
+## 2026.12.28-p2 · Birthplaces abroad
+- "New York", "Vancouver, BC, Canada", "Dallas, TX" and "London, UK" are found; states and countries are read in full or short form, and common cities in Nepali. A differing spelling is confirmed by the person.
+- Fixes a fault of p1: "New York" was offered the municipalities of Gorkha, because York and Gorkha sound alike. A sound-alike district must now start with the same sound, and a state or country abroad is not read as a misspelt district.
+- Known limit: where a state has two towns of one name, the larger is taken. Very small places (under about 1,000 people) are not listed; use a nearby town. The calculation is unchanged.

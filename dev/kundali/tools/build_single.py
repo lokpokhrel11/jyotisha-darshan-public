@@ -30,7 +30,7 @@ bp = re.sub(r"async function loadPlaceIndex\(\) \{\n  const response = await fet
             "async function loadPlaceIndex() {\n  const {countries, places} = birthplaceData;", bp)
 # the worldwide town list (8 MB) is left out of the single file: if the bundled list has no match,
 # the offline edition asks for latitude, longitude and time zone as before
-bp = re.sub(r"async function loadWorldIndex\(countries\) \{\n  const response = await fetch\(worldUrl\);\n  if \(!response\.ok\) throw Error\('Could not load world place data\.'\);\n  const \{places\} = await response\.json\(\);\n  return indexPlaces\(places, countries\);\n\}",
+bp = re.sub(r"async function loadWorldIndex\(countries\) \{\n  const response = await fetch\(worldUrl\);\n  if \(!response\.ok\) throw Error\('Could not load world place data\.'\);\n  const \{places\} = await response\.json\(\);\n  return \{places, index: indexPlaces\(places, countries\)\};\n\}",
             "async function loadWorldIndex(countries) {\n  return null;\n}", bp)
 bp = bp.replace("const worldUrl = new URL('./vendor/birthplaces-world.json', import.meta.url);\n", "")
 # Nepal's districts and local levels are bundled too

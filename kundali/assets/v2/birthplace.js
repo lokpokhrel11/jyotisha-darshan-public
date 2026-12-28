@@ -1,5 +1,6 @@
 import {L, lang} from './i18n.js';
 import {normalize, compact, soundKey, distance, isDevanagari} from './place-names.mjs';
+import {COUNTRIES, REGIONS, CITIES} from './foreign-names.mjs';
 const gazetteerUrl = new URL('./vendor/birthplaces.json', import.meta.url);
 // Towns of 1,000+ people outside Nepal (GeoNames Cities 1000), fetched only when the main list has no match.
 const worldUrl = new URL('./vendor/birthplaces-world.json', import.meta.url);
@@ -47,7 +48,7 @@ async function loadWorldIndex(countries) {
   const response = await fetch(worldUrl);
   if (!response.ok) throw Error('Could not load world place data.');
   const {places} = await response.json();
-  return indexPlaces(places, countries);
+  return {places, index: indexPlaces(places, countries)};
 }
 
 // ---- Nepal: Nepali script, spelling slips, wards, and local levels ----
@@ -91,7 +92,7 @@ function districtOf(text, np) {
   const plainKey = compact(text), sound = soundKey(text);
   let hit = np.districtNames.find(d => d[1] === plainKey) || np.districtNames.find(d => d[0] === sound);
   if (!hit && sound.length >= 4) {
-    const close = np.districtNames.filter(d => d[0].length >= 4 && distance(d[0], sound, 1) <= 1);
+    const close = np.districtNames.filter(d => d[0].length >= 4 && d[0][0] === sound[0] && distance(d[0], sound, 1) <= 1);
     if (new Set(close.map(d => d[2].join())).size === 1) hit = close[0];
   }
   return hit?.[2];
@@ -117,7 +118,7 @@ function searchNepal(query, places, np) {
   for (const exactOnly of [true, false]) for (const [name, districts] of splitQuery(query, np)) {
     const inDistrict = p => !districts || districts.includes(np.units[p[7]]?.[3]) || (districtOf(p[1], np) || []).some(d => districts.includes(d));
     const unitsHere = np.units.map((u, i) => i).filter(i => !districts || districts.includes(np.units[i][3]));
-    if (!name) { if (districts && !exactOnly) return {places: unitsHere.map(i => unitPlace(np, i)), approximate: true}; continue; }
+    if (!name) { if (districts && !exactOnly) return {places: unitsHere.map(i => unitPlace(np, i)), approximate: true, byDistrict: true}; continue; }
     const key = compact(name), sound = soundKey(name);
     // The name as written, once ward numbers and words such as "District" are left out.
     const exact = [...(np.byKey.get(key) || []).filter(i => unitsHere.includes(i)).map(i => unitPlace(np, i)),
@@ -139,11 +140,67 @@ function searchNepal(query, places, np) {
     for (const [p, names] of soundsOf(places)) if (inDistrict(p)) consider(p, names, false);
     ranked.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     const same = ranked.filter(r => r[0] < 10), pick = same.length ? same : ranked;
-    if (pick.length) return {places: merge(pick.slice(0, 80).map(r => r[2])).slice(0, 15), approximate: true};
+    if (pick.length) return {places: merge(pick.slice(0, 80).map(r => r[2])).slice(0, 15), approximate: true, byDistrict: !!districts};
     // Village not listed: offer the district's municipalities, so the nearest can be chosen.
-    if (districts) return {places: unitsHere.map(i => unitPlace(np, i)), approximate: true, nearest: true};
+    if (districts) return {places: unitsHere.map(i => unitPlace(np, i)), approximate: true, nearest: true, byDistrict: true};
   }
   return {places: [], approximate: false};
+}
+
+// ---- Outside Nepal: states, provinces and countries in full or short form ----
+let foreignTerms;
+function termsOf(places, countries) {
+  if (foreignTerms) return foreignTerms;
+  const map = new Map(), add = (text, term) => { const k = compact(text); if (!map.has(k)) map.set(k, []); if (!map.get(k).some(t => t.join() === term.join())) map.get(k).push(term); };
+  for (const [code, name] of Object.entries(countries)) if (code !== 'NP') add(name, [code]);
+  for (const [code, names] of Object.entries(COUNTRIES)) for (const n of names) add(n, [code]);
+  for (const [code, region, short] of REGIONS) for (const n of [region, ...short]) add(n, [code, region]);
+  for (const p of places) if (p[2] !== 'NP' && p[1]) add(p[1], [p[2], p[1]]);
+  return foreignTerms = map;
+}
+
+// "Vancouver, BC, Canada" -> each way to read it, longest name first: the name, what each trailing part may
+// mean, and whether a country is named in full.
+function splitForeign(query, terms) {
+  const w = normalize(query).split(' '), parts = [], ways = [{name: w.join(' '), parts: [], country: false}];
+  let country = false;
+  for (let more = true; more && w.length > 1;) {
+    more = false;
+    for (let n = Math.min(5, w.length - 1); n >= 1; n--) {
+      const text = w.slice(-n).join(''), hit = terms.get(text);
+      if (hit) { parts.push(hit); country ||= (text.length > 2 || ['uk', 'us', 'nz', 'hk'].includes(text)) && hit.some(t => t.length === 1); w.splice(-n); ways.push({name: w.join(' '), parts: [...parts], country}); more = true; break; }
+    }
+  }
+  return ways;
+}
+
+const sameCity = (a, b) => a[2] === b[2] && compact(a[0]) === compact(b[0]) && near(a, b);
+const compactNames = new WeakMap();
+const namesOf = p => { let n = compactNames.get(p); if (!n) compactNames.set(p, n = [p[0], ...p[6]].map(compact)); return n; };
+function searchForeign(query, places, countries, indexes, {spelling = false} = {}) {
+  const ways = splitForeign(query, termsOf(places, countries)), last = ways.at(-1), country = last.country, out = [];
+  const fits = (p, parts) => p[2] !== 'NP' && parts.every(alternatives => alternatives.some(([code, region]) => p[2] === code && (!region || compact(p[1]) === compact(region))));
+  const add = p => { if (!out.some(q => q === p || sameCity(q, p))) out.push(p); };
+  const named = key => indexes.flatMap(i => i.get(key) || []);
+  for (const {name, parts} of ways) {
+    const key = compact(name);
+    for (const [, city, code] of CITIES.filter(c => compact(c[0]) === key)) { const p = named(compact(city)).find(p => p[2] === code && compact(p[0]) === compact(city) && fits(p, parts)); if (p) add(p); }
+    if (parts.length) for (const p of named(key)) if (fits(p, parts) && namesOf(p).includes(key)) add(p);
+    if (out.length) return {places: out.slice(0, 30), named: parts.length > 0, country};
+  }
+  if (!spelling) return {places: [], named: last.parts.length > 0, country};
+  for (const {name, parts} of ways) {
+    const key = compact(name), native = isDevanagari(name), sound = soundKey(name), limit = key.length < 5 ? 0 : parts.length && key.length > 6 ? 2 : 1, ranked = [];
+    for (const p of places) if (fits(p, parts)) {
+      let best = limit + 1;
+      if (native) { if (sound.length > 2 && [p[0], ...p[6]].some(n => soundKey(n) === sound)) best = 0; }
+      else for (const n of namesOf(p)) if (Math.abs(n.length - key.length) <= limit) best = Math.min(best, distance(n, key, limit));
+      if (best <= limit) ranked.push([best, p]);
+    }
+    ranked.sort((a, b) => a[0] - b[0]).forEach(r => add(r[1]));
+    if (out.length) return {places: out.slice(0, 12), named: parts.length > 0, country};
+  }
+  return {places: [], named: last.parts.length > 0, country};
 }
 
 export async function findBirthplaces(query) {
@@ -164,12 +221,33 @@ export async function findBirthplaces(query) {
       .map(i => unitPlace(np, i)).filter(u => !found.some(p => p[2] === 'NP' && near(p, u)));
     found = merge([...units, ...found]);
   }
+  const nepalFound = found.some(p => p[2] === 'NP');
+  // A well-known city under another name, or a place with its state or country ("Surrey, BC"; "Dallas, TX").
+  let foreign = {places: [], named: false, country: false}, local = null;
+  if (!nepalFound) {
+    foreign = searchForeign(query, places, countries, [placeIndex]);
+    if (foreign.places.length) found = [...foreign.places, ...(foreign.named ? [] : found.filter(p => !foreign.places.some(q => q === p || sameCity(p, q))))];
+  }
+  // A place in Nepal with its district, or named exactly, needs no worldwide list.
+  if (!found.length && np && !foreign.country) {
+    local = searchNepal(query, places, np);
+    if (local.places.length && (!local.approximate || local.byDistrict && !foreign.named && words(query).length > 1)) ({places: found, approximate, nearest = false} = local);
+  }
   if (!found.length) {
     worldIndexPromise ??= loadWorldIndex(countries).catch(() => { worldIndexPromise = undefined; return null; });
-    const worldIndex = await worldIndexPromise;
-    if (worldIndex) found = worldIndex.get(compact(query)) || [];
+    const world = await worldIndexPromise, everywhere = world ? [places, world.places] : [places], indexes = world ? [placeIndex, world.index] : [placeIndex];
+    if (world) found = world.index.get(compact(query)) || [];
+    if (!found.length && world) found = searchForeign(query, places, countries, indexes).places;
+    if (!found.length) {
+      foreign = searchForeign(query, everywhere.flat(), countries, indexes, {spelling: true});
+      // A state abroad is not a misspelt district ("Paris, Ontario" is not Parasi), unless a district is written exactly.
+      const w = words(query), district = np && [w[0], w.at(-1), w.slice(-2).join(' ')].some(t => t && np.districtNames.some(d => d[1] === compact(t)));
+      if (!foreign.country && (!foreign.named || district && !foreign.places.length)) local ??= np ? searchNepal(query, places, np) : null; else local = null;
+      if (local?.byDistrict) ({places: found, approximate, nearest = false} = local);
+      // No district was given: similar names in Nepal first, then elsewhere.
+      else { found = [...(local?.places || []), ...foreign.places]; approximate = true; }
+    }
   }
-  if (!found.length && np) ({places: found, approximate, nearest = false} = searchNepal(query, places, np));
   const list = found.map(place => {
     const [, , country, latitude, longitude, zone, , unit, isUnit] = place;
     const text = label(place, countries);
