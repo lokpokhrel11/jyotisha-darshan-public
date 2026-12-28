@@ -623,7 +623,6 @@ export const DICT = {
   '♡ सहयोग': ['♡ Donate', '♡ सहयोग'],
   'कुण्डली कक्षलाई सहयोग गर्नुहोस्': ['Support Kundali Kaksha', 'कुंडली कक्ष को सहयोग दें'],
   'कुण्डली बनाउने र चिना जाँच्ने सुविधा सबैका लागि सधैँ निःशुल्क रहनेछ। यो उपयोगी लागेमा, यसलाई चलाइराख्न र अझ राम्रो बनाउन तपाईं इच्छाअनुसार जति पनि रकम सहयोग गर्न सक्नुहुन्छ।': ['Making charts and checking old chinās will always be free for everyone. If you find it useful, you can give any amount you like to help keep it running and improving.', 'कुंडली बनाने और चिना जाँचने की सुविधा सबके लिए हमेशा निःशुल्क रहेगी। यदि यह आपके काम का है, तो इसे चलाते रहने और बेहतर बनाने के लिए आप अपनी इच्छा से कोई भी राशि दे सकते हैं।'],
-  'व्यक्तिगत फलादेश निजी परामर्शमा मात्र उपलब्ध छ।': ['Personal readings are available only in a private consultation.', 'व्यक्तिगत फलादेश केवल निजी परामर्श में उपलब्ध है।'],
   'सहयोग पूर्ण रूपमा स्वैच्छिक हो: सहयोग गरे पनि नगरे पनि निःशुल्क सुविधा उस्तै चल्छन्।': ['Giving is entirely voluntary: the free features work the same whether you give or not.', 'सहयोग पूरी तरह स्वैच्छिक है: आप दें या न दें, निःशुल्क सुविधाएँ एक जैसी चलती हैं।'],
   'इच्छाअनुसार सहयोग गर्नुहोस् →': ['Donate any amount →', 'अपनी इच्छा से सहयोग दें →'],
   'कुण्डली बनाउने र चिना जाँच्ने सुविधा निःशुल्क छ। उपयोगी लागेमा': ['Making charts and checking chinās is free. If it helped you,', 'कुंडली बनाना और चिना जाँचना निःशुल्क है। यदि यह उपयोगी लगा, तो'],

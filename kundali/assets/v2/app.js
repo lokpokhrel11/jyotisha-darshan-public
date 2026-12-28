@@ -26,7 +26,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.28-p3';
+const APP_VERSION = '2026.12.28-p4';
 // Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
 // against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
 const TESTED_FROM = 1900, TESTED_TO = 2080;
@@ -1242,6 +1242,7 @@ renderLessons();
 
 import {initCheck} from './check.js';
 import {initSensitivity} from './sensitivity.js';
+import {initHighlights} from './highlights.js';
 import {initPatrika} from './patrika.js';
 import {initMilan} from './milan.js';
 import {initNamakaran} from './namakaran.js';
@@ -1255,6 +1256,7 @@ initCheck({offsetSourceText, sourceText, renderCase, labelTables, byId,nep,ascii
   getCurrent:()=>current});
 initFormGuide({byId});
 initSensitivity({byId,nep,nakshatras,dashaOrder,dashaYears,planets,timeZone,sweReady,labelTables,getCurrent:()=>current});
+initHighlights({byId,nep,unit,signSize,dashaOrder,getPatrika:()=>patrika});
 const pj = initPatrika({byId,nep,signs,planets,planetShort,nakshatras,dashaOrder,unit,cycle,signSize,padaSize,mod,inSign,duration,formatClock,ayanNames,getPatrika:()=>patrika,kpChain,dmsText,sweReady});
 const milan = initMilan({byId,nep,ascii,signs,planets,nakshatras,computeChart,d9Sign,mod,unit,signSize,padaSize,cycle,labelTables,openMilanOrder:()=>pj.openMilanOrder()});
 pj.setMilanSource(()=>milan.get());

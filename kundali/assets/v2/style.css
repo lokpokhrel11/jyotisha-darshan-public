@@ -945,3 +945,16 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .ci-card summary{color:var(--accent);cursor:pointer}
 @media print{.ci-card,.ci-tools{display:none!important}}
 .ci-meaning{margin:.35rem 0;padding-bottom:.5rem;border-bottom:1px solid var(--border);line-height:1.7}
+.jhalak{margin:0 0 16px;padding:16px;border:1px solid var(--gold);border-radius:8px;background:var(--soft)}
+.jhalak h3{margin:0 0 10px}
+.jhalak-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.jhalak-list strong{color:var(--accent)}
+.jhalak-list p{margin:2px 0 0;line-height:1.65}
+.jhalak-more{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--border)}
+.jhalak-more p{margin:0}
+.jhalak-more .jhalak-ask{margin:0 0 10px;font-weight:600;line-height:1.6}
+.jhalak-more .feature-btn{display:inline-block}
+.jhalak-more .jhalak-fee{margin:8px 0 0;font-size:.95rem}
+.jhalak-note{margin:12px 0 0;font-size:.9rem;color:var(--muted)}
+.jhalak[hidden]{display:none}
+@media print{.jhalak{display:none!important}}

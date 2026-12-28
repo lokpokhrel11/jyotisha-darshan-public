@@ -149,3 +149,6 @@ Classical cross-check: Varāhamihira, Bṛhajjātaka, Oriental Books Reprint Cor
 
 ## 2026.12.28-p3 · Missing translation
 The line on personal readings under the charts was Nepali in every language. English and Hindi added.
+
+## 2026.12.28-p4 · Three highlights
+`highlights.js` shows three short highlights under the charts (character, work or learning, present mahādaśā), one open question and the private consultation with its fees. Traditional associations only, worded for the public app; the private consultation material stays out. Under 18, learning replaces work and marriage is left out. Not shown for charts entered by hand, and not printed.
