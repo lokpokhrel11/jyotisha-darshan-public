@@ -31,11 +31,11 @@ export function initMilan(E) {
     const text = form.elements[who + 'Place'].value.trim();
     const found = await findBirthplaces(text);
     choices[who] = found;
-    if (found.length === 1) return found[0];
+    if (found.length === 1 && !found.approximate) return found[0];
     const label = who === 'groom' ? L('वरको', 'The groom\'s', 'वर का') : L('कन्याको', 'The bride\'s', 'कन्या का');
     if (!found.length) throw Error(label + L(' जन्मस्थान भेटिएन। अर्को हिज्जे वा नजिकको सहर लेख्नुहोस्।', ' birthplace was not found. Try another spelling or a nearby town.', ' जन्मस्थान नहीं मिला। दूसरी वर्तनी या पास का शहर लिखें।'));
     sel.replaceChildren(new Option(L('स्थान छान्नुहोस्', 'Choose a match', 'स्थान चुनें'), ''));
-    found.forEach((p, i) => sel.add(new Option(p.label + ' · ' + p.latitude + '°, ' + p.longitude + '°', i)));
+    found.forEach((p, i) => sel.add(new Option(p.choice, i)));
     sel.hidden = false; sel.focus();
     throw Error(label + L(' जन्मस्थानका धेरै ठाउँ भेटिए। सूचीबाट छानेर फेरि मिलान गर्नुहोस्।', ' birthplace matches several places. Choose one in the list and match again.', ' जन्मस्थान के कई स्थान मिले। सूची से चुनकर फिर मिलान करें।'));
   }

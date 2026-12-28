@@ -26,7 +26,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.22-c1';
+const APP_VERSION = '2026.12.28-p1';
 // Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
 // against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
 const TESTED_FROM = 1900, TESTED_TO = 2080;
@@ -82,16 +82,18 @@ async function resolveBirthplace(record, isCurrent) {
   const found = await findBirthplaces(record.place);
   if (!isCurrent()) return null;
   matches = found;
-  if (matches.length === 1) return matches[0];
+  if (matches.length === 1 && !matches.approximate) return matches[0];
   if (!matches.length) {
     throw Error(L('जन्मस्थान सूचीमा भेटिएन। गाउँ वा सहरको अर्को हिज्जे प्रयोग गर्नुहोस्। आवश्यक भए जिल्ला वा देश पनि थप्नुहोस्।','Place not found. Try another spelling, add the district or country, or use a nearby town.','जन्मस्थान सूची में नहीं मिला। दूसरी वर्तनी आज़माएँ, ज़िला या देश जोड़ें, या पास का शहर लिखें।'));
   }
   birthplaceMatches.replaceChildren(new Option(L('स्थान छान्नुहोस्','Choose a match','स्थान चुनें'), ''));
   matches.forEach((place, index) => {
-    birthplaceMatches.add(new Option(place.label+' · '+place.latitude+'°, '+place.longitude+'°', index));
+    birthplaceMatches.add(new Option(place.choice, index));
   });
   birthplaceChoice.hidden = false;
   birthplaceMatches.focus();
+  if (matches.nearest) throw Error(L('यो गाउँ सूचीमा भेटिएन। माथिको सूचीबाट आफ्नो वा नजिकको पालिका छानेर फेरि कुण्डली बनाउनुहोस्।','This village is not in the list. Select its municipality, or the nearest one, in the list above and make the chart again.','यह गाँव सूची में नहीं मिला। ऊपर की सूची से अपनी या पास की पालिका चुनकर फिर कुंडली बनाएँ।'));
+  if (matches.approximate) throw Error(L('मिल्दोजुल्दो ठाउँ भेटियो। माथिको सूचीबाट आफ्नो जन्मस्थान छानेर फेरि कुण्डली बनाउनुहोस्।','Similar places were found. Select your birthplace in the list above and make the chart again.','मिलते-जुलते स्थान मिले। ऊपर की सूची से अपना जन्मस्थान चुनकर फिर कुंडली बनाएँ।'));
   throw Error(L('यो नामका धेरै ठाउँ भेटिए। माथिको सूचीबाट जन्मस्थान छानेर फेरि कुण्डली बनाउनुहोस्।','Several places have this name. Select the birthplace in the list above and make the chart again.','इस नाम के कई स्थान मिले। ऊपर की सूची से जन्मस्थान चुनकर फिर कुंडली बनाएँ।'));
 }
 

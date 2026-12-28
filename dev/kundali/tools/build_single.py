@@ -33,7 +33,12 @@ bp = re.sub(r"async function loadPlaceIndex\(\) \{\n  const response = await fet
 bp = re.sub(r"async function loadWorldIndex\(countries\) \{\n  const response = await fetch\(worldUrl\);\n  if \(!response\.ok\) throw Error\('Could not load world place data\.'\);\n  const \{places\} = await response\.json\(\);\n  return indexPlaces\(places, countries\);\n\}",
             "async function loadWorldIndex(countries) {\n  return null;\n}", bp)
 bp = bp.replace("const worldUrl = new URL('./vendor/birthplaces-world.json', import.meta.url);\n", "")
-assert 'birthplaceData' in bp and 'fetch(' not in bp, 'birthplace.js changed shape; update build_single.py'
+# Nepal's districts and local levels are bundled too
+bp = bp.replace("const unitsUrl = new URL('./vendor/nepal-units.json', import.meta.url);", "import nepalUnits from './vendor/nepal-units.json';")
+bp = bp.replace("""  const response = await fetch(unitsUrl);
+  if (!response.ok) throw Error('Could not load Nepal place data.');
+  const {districts, units} = await response.json();""", "  const {districts, units} = nepalUnits;")
+assert 'nepalUnits' in bp and 'birthplaceData' in bp and 'fetch(' not in bp, 'birthplace.js changed shape; update build_single.py'
 open(os.path.join(T, 'birthplace.js'), 'w').write(bp)
 
 # 3. entry: run the app, then do what start.js does after a successful load
@@ -97,7 +102,7 @@ def add(z, name, data):
 with zipfile.ZipFile(OUT_ZIP, 'w') as z:
     add(z, 'Jyotisha-Private.html', html.encode())
     if readme_src: add(z, 'README.md', open(readme_src, 'rb').read())
-    for lic in ('LICENSE-nepali-date.txt', 'LICENSE-sweph.txt'):
+    for lic in ('LICENSE-nepali-date.txt', 'LICENSE-sweph.txt', 'LICENSE-nepali-geo.txt'):
         add(z, lic, open(os.path.join(A, 'vendor', lic), 'rb').read())
     for lic in sorted(os.listdir(os.path.join(A, 'fonts'))):
         if lic.startswith('LICENSE'): add(z, 'fonts-' + lic, open(os.path.join(A, 'fonts', lic), 'rb').read())
