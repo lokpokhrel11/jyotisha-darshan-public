@@ -164,3 +164,6 @@ A short written answer from Lok to a single question, requested by email (CA$15,
 
 ## 2026.12.28-p8 · Card to share, link preview
 `share-card.js` makes a square picture with the lagna, nakṣatra and one line, plus an optional typed name. No birth date, time, place or chart on it. Buttons share or save the picture and open WhatsApp or Facebook with the app's link. `index.html` now has a title, description and picture (`share-preview.jpg`) for link previews.
+
+## 2026.12.28-p9 · A real PDF file
+The paid PDFs were only a print window, which some phones and in-app browsers cannot save from. `pdf-file.js` now makes a PDF file on the device (each sheet drawn as a picture), with buttons to save or share it. Printing stays as a second choice.

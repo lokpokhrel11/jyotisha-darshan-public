@@ -969,3 +969,7 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .share-side label{display:block}
 .share-side input{display:block;width:100%;max-width:340px;min-height:44px;margin-top:4px;padding:8px 10px;box-sizing:border-box;font:inherit;font-size:16px;color:var(--ink);background:var(--input);border:1px solid var(--field);border-radius:6px}
 .share-btns button.feature-btn:not(.ghost):hover{background:var(--accent);color:var(--on-accent);filter:brightness(1.12)}
+.pj-files{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.pj-files .pj-share,.pj-print-btn{min-height:44px}
+.pj-files .pj-pay{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
+.pj-order .pj-msg.is-ready{color:inherit;font-weight:600}

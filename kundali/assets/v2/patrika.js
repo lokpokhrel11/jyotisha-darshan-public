@@ -1,7 +1,8 @@
 // जन्मपत्रिका PDF: the chart already shown on screen, laid out as ten A4 sheets in the scroll design
 // (Gaṇeśa cover, Jaini headings, maroon and gold border). Built on demand and printed with the browser's
-// print dialog, where "Save as PDF" gives the file. Nothing is calculated here that the app does not
+// print dialog, or turned into a PDF file by pdf-file.js. Nothing is calculated here that the app does not
 // already show: every value comes from the last display() through getPatrika().
+import {pdfFile} from './pdf-file.js';
 import {L, lang, names} from './i18n.js';
 import {mahadashas, DASHA_ORDER, DASHA_YEARS} from './milan-calc.js';
 const GANESHA_URL = new URL('./patrika-ganesha.jpg', import.meta.url).href;
@@ -903,9 +904,28 @@ export function initPatrika(E) {
       steps.append(s1, s2, s3);
       body.append(steps, el('p', 'pj-note-small', P.orderNote()));
     }
-    const download = el('button', 'pj-download', L('PDF डाउनलोड / प्रिन्ट', 'Download / print PDF', 'PDF डाउनलोड / प्रिंट')); download.type = 'button'; download.disabled = !ok;
-    download.onclick = () => { dialog.close(); printDoc(P.build(d)); };
-    if (ok) body.append(download, el('p', 'pj-note-small', L('प्रिन्ट विन्डोमा "Save as PDF" छान्नुहोस्।', 'In the print window, choose "Save as PDF".', 'प्रिंट विंडो में "Save as PDF" चुनें।')));
+    const download = el('button', 'pj-download', L('PDF फाइल बनाउनुहोस्', 'Make the PDF file', 'PDF फ़ाइल बनाएँ')); download.type = 'button'; download.disabled = !ok;
+    const files = el('div', 'pj-files'), told = el('p', 'pj-msg'); told.setAttribute('role', 'status');
+    // Any change to the names makes the file out of date, so it has to be made again.
+    const stale = () => { const a = files.querySelector('a'); if (a) URL.revokeObjectURL(a.href); files.replaceChildren(); told.textContent = ''; download.hidden = false; };
+    let making = 0;
+    download.onclick = async () => {
+      const turn = ++making; download.disabled = true; told.classList.remove('is-ready');
+      try {
+        const blob = await pdfFile(P.build(d), P.title(), (n, all) => { if (turn === making) told.textContent = L('PDF बन्दै छ: ' + nep(n) + ' / ' + nep(all) + ' पाना', 'Making the PDF: page ' + n + ' of ' + all, 'PDF बन रही है: ' + n + ' / ' + all + ' पृष्ठ'); });
+        if (turn !== making) return;
+        const name = ({patrika: 'janmapatrika', milan: 'kundali-milan', varsha: 'varshaphala'}[kind] || kind) + '-' + order + '.pdf', file = new File([blob], name, {type: 'application/pdf'});
+        const save = el('a', 'pj-pay', L('PDF सुरक्षित गर्नुहोस्', 'Save the PDF', 'PDF सहेजें')); save.href = URL.createObjectURL(blob); save.download = name;
+        files.replaceChildren(save);
+        let can = false; try { can = !!navigator.canShare?.({files: [file]}); } catch (_) {}
+        if (can) { const share = el('button', 'pj-share', L('सेयर गर्नुहोस् वा Files मा राख्नुहोस्', 'Share, or save to Files', 'साझा करें या Files में रखें')); share.type = 'button'; share.onclick = async () => { try { await navigator.share({files: [file]}); } catch (_) {} }; files.append(share); }
+        told.classList.add('is-ready'); told.textContent = L('PDF तयार भयो।', 'The PDF is ready.', 'PDF तैयार है।'); download.hidden = true;
+      } catch (e) { console.warn('pdf', e); if (turn === making) told.textContent = L('यो ब्राउजरमा PDF फाइल बनेन। एप Safari वा Chrome मा खोलेर फेरि प्रयास गर्नुहोस्, वा तलको प्रिन्ट थिच्नुहोस्।', 'This browser could not make the file. Open the app in Safari or Chrome and try again, or use Print below.', 'इस ब्राउज़र में PDF फ़ाइल नहीं बनी। ऐप को Safari या Chrome में खोलकर फिर प्रयास करें, या नीचे प्रिंट दबाएँ।'); }
+      finally { if (turn === making) download.disabled = false; }
+    };
+    const paper = el('button', 'pj-print-btn', L('प्रिन्ट गर्नुहोस्', 'Print', 'प्रिंट करें')); paper.type = 'button';
+    paper.onclick = () => { dialog.close(); printDoc(P.build(d)); };
+    if (ok) body.append(download, told, files, el('p', 'pj-note-small', L('एप WhatsApp वा Facebook भित्र खुलेको भए Safari वा Chrome मा खोल्नुहोस्। त्यहाँ उही जन्म विवरण र कोड फेरि राख्नुपर्छ।', 'If the app is open inside WhatsApp or Facebook, open it in Safari or Chrome instead. You will need to enter the same birth details and the code again there.', 'ऐप WhatsApp या Facebook के भीतर खुला हो तो उसे Safari या Chrome में खोलें। वहाँ वही जन्म विवरण और कोड फिर डालने होंगे।')), paper);
     // Names printed on the cover: the jātaka's name comes from the chart and can be changed here.
     const names = el('fieldset', 'pj-names');
     names.append(el('legend', null, P.legend()));
@@ -914,13 +934,14 @@ export function initPatrika(E) {
     let timer = null;
     for (const [key, label] of P.fields()) {
       const lab = el('label'); const inp = el('input'); inp.value = store[key] || ''; inp.autocomplete = 'off'; inp.maxLength = 60;
-      inp.addEventListener('input', () => { store[key] = inp.value.trim(); clearTimeout(timer); timer = setTimeout(() => { const next = preview(P.build(d)); shown.replaceWith(next); shown = next; }, 250); });
+      inp.addEventListener('input', () => { store[key] = inp.value.trim(); making++; download.disabled = !ok; stale(); clearTimeout(timer); timer = setTimeout(() => { const next = preview(P.build(d)); shown.replaceWith(next); shown = next; }, 250); });
       lab.append(label, inp); names.append(lab);
     }
     names.append(el('p', 'pj-note-small', L('यी नाम तपाईंको उपकरणमै रहन्छन्; कतै पठाइँदैनन्। खाली छाडे आवरणमा हातले लेख्ने रेखा रहन्छ।', 'These names stay on your device and are not sent anywhere. Leave one empty to keep a blank line for writing by hand.', 'ये नाम आपके उपकरण पर ही रहते हैं, कहीं भेजे नहीं जाते। खाली छोड़ने पर आवरण पर हाथ से लिखने की रेखा रहती है।')));
-    dialog.append(close, title, intro, names, shown, body);
+    // Once unlocked, the file buttons come first; before that, the sample comes before the price.
+    if (ok) dialog.append(close, title, body, names, shown); else dialog.append(close, title, intro, names, shown, body);
     document.body.append(dialog);
-    dialog.addEventListener('close', () => dialog.remove());
+    const own = dialog; own.addEventListener('close', () => own.remove());
     dialog.showModal();
   }
   button.addEventListener('click', openOrder);
