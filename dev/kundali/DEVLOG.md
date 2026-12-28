@@ -152,3 +152,6 @@ The line on personal readings under the charts was Nepali in every language. Eng
 
 ## 2026.12.28-p4 · Three highlights
 `highlights.js` shows three short highlights under the charts (character, work or learning, present mahādaśā), one open question and the private consultation with its fees. Traditional associations only, worded for the public app; the private consultation material stays out. Under 18, learning replaces work and marriage is left out. Not shown for charts entered by hand, and not printed.
+
+## 2026.12.28-p5 · Written faladeśa PDF
+A 3 to 4 page reading that Lok writes himself, requested by email (CA$45, NPR 2,000, INR 1,500). Shown with the consultations, in the services list and under the highlights, and on the main site's price list. The app does not write or contain the reading.

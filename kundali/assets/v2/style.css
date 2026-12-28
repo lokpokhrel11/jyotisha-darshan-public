@@ -958,3 +958,4 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .jhalak-note{margin:12px 0 0;font-size:.9rem;color:var(--muted)}
 .jhalak[hidden]{display:none}
 @media print{.jhalak{display:none!important}}
+.chart-consult-grid>#writtenReading{grid-column:1/-1}

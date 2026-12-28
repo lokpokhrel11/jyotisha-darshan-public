@@ -109,7 +109,9 @@ export function initHighlights({byId, nep, unit, signSize, dashaOrder, getPatrik
     // Fees come from the consultation card, so they follow the chosen region.
     const fee = el('p', 'jhalak-fee'), price = min => { const e = el('span', null, document.querySelector(`#chartConsult [data-price-consult="${min}"]`)?.textContent); e.dataset.priceConsult = min; return e; };
     fee.append(L('लोकराज पोख्रेलसँग Zoom मा · ४५ मिनेट ', 'With Lok Raj Pokhrel on Zoom · 45 minutes ', 'लोकराज पोख्रेल के साथ Zoom पर · 45 मिनट '), price('45'), L(' · ६० मिनेट ', ' · 60 minutes ', ' · 60 मिनट '), price('60'), L(', जन्मपत्रिका PDF सहित', ' with the janmapatrikā PDF', ', जन्मपत्रिका PDF सहित'));
-    more.append(go, fee); box.append(more);
+    const pdf = el('p', 'jhalak-fee'), pdfLink = el('a', null, L('वा लिखित फलादेश PDF', 'Or a written faladeśa PDF', 'या लिखित फलादेश PDF')), pdfPrice = el('span', null, document.querySelector('#writtenReading [data-price-reading]')?.textContent);
+    pdfLink.href = '#writtenReading'; pdfPrice.dataset.priceReading = ''; pdf.append(pdfLink, ' · ', pdfPrice);
+    more.append(go, fee, pdf); box.append(more);
 
     const deg = p.position[0] / unit % 30, edge = deg < NEAR || deg > 30 - NEAR;
     box.append(el('p', 'jhalak-note', L('परम्परागत मान्यता, निश्चित भविष्यवाणी होइन।', 'Traditional associations, not fixed predictions.', 'पारंपरिक मान्यताएँ, निश्चित भविष्यवाणी नहीं।')
