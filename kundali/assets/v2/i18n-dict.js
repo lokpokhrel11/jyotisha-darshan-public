@@ -450,7 +450,7 @@ export const DICT = {
   'इमेलबाट अनुरोध': ['Request by email', 'ईमेल से अनुरोध'],
   'वर्षफल PDF': ['Varṣaphala PDF', 'वर्षफल PDF'],
   'दश पानाको परम्परागत जन्मपत्रिका': ['A traditional 10-sheet janmapatrikā', 'दस पृष्ठ की पारंपरिक जन्मपत्रिका'],
-  'PDF · भुक्तानीपछि तुरुन्तै': ['PDF · right after payment', 'PDF · भुगतान के तुरंत बाद'],
+  'PDF · कोड इमेलमा, सामान्यतया २४ घण्टाभित्र': ['PDF · code by email, usually within 24 hours', 'PDF · कोड ईमेल से, सामान्यतः 24 घंटे में'],
   'छ पानाको वार्षिक फल': ['A 6-sheet reading of the year', 'छह पृष्ठ का वार्षिक फल'],
   '६० मिनेटमा जन्मपत्रिका PDF सहित': ['The 60-minute session includes the janmapatrikā PDF', '60 मिनट में जन्मपत्रिका PDF सहित'],
   'Zoom मा · समय इमेलबाट मिलाइन्छ': ['On Zoom · time arranged by email', 'Zoom पर · समय ईमेल से तय'],

@@ -155,3 +155,6 @@ The line on personal readings under the charts was Nepali in every language. Eng
 
 ## 2026.12.28-p5 · Written faladeśa PDF
 A 3 to 4 page reading that Lok writes himself, requested by email (CA$45, NPR 2,000, INR 1,500). Shown with the consultations, in the services list and under the highlights, and on the main site's price list. The app does not write or contain the reading.
+
+## 2026.12.28-p6 · Delivery time for the janmapatrikā PDF
+The services list now says the code comes by email, usually within 24 hours (it said right after payment).
