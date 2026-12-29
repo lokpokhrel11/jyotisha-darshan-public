@@ -4,7 +4,7 @@
 // print dialog, or turned into a PDF file by pdf-file.js. Nothing is calculated here that the app does not
 // already show: every value comes from the last display() through getPatrika().
 import {CHECKOUT, PRIORITY, payFrom, payLink, refFor, refState, setPayFrom, useRef} from './checkout.js';
-import {nepalQr} from './nepal-qr.js';
+import {nepalBank} from './nepal-qr.js';
 import {pdfFile} from './pdf-file.js';
 import {L, lang, names} from './i18n.js';
 import {mahadashas, DASHA_ORDER, DASHA_YEARS, runningIndex, todayLocal} from './milan-calc.js';
@@ -967,7 +967,7 @@ export function initPatrika(E) {
       const card = by => { const href = hosted && payLink(by, kind, ref); return href && [L('कार्ड, Apple Pay वा Google Pay', 'Card, Apple Pay or Google Pay', 'कार्ड, Apple Pay या Google Pay'), link(href, L('कार्डबाट तिर्नुहोस्', 'Pay by card', 'कार्ड से भुगतान करें'))]; };
       const WAYS = {
         bank: () => [L('बैंक ट्रान्सफर', 'Bank transfer', 'बैंक ट्रांसफ़र'),
-          el('p', null, L('आफ्नो बैंकको एपबाट यो QR स्क्यान गर्नुहोस्, वा तलको खातामा पठाउनुहोस्। कैफियतमा माथिको नम्बर मात्र लेख्नुहोस्।', 'Scan this QR with your bank\'s app, or send it to the account below. In the remarks, write only the number above.', 'अपने बैंक के ऐप से यह QR स्कैन करें, या नीचे के खाते में भेजें। टिप्पणी में केवल ऊपर का नंबर लिखें।')), nepalQr(), el('pre', 'pj-bank', BANK_DETAILS),
+          el('p', null, L('आफ्नो बैंकको एपबाट यो खातामा पठाउनुहोस्। कैफियतमा माथिको नम्बर मात्र लेख्नुहोस्।', 'Send it to this account from your bank\'s app. In the remarks, write only the number above.', 'अपने बैंक के ऐप से इस खाते में भेजें। टिप्पणी में केवल ऊपर का नंबर लिखें।')), nepalBank(BANK_DETAILS),
           el('p', null, L('त्यसपछि रसिदको फोटो इमेल गर्नुहोस्। कोड त्यही इमेलमा आउँछ।', 'Then email a photo of the receipt. The code comes back to that email.', 'फिर रसीद की फ़ोटो ईमेल करें। कोड उसी ईमेल पर आएगा।')), link('mailto:' + EMAIL + '?subject=' + encodeURIComponent(P.subject() + order), L('रसिद इमेल गर्नुहोस्', 'Email the receipt', 'रसीद ईमेल करें'))],
         interac: () => CHECKOUT.interac && ['Interac e-Transfer',
           el('p', null, L('आफ्नो बैंकको एपबाट यो इमेलमा पठाउनुहोस्:', 'Send it from your bank\'s app to this email:', 'अपने बैंक के ऐप से इस ईमेल पर भेजें:')), el('pre', 'pj-bank', CHECKOUT.interac),

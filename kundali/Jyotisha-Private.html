@@ -571,6 +571,13 @@ html.pj-print #patrika{display:block}
 .pj-way p{margin:4px 0}
 .pj-qr img{display:block;width:200px;height:200px;max-width:100%;background:#fff;border:1px solid var(--border);border-radius:6px;image-rendering:pixelated}
 .pj-qr p{font-size:.92rem}
+.pj-qr summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--accent);cursor:pointer}
+.pj-qr summary::before{content:"▸";margin-inline-end:8px}
+.pj-qr[open] summary::before{content:"▾"}
+.pj-copy{min-height:44px;margin:8px 10px 0 0;padding:0 18px;border:0;border-radius:6px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:600;cursor:pointer}
+.pj-copy:hover,.pj-copy:focus,.pj-copy:active{background:var(--accent);color:var(--on-accent)}
+.pj-copied{display:inline-block;font-size:.92rem;font-weight:600}
+.pj-account{margin:4px 0 6px}
 .pj-way .pj-way-name{font-weight:700;color:var(--ink)}
 .pj-ref,.pj-order-no{white-space:nowrap}
 @media print{.pj-dialog{display:none!important}}
@@ -9260,17 +9267,54 @@ function payLink(by, kind, ref) {
 
 // v2/nepal-qr.js
 var NEPAL_QR = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhIAAAISAQAAAACxRhsSAAAEiUlEQVR42u2dwW3sOgxFL78NZCkDKSClyB2kpOCXlA6sUqaAAPYygAy+BUVJk7fMg7S5XgzG45mzEAiKvCI5ovjtlf7D7y8yyCCDDDLIIIMMMshoDCnXCqQNkP1aIfslgrTd9iIiIvbl/fLv71xTMoYwoKqqiKqqei6qR8gAgqrqCSDa0ww9gr/ouWj3s4NrSsYoxlW8o3yci+phrhQAcNd3S6cNmPPlmpIxi3GJmBcFgGKi14vaA9v3uaZkDGasf3+0ZImfGxAVEFwrgPAlag8eK9eUjPnxKRBUASyqRygPuiBVaxzL+JSM8YwkIiIbgPhYgXgC8vFYAfOn9vKiRQhAn/5zTckYte8/HZ7eouktQ4EMIOSn7xc1gGtKxpR9/ywZvelSdhs8mWpb/lEFK6Bs/tz3yRjF0P/fsplj2eODqupjhQWpnRBw3iLyVj6jzk/G+DzKvKgZKwBES5fKrev8xZ/qQX9KxgQ7LadQZp2HPzDDPJ6+10UKzPfJGJtHXRuAS6orfc3AtUFxrVmAJSPtnm+l9xMKKIRrSsZIhuxo0qmfQqW3DNktwf+W9hPZcQsSdSkyhu/75VrU4k5L+mtAYLt9Cwh+hAZcUzIG6lKqFnxW1TSU22ad/ouaatFOyRhop2aJJYXPaAppUajsKg/aC+2UjLF2apt/UK8/rbqU6aem/S9VF8jUpciYkO8LwteK+CkAwqISD3gyj3tFPKAAMjRtp9pJP3CLck3JGOtP/aDU86PcC/v2zkID9FEB930yBvvTvJp+alWn4QvuNouP7apTLSo4avkK15SMMQw93Dta4x6wqHyoi1PALfJhLvfbq/0v9vGRMdqfxseages1W49Jer9XLbevGfG47QCq+NjrNffFfVxTMob5Uy8ujZrL8ZS1RoXsJdLW5eefJfZFkzFB51+0SffehoKuOrop/n/VpHJNyRiZ75eSvkWfcntXTeNZBdOn7n7aKRkT5kzU4/7uGL9pVaXVL9OfkjHl3DS0sSf9ll+EgNqGEs/e0dJOyRhcL2US/+LGWiPVWuvn8WnxsV0cSzslY2Qe1Z3lI9Qa/yqsPr9r3f20UzIG1p8u2ldJ2W3ffloSpzqKolQC0k7JGF3X1+/sXmt6AGhm66VSrOsjY5IuVbyop/otwcpd52mXPbWLdkoGhvVHAarqbVBpW/yk/1qtU8ob+7/rPN+b/VFkzKiT7vr3g2sAdTaaF1D75q/UT8mYEp/2zfkeqXbzpaKnVX4AQP2UjClzJmKbe/6jXe/ss6zyIXUpMqbs+03x772otv4ojwoi56GQMb1/vylPtZCqxqxPxVXc98kYzaiFfDadN2qGyHZL71kfZURv+4z1p2RMmH9qvrNVSf2cf5p758t6KTJmMtJ2WweUaarVWEVkrTpr9v9D45qSMYcRz0Vlv0T0qKP5k5SZ/aXb5FpRpvhyTcmY9H98P4efZ0/rUauow3N5P9eUDIz5/6hkZ6ALJOotAF7Upp4Ct381fImm9xOInysU+OY8FDJGMUR/jUhcUzLIIIMMMsgggwwy/hXjD/Wt6JcSqMmiAAAAAElFTkSuQmCC";
-function nepalQr() {
-  const box = document.createElement("div"), img = document.createElement("img"), save = document.createElement("a"), tip = document.createElement("p");
-  box.className = "pj-qr";
+function nepalBank(details2) {
+  const make = (tag, cls, text) => {
+    const e3 = document.createElement(tag);
+    if (cls) e3.className = cls;
+    if (text) e3.textContent = text;
+    return e3;
+  };
+  const phone = !matchMedia("(hover: hover) and (pointer: fine)").matches, number = /\d{10,}/.exec(details2)[0];
+  const box = make("div", "pj-nepal"), account = make("div", "pj-account"), said = make("span", "pj-copied");
+  said.setAttribute("role", "status");
+  const copy = make("button", "pj-copy", L("\u0916\u093E\u0924\u093E \u0928\u092E\u094D\u092C\u0930 \u0915\u092A\u0940 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D", "Copy the account number", "\u0916\u093E\u0924\u093E \u0928\u0902\u092C\u0930 \u0915\u0949\u092A\u0940 \u0915\u0930\u0947\u0902"));
+  copy.type = "button";
+  const written = make("pre", "pj-bank", details2);
+  copy.onclick = async () => {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(number);
+      ok = true;
+    } catch (_2) {
+    }
+    if (!ok) {
+      const t2 = make("textarea");
+      t2.value = number;
+      t2.readOnly = true;
+      t2.style.cssText = "position:fixed;opacity:0";
+      box.append(t2);
+      t2.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch (_2) {
+      }
+      t2.remove();
+      copy.focus();
+    }
+    said.textContent = ok ? L("\u0915\u092A\u0940 \u092D\u092F\u094B\u0964 \u0905\u092C \u092C\u0948\u0902\u0915\u0915\u094B \u090F\u092A\u092E\u093E \u091F\u093E\u0901\u0938\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "Copied. Now paste it in your bank's app.", "\u0915\u0949\u092A\u0940 \u0939\u094B \u0917\u092F\u093E\u0964 \u0905\u092C \u092C\u0948\u0902\u0915 \u0915\u0947 \u0910\u092A \u092E\u0947\u0902 \u092A\u0947\u0938\u094D\u091F \u0915\u0930\u0947\u0902\u0964") : L("\u0915\u092A\u0940 \u092D\u090F\u0928\u0964 \u0928\u092E\u094D\u092C\u0930 \u0925\u093F\u091A\u093F\u0930\u093E\u0916\u0947\u0930 \u0915\u092A\u0940 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "Not copied. Press and hold the number to copy it.", "\u0915\u0949\u092A\u0940 \u0928\u0939\u0940\u0902 \u0939\u0941\u0906\u0964 \u0928\u0902\u092C\u0930 \u0915\u094B \u0926\u092C\u093E\u090F \u0930\u0916\u0915\u0930 \u0915\u0949\u092A\u0940 \u0915\u0930\u0947\u0902\u0964");
+  };
+  account.append(written, copy, said);
+  const qr = make("details", "pj-qr"), img = make("img"), save = make("a", "", L("QR \u0938\u0941\u0930\u0915\u094D\u0937\u093F\u0924 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D", "Save the QR", "QR \u0938\u0939\u0947\u091C\u0947\u0902")), tip = make("p");
+  qr.open = !phone;
   img.src = NEPAL_QR;
   img.width = img.height = 200;
   img.alt = L("\u090F\u092D\u0930\u0947\u0937\u094D\u091F \u092C\u0948\u0902\u0915, LOK RAJ POKHREL \u0915\u094B \u0916\u093E\u0924\u093E\u0915\u094B QR", "QR of the Everest Bank account of LOK RAJ POKHREL", "\u090F\u0935\u0930\u0947\u0938\u094D\u091F \u092C\u0948\u0902\u0915, LOK RAJ POKHREL \u0915\u0947 \u0916\u093E\u0924\u0947 \u0915\u093E QR");
   save.href = NEPAL_QR;
   save.download = "everest-bank-qr.png";
-  save.textContent = L("QR \u0938\u0941\u0930\u0915\u094D\u0937\u093F\u0924 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D", "Save the QR", "QR \u0938\u0939\u0947\u091C\u0947\u0902");
   tip.append(L("\u092F\u0939\u0940 \u092B\u094B\u0928\u092C\u093E\u091F \u0924\u093F\u0930\u094D\u0926\u0948 \u0939\u0941\u0928\u0941\u0939\u0941\u0928\u094D\u091B? ", "Paying from this same phone? ", "\u0907\u0938\u0940 \u092B\u093C\u094B\u0928 \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0930 \u0930\u0939\u0947 \u0939\u0948\u0902? "), save, L(", \u0905\u0928\u093F \u092C\u0948\u0902\u0915\u0915\u094B \u090F\u092A\u092E\u093E \u0924\u094D\u092F\u094B \u092B\u094B\u091F\u094B \u0916\u094B\u0932\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", ", then open that picture in your bank's app.", ", \u092B\u093F\u0930 \u092C\u0948\u0902\u0915 \u0915\u0947 \u0910\u092A \u092E\u0947\u0902 \u0935\u0939 \u092B\u093C\u094B\u091F\u094B \u0916\u094B\u0932\u0947\u0902\u0964"));
-  box.append(img, tip);
+  qr.append(make("summary", "", phone ? L("QR \u092C\u093E\u091F \u0924\u093F\u0930\u094D\u0928\u0947?", "Pay with a QR instead?", "QR \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0930\u0928\u093E \u0939\u0948?") : L("\u092C\u0948\u0902\u0915\u0915\u094B \u090F\u092A\u092C\u093E\u091F QR \u0938\u094D\u0915\u094D\u092F\u093E\u0928 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D", "Scan the QR with your bank's app", "\u092C\u0948\u0902\u0915 \u0915\u0947 \u0910\u092A \u0938\u0947 QR \u0938\u094D\u0915\u0948\u0928 \u0915\u0930\u0947\u0902")), img);
+  if (phone) qr.append(tip);
+  box.append(...phone ? [account, qr] : [qr, account]);
   return box;
 }
 
@@ -10881,9 +10925,8 @@ function initPatrika(E2) {
       const WAYS = {
         bank: () => [
           L("\u092C\u0948\u0902\u0915 \u091F\u094D\u0930\u093E\u0928\u094D\u0938\u092B\u0930", "Bank transfer", "\u092C\u0948\u0902\u0915 \u091F\u094D\u0930\u093E\u0902\u0938\u092B\u093C\u0930"),
-          el2("p", null, L("\u0906\u092B\u094D\u0928\u094B \u092C\u0948\u0902\u0915\u0915\u094B \u090F\u092A\u092C\u093E\u091F \u092F\u094B QR \u0938\u094D\u0915\u094D\u092F\u093E\u0928 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D, \u0935\u093E \u0924\u0932\u0915\u094B \u0916\u093E\u0924\u093E\u092E\u093E \u092A\u0920\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D\u0964 \u0915\u0948\u092B\u093F\u092F\u0924\u092E\u093E \u092E\u093E\u0925\u093F\u0915\u094B \u0928\u092E\u094D\u092C\u0930 \u092E\u093E\u0924\u094D\u0930 \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "Scan this QR with your bank's app, or send it to the account below. In the remarks, write only the number above.", "\u0905\u092A\u0928\u0947 \u092C\u0948\u0902\u0915 \u0915\u0947 \u0910\u092A \u0938\u0947 \u092F\u0939 QR \u0938\u094D\u0915\u0948\u0928 \u0915\u0930\u0947\u0902, \u092F\u093E \u0928\u0940\u091A\u0947 \u0915\u0947 \u0916\u093E\u0924\u0947 \u092E\u0947\u0902 \u092D\u0947\u091C\u0947\u0902\u0964 \u091F\u093F\u092A\u094D\u092A\u0923\u0940 \u092E\u0947\u0902 \u0915\u0947\u0935\u0932 \u090A\u092A\u0930 \u0915\u093E \u0928\u0902\u092C\u0930 \u0932\u093F\u0916\u0947\u0902\u0964")),
-          nepalQr(),
-          el2("pre", "pj-bank", BANK_DETAILS),
+          el2("p", null, L("\u0906\u092B\u094D\u0928\u094B \u092C\u0948\u0902\u0915\u0915\u094B \u090F\u092A\u092C\u093E\u091F \u092F\u094B \u0916\u093E\u0924\u093E\u092E\u093E \u092A\u0920\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D\u0964 \u0915\u0948\u092B\u093F\u092F\u0924\u092E\u093E \u092E\u093E\u0925\u093F\u0915\u094B \u0928\u092E\u094D\u092C\u0930 \u092E\u093E\u0924\u094D\u0930 \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "Send it to this account from your bank's app. In the remarks, write only the number above.", "\u0905\u092A\u0928\u0947 \u092C\u0948\u0902\u0915 \u0915\u0947 \u0910\u092A \u0938\u0947 \u0907\u0938 \u0916\u093E\u0924\u0947 \u092E\u0947\u0902 \u092D\u0947\u091C\u0947\u0902\u0964 \u091F\u093F\u092A\u094D\u092A\u0923\u0940 \u092E\u0947\u0902 \u0915\u0947\u0935\u0932 \u090A\u092A\u0930 \u0915\u093E \u0928\u0902\u092C\u0930 \u0932\u093F\u0916\u0947\u0902\u0964")),
+          nepalBank(BANK_DETAILS),
           el2("p", null, L("\u0924\u094D\u092F\u0938\u092A\u091B\u093F \u0930\u0938\u093F\u0926\u0915\u094B \u092B\u094B\u091F\u094B \u0907\u092E\u0947\u0932 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964 \u0915\u094B\u0921 \u0924\u094D\u092F\u0939\u0940 \u0907\u092E\u0947\u0932\u092E\u093E \u0906\u0909\u0901\u091B\u0964", "Then email a photo of the receipt. The code comes back to that email.", "\u092B\u093F\u0930 \u0930\u0938\u0940\u0926 \u0915\u0940 \u092B\u093C\u094B\u091F\u094B \u0908\u092E\u0947\u0932 \u0915\u0930\u0947\u0902\u0964 \u0915\u094B\u0921 \u0909\u0938\u0940 \u0908\u092E\u0947\u0932 \u092A\u0930 \u0906\u090F\u0917\u093E\u0964")),
           link("mailto:" + EMAIL + "?subject=" + encodeURIComponent(P.subject() + order), L("\u0930\u0938\u093F\u0926 \u0907\u092E\u0947\u0932 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D", "Email the receipt", "\u0930\u0938\u0940\u0926 \u0908\u092E\u0947\u0932 \u0915\u0930\u0947\u0902"))
         ],
@@ -11656,8 +11699,7 @@ function initPostcards(E2) {
     };
     if (r2 === "np") {
       p(L("\u0928\u0947\u092A\u093E\u0932\u092C\u093E\u091F: \u092F\u094B \u0916\u093E\u0924\u093E\u092E\u093E \u0930\u0941 \u0968\u0966\u0966 \u0924\u093F\u0930\u0947\u0930 \u0930\u0938\u093F\u0926\u0915\u094B \u092B\u094B\u091F\u094B \u0930 \u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930 \u0907\u092E\u0947\u0932 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "From Nepal: pay NPR 200 to this account and email a photo of the receipt with the order number.", "\u0928\u0947\u092A\u093E\u0932 \u0938\u0947: \u0907\u0938 \u0916\u093E\u0924\u0947 \u092E\u0947\u0902 \u0928\u0947\u092A\u093E\u0932\u0940 \u0930\u0941 200 \u091C\u092E\u093E \u0915\u0930\u0915\u0947 \u0930\u0938\u0940\u0926 \u0915\u0940 \u092B\u093C\u094B\u091F\u094B \u0914\u0930 \u0911\u0930\u094D\u0921\u0930 \u0928\u0902\u092C\u0930 \u0908\u092E\u0947\u0932 \u0915\u0930\u0947\u0902\u0964"));
-      pay.append(nepalQr());
-      bank(BANK_DETAILS);
+      pay.append(nepalBank(BANK_DETAILS));
     } else {
       const interac = payFrom(r2) === "ca" && CHECKOUT.interac;
       if (interac) {

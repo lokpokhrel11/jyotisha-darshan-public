@@ -370,6 +370,13 @@ html.pj-print #patrika{display:block}
 .pj-way p{margin:4px 0}
 .pj-qr img{display:block;width:200px;height:200px;max-width:100%;background:#fff;border:1px solid var(--border);border-radius:6px;image-rendering:pixelated}
 .pj-qr p{font-size:.92rem}
+.pj-qr summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--accent);cursor:pointer}
+.pj-qr summary::before{content:"▸";margin-inline-end:8px}
+.pj-qr[open] summary::before{content:"▾"}
+.pj-copy{min-height:44px;margin:8px 10px 0 0;padding:0 18px;border:0;border-radius:6px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:600;cursor:pointer}
+.pj-copy:hover,.pj-copy:focus,.pj-copy:active{background:var(--accent);color:var(--on-accent)}
+.pj-copied{display:inline-block;font-size:.92rem;font-weight:600}
+.pj-account{margin:4px 0 6px}
 .pj-way .pj-way-name{font-weight:700;color:var(--ink)}
 .pj-ref,.pj-order-no{white-space:nowrap}
 @media print{.pj-dialog{display:none!important}}

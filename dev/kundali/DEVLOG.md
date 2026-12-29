@@ -225,3 +225,4 @@ Approved by the owner on 29 December 2026: the licence and publication on the pr
 
 - `nepal-qr.js` holds the QR of the Everest Bank account already shown (the owner's own QR, read and drawn again from the same text). It appears with the bank transfer for Nepal, in the order window and with greeting cards, and on the fees pages. It can be saved, for paying from the same phone.
 - No price, order number, code or calculated value changed.
+- On a phone the account number comes first with a button to copy it, and the QR is folded away. On a computer the QR comes first.
