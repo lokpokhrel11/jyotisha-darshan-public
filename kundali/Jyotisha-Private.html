@@ -11603,7 +11603,7 @@ var nep = num;
 var ascii = (value) => String(value ?? "").trim().replace(/[०-९]/g, (digit) => "\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F".indexOf(digit)).replaceAll("\u2212", "-");
 var mod2 = (n2, d) => (n2 % d + d) % d;
 var ayanNames = { ...names().ayan };
-var APP_VERSION = "2026.12.28-p11";
+var APP_VERSION = "2026.12.28-p12";
 var TESTED_FROM = 1900;
 var TESTED_TO = 2080;
 var rangeCaution = (ad) => {
@@ -11709,6 +11709,16 @@ function startOwnChart() {
   const first = form.elements[lang === "ne" ? "bsDate" : "date"];
   first.focus({ preventScroll: true });
   form.scrollIntoView({ block: "start" });
+}
+var SAMPLE_POSITIONS = { asc: "120", sun: "210", moon: "3/15/0", mars: "90", mercury: "120", jupiter: "240", venus: "210", saturn: "270", rahu: "359" };
+function settlePractice() {
+  if (practiceKind !== "positions") return;
+  const e3 = form.elements;
+  if (e3.mode.value !== "auto" && Object.entries(SAMPLE_POSITIONS).some(([k, v]) => ascii(e3[k].value).trim() === v)) return;
+  if (SAMPLE_SOURCES.includes(e3.source.value)) e3.source.value = "";
+  if (practiceName && e3.name.value === practiceName) e3.name.value = "";
+  setPractice("");
+  window.dispatchEvent(new Event("practiceended"));
 }
 var riseSetAside = false;
 function resetForm() {
@@ -12622,6 +12632,7 @@ form.addEventListener("submit", async (event) => {
   invalidate();
   const timeText = normalizeTime(form.elements.time.value);
   if (timeText) form.elements.time.value = timeText;
+  settlePractice();
   const record = Object.fromEntries(new FormData(form));
   if (practiceKind) record.practice = practiceKind;
   const signature = JSON.stringify(Object.fromEntries(new FormData(form)));
@@ -12684,15 +12695,7 @@ sampleButton.addEventListener("click", () => {
     bsDate: "2083-08-08",
     time: "05:00:00",
     source: L("\u0915\u093E\u0932\u094D\u092A\u0928\u093F\u0915 \u0917\u094D\u0930\u0939\u0938\u094D\u092A\u0937\u094D\u091F \xB7 \u092D\u093E\u0935 \u0917\u0923\u0928\u093E \u0905\u092D\u094D\u092F\u093E\u0938", "Invented longitudes \xB7 house counting practice", "\u0915\u093E\u0932\u094D\u092A\u0928\u093F\u0915 \u092D\u094B\u0917\u093E\u0902\u0936 \xB7 \u092D\u093E\u0935 \u0917\u0923\u0928\u093E \u0905\u092D\u094D\u092F\u093E\u0938"),
-    asc: "120",
-    sun: "210",
-    moon: "3/15/0",
-    mars: "90",
-    mercury: "120",
-    jupiter: "240",
-    venus: "210",
-    saturn: "270",
-    rahu: "359",
+    ...SAMPLE_POSITIONS,
     riseMode: "local",
     rise: "06:00:00",
     priorRise: "06:00:00"

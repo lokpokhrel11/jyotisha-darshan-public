@@ -88,6 +88,17 @@ const OWN={calendar:'ad',date:'1991-04-17',time:'14:35:00',name:'ZZ Synthetic',p
   // manual and back: automatic sunrise returns
   await p.evaluate(()=>document.getElementById('practiceNote').hidden||document.querySelector('#practiceNote button').click()); await H.fillForm(p,OWN)
   check(T('manual and back to automatic keeps automatic sunrise'),await p.evaluate(()=>{const m=document.getElementById('mode'),go=v=>{m.value=v;m.dispatchEvent(new Event('change',{bubbles:true}))};go('manual');go('auto');return document.getElementById('chartForm').elements.riseMode.value==='auto'}))
+  // a jyotiṣī types his own positions over the sample: marked while any invented one is left, his own once all are replaced
+  { const own={asc:'15.5',sun:'264.2',moon:'230.1',mars:'255.3',mercury:'270.4',jupiter:'200.6',venus:'265.7',saturn:'303.8'}
+    const put=v=>p.evaluate(v=>{const e=document.getElementById('chartForm').elements;for(const k in v){e[k].value=v[k];e[k].dispatchEvent(new Event('input',{bubbles:true}))}},v)
+    await p.evaluate(()=>document.getElementById('sample').click()); await p.waitForFunction(()=>!document.getElementById('practiceNote').hidden)
+    await put({...own,name:'QQ OWN'}); await H.generate(p); check(T('one invented position left: still labelled'),(await note()).includes(LABEL[lang]))
+    await put({rahu:'220.9'}); await H.generate(p); const rec=JSON.parse(fs.readFileSync(await save(),'utf8'))
+    check(T('all positions replaced: his own chart, no label'),await p.evaluate(()=>document.getElementById('practiceNote').hidden)&&!rec.inputs.practice&&!rec.practiceNote&&rec.inputs.name==='QQ OWN'&&rec.inputs.mode==='manual',JSON.stringify(rec.inputs))
+    await p.evaluate(()=>[...document.querySelectorAll('[data-open-patrika]')].pop().click()); await p.waitForSelector('dialog[open] .pj-page')
+    check(T('all positions replaced: PDF sheets carry no practice strip'),await p.evaluate(()=>!document.querySelector('dialog[open] .pj-practice'))); await p.evaluate(()=>document.querySelector('dialog[open]').close())
+    await p.evaluate(()=>document.getElementById('sample').click()); await p.waitForFunction(()=>!document.getElementById('practiceNote').hidden); await H.fillForm(p,OWN); await H.generate(p)
+    check(T('automatic calculation after the sample: no label'),await p.evaluate(()=>document.getElementById('practiceNote').hidden)) }
   // 6 invented births: cases and lesson examples
   await p.goto(srv.url+'?lang='+lang+'&case=offset-1983',{waitUntil:'networkidle'}); await ready(); await p.waitForTimeout(400)
   check(T('practice case labelled as an invented birth'),(await note()).includes(BIRTH[lang])); const cf=JSON.parse(fs.readFileSync(await save(),'utf8')); check(T('practice case file marked'),cf.inputs.practice==='birth')

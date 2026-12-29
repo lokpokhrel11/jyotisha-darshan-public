@@ -26,7 +26,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.28-p11';
+const APP_VERSION = '2026.12.28-p12';
 // Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
 // against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
 const TESTED_FROM = 1900, TESTED_TO = 2080;
@@ -135,6 +135,19 @@ function startOwnChart() {
   window.dispatchEvent(new Event('practiceended'));
   const first = form.elements[lang === 'ne' ? 'bsDate' : 'date'];
   first.focus({preventScroll:true}); form.scrollIntoView({block:'start'});
+}
+
+// The invented positions are what makes the sample a practice chart. Once every one of them has been typed over,
+// or the chart is calculated automatically, it is the person's own chart and must not be called invented.
+// While even one sample position is left, it stays a practice chart.
+const SAMPLE_POSITIONS = {asc:'120',sun:'210',moon:'3/15/0',mars:'90',mercury:'120',jupiter:'240',venus:'210',saturn:'270',rahu:'359'};
+function settlePractice() {
+  if (practiceKind !== 'positions') return;
+  const e = form.elements;
+  if (e.mode.value !== 'auto' && Object.entries(SAMPLE_POSITIONS).some(([k, v]) => ascii(e[k].value).trim() === v)) return;
+  if (SAMPLE_SOURCES.includes(e.source.value)) e.source.value = '';
+  if (practiceName && e.name.value === practiceName) e.name.value = '';
+  setPractice(''); window.dispatchEvent(new Event('practiceended'));
 }
 
 // A reset skips a disabled option, so "automatic sunrise" (disabled in manual mode) is enabled first.
@@ -924,6 +937,7 @@ form.addEventListener('submit',async event=>{
   invalidate();
   const timeText = normalizeTime(form.elements.time.value);
   if (timeText) form.elements.time.value = timeText;
+  settlePractice();
   const record = Object.fromEntries(new FormData(form));
   if (practiceKind) record.practice = practiceKind;
   const signature = JSON.stringify(Object.fromEntries(new FormData(form)));
@@ -981,8 +995,7 @@ sampleButton.addEventListener('click',()=>{
   resetForm();
   const sample = {
     mode:'manual',calendar:'bs',name:L('काल्पनिक अभ्यास','Practice example','काल्पनिक अभ्यास'),place:L('काठमाडौँ','Kathmandu','काठमांडू'),bsDate:'2083-08-08',time:'05:00:00',
-    source:L('काल्पनिक ग्रहस्पष्ट · भाव गणना अभ्यास','Invented longitudes · house counting practice','काल्पनिक भोगांश · भाव गणना अभ्यास'),asc:'120',sun:'210',moon:'3/15/0',
-    mars:'90',mercury:'120',jupiter:'240',venus:'210',saturn:'270',rahu:'359',
+    source:L('काल्पनिक ग्रहस्पष्ट · भाव गणना अभ्यास','Invented longitudes · house counting practice','काल्पनिक भोगांश · भाव गणना अभ्यास'),...SAMPLE_POSITIONS,
     riseMode:'local',rise:'06:00:00',priorRise:'06:00:00'
   };
   for (const [name,value] of Object.entries(sample)) form.elements.namedItem(name).value=value;
