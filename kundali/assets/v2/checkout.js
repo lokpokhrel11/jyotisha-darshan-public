@@ -6,10 +6,24 @@
 export const CHECKOUT = {
   live: false,
   stripe: {patrika: '', milan: '', varsha: ''},   // https://buy.stripe.com/... one Payment Link for each product and price
+  stripeIndia: {patrika: '', milan: '', varsha: ''},   // the same, at the price for India
   paypal: {patrika: '', milan: '', varsha: ''},   // https://www.paypal.com/ncp/payment/...
-  interac: ''                                     // email address for Interac e-Transfer, Canada only
+  // Email address for Interac e-Transfer, shown to buyers in Canada only. It works without "live": the money goes from
+  // bank to bank and no payment company sits between. Empty = not offered.
+  interac: ''
 };
-const HOSTS = {stripe: ['buy.stripe.com'], paypal: ['www.paypal.com', 'paypal.com']};
+// Order in which the ways to pay are offered. A way that is not ready is left out.
+export const PRIORITY = {np: ['bank'], ca: ['interac', 'stripe', 'paypal'], in: ['stripeIndia', 'paypal'], other: ['stripe', 'paypal']};
+// Canada has the same prices as the other countries, but one more way to pay. Only the word 'ca' or 'other' is remembered.
+const FROM = 'kundali-pay-from';
+const CANADA = /^(America\/(Vancouver|Edmonton|Calgary|Regina|Swift_Current|Winnipeg|Toronto|Montreal|Halifax|Moncton|Glace_Bay|St_Johns|Whitehorse|Yellowknife|Iqaluit|Dawson.*|Fort_Nelson|Creston|Inuvik|Thunder_Bay|Rankin_Inlet)|Canada\/.*)$/;
+export function payFrom(region) {
+  if (region !== 'other') return region;
+  try { const v = localStorage.getItem(FROM); if (v === 'ca' || v === 'other') return v; } catch (_) {}
+  try { return CANADA.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'ca' : 'other'; } catch (_) { return 'other'; }
+}
+export const setPayFrom = v => { try { localStorage.setItem(FROM, v === 'ca' ? 'ca' : 'other'); } catch (_) {} };
+const HOSTS = {stripe: ['buy.stripe.com'], stripeIndia: ['buy.stripe.com'], paypal: ['www.paypal.com', 'paypal.com']};
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', KEY = 'kundali-refs';
 export const isRef = r => /^KK-[A-HJ-NP-Z2-9]{8}$/.test(r);
 const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (_) { return {}; } };
@@ -28,6 +42,6 @@ export function payLink(by, kind, ref) {
   let u; try { u = new URL(CHECKOUT[by]?.[kind] || ''); } catch (_) { return null; }
   if (u.protocol !== 'https:' || !HOSTS[by].includes(u.hostname)) return null;
   u.search = ''; u.hash = '';
-  if (by === 'stripe') u.searchParams.set('client_reference_id', ref);
+  if (by !== 'paypal') u.searchParams.set('client_reference_id', ref);
   return u.href;
 }

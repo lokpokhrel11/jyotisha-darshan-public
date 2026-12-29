@@ -366,6 +366,10 @@ html.pj-print #patrika{display:block}
 .pj-unlock{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}.pj-unlock input{width:12em;text-transform:uppercase;letter-spacing:2px}
 .pj-msg{color:var(--error);margin:6px 0 0}.pj-ok{color:#2E6B45;font-weight:600}
 .pj-note-small{font-size:.86rem;color:var(--muted)}
+.pj-way{margin:12px 0 0;padding:10px 14px 12px;border:1px solid var(--border);border-radius:8px}
+.pj-way p{margin:4px 0}
+.pj-way .pj-way-name{font-weight:700;color:var(--ink)}
+.pj-ref,.pj-order-no{white-space:nowrap}
 @media print{.pj-dialog{display:none!important}}
 .pj-names{border:1px solid var(--border);border-radius:8px;padding:8px 14px 6px;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px}
 .pj-names legend{font-family:var(--serif);font-size:1.05rem;padding:0 6px}

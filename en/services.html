@@ -92,7 +92,7 @@
 <div aria-live="polite" class="svc-grid" id="svc-cards"></div>
 <div class="svc-npr" id="svc-npr">
 <img alt="QR code for payment within Nepal" hidden="" id="svc-qr" src=""/>
-<p><strong>Payment from Nepal (eSewa / Khalti / bank)</strong></p>
+<p><strong>Payment from Nepal (bank transfer)</strong></p>
 <p class="note">First send your request by email; the payment details come in the reply. After paying, send a screenshot of the payment to <a href="mailto:lokpokhrel11@yahoo.com">lokpokhrel11@yahoo.com</a> with your name and the service.</p>
 <div style="clear:both"></div>
 </div>
@@ -102,14 +102,10 @@
 <table>
 <thead><tr><th>Method</th><th>For</th><th>Notes</th></tr></thead>
 <tbody>
-<tr><td data-l="Method">NPR: eSewa, Khalti, bank</td><td data-l="For">Residents of Nepal</td><td data-l="Notes">Details by email; proof of payment by email too</td></tr>
-<tr><td data-l="Method">CAD: PayPal</td><td data-l="For">India and all other countries</td><td data-l="Notes">PayPal converts to your own currency</td></tr>
-<tr><td data-l="Method">INR: bank</td><td data-l="For">Living in India</td><td data-l="Notes">PayPal also works</td></tr>
-<tr><td data-l="Method">CAD: card, Interac e-Transfer</td><td data-l="For">Canada</td><td data-l="Notes">Also for in-person sessions in Surrey</td></tr>
-<tr><td data-l="Method">Crypto: BTC, ETH, SOL, XRP, USDC</td><td data-l="For">Residents outside Nepal only</td><td data-l="Notes">See the note below</td></tr>
+<tr><td data-l="Method">Bank transfer (NPR)</td><td data-l="For">Living in Nepal</td><td data-l="Notes">From a bank in Nepal to a bank in Nepal. Account details in the app or by email.</td></tr>
+<tr><td data-l="Method">PayPal (CAD)</td><td data-l="For">India, Canada, the USA and other countries</td><td data-l="Notes">PayPal converts to your own currency.</td></tr>
 </tbody>
 </table>
-<p class="note svc-crypto" id="svc-crypto-note"><strong>Crypto:</strong> only for clients living outside Nepal, and only where the law of your country allows it. Crypto transactions are illegal in Nepal, so crypto is not accepted from residents of Nepal. Fees are set in CAD; the crypto amount is shown at the rate current when you pay. Refunds are made at the CAD equivalent.</p>
 </div>
 <div aria-labelledby="how-h" class="svc-sec" id="how" role="region">
 <h2 id="how-h">How to book</h2>
@@ -123,7 +119,7 @@
 <p class="note">Jyotiṣa offers traditional guidance. For decisions about health, law and investment, please also consult a qualified professional. Your details are kept confidential; see the <a href="privacy.html">privacy page</a>.</p>
 <p>Contact: <a href="mailto:lokpokhrel11@yahoo.com">lokpokhrel11@yahoo.com</a></p>
 </div>
-<p class="note">Updated · <time datetime="2026-12-28">28 December 2026</time></p>
+<p class="note">Updated · <time datetime="2026-12-29">29 December 2026</time></p>
 </main>
 <footer><div><strong>Jyotisha Darshan</strong><p>Lok Pokhrel · Traditional Jyotiṣa, Surrey, BC and online</p></div><div><a class="footer-sattva" href="https://lokpokhrel11.github.io/Sattva-Intelligence.ai/">Sattva Intelligence (my research)</a><a href="services.html" aria-current="page">Services and fees</a><a href="course.html">Study plan</a><a href="akshara-chakra.html">Name syllables</a><a href="course.html#course-sources">Sources and acknowledgements</a><a href="copyright.html">Copyright</a><a href="privacy.html">Privacy</a><!--sales--><a href="products.html">Prices and delivery</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="cancellation.html">Cancellation</a><a href="disclaimer.html">Astrology disclaimer</a><!--/sales--></div></footer>
 <script src="../services-links.js"></script><script>
@@ -157,15 +153,14 @@
   const CLASS_PAYPAL = 'https://www.paypal.com/qrcodes/managed/076045b8-ec3f-4296-ba52-5d5ab527da40';
   const CLASS_EMAIL = 'lokpokhrel11@yahoo.com';
   function enrolBtns(s, price, r) {
-    const body = `Hello,\n\nI would like to enrol in "${s.name}" (${price}).\nName:\nCountry:\nPayment method (PayPal / eSewa / Khalti / bank):\nPayPal transaction number, if paid:\n\nThank you.`;
+    const body = `Hello,\n\nI would like to enrol in "${s.name}" (${price}).\nName:\nCountry:\nPayment method (PayPal / bank):\nPayPal transaction number, if paid:\n\nThank you.`;
     const mail = `mailto:${CLASS_EMAIL}?subject=${encodeURIComponent('Enrolment: ' + s.name)}&body=${encodeURIComponent(body)}`;
-    const pay = r === 'np' ? btn(mail, 'Email to pay by eSewa, Khalti or bank', true)
+    const pay = r === 'np' ? btn(mail, 'Email to pay by bank transfer', true)
                            : btn(CLASS_PAYPAL, 'Pay with PayPal', true) + btn(mail, 'Email after paying', false);
     return pay + `<p class="note">Once payment is confirmed, the Zoom or Google Meet link and recordings are sent to your email before class starts. Please write the programme name in the PayPal note.</p>`;
   }
   const cards = document.getElementById('svc-cards');
   const npr = document.getElementById('svc-npr');
-  const cnote = document.getElementById('svc-crypto-note');
 
   function render(r) {
     cards.innerHTML = services.filter(s => !s.only || s.only === r).map(s => {
@@ -174,7 +169,6 @@
       return `<article class="svc-card${s.feature ? ' feature' : ''}"><h3>${esc(s.name)}</h3><p class="what">${esc(s.what)}</p><p class="price">${esc(price)}</p>${btns ? `<div class="svc-btns">${btns}</div>` : ''}</article>`;
     }).join('') + (r === 'other' ? `<p class="note svc-cad">Prices are in Canadian dollars (CAD). Paying by PayPal from another country converts to your own currency.</p>` : '');
     npr.style.display = r === 'np' ? 'block' : 'none';
-    cnote.style.display = r === 'np' ? 'none' : 'block';
     document.querySelectorAll('.svc-region button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r === r)));
     try { localStorage.setItem('jd-region', r); } catch (e) {}
   }

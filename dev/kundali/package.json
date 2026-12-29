@@ -24,6 +24,7 @@
     "test:civil": "node tests/boundary/civil.cjs",
     "test:audit": "node tests/audit/births.cjs && node tests/audit/nepal.cjs && node tests/audit/time.cjs && node tests/audit/site.cjs && node tests/audit/premium.cjs && python3 tests/audit/dasha_dates.py",
     "test:launch": "node tests/launch/launch.cjs",
+    "test:payments": "node tests/launch/payments.cjs",
     "test:upgrade-live": "node tests/ui/upgrade-live.cjs"
   },
   "devDependencies": {

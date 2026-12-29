@@ -210,3 +210,13 @@ Approved by the owner on 29 December 2026: the licence and publication on the pr
 - Checkout: `checkout.js`, `live: false`. Random KK references. The private code page cannot make KK codes yet.
 - Sales pages from `make_policies.py`; `--publish` refuses if the address or phone is missing.
 - Known, since before p14: in about 1 of 13 test runs an update is fully downloaded but waits for the next visit before it takes over.
+
+## 2026-12-29 · p17 · Ways to pay, in order, for each country (branch `payments-p17`)
+
+- The order window lists the ways to pay by country, best first: Nepal, bank transfer inside Nepal; Canada, Interac e-Transfer, card, PayPal; India, card at the price for India, PayPal; other countries, card, PayPal. The order is in `PRIORITY` in `checkout.js`. A way that is not ready is left out.
+- Canada is a choice of its own in "Where are you paying from?". Prices are those of the other countries. Only the word `ca` or `other` is remembered.
+- Cards stay switched off (`live: false`). Interac appears when `interac` holds an email address; it does not need `live`.
+- With Interac or cards the buyer writes a random KK reference, not the order number. Codes for order numbers still work.
+- India no longer sees the bank account in Nepal, or "UPI", which was never available. Nepal no longer sees eSewa and Khalti, for which there was no account. The fees pages no longer offer crypto, which had no link.
+- Prices, order numbers and codes are unchanged. No calculated value changed.
+- Tests: `tests/launch/payments.cjs`.

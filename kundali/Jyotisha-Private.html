@@ -567,6 +567,10 @@ html.pj-print #patrika{display:block}
 .pj-unlock{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}.pj-unlock input{width:12em;text-transform:uppercase;letter-spacing:2px}
 .pj-msg{color:var(--error);margin:6px 0 0}.pj-ok{color:#2E6B45;font-weight:600}
 .pj-note-small{font-size:.86rem;color:var(--muted)}
+.pj-way{margin:12px 0 0;padding:10px 14px 12px;border:1px solid var(--border);border-radius:8px}
+.pj-way p{margin:4px 0}
+.pj-way .pj-way-name{font-weight:700;color:var(--ink)}
+.pj-ref,.pj-order-no{white-space:nowrap}
 @media print{.pj-dialog{display:none!important}}
 .pj-names{border:1px solid var(--border);border-radius:8px;padding:8px 14px 6px;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px}
 .pj-names legend{font-family:var(--serif);font-size:1.05rem;padding:0 6px}
@@ -4296,9 +4300,8 @@ var DICT = {
   "PDF \u0915\u094B\u0921 \u0939\u093E\u0932\u0947\u092A\u091B\u093F \u0924\u0941\u0930\u0941\u0928\u094D\u0924\u0948, \u092A\u0930\u093E\u092E\u0930\u094D\u0936 Zoom \u092E\u093E, \u0932\u094B\u0915\u094D\u0924\u093E \u0939\u0941\u0932\u093E\u0915\u092C\u093E\u091F\u0964": ["A PDF opens as soon as you enter the code, a consultation is on Zoom, and lokta comes by post.", "PDF \u0915\u094B\u0921 \u0921\u093E\u0932\u0924\u0947 \u0939\u0940 \u0916\u0941\u0932\u0924\u093E \u0939\u0948, \u092A\u0930\u093E\u092E\u0930\u094D\u0936 Zoom \u092A\u0930, \u0932\u094B\u0915\u094D\u0924\u093E \u0921\u093E\u0915 \u0938\u0947\u0964"],
   "PDF \u0928\u0947\u092A\u093E\u0932\u0940, \u0939\u093F\u0928\u094D\u0926\u0940 \u0935\u093E \u0905\u0902\u0917\u094D\u0930\u0947\u091C\u0940\u092E\u093E": ["PDFs in Nepali, Hindi or English", "PDF \u0928\u0947\u092A\u093E\u0932\u0940, \u0939\u093F\u0902\u0926\u0940 \u092F\u093E \u0905\u0902\u0917\u094D\u0930\u0947\u091C\u093C\u0940 \u092E\u0947\u0902"],
   "PayPal \u092C\u093E\u091F \u092D\u0941\u0915\u094D\u0924\u093E\u0928\u0940": ["Pay with PayPal", "PayPal \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928"],
-  "UPI, \u092C\u0948\u0902\u0915 \u0935\u093E PayPal \u092C\u093E\u091F \u092D\u0941\u0915\u094D\u0924\u093E\u0928\u0940": ["Pay by UPI, bank or PayPal", "UPI, \u092C\u0948\u0902\u0915 \u092F\u093E PayPal \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928"],
   "Zoom \u092E\u093E \u096A\u096B \u0935\u093E \u096C\u0966 \u092E\u093F\u0928\u0947\u091F; \u096C\u0966 \u092E\u093F\u0928\u0947\u091F\u092E\u093E \u091C\u0928\u094D\u092E\u092A\u0924\u094D\u0930\u093F\u0915\u093E PDF \u0938\u0939\u093F\u0924": ["45 or 60 minutes on Zoom; 60 minutes includes the janmapatrik\u0101 PDF", "Zoom \u092A\u0930 45 \u092F\u093E 60 \u092E\u093F\u0928\u091F; 60 \u092E\u093F\u0928\u091F \u092E\u0947\u0902 \u091C\u0928\u094D\u092E\u092A\u0924\u094D\u0930\u093F\u0915\u093E PDF \u0938\u0939\u093F\u0924"],
-  "eSewa, Khalti \u0935\u093E \u092C\u0948\u0902\u0915\u092C\u093E\u091F \u092D\u0941\u0915\u094D\u0924\u093E\u0928\u0940": ["Pay by eSewa, Khalti or bank", "eSewa, Khalti \u092F\u093E \u092C\u0948\u0902\u0915 \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928"],
+  "\u092C\u0948\u0902\u0915\u092C\u093E\u091F \u092D\u0941\u0915\u094D\u0924\u093E\u0928\u0940": ["Pay by bank transfer", "\u092C\u0948\u0902\u0915 \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928"],
   "\u0905\u0928\u0941\u0930\u094B\u0927 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D": ["Request", "\u0905\u0928\u0941\u0930\u094B\u0927 \u0915\u0930\u0947\u0902"],
   "\u0906\u0920 \u092A\u093E\u0928\u093E\u0915\u094B \u0930\u093F\u092A\u094B\u0930\u094D\u091F: \u0917\u0941\u0923, \u0926\u094B\u0937 \u0930 \u092A\u0930\u093F\u0939\u093E\u0930, \u092D\u094C\u092E \u0926\u094B\u0937, \u0938\u092A\u094D\u0924\u092E \u092D\u093E\u0935\u0964": ["An eight-page report: gu\u1E47a, do\u1E63a and remedies, bhauma do\u1E63a, the seventh house.", "\u0906\u0920 \u092A\u0928\u094D\u0928\u094B\u0902 \u0915\u0940 \u0930\u093F\u092A\u094B\u0930\u094D\u091F: \u0917\u0941\u0923, \u0926\u094B\u0937 \u0914\u0930 \u092A\u0930\u093F\u0939\u093E\u0930, \u092D\u094C\u092E \u0926\u094B\u0937, \u0938\u092A\u094D\u0924\u092E \u092D\u093E\u0935\u0964"],
   "\u0907\u092E\u0947\u0932\u092E\u093E \u0938\u094B\u0927\u094D\u0928\u0941\u0939\u094B\u0938\u094D": ["Ask by email", "\u0908\u092E\u0947\u0932 \u0938\u0947 \u092A\u0942\u091B\u0947\u0902"],
@@ -9173,12 +9176,37 @@ var CHECKOUT = {
   live: false,
   stripe: { patrika: "", milan: "", varsha: "" },
   // https://buy.stripe.com/... one Payment Link for each product and price
+  stripeIndia: { patrika: "", milan: "", varsha: "" },
+  // the same, at the price for India
   paypal: { patrika: "", milan: "", varsha: "" },
   // https://www.paypal.com/ncp/payment/...
+  // Email address for Interac e-Transfer, shown to buyers in Canada only. It works without "live": the money goes from
+  // bank to bank and no payment company sits between. Empty = not offered.
   interac: ""
-  // email address for Interac e-Transfer, Canada only
 };
-var HOSTS = { stripe: ["buy.stripe.com"], paypal: ["www.paypal.com", "paypal.com"] };
+var PRIORITY = { np: ["bank"], ca: ["interac", "stripe", "paypal"], in: ["stripeIndia", "paypal"], other: ["stripe", "paypal"] };
+var FROM = "kundali-pay-from";
+var CANADA = /^(America\/(Vancouver|Edmonton|Calgary|Regina|Swift_Current|Winnipeg|Toronto|Montreal|Halifax|Moncton|Glace_Bay|St_Johns|Whitehorse|Yellowknife|Iqaluit|Dawson.*|Fort_Nelson|Creston|Inuvik|Thunder_Bay|Rankin_Inlet)|Canada\/.*)$/;
+function payFrom(region) {
+  if (region !== "other") return region;
+  try {
+    const v = localStorage.getItem(FROM);
+    if (v === "ca" || v === "other") return v;
+  } catch (_2) {
+  }
+  try {
+    return CANADA.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "") ? "ca" : "other";
+  } catch (_2) {
+    return "other";
+  }
+}
+var setPayFrom = (v) => {
+  try {
+    localStorage.setItem(FROM, v === "ca" ? "ca" : "other");
+  } catch (_2) {
+  }
+};
+var HOSTS = { stripe: ["buy.stripe.com"], stripeIndia: ["buy.stripe.com"], paypal: ["www.paypal.com", "paypal.com"] };
 var ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 var KEY2 = "kundali-refs";
 var isRef = (r2) => /^KK-[A-HJ-NP-Z2-9]{8}$/.test(r2);
@@ -9224,7 +9252,7 @@ function payLink(by, kind, ref) {
   if (u.protocol !== "https:" || !HOSTS[by].includes(u.hostname)) return null;
   u.search = "";
   u.hash = "";
-  if (by === "stripe") u.searchParams.set("client_reference_id", ref);
+  if (by !== "paypal") u.searchParams.set("client_reference_id", ref);
   return u.href;
 }
 
@@ -10777,15 +10805,18 @@ function initPatrika(E2) {
     const body = el2("div", "pj-order");
     const where = el2("label", "pj-region");
     where.append(L("\u0924\u092A\u093E\u0908\u0902 \u0915\u0939\u093E\u0901\u092C\u093E\u091F \u0924\u093F\u0930\u094D\u0926\u0948 \u0939\u0941\u0928\u0941\u0939\u0941\u0928\u094D\u091B? ", "Where are you paying from? ", "\u0906\u092A \u0915\u0939\u093E\u0901 \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0930 \u0930\u0939\u0947 \u0939\u0948\u0902? "));
+    const from = payFrom(region());
     const sel = el2("select");
-    for (const [v, t2] of [["np", L("\u0928\u0947\u092A\u093E\u0932", "Nepal", "\u0928\u0947\u092A\u093E\u0932")], ["in", L("\u092D\u093E\u0930\u0924", "India", "\u092D\u093E\u0930\u0924")], ["other", L("\u0905\u0928\u094D\u092F \u0926\u0947\u0936", "Other countries", "\u0905\u0928\u094D\u092F \u0926\u0947\u0936")]]) {
+    for (const [v, t2] of [["np", L("\u0928\u0947\u092A\u093E\u0932", "Nepal", "\u0928\u0947\u092A\u093E\u0932")], ["in", L("\u092D\u093E\u0930\u0924", "India", "\u092D\u093E\u0930\u0924")], ["ca", L("\u0915\u094D\u092F\u093E\u0928\u093E\u0921\u093E", "Canada", "\u0915\u0928\u093E\u0921\u093E")], ["other", L("\u0905\u0928\u094D\u092F \u0926\u0947\u0936", "Other countries", "\u0905\u0928\u094D\u092F \u0926\u0947\u0936")]]) {
       const o2 = el2("option", null, t2 + " (" + priceText(v, kind) + ")");
       o2.value = v;
       sel.append(o2);
     }
-    sel.value = region();
+    sel.value = from;
     sel.onchange = () => {
-      setRegion(sel.value);
+      const v = sel.value;
+      if (v === "ca" || v === "other") setPayFrom(v);
+      setRegion(v === "ca" ? "other" : v);
       openOrder(kind);
     };
     where.append(sel);
@@ -10812,56 +10843,50 @@ function initPatrika(E2) {
       const steps = el2("ol", "pj-steps");
       const r2 = region();
       const s1 = el2("li");
-      if (r2 === "other" && CHECKOUT.live) {
-        const ref = refFor(order), card = payLink("stripe", kind, ref), wallet = payLink("paypal", kind, ref);
-        s1.append(L("\u092E\u0942\u0932\u094D\u092F ", "The price is ", "\u092E\u0942\u0932\u094D\u092F "));
-        s1.append(el2("strong", null, priceText(r2, kind)));
-        s1.append(L("\u0964 \u0924\u092A\u093E\u0908\u0902\u0915\u094B \u092D\u0941\u0915\u094D\u0924\u093E\u0928\u0940 \u0928\u092E\u094D\u092C\u0930: ", ". Your payment reference: ", "\u0964 \u0906\u092A\u0915\u093E \u092D\u0941\u0917\u0924\u093E\u0928 \u0928\u0902\u092C\u0930: "), el2("strong", "pj-ref", ref));
-        for (const [href, text] of [[card, L("\u0915\u093E\u0930\u094D\u0921\u092C\u093E\u091F \u0924\u093F\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D", "Pay by card", "\u0915\u093E\u0930\u094D\u0921 \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0930\u0947\u0902")], [wallet, L("PayPal \u092C\u093E\u091F \u0924\u093F\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D", "Pay with PayPal", "PayPal \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0930\u0947\u0902")]]) if (href) {
-          const a2 = el2("a", "pj-pay", text);
-          a2.href = href;
+      const hosted = CHECKOUT.live && r2 !== "np", byRef = hosted || from === "ca" && !!CHECKOUT.interac;
+      const ref = byRef ? refFor(order) : null, note = ref || order, no = () => el2(ref ? "strong" : "code", ref ? "pj-ref" : "pj-order-no", note);
+      const link = (href, text) => {
+        const a2 = el2("a", "pj-pay", text);
+        a2.href = href;
+        if (/^https/.test(href)) {
           a2.target = "_blank";
           a2.rel = "noopener noreferrer";
           a2.referrerPolicy = "no-referrer";
-          s1.append(el2("br"), a2);
         }
-        s1.append(el2("p", "pj-note-small", L("PayPal \u092E\u093E \u092F\u094B \u0928\u092E\u094D\u092C\u0930 \u0928\u094B\u091F\u092E\u093E \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964 \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923 \u0935\u093E \u092A\u094D\u0930\u0936\u094D\u0928 \u0915\u0939\u093F\u0932\u094D\u092F\u0948 \u0928\u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "With PayPal, write this reference in the note. Never write birth details or questions there.", "PayPal \u092E\u0947\u0902 \u092F\u0939 \u0928\u0902\u092C\u0930 \u0928\u094B\u091F \u092E\u0947\u0902 \u0932\u093F\u0916\u0947\u0902\u0964 \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923 \u092F\u093E \u092A\u094D\u0930\u0936\u094D\u0928 \u0915\u092D\u0940 \u0928 \u0932\u093F\u0916\u0947\u0902\u0964")));
-        if (CHECKOUT.interac) s1.append(el2("p", "pj-note-small", L("\u0915\u094D\u092F\u093E\u0928\u093E\u0921\u093E\u092C\u093E\u091F Interac e-Transfer: ", "From Canada, Interac e-Transfer: ", "\u0915\u0928\u093E\u0921\u093E \u0938\u0947 Interac e-Transfer: ") + CHECKOUT.interac + L("\u0964 \u0938\u0928\u094D\u0926\u0947\u0936\u092E\u093E \u092F\u0939\u0940 \u0928\u092E\u094D\u092C\u0930 \u092E\u093E\u0924\u094D\u0930 \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", ". Write only this reference in the message.", "\u0964 \u0938\u0902\u0926\u0947\u0936 \u092E\u0947\u0902 \u0915\u0947\u0935\u0932 \u092F\u0939\u0940 \u0928\u0902\u092C\u0930 \u0932\u093F\u0916\u0947\u0902\u0964")));
-      } else if (r2 === "other") {
-        s1.append(L("PayPal \u092E\u093E ", "Pay ", "PayPal \u092A\u0930 "));
-        s1.append(el2("strong", null, priceText(r2, kind)));
-        s1.append(L(' \u092A\u0920\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D\u0964 "Add a note" \u092E\u093E \u092F\u094B \u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930 \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D: ', ' with PayPal. In "Add a note", write this order number: ', ' \u092D\u0947\u091C\u0947\u0902\u0964 "Add a note" \u092E\u0947\u0902 \u092F\u0939 \u0911\u0930\u094D\u0921\u0930 \u0928\u0902\u092C\u0930 \u0932\u093F\u0916\u0947\u0902: '));
-        s1.append(el2("code", "pj-order-no", order));
-        const pay = el2("a", "pj-pay", L("PayPal \u092C\u093E\u091F \u0924\u093F\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D", "Pay with PayPal", "PayPal \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0930\u0947\u0902"));
-        pay.href = PAYPAL;
-        pay.target = "_blank";
-        pay.rel = "noopener";
-        s1.append(el2("br"), pay);
-      } else {
-        const how = r2 === "np" ? L("eSewa, Khalti \u0935\u093E \u092C\u0948\u0902\u0915", "eSewa, Khalti or bank transfer", "eSewa, Khalti \u092F\u093E \u092C\u0948\u0902\u0915") : L("UPI \u0935\u093E \u092C\u0948\u0902\u0915", "UPI or bank transfer", "UPI \u092F\u093E \u092C\u0948\u0902\u0915");
-        s1.append(L("\u092E\u0942\u0932\u094D\u092F ", "The price is ", "\u092E\u0942\u0932\u094D\u092F "));
-        s1.append(el2("strong", null, priceText(r2, kind)));
-        s1.append(L("\u0964 " + how + "\u092C\u093E\u091F \u0924\u093F\u0930\u094D\u0928\u0947 \u0935\u093F\u0935\u0930\u0923\u0915\u093E \u0932\u093E\u0917\u093F \u092F\u094B \u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930\u0938\u0939\u093F\u0924 \u0907\u092E\u0947\u0932 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D: ", ". Email us with this order number for " + how + " payment details: ", "\u0964 " + how + " \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0947 \u0935\u093F\u0935\u0930\u0923 \u0915\u0947 \u0932\u093F\u090F \u092F\u0939 \u0911\u0930\u094D\u0921\u0930 \u0928\u0902\u092C\u0930 \u0932\u093F\u0916\u0915\u0930 \u0908\u092E\u0947\u0932 \u0915\u0930\u0947\u0902: "));
-        s1.append(el2("code", "pj-order-no", order));
-        if (r2 === "in") {
-          const cad = kind === "varsha" ? ["\u0967\u0967", "11"] : ["\u096E", "8"];
-          const pp = el2("p");
-          pp.append(L("\u092D\u093E\u0930\u0924\u092C\u093E\u091F PayPal \u092A\u0928\u093F \u091A\u0932\u094D\u091B: \u0915\u0930\u093F\u092C CA$" + cad[0] + ' \u092A\u0920\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D \u0930 "Add a note" \u092E\u093E \u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930 \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964', "PayPal also works from India: send about CA$" + cad[1] + ' and write the order number in "Add a note".', "\u092D\u093E\u0930\u0924 \u0938\u0947 PayPal \u092D\u0940 \u091A\u0932\u0924\u093E \u0939\u0948: \u0932\u0917\u092D\u0917 CA$" + cad[1] + ' \u092D\u0947\u091C\u0947\u0902 \u0914\u0930 "Add a note" \u092E\u0947\u0902 \u0911\u0930\u094D\u0921\u0930 \u0928\u0902\u092C\u0930 \u0932\u093F\u0916\u0947\u0902\u0964'));
-          const pay = el2("a", "pj-pay", L("PayPal \u092C\u093E\u091F \u0924\u093F\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D", "Pay with PayPal", "PayPal \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0930\u0947\u0902"));
-          pay.href = PAYPAL;
-          pay.target = "_blank";
-          pay.rel = "noopener";
-          pp.append(el2("br"), pay);
-          s1.append(pp, el2("p", "pj-note-small", L("\u0935\u093E \u092C\u0948\u0902\u0915\u092C\u093E\u091F \u0924\u093F\u0930\u094D\u0928:", "Or to pay by bank:", "\u092F\u093E \u092C\u0948\u0902\u0915 \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0947 \u0932\u093F\u090F:")));
-        }
-        const mail = el2("a", "pj-pay", L("\u0907\u092E\u0947\u0932 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D", "Email", "\u0908\u092E\u0947\u0932 \u0915\u0930\u0947\u0902"));
-        mail.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(P.subject() + order);
-        s1.append(el2("br"), mail, el2("span", "pj-note-small", " " + EMAIL));
-        if (BANK_DETAILS && r2 === "np") {
-          s1.append(el2("p", null, L("\u0935\u093E \u0938\u093F\u0927\u0948 \u092F\u094B \u0916\u093E\u0924\u093E\u092E\u093E \u0924\u093F\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D, \u0930 \u0930\u0938\u093F\u0926\u0915\u094B \u092B\u094B\u091F\u094B \u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930\u0938\u0939\u093F\u0924 \u0907\u092E\u0947\u0932 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D:", "Or pay straight into this account and email a photo of the receipt with the order number:", "\u092F\u093E \u0938\u0940\u0927\u0947 \u0907\u0938 \u0916\u093E\u0924\u0947 \u092E\u0947\u0902 \u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0930\u0947\u0902 \u0914\u0930 \u0930\u0938\u0940\u0926 \u0915\u0940 \u092B\u093C\u094B\u091F\u094B \u0911\u0930\u094D\u0921\u0930 \u0928\u0902\u092C\u0930 \u0915\u0947 \u0938\u093E\u0925 \u0908\u092E\u0947\u0932 \u0915\u0930\u0947\u0902:")), el2("pre", "pj-bank", BANK_DETAILS));
-        }
-      }
-      const s2 = el2("li", null, L("\u092D\u0941\u0915\u094D\u0924\u093E\u0928\u0940\u092A\u091B\u093F " + EMAIL + " \u092C\u093E\u091F \u0905\u0928\u0932\u0915 \u0915\u094B\u0921 \u0907\u092E\u0947\u0932\u092E\u093E \u0906\u0909\u0901\u091B (\u092A\u094D\u0930\u093E\u092F\u0903 \u0968\u096A \u0918\u0923\u094D\u091F\u093E\u092D\u093F\u0924\u094D\u0930)\u0964 \u0906\u092B\u094D\u0928\u094B \u0907\u092E\u0947\u0932 PayPal \u092E\u093E \u092D\u090F\u0915\u0948 \u0930\u093E\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "After payment, an unlock code arrives by email from " + EMAIL + " (usually within 24 hours), sent to the email on your PayPal account.", "\u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0947 \u092C\u093E\u0926 " + EMAIL + " \u0938\u0947 \u0905\u0928\u0932\u0949\u0915 \u0915\u094B\u0921 \u0908\u092E\u0947\u0932 \u092A\u0930 \u0906\u0924\u093E \u0939\u0948 (\u092A\u094D\u0930\u093E\u092F\u0903 24 \u0918\u0902\u091F\u0947 \u092E\u0947\u0902), \u0906\u092A\u0915\u0947 PayPal \u0935\u093E\u0932\u0947 \u0908\u092E\u0947\u0932 \u092A\u0930\u0964"));
+        return a2;
+      };
+      const cad = r2 === "in" ? kind === "varsha" ? L("\u0915\u0930\u093F\u092C CA$\u0967\u0967", "about CA$11", "\u0932\u0917\u092D\u0917 CA$11") : L("\u0915\u0930\u093F\u092C CA$\u096E", "about CA$8", "\u0932\u0917\u092D\u0917 CA$8") : priceText(r2, kind);
+      const card = (by) => {
+        const href = hosted && payLink(by, kind, ref);
+        return href && [L("\u0915\u093E\u0930\u094D\u0921, Apple Pay \u0935\u093E Google Pay", "Card, Apple Pay or Google Pay", "\u0915\u093E\u0930\u094D\u0921, Apple Pay \u092F\u093E Google Pay"), link(href, L("\u0915\u093E\u0930\u094D\u0921\u092C\u093E\u091F \u0924\u093F\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D", "Pay by card", "\u0915\u093E\u0930\u094D\u0921 \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0930\u0947\u0902"))];
+      };
+      const WAYS = {
+        bank: () => [
+          L("\u092C\u0948\u0902\u0915 \u091F\u094D\u0930\u093E\u0928\u094D\u0938\u092B\u0930", "Bank transfer", "\u092C\u0948\u0902\u0915 \u091F\u094D\u0930\u093E\u0902\u0938\u092B\u093C\u0930"),
+          el2("p", null, L("\u0906\u092B\u094D\u0928\u094B \u092C\u0948\u0902\u0915\u0915\u094B \u090F\u092A\u092C\u093E\u091F \u092F\u094B \u0916\u093E\u0924\u093E\u092E\u093E \u092A\u0920\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D\u0964 \u0915\u0948\u092B\u093F\u092F\u0924\u092E\u093E \u092E\u093E\u0925\u093F\u0915\u094B \u0928\u092E\u094D\u092C\u0930 \u092E\u093E\u0924\u094D\u0930 \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "Send it to this account from your bank's app. In the remarks, write only the number above.", "\u0905\u092A\u0928\u0947 \u092C\u0948\u0902\u0915 \u0915\u0947 \u0910\u092A \u0938\u0947 \u0907\u0938 \u0916\u093E\u0924\u0947 \u092E\u0947\u0902 \u092D\u0947\u091C\u0947\u0902\u0964 \u091F\u093F\u092A\u094D\u092A\u0923\u0940 \u092E\u0947\u0902 \u0915\u0947\u0935\u0932 \u090A\u092A\u0930 \u0915\u093E \u0928\u0902\u092C\u0930 \u0932\u093F\u0916\u0947\u0902\u0964")),
+          el2("pre", "pj-bank", BANK_DETAILS),
+          el2("p", null, L("\u0924\u094D\u092F\u0938\u092A\u091B\u093F \u0930\u0938\u093F\u0926\u0915\u094B \u092B\u094B\u091F\u094B \u0907\u092E\u0947\u0932 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964 \u0915\u094B\u0921 \u0924\u094D\u092F\u0939\u0940 \u0907\u092E\u0947\u0932\u092E\u093E \u0906\u0909\u0901\u091B\u0964", "Then email a photo of the receipt. The code comes back to that email.", "\u092B\u093F\u0930 \u0930\u0938\u0940\u0926 \u0915\u0940 \u092B\u093C\u094B\u091F\u094B \u0908\u092E\u0947\u0932 \u0915\u0930\u0947\u0902\u0964 \u0915\u094B\u0921 \u0909\u0938\u0940 \u0908\u092E\u0947\u0932 \u092A\u0930 \u0906\u090F\u0917\u093E\u0964")),
+          link("mailto:" + EMAIL + "?subject=" + encodeURIComponent(P.subject() + order), L("\u0930\u0938\u093F\u0926 \u0907\u092E\u0947\u0932 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D", "Email the receipt", "\u0930\u0938\u0940\u0926 \u0908\u092E\u0947\u0932 \u0915\u0930\u0947\u0902"))
+        ],
+        interac: () => CHECKOUT.interac && [
+          "Interac e-Transfer",
+          el2("p", null, L("\u0906\u092B\u094D\u0928\u094B \u092C\u0948\u0902\u0915\u0915\u094B \u090F\u092A\u092C\u093E\u091F \u092F\u094B \u0907\u092E\u0947\u0932\u092E\u093E \u092A\u0920\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D:", "Send it from your bank's app to this email:", "\u0905\u092A\u0928\u0947 \u092C\u0948\u0902\u0915 \u0915\u0947 \u0910\u092A \u0938\u0947 \u0907\u0938 \u0908\u092E\u0947\u0932 \u092A\u0930 \u092D\u0947\u091C\u0947\u0902:")),
+          el2("pre", "pj-bank", CHECKOUT.interac),
+          el2("p", null, L("\u0938\u0928\u094D\u0926\u0947\u0936\u092E\u093E \u092E\u093E\u0925\u093F\u0915\u094B \u0928\u092E\u094D\u092C\u0930 \u0930 \u0915\u094B\u0921 \u092A\u0920\u093E\u0909\u0928\u0947 \u0907\u092E\u0947\u0932 \u092E\u093E\u0924\u094D\u0930 \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "In the message, write only the number above and the email where you want the code.", "\u0938\u0902\u0926\u0947\u0936 \u092E\u0947\u0902 \u0915\u0947\u0935\u0932 \u090A\u092A\u0930 \u0915\u093E \u0928\u0902\u092C\u0930 \u0914\u0930 \u0935\u0939 \u0908\u092E\u0947\u0932 \u0932\u093F\u0916\u0947\u0902 \u091C\u093F\u0938 \u092A\u0930 \u0915\u094B\u0921 \u091A\u093E\u0939\u093F\u090F\u0964"))
+        ],
+        stripe: () => card("stripe"),
+        stripeIndia: () => card("stripeIndia"),
+        paypal: () => ["PayPal", el2("p", null, L(cad + ' \u092A\u0920\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D\u0964 "Add a note" \u092E\u093E \u092E\u093E\u0925\u093F\u0915\u094B \u0928\u092E\u094D\u092C\u0930 \u092E\u093E\u0924\u094D\u0930 \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964', "Send " + cad + '. In "Add a note", write only the number above.', cad + ' \u092D\u0947\u091C\u0947\u0902\u0964 "Add a note" \u092E\u0947\u0902 \u0915\u0947\u0935\u0932 \u090A\u092A\u0930 \u0915\u093E \u0928\u0902\u092C\u0930 \u0932\u093F\u0916\u0947\u0902\u0964')), link(hosted && r2 === "other" && payLink("paypal", kind, ref) || PAYPAL, L("PayPal \u092C\u093E\u091F \u0924\u093F\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D", "Pay with PayPal", "PayPal \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0930\u0947\u0902"))]
+      };
+      s1.append(L("\u092E\u0942\u0932\u094D\u092F ", "The price is ", "\u092E\u0942\u0932\u094D\u092F "), el2("strong", null, priceText(r2, kind)), ref ? L("\u0964 \u0924\u092A\u093E\u0908\u0902\u0915\u094B \u092D\u0941\u0915\u094D\u0924\u093E\u0928\u0940 \u0928\u092E\u094D\u092C\u0930: ", ". Your payment reference: ", "\u0964 \u0906\u092A\u0915\u093E \u092D\u0941\u0917\u0924\u093E\u0928 \u0928\u0902\u092C\u0930: ") : L("\u0964 \u0924\u092A\u093E\u0908\u0902\u0915\u094B \u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930: ", ". Your order number: ", "\u0964 \u0906\u092A\u0915\u093E \u0911\u0930\u094D\u0921\u0930 \u0928\u0902\u092C\u0930: "), no());
+      const ways = PRIORITY[from].map((k) => WAYS[k]()).filter(Boolean);
+      ways.forEach((w, i2) => {
+        const box = el2("div", "pj-way");
+        box.append(el2("p", "pj-way-name", (ways.length > 1 ? nep2(i2 + 1) + ". " : "") + w[0]), ...w.slice(1));
+        s1.append(box);
+      });
+      s1.append(el2("p", "pj-note-small", L("\u092D\u0941\u0915\u094D\u0924\u093E\u0928\u0940\u0938\u0901\u0917 \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923 \u0935\u093E \u092A\u094D\u0930\u0936\u094D\u0928 \u0915\u0939\u093F\u0932\u094D\u092F\u0948 \u0928\u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "Never write birth details or questions with a payment.", "\u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0947 \u0938\u093E\u0925 \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923 \u092F\u093E \u092A\u094D\u0930\u0936\u094D\u0928 \u0915\u092D\u0940 \u0928 \u0932\u093F\u0916\u0947\u0902\u0964")));
+      const s2 = el2("li", null, r2 === "np" ? L("\u092D\u0941\u0915\u094D\u0924\u093E\u0928\u0940 \u091C\u093E\u0901\u091A\u0947\u092A\u091B\u093F " + EMAIL + " \u092C\u093E\u091F \u0905\u0928\u0932\u0915 \u0915\u094B\u0921 \u0907\u092E\u0947\u0932\u092E\u093E \u0906\u0909\u0901\u091B (\u092A\u094D\u0930\u093E\u092F\u0903 \u0968\u096A \u0918\u0923\u094D\u091F\u093E\u092D\u093F\u0924\u094D\u0930)\u0964", "Once the payment is checked, an unlock code arrives by email from " + EMAIL + " (usually within 24 hours).", "\u092D\u0941\u0917\u0924\u093E\u0928 \u091C\u093E\u0901\u091A\u0928\u0947 \u0915\u0947 \u092C\u093E\u0926 " + EMAIL + " \u0938\u0947 \u0905\u0928\u0932\u0949\u0915 \u0915\u094B\u0921 \u0908\u092E\u0947\u0932 \u092A\u0930 \u0906\u0924\u093E \u0939\u0948 (\u092A\u094D\u0930\u093E\u092F\u0903 24 \u0918\u0902\u091F\u0947 \u092E\u0947\u0902)\u0964") : L("\u092D\u0941\u0915\u094D\u0924\u093E\u0928\u0940\u092A\u091B\u093F " + EMAIL + " \u092C\u093E\u091F \u0905\u0928\u0932\u0915 \u0915\u094B\u0921 \u0907\u092E\u0947\u0932\u092E\u093E \u0906\u0909\u0901\u091B (\u092A\u094D\u0930\u093E\u092F\u0903 \u0968\u096A \u0918\u0923\u094D\u091F\u093E\u092D\u093F\u0924\u094D\u0930)\u0964 PayPal \u092C\u093E\u091F \u0924\u093F\u0930\u0947\u092E\u093E \u0915\u094B\u0921 PayPal \u092E\u093E \u092D\u090F\u0915\u094B \u0907\u092E\u0947\u0932\u092E\u0948 \u0906\u0909\u0901\u091B\u0964", "After payment, an unlock code arrives by email from " + EMAIL + " (usually within 24 hours). If you paid with PayPal, it goes to the email on your PayPal account.", "\u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0947 \u092C\u093E\u0926 " + EMAIL + " \u0938\u0947 \u0905\u0928\u0932\u0949\u0915 \u0915\u094B\u0921 \u0908\u092E\u0947\u0932 \u092A\u0930 \u0906\u0924\u093E \u0939\u0948 (\u092A\u094D\u0930\u093E\u092F\u0903 24 \u0918\u0902\u091F\u0947 \u092E\u0947\u0902)\u0964 PayPal \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u093F\u092F\u093E \u0939\u094B \u0924\u094B \u0915\u094B\u0921 PayPal \u0935\u093E\u0932\u0947 \u0908\u092E\u0947\u0932 \u092A\u0930 \u0906\u0924\u093E \u0939\u0948\u0964"));
       const s3 = el2("li");
       s3.append(L("\u0915\u094B\u0921 \u092F\u0939\u093E\u0901 \u0930\u093E\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D:", "Enter the code here:", "\u0915\u094B\u0921 \u092F\u0939\u093E\u0901 \u0921\u093E\u0932\u0947\u0902:"));
       const form2 = el2("form", "pj-unlock");
@@ -10879,15 +10904,15 @@ function initPatrika(E2) {
       form2.onsubmit = async (e3) => {
         e3.preventDefault();
         const typed = input.value.toUpperCase().replace(/[^A-Z0-9]/g, ""), want = (await P.code(order)).replace("-", "");
-        const byRef = typed.startsWith("KK") ? await openByRef(kind, order, typed) : "no";
-        if (typed === want || byRef === "ok") {
+        const opened = typed.startsWith("KK") ? await openByRef(kind, order, typed) : "no";
+        if (typed === want || opened === "ok") {
           remember(order, await P.code(order));
           openOrder(kind);
-        } else if (byRef === "used") msg.textContent = L("\u092F\u094B \u0915\u094B\u0921 \u0905\u0930\u094D\u0915\u094B PDF \u0915\u093E \u0932\u093E\u0917\u093F \u092A\u094D\u0930\u092F\u094B\u0917 \u092D\u0907\u0938\u0915\u094D\u092F\u094B\u0964", "This code has already been used for another PDF.", "\u092F\u0939 \u0915\u094B\u0921 \u0926\u0942\u0938\u0930\u0940 PDF \u0915\u0947 \u0932\u093F\u090F \u0909\u092A\u092F\u094B\u0917 \u0939\u094B \u091A\u0941\u0915\u093E \u0939\u0948\u0964");
-        else msg.textContent = L("\u0915\u094B\u0921 \u092E\u093F\u0932\u0947\u0928\u0964 \u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930 " + order + " \u0915\u094B \u0915\u094B\u0921 \u0939\u094B \u0915\u093F \u091C\u093E\u0901\u091A\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "That code does not match. Check it is the code for order " + order + ".", "\u0915\u094B\u0921 \u0928\u0939\u0940\u0902 \u092E\u093F\u0932\u093E\u0964 \u091C\u093E\u0901\u091A\u0947\u0902 \u0915\u093F \u092F\u0939 \u0911\u0930\u094D\u0921\u0930 " + order + " \u0915\u093E \u0915\u094B\u0921 \u0939\u0948\u0964");
+        } else if (opened === "used") msg.textContent = L("\u092F\u094B \u0915\u094B\u0921 \u0905\u0930\u094D\u0915\u094B PDF \u0915\u093E \u0932\u093E\u0917\u093F \u092A\u094D\u0930\u092F\u094B\u0917 \u092D\u0907\u0938\u0915\u094D\u092F\u094B\u0964", "This code has already been used for another PDF.", "\u092F\u0939 \u0915\u094B\u0921 \u0926\u0942\u0938\u0930\u0940 PDF \u0915\u0947 \u0932\u093F\u090F \u0909\u092A\u092F\u094B\u0917 \u0939\u094B \u091A\u0941\u0915\u093E \u0939\u0948\u0964");
+        else msg.textContent = L("\u0915\u094B\u0921 \u092E\u093F\u0932\u0947\u0928\u0964 \u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930 " + note + " \u0915\u094B \u0915\u094B\u0921 \u0939\u094B \u0915\u093F \u091C\u093E\u0901\u091A\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "That code does not match. Check it is the code for " + note + ".", "\u0915\u094B\u0921 \u0928\u0939\u0940\u0902 \u092E\u093F\u0932\u093E\u0964 \u091C\u093E\u0901\u091A\u0947\u0902 \u0915\u093F \u092F\u0939 " + note + " \u0915\u093E \u0915\u094B\u0921 \u0939\u0948\u0964");
       };
       steps.append(s1, s2, s3);
-      body.append(steps, el2("p", "pj-note-small", P.orderNote()));
+      body.append(steps, el2("p", "pj-note-small", ref ? L("\u092F\u094B \u092D\u0941\u0915\u094D\u0924\u093E\u0928\u0940 \u0928\u092E\u094D\u092C\u0930 \u0938\u0902\u092F\u094B\u0917\u0932\u0947 \u092C\u0928\u0947\u0915\u094B \u0939\u094B, \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923\u092C\u093E\u091F \u0939\u094B\u0907\u0928\u0964 \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923 \u0939\u093E\u092E\u0940\u0915\u0939\u093E\u0901 \u092A\u0920\u093E\u0907\u0901\u0926\u0948\u0928\u0964", "This reference is random. It is not made from the birth details, and those are not sent to us.", "\u092F\u0939 \u092D\u0941\u0917\u0924\u093E\u0928 \u0928\u0902\u092C\u0930 \u092F\u093E\u0926\u0943\u091A\u094D\u091B\u093F\u0915 \u0939\u0948, \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923 \u0938\u0947 \u0928\u0939\u0940\u0902 \u092C\u0928\u093E\u0964 \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923 \u0939\u092E\u0947\u0902 \u0928\u0939\u0940\u0902 \u092D\u0947\u091C\u093E \u091C\u093E\u0924\u093E\u0964") : P.orderNote()));
     }
     const download = el2("button", "pj-download", L("PDF \u092B\u093E\u0907\u0932 \u092C\u0928\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D", "Make the PDF file", "PDF \u092B\u093C\u093E\u0907\u0932 \u092C\u0928\u093E\u090F\u0901"));
     download.type = "button";
@@ -11604,13 +11629,22 @@ function initPostcards(E2) {
       pay.append(e3);
       return e3;
     };
-    if (r2 === "np") {
-      p(L("\u0928\u0947\u092A\u093E\u0932\u092C\u093E\u091F: \u092F\u094B \u0916\u093E\u0924\u093E\u092E\u093E \u0930\u0941 \u0968\u0966\u0966 \u0924\u093F\u0930\u0947\u0930 \u0930\u0938\u093F\u0926\u0915\u094B \u092B\u094B\u091F\u094B \u0930 \u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930 \u0907\u092E\u0947\u0932 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "From Nepal: pay NPR 200 to this account and email a photo of the receipt with the order number.", "\u0928\u0947\u092A\u093E\u0932 \u0938\u0947: \u0907\u0938 \u0916\u093E\u0924\u0947 \u092E\u0947\u0902 \u0928\u0947\u092A\u093E\u0932\u0940 \u0930\u0941 200 \u091C\u092E\u093E \u0915\u0930\u0915\u0947 \u0930\u0938\u0940\u0926 \u0915\u0940 \u092B\u093C\u094B\u091F\u094B \u0914\u0930 \u0911\u0930\u094D\u0921\u0930 \u0928\u0902\u092C\u0930 \u0908\u092E\u0947\u0932 \u0915\u0930\u0947\u0902\u0964"));
+    const bank = (t2) => {
       const pre = document.createElement("pre");
       pre.className = "card-bank";
-      pre.textContent = BANK_DETAILS;
+      pre.textContent = t2;
       pay.append(pre);
+    };
+    if (r2 === "np") {
+      p(L("\u0928\u0947\u092A\u093E\u0932\u092C\u093E\u091F: \u092F\u094B \u0916\u093E\u0924\u093E\u092E\u093E \u0930\u0941 \u0968\u0966\u0966 \u0924\u093F\u0930\u0947\u0930 \u0930\u0938\u093F\u0926\u0915\u094B \u092B\u094B\u091F\u094B \u0930 \u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930 \u0907\u092E\u0947\u0932 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "From Nepal: pay NPR 200 to this account and email a photo of the receipt with the order number.", "\u0928\u0947\u092A\u093E\u0932 \u0938\u0947: \u0907\u0938 \u0916\u093E\u0924\u0947 \u092E\u0947\u0902 \u0928\u0947\u092A\u093E\u0932\u0940 \u0930\u0941 200 \u091C\u092E\u093E \u0915\u0930\u0915\u0947 \u0930\u0938\u0940\u0926 \u0915\u0940 \u092B\u093C\u094B\u091F\u094B \u0914\u0930 \u0911\u0930\u094D\u0921\u0930 \u0928\u0902\u092C\u0930 \u0908\u092E\u0947\u0932 \u0915\u0930\u0947\u0902\u0964"));
+      bank(BANK_DETAILS);
     } else {
+      const interac = payFrom(r2) === "ca" && CHECKOUT.interac;
+      if (interac) {
+        p(L("\u0915\u094D\u092F\u093E\u0928\u093E\u0921\u093E\u092C\u093E\u091F Interac e-Transfer: \u092F\u094B \u0907\u092E\u0947\u0932\u092E\u093E CA$\u096B \u092A\u0920\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D\u0964 \u0938\u0928\u094D\u0926\u0947\u0936\u092E\u093E \u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930 \u0930 \u0915\u094B\u0921 \u092A\u0920\u093E\u0909\u0928\u0947 \u0907\u092E\u0947\u0932 \u092E\u093E\u0924\u094D\u0930 \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "From Canada, Interac e-Transfer: send CA$5 to this email. In the message, write only the order number and the email where you want the code.", "\u0915\u0928\u093E\u0921\u093E \u0938\u0947 Interac e-Transfer: \u0907\u0938 \u0908\u092E\u0947\u0932 \u092A\u0930 CA$5 \u092D\u0947\u091C\u0947\u0902\u0964 \u0938\u0902\u0926\u0947\u0936 \u092E\u0947\u0902 \u0915\u0947\u0935\u0932 \u0911\u0930\u094D\u0921\u0930 \u0928\u0902\u092C\u0930 \u0914\u0930 \u0935\u0939 \u0908\u092E\u0947\u0932 \u0932\u093F\u0916\u0947\u0902 \u091C\u093F\u0938 \u092A\u0930 \u0915\u094B\u0921 \u091A\u093E\u0939\u093F\u090F\u0964"));
+        bank(interac);
+        p(L("\u0935\u093E PayPal \u092C\u093E\u091F:", "Or with PayPal:", "\u092F\u093E PayPal \u0938\u0947:"));
+      }
       const a2 = document.createElement("a");
       a2.className = "feature-btn";
       a2.href = PAYPAL;
@@ -11619,13 +11653,6 @@ function initPostcards(E2) {
       a2.textContent = L("PayPal \u092C\u093E\u091F \u0924\u093F\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D", "Pay with PayPal", "PayPal \u0938\u0947 \u092D\u0941\u0917\u0924\u093E\u0928 \u0915\u0930\u0947\u0902");
       pay.append(a2);
       p(r2 === "in" ? L('\u092D\u093E\u0930\u0924\u092C\u093E\u091F: \u0915\u0930\u093F\u092C CA$\u0969 \u092A\u0920\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D \u0930 "Add a note" \u092E\u093E \u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930 \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964', 'From India: send about CA$3 and write the order number in "Add a note".', '\u092D\u093E\u0930\u0924 \u0938\u0947: \u0932\u0917\u092D\u0917 CA$3 \u092D\u0947\u091C\u0947\u0902 \u0914\u0930 "Add a note" \u092E\u0947\u0902 \u0911\u0930\u094D\u0921\u0930 \u0928\u0902\u092C\u0930 \u0932\u093F\u0916\u0947\u0902\u0964') : L('CA$\u096B \u092A\u0920\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D \u0930 "Add a note" \u092E\u093E \u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930 \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964', 'Send CA$5 and write the order number in "Add a note".', 'CA$5 \u092D\u0947\u091C\u0947\u0902 \u0914\u0930 "Add a note" \u092E\u0947\u0902 \u0911\u0930\u094D\u0921\u0930 \u0928\u0902\u092C\u0930 \u0932\u093F\u0916\u0947\u0902\u0964'));
-      if (r2 === "in") {
-        p(L("\u0935\u093E \u092C\u0948\u0902\u0915\u092C\u093E\u091F \u092D\u093E.\u0930\u0941. \u0967\u096B\u0966 \u0924\u093F\u0930\u094D\u0928:", "Or pay INR 150 by bank:", "\u092F\u093E \u092C\u0948\u0902\u0915 \u0938\u0947 \u20B9150 \u092D\u0947\u091C\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F:"));
-        const pre = document.createElement("pre");
-        pre.className = "card-bank";
-        pre.textContent = BANK_DETAILS;
-        pay.append(pre);
-      }
     }
     const mail = byId2("cardMail");
     mail.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(L("\u0936\u0941\u092D\u0915\u093E\u092E\u0928\u093E \u0915\u093E\u0930\u094D\u0921 \u0905\u0930\u094D\u0921\u0930 ", "Greeting card order ", "\u0936\u0941\u092D\u0915\u093E\u092E\u0928\u093E \u0915\u093E\u0930\u094D\u0921 \u0911\u0930\u094D\u0921\u0930 ") + order);
@@ -11961,7 +11988,7 @@ var nep = num;
 var ascii = (value) => String(value ?? "").trim().replace(/[०-९]/g, (digit) => "\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F".indexOf(digit)).replaceAll("\u2212", "-");
 var mod2 = (n2, d) => (n2 % d + d) % d;
 var ayanNames = { ...names().ayan };
-var APP_VERSION = "2026.12.29-p16";
+var APP_VERSION = "2026.12.29-p17";
 var TESTED_FROM = 1900;
 var TESTED_TO = 2080;
 var rangeCaution = (ad) => {
@@ -13996,7 +14023,7 @@ for (const id of ["generate", "sample", "import"]) document.getElementById(id).d
     <p class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-seva"/></svg> सेवा र मूल्य</p>
     <h2 id="pricesTitle">लोकराज पोख्रेलले आफैँ तयार गर्ने ज्योतिष सेवा</h2>
     <p class="seva-lead">कुण्डली, चिना जाँच, गुण मिलान र नामाक्षर निःशुल्क छन्। विस्तृत जन्मपत्रिका, परामर्श वा उपहार चाहिँदा यहाँबाट लिनुहोस्।</p>
-    <ul class="seva-trust"><li>PDF नेपाली, हिन्दी वा अंग्रेजीमा</li><li data-region-hide="np in">नेपाली लोक्ता कागजमा हातले लेखिने</li><li>जन्म विवरण तपाईंकै फोनमा गणना</li><li data-region-hide="np in">PayPal बाट भुक्तानी</li><li data-region-hide="other in">eSewa, Khalti वा बैंकबाट भुक्तानी</li><li data-region-hide="other np">UPI, बैंक वा PayPal बाट भुक्तानी</li></ul>
+    <ul class="seva-trust"><li>PDF नेपाली, हिन्दी वा अंग्रेजीमा</li><li data-region-hide="np in">नेपाली लोक्ता कागजमा हातले लेखिने</li><li>जन्म विवरण तपाईंकै फोनमा गणना</li><li data-region-hide="np in">PayPal बाट भुक्तानी</li><li data-region-hide="other in">बैंकबाट भुक्तानी</li><li data-region-hide="other np">PayPal बाट भुक्तानी</li></ul>
   </div>
   <div class="region-picker" data-region-picker><span class="region-label">मूल्य देखाउने देश:</span><button type="button" data-region="other">क्यानाडा, अमेरिका र अन्य (CAD)</button><button type="button" data-region="np">नेपाल (रु)</button><button type="button" data-region="in">भारत (₹)</button></div>
   <p class="cad-note" data-region-hide="np in">मूल्य क्यानेडियन डलर (CAD) मा छन्। अमेरिका वा अन्य देशबाट PayPal मा तिर्दा आफ्नै मुद्रामा बदलिन्छ।</p>
@@ -14152,11 +14179,11 @@ for (const id of ["generate", "sample", "import"]) document.getElementById(id).d
 <p class="site-links"><a data-source href="https://github.com/lokpokhrel11/jyotisha-darshan-public" target="_blank" rel="noopener">यही संस्करणको स्रोत कोड</a><span class="sep"> · </span><a href="#licences">इजाजतपत्र र आभार</a></p>
 </section>
 </div>
-<section class="panel licences" id="licences"><h2>Licence and source code</h2><p>Kundali Kaksha (कुण्डली कक्ष), version 2026.12.29-p16. Copyright © 2026 Lok Raj Pokhrel.</p>
+<section class="panel licences" id="licences"><h2>Licence and source code</h2><p>Kundali Kaksha (कुण्डली कक्ष), version 2026.12.29-p17. Copyright © 2026 Lok Raj Pokhrel.</p>
 <p>This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.</p>
 <p>It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>
 <h3>Source code</h3>
-<ul><li>Source of this version: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/tree/kundali-2026.12.29-p16" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/tree/kundali-2026.12.29-p16</a></li><li>Build instructions: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.29-p16/kundali/SOURCE.md" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.29-p16/kundali/SOURCE.md</a></li><li>What is licensed: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.29-p16/LICENSE.md" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.29-p16/LICENSE.md</a></li></ul>
+<ul><li>Source of this version: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/tree/kundali-2026.12.29-p17" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/tree/kundali-2026.12.29-p17</a></li><li>Build instructions: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.29-p17/kundali/SOURCE.md" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.29-p17/kundali/SOURCE.md</a></li><li>What is licensed: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.29-p17/LICENSE.md" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.29-p17/LICENSE.md</a></li></ul>
 <p>The licence covers the software only. The course, articles, books, consultation reports, product photographs, names, marks, signature and seal are © Lok Raj Pokhrel, all rights reserved. LICENSE.md in the source lists them.</p>
 <h3>Work by other people</h3>
 <ul>

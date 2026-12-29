@@ -3,7 +3,7 @@
 // (Gaṇeśa cover, Jaini headings, maroon and gold border). Built on demand and printed with the browser's
 // print dialog, or turned into a PDF file by pdf-file.js. Nothing is calculated here that the app does not
 // already show: every value comes from the last display() through getPatrika().
-import {CHECKOUT, payLink, refFor, refState, useRef} from './checkout.js';
+import {CHECKOUT, PRIORITY, payFrom, payLink, refFor, refState, setPayFrom, useRef} from './checkout.js';
 import {pdfFile} from './pdf-file.js';
 import {L, lang, names} from './i18n.js';
 import {mahadashas, DASHA_ORDER, DASHA_YEARS, runningIndex, todayLocal} from './milan-calc.js';
@@ -616,7 +616,7 @@ export function initPatrika(E) {
   // unlocks the download for that chart on this device.
   const PAYPAL = 'https://www.paypal.com/qrcodes/managed/076045b8-ec3f-4296-ba52-5d5ab527da40';
   const EMAIL = 'lokpokhrel11@yahoo.com';
-  // Nepal bank details for buyers in Nepal and India (account name, bank, account number, branch). Empty = ask by email.
+  // Bank details for buyers in Nepal only, from one Nepali bank to another.
   const BANK_DETAILS = 'Everest Bank (एभरेष्ट बैंक)\nखाताको नाम / Account name: LOK RAJ POKHREL\nखाता नं. / Account no.: 08900501202675\nSWIFT: EVBLNPKA';
   const KEY = 'kundali-patrika-unlocked';
   // Region: Nepal and India pay a local price for the PDF only (no mailed scrolls there yet).
@@ -941,8 +941,9 @@ export function initPatrika(E) {
     const intro = el('p', null, P.intro());
     const body = el('div', 'pj-order');
     const where = el('label', 'pj-region'); where.append(L('तपाईं कहाँबाट तिर्दै हुनुहुन्छ? ', 'Where are you paying from? ', 'आप कहाँ से भुगतान कर रहे हैं? '));
-    const sel = el('select'); for (const [v, t] of [['np', L('नेपाल', 'Nepal', 'नेपाल')], ['in', L('भारत', 'India', 'भारत')], ['other', L('अन्य देश', 'Other countries', 'अन्य देश')]]) { const o = el('option', null, t + ' (' + priceText(v, kind) + ')'); o.value = v; sel.append(o); }
-    sel.value = region(); sel.onchange = () => { setRegion(sel.value); openOrder(kind); };
+    const from = payFrom(region());
+    const sel = el('select'); for (const [v, t] of [['np', L('नेपाल', 'Nepal', 'नेपाल')], ['in', L('भारत', 'India', 'भारत')], ['ca', L('क्यानाडा', 'Canada', 'कनाडा')], ['other', L('अन्य देश', 'Other countries', 'अन्य देश')]]) { const o = el('option', null, t + ' (' + priceText(v, kind) + ')'); o.value = v; sel.append(o); }
+    sel.value = from; sel.onchange = () => { const v = sel.value; if (v === 'ca' || v === 'other') setPayFrom(v); setRegion(v === 'ca' ? 'other' : v); openOrder(kind); };
     where.append(sel);
     if (!ok && !spend) body.append(where);
     if (ok) {
@@ -957,33 +958,28 @@ export function initPatrika(E) {
       const steps = el('ol', 'pj-steps');
       const r = region();
       const s1 = el('li');
-      if (r === 'other' && CHECKOUT.live) {
-        const ref = refFor(order), card = payLink('stripe', kind, ref), wallet = payLink('paypal', kind, ref);
-        s1.append(L('मूल्य ', 'The price is ', 'मूल्य ')); s1.append(el('strong', null, priceText(r, kind))); s1.append(L('। तपाईंको भुक्तानी नम्बर: ', '. Your payment reference: ', '। आपका भुगतान नंबर: '), el('strong', 'pj-ref', ref));
-        for (const [href, text] of [[card, L('कार्डबाट तिर्नुहोस्', 'Pay by card', 'कार्ड से भुगतान करें')], [wallet, L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें')]]) if (href) { const a = el('a', 'pj-pay', text); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.referrerPolicy = 'no-referrer'; s1.append(el('br'), a); }
-        s1.append(el('p', 'pj-note-small', L('PayPal मा यो नम्बर नोटमा लेख्नुहोस्। जन्म विवरण वा प्रश्न कहिल्यै नलेख्नुहोस्।', 'With PayPal, write this reference in the note. Never write birth details or questions there.', 'PayPal में यह नंबर नोट में लिखें। जन्म विवरण या प्रश्न कभी न लिखें।')));
-        if (CHECKOUT.interac) s1.append(el('p', 'pj-note-small', L('क्यानाडाबाट Interac e-Transfer: ', 'From Canada, Interac e-Transfer: ', 'कनाडा से Interac e-Transfer: ') + CHECKOUT.interac + L('। सन्देशमा यही नम्बर मात्र लेख्नुहोस्।', '. Write only this reference in the message.', '। संदेश में केवल यही नंबर लिखें।')));
-      } else if (r === 'other') {
-        s1.append(L('PayPal मा ', 'Pay ', 'PayPal पर ')); s1.append(el('strong', null, priceText(r, kind))); s1.append(L(' पठाउनुहोस्। "Add a note" मा यो अर्डर नम्बर लेख्नुहोस्: ', ' with PayPal. In "Add a note", write this order number: ', ' भेजें। "Add a note" में यह ऑर्डर नंबर लिखें: ')); s1.append(el('code', 'pj-order-no', order));
-        const pay = el('a', 'pj-pay', L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें')); pay.href = PAYPAL; pay.target = '_blank'; pay.rel = 'noopener';
-        s1.append(el('br'), pay);
-      } else {
-        const how = r === 'np' ? L('eSewa, Khalti वा बैंक', 'eSewa, Khalti or bank transfer', 'eSewa, Khalti या बैंक') : L('UPI वा बैंक', 'UPI or bank transfer', 'UPI या बैंक');
-        s1.append(L('मूल्य ', 'The price is ', 'मूल्य ')); s1.append(el('strong', null, priceText(r, kind))); s1.append(L('। ' + how + 'बाट तिर्ने विवरणका लागि यो अर्डर नम्बरसहित इमेल गर्नुहोस्: ', '. Email us with this order number for ' + how + ' payment details: ', '। ' + how + ' से भुगतान के विवरण के लिए यह ऑर्डर नंबर लिखकर ईमेल करें: ')); s1.append(el('code', 'pj-order-no', order));
-        if (r === 'in') {
-          // PayPal accepts cross-border payments from India; INR 500 is about CA$8.
-          const cad = kind === 'varsha' ? ['११', '11'] : ['८', '8'];
-          const pp = el('p'); pp.append(L('भारतबाट PayPal पनि चल्छ: करिब CA$' + cad[0] + ' पठाउनुहोस् र "Add a note" मा अर्डर नम्बर लेख्नुहोस्।', 'PayPal also works from India: send about CA$' + cad[1] + ' and write the order number in "Add a note".', 'भारत से PayPal भी चलता है: लगभग CA$' + cad[1] + ' भेजें और "Add a note" में ऑर्डर नंबर लिखें।'));
-          const pay = el('a', 'pj-pay', L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें')); pay.href = PAYPAL; pay.target = '_blank'; pay.rel = 'noopener';
-          pp.append(el('br'), pay); s1.append(pp, el('p', 'pj-note-small', L('वा बैंकबाट तिर्न:', 'Or to pay by bank:', 'या बैंक से भुगतान के लिए:')));
-        }
-        const mail = el('a', 'pj-pay', L('इमेल गर्नुहोस्', 'Email', 'ईमेल करें')); mail.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(P.subject() + order); 
-        s1.append(el('br'), mail, el('span', 'pj-note-small', ' ' + EMAIL));
-        if (BANK_DETAILS && r === 'np') {
-          s1.append(el('p', null, L('वा सिधै यो खातामा तिर्नुहोस्, र रसिदको फोटो अर्डर नम्बरसहित इमेल गर्नुहोस्:', 'Or pay straight into this account and email a photo of the receipt with the order number:', 'या सीधे इस खाते में भुगतान करें और रसीद की फ़ोटो ऑर्डर नंबर के साथ ईमेल करें:')), el('pre', 'pj-bank', BANK_DETAILS));
-        }
-      }
-      const s2 = el('li', null, L('भुक्तानीपछि ' + EMAIL + ' बाट अनलक कोड इमेलमा आउँछ (प्रायः २४ घण्टाभित्र)। आफ्नो इमेल PayPal मा भएकै राख्नुहोस्।', 'After payment, an unlock code arrives by email from ' + EMAIL + ' (usually within 24 hours), sent to the email on your PayPal account.', 'भुगतान के बाद ' + EMAIL + ' से अनलॉक कोड ईमेल पर आता है (प्रायः 24 घंटे में), आपके PayPal वाले ईमेल पर।'));
+      // A random reference is used wherever a new way to pay is on; otherwise the order number, as before.
+      const hosted = CHECKOUT.live && r !== 'np', byRef = hosted || (from === 'ca' && !!CHECKOUT.interac);
+      const ref = byRef ? refFor(order) : null, note = ref || order, no = () => el(ref ? 'strong' : 'code', ref ? 'pj-ref' : 'pj-order-no', note);
+      const link = (href, text) => { const a = el('a', 'pj-pay', text); a.href = href; if (/^https/.test(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; a.referrerPolicy = 'no-referrer'; } return a; };
+      const cad = r === 'in' ? (kind === 'varsha' ? L('करिब CA$११', 'about CA$11', 'लगभग CA$11') : L('करिब CA$८', 'about CA$8', 'लगभग CA$8')) : priceText(r, kind);
+      const card = by => { const href = hosted && payLink(by, kind, ref); return href && [L('कार्ड, Apple Pay वा Google Pay', 'Card, Apple Pay or Google Pay', 'कार्ड, Apple Pay या Google Pay'), link(href, L('कार्डबाट तिर्नुहोस्', 'Pay by card', 'कार्ड से भुगतान करें'))]; };
+      const WAYS = {
+        bank: () => [L('बैंक ट्रान्सफर', 'Bank transfer', 'बैंक ट्रांसफ़र'),
+          el('p', null, L('आफ्नो बैंकको एपबाट यो खातामा पठाउनुहोस्। कैफियतमा माथिको नम्बर मात्र लेख्नुहोस्।', 'Send it to this account from your bank\'s app. In the remarks, write only the number above.', 'अपने बैंक के ऐप से इस खाते में भेजें। टिप्पणी में केवल ऊपर का नंबर लिखें।')), el('pre', 'pj-bank', BANK_DETAILS),
+          el('p', null, L('त्यसपछि रसिदको फोटो इमेल गर्नुहोस्। कोड त्यही इमेलमा आउँछ।', 'Then email a photo of the receipt. The code comes back to that email.', 'फिर रसीद की फ़ोटो ईमेल करें। कोड उसी ईमेल पर आएगा।')), link('mailto:' + EMAIL + '?subject=' + encodeURIComponent(P.subject() + order), L('रसिद इमेल गर्नुहोस्', 'Email the receipt', 'रसीद ईमेल करें'))],
+        interac: () => CHECKOUT.interac && ['Interac e-Transfer',
+          el('p', null, L('आफ्नो बैंकको एपबाट यो इमेलमा पठाउनुहोस्:', 'Send it from your bank\'s app to this email:', 'अपने बैंक के ऐप से इस ईमेल पर भेजें:')), el('pre', 'pj-bank', CHECKOUT.interac),
+          el('p', null, L('सन्देशमा माथिको नम्बर र कोड पठाउने इमेल मात्र लेख्नुहोस्।', 'In the message, write only the number above and the email where you want the code.', 'संदेश में केवल ऊपर का नंबर और वह ईमेल लिखें जिस पर कोड चाहिए।'))],
+        stripe: () => card('stripe'), stripeIndia: () => card('stripeIndia'),
+        paypal: () => ['PayPal', el('p', null, L(cad + ' पठाउनुहोस्। "Add a note" मा माथिको नम्बर मात्र लेख्नुहोस्।', 'Send ' + cad + '. In "Add a note", write only the number above.', cad + ' भेजें। "Add a note" में केवल ऊपर का नंबर लिखें।')), link((hosted && r === 'other' && payLink('paypal', kind, ref)) || PAYPAL, L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें'))]
+      };
+      s1.append(L('मूल्य ', 'The price is ', 'मूल्य '), el('strong', null, priceText(r, kind)), ref ? L('। तपाईंको भुक्तानी नम्बर: ', '. Your payment reference: ', '। आपका भुगतान नंबर: ') : L('। तपाईंको अर्डर नम्बर: ', '. Your order number: ', '। आपका ऑर्डर नंबर: '), no());
+      const ways = PRIORITY[from].map(k => WAYS[k]()).filter(Boolean);
+      ways.forEach((w, i) => { const box = el('div', 'pj-way'); box.append(el('p', 'pj-way-name', (ways.length > 1 ? nep(i + 1) + '. ' : '') + w[0]), ...w.slice(1)); s1.append(box); });
+      s1.append(el('p', 'pj-note-small', L('भुक्तानीसँग जन्म विवरण वा प्रश्न कहिल्यै नलेख्नुहोस्।', 'Never write birth details or questions with a payment.', 'भुगतान के साथ जन्म विवरण या प्रश्न कभी न लिखें।')));
+      const s2 = el('li', null, r === 'np' ? L('भुक्तानी जाँचेपछि ' + EMAIL + ' बाट अनलक कोड इमेलमा आउँछ (प्रायः २४ घण्टाभित्र)।', 'Once the payment is checked, an unlock code arrives by email from ' + EMAIL + ' (usually within 24 hours).', 'भुगतान जाँचने के बाद ' + EMAIL + ' से अनलॉक कोड ईमेल पर आता है (प्रायः 24 घंटे में)।')
+        : L('भुक्तानीपछि ' + EMAIL + ' बाट अनलक कोड इमेलमा आउँछ (प्रायः २४ घण्टाभित्र)। PayPal बाट तिरेमा कोड PayPal मा भएको इमेलमै आउँछ।', 'After payment, an unlock code arrives by email from ' + EMAIL + ' (usually within 24 hours). If you paid with PayPal, it goes to the email on your PayPal account.', 'भुगतान के बाद ' + EMAIL + ' से अनलॉक कोड ईमेल पर आता है (प्रायः 24 घंटे में)। PayPal से भुगतान किया हो तो कोड PayPal वाले ईमेल पर आता है।'));
       const s3 = el('li'); s3.append(L('कोड यहाँ राख्नुहोस्:', 'Enter the code here:', 'कोड यहाँ डालें:'));
       const form = el('form', 'pj-unlock'); const input = el('input'); input.name = 'code'; input.placeholder = 'XXXX-XXXX'; input.autocomplete = 'off'; input.setAttribute('aria-label', L('अनलक कोड', 'Unlock code', 'अनलॉक कोड'));
       const go = el('button', null, L('खोल्नुहोस्', 'Unlock', 'खोलें')); go.type = 'submit';
@@ -992,13 +988,13 @@ export function initPatrika(E) {
       form.onsubmit = async e => {
         e.preventDefault();
         const typed = input.value.toUpperCase().replace(/[^A-Z0-9]/g, ''), want = (await P.code(order)).replace('-', '');
-        const byRef = typed.startsWith('KK') ? await openByRef(kind, order, typed) : 'no';
-        if (typed === want || byRef === 'ok') { remember(order, await P.code(order)); openOrder(kind); }
-        else if (byRef === 'used') msg.textContent = L('यो कोड अर्को PDF का लागि प्रयोग भइसक्यो।', 'This code has already been used for another PDF.', 'यह कोड दूसरी PDF के लिए उपयोग हो चुका है।');
-        else msg.textContent = L('कोड मिलेन। अर्डर नम्बर ' + order + ' को कोड हो कि जाँच्नुहोस्।', 'That code does not match. Check it is the code for order ' + order + '.', 'कोड नहीं मिला। जाँचें कि यह ऑर्डर ' + order + ' का कोड है।');
+        const opened = typed.startsWith('KK') ? await openByRef(kind, order, typed) : 'no';
+        if (typed === want || opened === 'ok') { remember(order, await P.code(order)); openOrder(kind); }
+        else if (opened === 'used') msg.textContent = L('यो कोड अर्को PDF का लागि प्रयोग भइसक्यो।', 'This code has already been used for another PDF.', 'यह कोड दूसरी PDF के लिए उपयोग हो चुका है।');
+        else msg.textContent = L('कोड मिलेन। अर्डर नम्बर ' + note + ' को कोड हो कि जाँच्नुहोस्।', 'That code does not match. Check it is the code for ' + note + '.', 'कोड नहीं मिला। जाँचें कि यह ' + note + ' का कोड है।');
       };
       steps.append(s1, s2, s3);
-      body.append(steps, el('p', 'pj-note-small', P.orderNote()));
+      body.append(steps, el('p', 'pj-note-small', ref ? L('यो भुक्तानी नम्बर संयोगले बनेको हो, जन्म विवरणबाट होइन। जन्म विवरण हामीकहाँ पठाइँदैन।', 'This reference is random. It is not made from the birth details, and those are not sent to us.', 'यह भुगतान नंबर यादृच्छिक है, जन्म विवरण से नहीं बना। जन्म विवरण हमें नहीं भेजा जाता।') : P.orderNote()));
     }
     const download = el('button', 'pj-download', L('PDF फाइल बनाउनुहोस्', 'Make the PDF file', 'PDF फ़ाइल बनाएँ')); download.type = 'button'; download.disabled = !ok;
     const files = el('div', 'pj-files'), told = el('p', 'pj-msg'); told.setAttribute('role', 'status');
