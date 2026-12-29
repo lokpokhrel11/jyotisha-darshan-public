@@ -111,6 +111,12 @@ export function todayLocal() {
   return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
 }
 
+// Which period is running: from its start, included, to its end, not included. -1 before birth and after the last one.
+// Every place that says "current" or "running" asks here.
+export function runningIndex(list, now = Date.now()) {
+  return list.findIndex(p => p.start <= now && now < p.end);
+}
+
 // birthMs is the true moment of birth (UTC), so every end is a true moment and can be compared with now.
 // Viṃśottarī mahādaśā sequence from birth: lord order Ketu, Venus, Sun, Moon, Mars, Rāhu, Jupiter, Saturn, Mercury.
 export const DASHA_ORDER = [8,5,0,1,2,7,4,6,3], DASHA_YEARS = [7,20,6,10,7,18,16,19,17];

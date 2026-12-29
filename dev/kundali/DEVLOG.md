@@ -189,3 +189,8 @@ Branch `prelaunch-audit`, not deployed. The audits looked at p10; 447 births and
 - Why the older tests missed the daśā dates: the reference checks allowed 1.5 days. `tests/audit/` allows none.
 - `tests/audit/make_fixture.py` builds the 447 births from the auditors' two tables. Their written report arrived damaged and was not read.
 
+## 2026.12.29-p14 · Independent retest of p13 (p13 was never released)
+The auditor retested p13 (`6fa6212`): 447 births and 1,115 Nepal clock cases with no difference, and one fault left.
+- A birth still to come was shown with a current mahādaśā. One shared lookup, `runningIndex` in `milan-calc.js` (start included, end not included), now serves the print summary, timeline, glimpse and matching report. Before birth the summary says "First mahādaśā at birth"; matching shows no running period and names the first as next.
+- Found beside it: the varṣaphala for a birth still to come covered the year before the birth. It now covers the first year.
+- `tests/audit/time.cjs`: fixed-clock checks a second either side of birth and of the first change, and after the last period, in three languages, in the printed PDF and in matching. `tests/audit/nepal.cjs`: 276 of the auditor's Nepal cases.

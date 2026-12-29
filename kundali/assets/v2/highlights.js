@@ -2,6 +2,7 @@
 // Each one states the placement it rests on. General traditional associations only: no illness, death, loss or
 // dated predictions, and nothing from the private consultation material. Everything is worked out on the device.
 import {L, lang, names} from './i18n.js';
+import {runningIndex} from './milan-calc.js';
 
 const EXALTED = [0, 1, 9, 5, 3, 11, 6];   // sign of exaltation, Sun to Saturn
 const NEAR = 1.25;                        // degrees of lagna in about five minutes of birth time
@@ -66,7 +67,7 @@ export function initHighlights({byId, nep, unit, signSize, dashaOrder, getPatrik
     const p = getPatrika();
     if (!p || p.record.mode !== 'auto') return;
     const {signs, planets} = names(), area = HOUSE();
-    const age = (Date.now() - Date.parse(p.dates.ad + 'T00:00:00Z')) / (365.25 * DAY), child = age < 18;
+    const age = (Date.now() - p.born.utc) / (365.25 * DAY), child = age < 18;
     const lordOf = h => { const i = p.houses[h - 1].lord; return {i, name: lang === 'en' && i < 2 ? 'the ' + planets[i] : planets[i], house: p.all[i].house, sign: p.all[i].sign}; };
     const strong = o => (o.i < 7 && EXALTED[o.i] === o.sign) || p.houses[o.house - 1].lord === o.i;
     const cap = t => t[0].toUpperCase() + t.slice(1);
@@ -81,7 +82,7 @@ export function initHighlights({byId, nep, unit, signSize, dashaOrder, getPatrik
         `${child ? 'पंचमेश' : 'दशमेश'} ${two.name} भाव ${two.house} में है। परंपरा ${child ? 'सीखने' : 'काम'} को ${to} से जोड़कर देखती है।`)
       + (strong(two) ? L(' यो स्थिति बलियो मानिन्छ।', ' This is held to be a strong placement.', ' यह स्थिति बली मानी जाती है।') : '')]);
 
-    const list = p.periods?.dashaRows || [], now = Date.now(), at = age >= 0 && age < 110 ? list.findIndex(d => d.end > now) : -1;
+    const list = p.periods?.dashaRows || [], now = Date.now(), at = age < 110 ? runningIndex(list, now) : -1;
     const next = at >= 0 ? list[at + 1] : null;
     if (at >= 0) {
       const d = list[at], house = p.all[dashaOrder[(Math.floor(p.step / 4) + at) % 9]].house;

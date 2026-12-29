@@ -4,7 +4,7 @@
 // already show: every value comes from the last display() through getPatrika().
 import {pdfFile} from './pdf-file.js';
 import {L, lang, names} from './i18n.js';
-import {mahadashas, DASHA_ORDER, DASHA_YEARS, todayLocal} from './milan-calc.js';
+import {mahadashas, DASHA_ORDER, DASHA_YEARS, runningIndex, todayLocal} from './milan-calc.js';
 const GANESHA_URL = new URL('./patrika-ganesha.jpg', import.meta.url).href;
 const KALASH_URL = new URL('./patrika-kalash.png', import.meta.url).href;
 
@@ -406,7 +406,8 @@ export function initPatrika(E) {
     const inHouse = (p, h) => p.signs.map((sg, i) => [sg, i]).filter(([sg]) => house(p, sg) === h).map(([, i]) => planets[i]).join(', ') || '—';
     const at = (p, i) => signs[p.signs[i]] + ' · ' + ord(house(p, p.signs[i])) + L(' भाव', ' house', ' भाव');
     const now = Date.now();
-    const dashaNow = p => { const i = p.dashas.findIndex(x => x.end > now); return i < 0 ? null : [p.dashas[i], p.dashas[i + 1]]; };
+    // Before birth nothing is running, and the next period is the one the birth begins with.
+    const dashaNow = p => { if (now < p.dashas[0].start) return [null, p.dashas[0]]; const i = runningIndex(p.dashas, now); return i < 0 ? null : [p.dashas[i], p.dashas[i + 1]]; };
     const dRow = (p, k) => { const d = dashaNow(p), ad = ms => nep(new Date(p.born.local(ms)).toISOString().slice(0, 10)); if (!d || !d[k]) return '—'; return planets[d[k].lord] + ' · ' + ad(d[k].start) + L(' देखि ', ' to ', ' से ') + ad(d[k].end); };
     root.append(pg(7, [heading(L('सप्तम भाव र दशा', 'Seventh house and daśā', 'सप्तम भाव और दशा'), L('विवाहको भाव, कारक ग्रह र चलिरहेको महादशा', 'The house of marriage, its significators and the running mahādaśā', 'विवाह का भाव, कारक ग्रह और चल रही महादशा')),
       table(['', L('वर', 'Groom', 'वर'), L('कन्या', 'Bride', 'कन्या')], [
@@ -454,6 +455,7 @@ export function initPatrika(E) {
     // The year runs from midnight to midnight at the birthplace; "now" is read on the same calendar.
     const nowWall = born.local(Date.now());
     let year = new Date(nowWall).getUTCFullYear(); if (bd(year) > nowWall) year--;
+    year = Math.max(year, b.getUTCFullYear());   // a birth still to come: its first year, never a year before it
     const start = born.toUtc(bd(year)), end = born.toUtc(bd(year + 1));
     const nak = Math.floor(d.step / 4);
     const fraction = d.period ? d.period.elapsed / d.period.total : (d.moon % (4 * padaSize)) / (4 * padaSize);

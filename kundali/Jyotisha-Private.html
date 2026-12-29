@@ -3586,6 +3586,9 @@ function todayLocal() {
   const d = /* @__PURE__ */ new Date(), two = (n2) => String(n2).padStart(2, "0");
   return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
 }
+function runningIndex(list2, now = Date.now()) {
+  return list2.findIndex((p) => p.start <= now && now < p.end);
+}
 var DASHA_ORDER = [8, 5, 0, 1, 2, 7, 4, 6, 3];
 var DASHA_YEARS = [7, 20, 6, 10, 7, 18, 16, 19, 17];
 function mahadashas(nak, fraction, birthMs) {
@@ -8858,7 +8861,7 @@ function initHighlights({ byId: byId2, nep: nep2, unit: unit2, signSize: signSiz
     const p = getPatrika();
     if (!p || p.record.mode !== "auto") return;
     const { signs: signs2, planets: planets3 } = names(), area = HOUSE();
-    const age = (Date.now() - Date.parse(p.dates.ad + "T00:00:00Z")) / (365.25 * DAY), child = age < 18;
+    const age = (Date.now() - p.born.utc) / (365.25 * DAY), child = age < 18;
     const lordOf = (h2) => {
       const i2 = p.houses[h2 - 1].lord;
       return { i: i2, name: lang === "en" && i2 < 2 ? "the " + planets3[i2] : planets3[i2], house: p.all[i2].house, sign: p.all[i2].sign };
@@ -8875,7 +8878,7 @@ function initHighlights({ byId: byId2, nep: nep2, unit: unit2, signSize: signSiz
         `${child ? "\u092A\u0902\u091A\u092E\u0947\u0936" : "\u0926\u0936\u092E\u0947\u0936"} ${two.name} \u092D\u093E\u0935 ${two.house} \u092E\u0947\u0902 \u0939\u0948\u0964 \u092A\u0930\u0902\u092A\u0930\u093E ${child ? "\u0938\u0940\u0916\u0928\u0947" : "\u0915\u093E\u092E"} \u0915\u094B ${to} \u0938\u0947 \u091C\u094B\u0921\u093C\u0915\u0930 \u0926\u0947\u0916\u0924\u0940 \u0939\u0948\u0964`
       ) + (strong(two) ? L(" \u092F\u094B \u0938\u094D\u0925\u093F\u0924\u093F \u092C\u0932\u093F\u092F\u094B \u092E\u093E\u0928\u093F\u0928\u094D\u091B\u0964", " This is held to be a strong placement.", " \u092F\u0939 \u0938\u094D\u0925\u093F\u0924\u093F \u092C\u0932\u0940 \u092E\u093E\u0928\u0940 \u091C\u093E\u0924\u0940 \u0939\u0948\u0964") : "")
     ]);
-    const list2 = p.periods?.dashaRows || [], now = Date.now(), at = age >= 0 && age < 110 ? list2.findIndex((d) => d.end > now) : -1;
+    const list2 = p.periods?.dashaRows || [], now = Date.now(), at = age < 110 ? runningIndex(list2, now) : -1;
     const next = at >= 0 ? list2[at + 1] : null;
     if (at >= 0) {
       const d = list2[at], house = p.all[dashaOrder2[(Math.floor(p.step / 4) + at) % 9]].house;
@@ -9835,7 +9838,8 @@ function initPatrika(E2) {
     const at = (p, i2) => signs2[p.signs[i2]] + " \xB7 " + ord(house(p, p.signs[i2])) + L(" \u092D\u093E\u0935", " house", " \u092D\u093E\u0935");
     const now = Date.now();
     const dashaNow = (p) => {
-      const i2 = p.dashas.findIndex((x) => x.end > now);
+      if (now < p.dashas[0].start) return [null, p.dashas[0]];
+      const i2 = runningIndex(p.dashas, now);
       return i2 < 0 ? null : [p.dashas[i2], p.dashas[i2 + 1]];
     };
     const dRow = (p, k) => {
@@ -9898,6 +9902,7 @@ function initPatrika(E2) {
     const nowWall = born.local(Date.now());
     let year = new Date(nowWall).getUTCFullYear();
     if (bd(year) > nowWall) year--;
+    year = Math.max(year, b.getUTCFullYear());
     const start2 = born.toUtc(bd(year)), end = born.toUtc(bd(year + 1));
     const nak = Math.floor(d.step / 4);
     const fraction = d.period ? d.period.elapsed / d.period.total : d.moon % (4 * padaSize2) / (4 * padaSize2);
@@ -11638,7 +11643,7 @@ var nep = num;
 var ascii = (value) => String(value ?? "").trim().replace(/[०-९]/g, (digit) => "\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F".indexOf(digit)).replaceAll("\u2212", "-");
 var mod2 = (n2, d) => (n2 % d + d) % d;
 var ayanNames = { ...names().ayan };
-var APP_VERSION = "2026.12.29-p13";
+var APP_VERSION = "2026.12.29-p14";
 var TESTED_FROM = 1900;
 var TESTED_TO = 2080;
 var rangeCaution = (ad) => {
@@ -12326,7 +12331,7 @@ function drawDashaTimeline(box, list2, birth) {
   svg.setAttribute("viewBox", `0 0 ${W3} ${H3}`);
   svg.setAttribute("class", "dasha-line");
   svg.setAttribute("role", "img");
-  const running = list2.find((p) => p.end > now);
+  const running = list2[runningIndex(list2, now)];
   svg.setAttribute("aria-label", L("\u0935\u093F\u0902\u0936\u094B\u0924\u094D\u0924\u0930\u0940 \u092E\u0939\u093E\u0926\u0936\u093E\u0915\u094B \u0938\u092E\u092F\u0930\u0947\u0916\u093E", "Vi\u1E43\u015Bottar\u012B mah\u0101da\u015B\u0101 timeline", "\u0935\u093F\u0902\u0936\u094B\u0924\u094D\u0924\u0930\u0940 \u092E\u0939\u093E\u0926\u0936\u093E \u0915\u0940 \u0938\u092E\u092F\u0930\u0947\u0916\u093E") + (running ? " \xB7 " + L("\u0939\u093E\u0932 ", "now ", "\u0905\u092D\u0940 ") + running.name : ""));
   let start2 = birth;
   list2.forEach((p, i2) => {
@@ -12350,7 +12355,7 @@ function drawDashaTimeline(box, list2, birth) {
     }
     start2 = p.end;
   });
-  if (now > birth && now < birth + total) {
+  if (now >= birth && now < birth + total) {
     const x = (now - birth) / total * W3, l2 = document.createElementNS(NS, "line");
     l2.setAttribute("x1", x.toFixed(1));
     l2.setAttribute("x2", x.toFixed(1));
@@ -12400,7 +12405,7 @@ function dashaChart(step, moon, period, born, calendar) {
     rows(byId(id), Array.from({ length: names4.length }, (_2, i2) => {
       const index = (i2 + start2) % names4.length, span = years[index] * (i2 === 0 ? 1 - fraction : 1);
       sum += span;
-      list2.push({ name: names4[index], end: born.utc + sum * 365.25 * dayMs, endText: endDate(sum), span: ymd(span), startText: i2 === 0 ? endDate(0) : list2[i2 - 1].endText });
+      list2.push({ name: names4[index], start: i2 === 0 ? born.utc : list2[i2 - 1].end, end: born.utc + sum * 365.25 * dayMs, endText: endDate(sum), span: ymd(span), startText: i2 === 0 ? endDate(0) : list2[i2 - 1].endText });
       return [names4[index] + (i2 === 0 ? L(" \xB7 \u092D\u094B\u0917\u094D\u092F \u0926\u0936\u093E", " \xB7 balance at birth", " \xB7 \u092D\u094B\u0917\u094D\u092F \u0926\u0936\u093E") : ""), ymd(span), endDate(sum) + L(" \xB7 \u0909\u092E\u0947\u0930 ", " \xB7 age ", " \xB7 \u0906\u092F\u0941 ") + ym(sum)];
     }));
     periods[id] = list2;
@@ -12957,7 +12962,8 @@ function renderPrintSummary(record, dates, position, periods, metadata) {
   row(L("\u0932\u0917\u094D\u0928", "Lagna", "\u0932\u0917\u094D\u0928"), signPos(position[0]) + L(" \xB7 \u0928\u0935\u093E\u0902\u0936 ", " \xB7 nav\u0101\u1E43\u015Ba ", " \xB7 \u0928\u0935\u093E\u0902\u0936 ") + signs[d9Sign(position[0])]);
   row(L("\u091C\u0928\u094D\u092E\u0930\u093E\u0936\u093F \xB7 \u0928\u0915\u094D\u0937\u0924\u094D\u0930", "Moon sign \xB7 nak\u1E63atra", "\u091C\u0928\u094D\u092E \u0930\u093E\u0936\u093F \xB7 \u0928\u0915\u094D\u0937\u0924\u094D\u0930"), signs[Math.floor(moon / signSize)] + " \xB7 " + nakshatras[Math.floor(step / 4)].name + " " + nep(step % 4 + 1));
   const now = Date.now(), list2 = periods?.dashaRows || [];
-  const running = list2.find((p) => p.end > now);
+  const running = list2[runningIndex(list2, now)];
+  if (list2.length && now < list2[0].start) row(L("\u091C\u0928\u094D\u092E\u0915\u094B \u092A\u0939\u093F\u0932\u094B \u092E\u0939\u093E\u0926\u0936\u093E", "First mah\u0101da\u015B\u0101 at birth", "\u091C\u0928\u094D\u092E \u0915\u0940 \u092A\u0939\u0932\u0940 \u092E\u0939\u093E\u0926\u0936\u093E"), list2[0].name + L(" \xB7 ", " \xB7 until ", " \xB7 ") + list2[0].endText + L(" \u0938\u092E\u094D\u092E", "", " \u0924\u0915"));
   if (running) row(L("\u0939\u093E\u0932\u0915\u094B \u092E\u0939\u093E\u0926\u0936\u093E", "Current mah\u0101da\u015B\u0101", "\u0935\u0930\u094D\u0924\u092E\u093E\u0928 \u092E\u0939\u093E\u0926\u0936\u093E"), running.name + L(" \xB7 ", " \xB7 until ", " \xB7 ") + running.endText + L(" \u0938\u092E\u094D\u092E", "", " \u0924\u0915"));
   if (metadata) row(L("\u0917\u0923\u0928\u093E", "Calculation", "\u0917\u0923\u0928\u093E"), ayanNames[record.ayan] + " \xB7 " + (record.node === "mean" ? L("\u092E\u0927\u094D\u092F\u092E \u0930\u093E\u0939\u0941", "mean R\u0101hu", "\u092E\u0927\u094D\u092F\u092E \u0930\u093E\u0939\u0941") : L("\u0938\u094D\u092A\u0937\u094D\u091F \u0930\u093E\u0939\u0941", "true R\u0101hu", "\u0938\u094D\u092A\u0937\u094D\u091F \u0930\u093E\u0939\u0941")));
   const caution = rangeCaution(dates.ad);

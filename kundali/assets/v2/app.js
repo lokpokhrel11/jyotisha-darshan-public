@@ -1,4 +1,4 @@
-import {splitYears, todayLocal} from './milan-calc.js';
+import {runningIndex, splitYears, todayLocal} from './milan-calc.js';
 import {inspector} from './chart-inspector.js';
 import './tabs.js';
 import './results-sections.js';
@@ -27,7 +27,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.29-p13';
+const APP_VERSION = '2026.12.29-p14';
 // Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
 // against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
 const TESTED_FROM = 1900, TESTED_TO = 2080;
@@ -671,7 +671,7 @@ function drawDashaTimeline(box, list, birth) {
   const NS = 'http://www.w3.org/2000/svg', W = 1000, H = 64, total = list[list.length - 1].end - birth, now = Date.now();
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'dasha-line'); svg.setAttribute('role', 'img');
-  const running = list.find(p => p.end > now);
+  const running = list[runningIndex(list, now)];
   svg.setAttribute('aria-label', L('विंशोत्तरी महादशाको समयरेखा', 'Viṃśottarī mahādaśā timeline', 'विंशोत्तरी महादशा की समयरेखा') + (running ? ' · ' + L('हाल ', 'now ', 'अभी ') + running.name : ''));
   let start = birth;
   list.forEach((p, i) => {
@@ -682,7 +682,7 @@ function drawDashaTimeline(box, list, birth) {
     if (w > 34) { const t = document.createElementNS(NS, 'text'); t.setAttribute('x', (x + w / 2).toFixed(1)); t.setAttribute('y', 28); t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', p === running ? 'dl-tn' : 'dl-t'); t.textContent = p.name; svg.append(t); }
     start = p.end;
   });
-  if (now > birth && now < birth + total) {
+  if (now >= birth && now < birth + total) {
     const x = (now - birth) / total * W, l = document.createElementNS(NS, 'line');
     l.setAttribute('x1', x.toFixed(1)); l.setAttribute('x2', x.toFixed(1)); l.setAttribute('y1', 2); l.setAttribute('y2', 46); l.setAttribute('class', 'dl-today'); svg.append(l);
     const t = document.createElementNS(NS, 'text'); t.setAttribute('x', Math.min(W - 30, Math.max(30, x)).toFixed(1)); t.setAttribute('y', 60); t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'dl-tt'); t.textContent = L('आज', 'today', 'आज'); svg.append(t);
@@ -708,7 +708,7 @@ function dashaChart(step, moon, period, born, calendar) {
     let sum=0; const list=[];
     rows(byId(id),Array.from({length:names.length},(_,i)=>{
       const index=(i+start)%names.length, span=years[index]*(i===0?1-fraction:1);
-      sum+=span; list.push({name:names[index], end:born.utc+sum*365.25*dayMs, endText:endDate(sum), span:ymd(span), startText:i===0?endDate(0):list[i-1].endText});
+      sum+=span; list.push({name:names[index], start:i===0?born.utc:list[i-1].end, end:born.utc+sum*365.25*dayMs, endText:endDate(sum), span:ymd(span), startText:i===0?endDate(0):list[i-1].endText});
       return [names[index]+(i===0?L(' · भोग्य दशा',' · balance at birth',' · भोग्य दशा'):''),ymd(span),endDate(sum)+L(' · उमेर ',' · age ',' · आयु ')+ym(sum)];
     }));
     periods[id]=list;
@@ -1199,7 +1199,9 @@ function renderPrintSummary(record, dates, position, periods, metadata) {
   row(L('लग्न','Lagna','लग्न'), signPos(position[0])+L(' · नवांश ',' · navāṃśa ',' · नवांश ')+signs[d9Sign(position[0])]);
   row(L('जन्मराशि · नक्षत्र','Moon sign · nakṣatra','जन्म राशि · नक्षत्र'), signs[Math.floor(moon/signSize)]+' · '+nakshatras[Math.floor(step/4)].name+' '+nep(step%4+1));
   const now = Date.now(), list = periods?.dashaRows || [];
-  const running = list.find(p => p.end > now);
+  const running = list[runningIndex(list, now)];
+  // A birth still to come has no current period, only the one it will begin with.
+  if (list.length && now < list[0].start) row(L('जन्मको पहिलो महादशा','First mahādaśā at birth','जन्म की पहली महादशा'), list[0].name+L(' · ',' · until ',' · ')+list[0].endText+L(' सम्म','',' तक'));
   if (running) row(L('हालको महादशा','Current mahādaśā','वर्तमान महादशा'), running.name+L(' · ',' · until ',' · ')+running.endText+L(' सम्म','',' तक'));
   if (metadata) row(L('गणना','Calculation','गणना'), ayanNames[record.ayan]+' · '+(record.node==='mean'?L('मध्यम राहु','mean Rāhu','मध्यम राहु'):L('स्पष्ट राहु','true Rāhu','स्पष्ट राहु')));
   const caution = rangeCaution(dates.ad);

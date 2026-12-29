@@ -62,6 +62,9 @@ jobs:
       - name: Independent audit, 447 births checked exactly
         if: always()
         run: node tests/audit/births.cjs
+      - name: Independent audit, Kathmandu around the 1986 clock change
+        if: always()
+        run: node tests/audit/nepal.cjs
       - name: Independent audit, daśā end dates and lengths of the 240 births
         if: always()
         run: python3 tests/audit/dasha_dates.py
