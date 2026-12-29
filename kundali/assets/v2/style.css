@@ -1060,6 +1060,8 @@ button.feature-btn:not(.ghost):not(:disabled):hover{background:var(--accent)!imp
 .home-plan img{width:96px;height:auto;justify-self:center}
 .home-plan h2{margin:.1rem 0 .4rem;font-size:1.25rem}
 .home-plan p{margin:0 0 .7rem}
+.home-plan ul{margin:0 0 .8rem;padding-left:1.3rem}
+.home-plan li{margin:.25rem 0}
 @media (min-width:640px){[data-services="soon"] .home-plan{grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:center}.home-plan img{width:132px}}
 [data-services="soon"] :is(#tabbar [data-tab="seva"],[data-tab-panel="seva"],[data-tab-panel="upahar"],.home-heritage,a[href="#seva"],[data-region-picker],.support-wrap,.support-line,a[data-donate],.svc-only,#chartConsult,.review-offer,.milan-offers,.nama-package,.nama-gift,.jhalak-more,.lock-teaser,#nextSteps a[href="#chartConsult"],#patrikaSampleBtn){display:none!important}
 [data-services="soon"]:not(.is-pro) #results:not(.is-full) :is(details[data-lock],[data-open-patrika]),[data-services="soon"]:not(.is-pro) :is([data-open-varsha],.milan-report){display:none!important}

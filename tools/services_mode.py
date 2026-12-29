@@ -17,7 +17,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
 SALES = re.compile(r'(?<!<!--svc-->)(?<!<template>)(<a href="(?:\.\./)?(?:products|terms|refunds|cancellation)\.html"[^>]*>[^<]*</a>)')
 def footers(s):   # the footer links written by make_policies.py
-    return re.sub(r'<!--sales-->.*?<!--/sales-->', lambda m: SALES.sub(r'<!--svc-->\1<!--/svc-->', m.group(0)), s, flags=re.S)
+    return re.sub(r'<footer>.*?</footer>', lambda m: SALES.sub(r'<!--svc-->\1<!--/svc-->', m.group(0)), s, flags=re.S)
 
 def block(s, name, on):
     def one(m):

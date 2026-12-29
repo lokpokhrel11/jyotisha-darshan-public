@@ -28,7 +28,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.29-p19';
+const APP_VERSION = '2026.12.29-p20';
 // Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
 // against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
 const TESTED_FROM = 1900, TESTED_TO = 2080;
@@ -1128,8 +1128,8 @@ function syncDonateLinks() {
 // The plan on Home: a note with a subject already written, in the reader's language.
 function syncPlansMail() {
   const a = document.getElementById('plansMail'); if (!a) return;
-  a.href = 'mailto:lokpokhrel11@yahoo.com?subject=' + encodeURIComponent(L('हातले लेखिएको चिनाबारे', 'About the handwritten chinā', 'हस्तलिखित चिना के बारे में'))
-    + '&body=' + encodeURIComponent(L('नमस्कार,\n\nहातले लेखिएको चिनाबारे मेरो विचार:\n', 'Namaste,\n\nMy thoughts on the handwritten chinā:\n', 'नमस्ते,\n\nहस्तलिखित चिना के बारे में मेरा विचार:\n'));
+  a.href = 'mailto:lokpokhrel11@yahoo.com?subject=' + encodeURIComponent(L('कुण्डली कक्षका लागि सुझाव', 'A suggestion for Kundali Kaksha', 'कुंडली कक्ष के लिए सुझाव'))
+    + '&body=' + encodeURIComponent(L('नमस्कार,\n\nमेरो सुझाव:\n', 'Namaste,\n\nMy suggestion:\n', 'नमस्ते,\n\nमेरा सुझाव:\n'));
 }
 window.addEventListener('langchange', syncDonateLinks);
 syncDonateLinks();

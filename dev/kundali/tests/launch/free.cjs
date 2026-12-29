@@ -9,8 +9,8 @@ const BIRTH = {calendar: 'ad', date: '1991-04-17', time: '14:35:00', name: 'प�
 (async () => {
   const srv = await H.serve(H.APP_DIR, {asShipped: true}), b = await H.launch();
   // Text a person can really see, with folded sections opened.
-  const seen = p => p.evaluate(() => { document.querySelectorAll('details').forEach(d => { if (!d.closest('.had-code')) d.open = true; }); const f = document.querySelector('.had-code'); if (f) f.open = false; return document.body.innerText; });
-  const hits = t => t.split('\n').filter(l => MONEY.test(l) && !/©/.test(l) && !/There will be a fee for the paper/.test(l)).map(l => l.trim().slice(0, 140));
+  const seen = p => p.evaluate(() => { document.querySelectorAll('details').forEach(d => { if (!d.closest('.had-code')) d.open = true; }); const f = document.querySelector('.had-code'); if (f) f.open = false; const plan = document.getElementById('plans'); plan.style.display = 'none'; const t = document.body.innerText; plan.style.display = ''; return t; });
+  const hits = t => t.split('\n').filter(l => MONEY.test(l) && !/©/.test(l)).map(l => l.trim().slice(0, 140));
   for (const [lang, w, zone] of [['ne', 390, 'Asia/Kathmandu'], ['en', 390, 'America/Vancouver'], ['hi', 390, 'Asia/Kolkata'], ['ne', 1280, 'America/Vancouver'], ['en', 1280, 'Asia/Kathmandu']]) {
     const {ctx, page: p, errors} = await H.openApp(b, srv.url, lang, {viewport: {width: w, height: 844}, timezoneId: zone}); const tag = lang + ' ' + w + ': ';
     const tabs = await p.evaluate(() => [...document.querySelectorAll('#tabbar [data-tab]')].filter(t => t.offsetParent !== null || t.getClientRects().length).map(t => t.dataset.tab));
@@ -37,7 +37,7 @@ const BIRTH = {calendar: 'ad', date: '1991-04-17', time: '14:35:00', name: 'प�
     const {ctx, page: p} = await H.openApp(b, srv.url, 'en');
     for (const id of ['seva', 'lokta', 'cards', 'proInfo', 'svcGrid', 'chartConsult', 'oneQuestion', 'patrikaCard']) { await p.goto('about:blank'); await p.goto(srv.url + '#' + id, {waitUntil: 'networkidle'}); await p.waitForTimeout(300); ok(await p.evaluate(() => document.body.dataset.tab === 'home') && await p.isVisible('#plans'), '#' + id + ' opens the plan'); }
     const mail = await p.getAttribute('#plansMail', 'href'); ok(/^mailto:lokpokhrel11@yahoo\.com\?subject=/.test(mail), 'the plan has a way to write');
-    ok(/There will be a fee/.test(await p.textContent('#plans')) && /always be free/.test(await p.textContent('#plans')), 'the plan says there will be a fee and the kundali stays free'); await ctx.close();
+    ok(!/CA\$|NPR|PayPal/.test(await p.textContent('#plans')) && await p.locator('#plans li').count() === 4, 'four plans, no price'); ok(/may carry a fee/.test(await p.textContent('#plans')) && /always be free/.test(await p.textContent('#plans')), 'the plan says individual work may carry a fee and the kundali stays free'); await ctx.close();
   }
   { // Someone who bought earlier
     const {ctx, page: p} = await H.openApp(b, srv.url, 'en', {timezoneId: 'America/Vancouver'});

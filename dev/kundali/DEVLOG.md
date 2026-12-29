@@ -233,3 +233,7 @@ Approved by the owner on 29 December 2026: the licence and publication on the pr
 - Off: every price, order button, payment, donation link, the services tab, greeting cards and the locked-section teasers. On Home, a short note on the planned handwritten lokta chinā, which says there will be a fee.
 - Kept: all free tools; codes, packs and licences bought earlier (More > "Do you already have a code?"). Old links to services open the plan.
 - `tests/launch/free.cjs` tests the app as shipped. The older suites are served with services open, so the way back stays tested.
+
+## 2026-12-29 · p20 · The plan on Home names four things to come
+
+- Handwritten lokta chinā, a detailed janmapatrikā, personal consultations, more lessons; individual work may carry a fee, told beforehand. Same text on the website. No price anywhere. The last "Prices and delivery" links in the policy pages' footers are gone.
