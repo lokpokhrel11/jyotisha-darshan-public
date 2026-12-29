@@ -6,7 +6,7 @@ const res=[]; const check=(n,ok,d='')=>{res.push(!!ok);console.log((ok?'PASS ':'
 const T={name:'Qzxname Vbnmtest',father:'Qzxfather Wrtytest',groom:'Qzxgroom Aa',bride:'Qzxbride Bb',card:'Qzxcard Cc'}, MARKS=['qzx','vbnm','wrty','1973-08-19','2030-05-04','11:47:23','11%3a47','1976-02-27','1979-10-06','budhanilkantha','lamahi']
 const hit=s=>MARKS.filter(m=>String(s).toLowerCase().includes(m)||decodeURIComponent(String(s).replace(/%(?![0-9a-f]{2})/gi,'%25')).toLowerCase().includes(m))
 ;(async()=>{const s=await H.serve(H.APP_DIR),b=await H.launch(); const log=[],cons=[]
- const ctx=await b.newContext({viewport:{width:1280,height:900},acceptDownloads:true}); ctx.on('request',r=>log.push({u:r.url(),m:r.method(),b:r.postData()||'',h:JSON.stringify(r.headers())}))
+ const ctx=await b.newContext({viewport:{width:1280,height:900},acceptDownloads:true,timezoneId:'Etc/UTC'}); ctx.on('request',r=>log.push({u:r.url(),m:r.method(),b:r.postData()||'',h:JSON.stringify(r.headers())}))
  const p=await ctx.newPage(); p.on('console',m=>cons.push(m.text())); p.on('pageerror',e=>cons.push(e.message))
  await p.goto(s.url+'?lang=en',{waitUntil:'networkidle'}); await p.waitForFunction(()=>!document.getElementById('generate').disabled); await H.showChartView(p)
  const fill=async()=>{await H.fillForm(p,{calendar:'ad',mode:'auto',riseMode:'auto',date:'1973-08-19',time:'11:47:23',name:T.name,place:'Lamahi, Dang'});await H.generate(p);const c=await p.evaluate(()=>!document.getElementById('birthplaceChoice').hidden);if(c){await p.evaluate(()=>{const m=document.getElementById('birthplaceMatches');m.selectedIndex=1;m.dispatchEvent(new Event('change',{bubbles:true}))});await H.generate(p)}await p.waitForFunction(()=>!document.getElementById('results').hidden)}
