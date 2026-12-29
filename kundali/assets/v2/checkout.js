@@ -10,7 +10,7 @@ export const CHECKOUT = {
   paypal: {patrika: '', milan: '', varsha: ''},   // https://www.paypal.com/ncp/payment/...
   // Email address for Interac e-Transfer, shown to buyers in Canada only. It works without "live": the money goes from
   // bank to bank and no payment company sits between. Empty = not offered.
-  interac: ''
+  interac: 'lokpokhrel11@yahoo.com'
 };
 // Order in which the ways to pay are offered. A way that is not ready is left out.
 export const PRIORITY = {np: ['bank'], ca: ['interac', 'stripe', 'paypal'], in: ['stripeIndia', 'paypal'], other: ['stripe', 'paypal']};
