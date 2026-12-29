@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Write every copy of the shared reference tables from shared/reference.json.
 
     python3 tools/sync_shared.py          # rewrite the copies

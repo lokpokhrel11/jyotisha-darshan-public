@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 import {runningIndex, splitYears, todayLocal} from './milan-calc.js';
 import {inspector} from './chart-inspector.js';
 import './tabs.js';
@@ -27,7 +28,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.29-p15';
+const APP_VERSION = '2026.12.29-p16';
 // Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
 // against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
 const TESTED_FROM = 1900, TESTED_TO = 2080;
@@ -1422,6 +1423,7 @@ import {initMilan} from './milan.js';
 import {initNamakaran} from './namakaran.js';
 import {initPostcards} from './postcard.js';
 import {initFormGuide} from './form-guide.js';
+import {initPurchases} from './purchases.js';
 async function sweReady() {
   if (!ephemeris) ephemeris = import('./vendor/ephemeris.mjs').then(module => module.default.init()).catch(error => { ephemeris = null; throw error; });
   return ephemeris;
@@ -1436,5 +1438,7 @@ const pj = initPatrika({practiceText:record=>practiceText(kindOf(record)),byId,n
 const milan = initMilan({byId,nep,ascii,signs,planets,nakshatras,computeChart,birthClock,d9Sign,mod,unit,signSize,padaSize,cycle,labelTables,openMilanOrder:()=>pj.openMilanOrder()});
 pj.setMilanSource(()=>milan.get());
 initNamakaran({byId,nep,signs,nakshatras,signSize,getPatrika:()=>patrika});
+initPurchases();
+for (const a of document.querySelectorAll('[data-source]')) a.href = 'https://github.com/lokpokhrel11/jyotisha-darshan-public/tree/kundali-' + APP_VERSION;   // the source of this very version
 initPostcards({byId,region:pj.region,PAYPAL:pj.PAYPAL,EMAIL:pj.EMAIL,BANK_DETAILS:pj.BANK_DETAILS});
 { const id = new URLSearchParams(location.search).get('case'); if (id && CASES[id]) setTimeout(() => loadPractice(id), 0); }

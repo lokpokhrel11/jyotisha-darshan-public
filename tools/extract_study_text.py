@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Render the study area once and save its searchable text to tools/study-search.ne.json.
 
 The study pages are drawn by JavaScript, so tools/build_search.py cannot read them

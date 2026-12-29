@@ -1,5 +1,7 @@
 # कुण्डली कक्ष
 
+Copyright © 2026 Lok Raj Pokhrel. Free software under the GNU Affero General Public License, version 3 or later: see `LICENSE.txt`. The complete source code and build instructions are at <https://github.com/lokpokhrel11/jyotisha-darshan-public>, under the tag of this version; see `SOURCE.md`. Work by other people is listed in `THIRD-PARTY-NOTICES.md`.
+
 Download `Jyotisha-Private.html` and open it in a current browser. The app runs offline. JSON exports and printed reports contain the birth details entered.
 
 Enter a वि.सं. or ई.सं. birth date, local birth time and birthplace. Automatic mode finds the latitude, longitude and time zone from the built-in place list. If several places share a name, add the district or country or choose the correct match. The built-in वि.सं. table covers 2000–2090. The report shows D1 and D9 charts, ग्रहस्थिति, the five pañcāṅga limbs, स्थानीय सूर्योदय, इष्टकाल, भयात, भभोग and birth balances for Vimshottari, Tribhagi and Yogini.

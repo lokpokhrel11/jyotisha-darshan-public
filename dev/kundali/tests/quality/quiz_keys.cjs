@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Phase 4: learning modules and quizzes. Checks the answer keys of the chapter 1 quiz and chapter 2 practice
 // exam in both editions: every key points at an existing option, the Nepali and English editions have the same
 // questions in the same order with the same key, and the questions that can be computed (angles, counts,

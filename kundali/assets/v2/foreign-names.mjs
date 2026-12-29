@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // How people write countries, states and well-known cities outside Nepal. Each region is [country code, name in the place list].
 export const COUNTRIES = {
   US: ['USA', 'US', 'U S A', 'America', 'United States of America', 'अमेरिका', 'संयुक्त राज्य अमेरिका'], CA: ['Canada', 'CAN', 'क्यानडा', 'क्यानाडा', 'कनाडा'],

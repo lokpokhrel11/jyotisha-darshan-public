@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 import {L,lang,num} from './i18n.js'
 import {aspects} from './aspects.mjs'
 import {lord,strength,element,karaka} from './chart-facts.mjs'

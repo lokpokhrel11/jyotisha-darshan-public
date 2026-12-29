@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Stage 0: the saved chart file keeps the contract in docs/CHART-FILE-FORMAT.md (fields, types, units),
 // and a saved file reopens to the same positions. The birth is invented.
 'use strict';

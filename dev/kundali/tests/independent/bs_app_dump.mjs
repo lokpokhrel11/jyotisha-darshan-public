@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Dump every BS 2000-01-01 .. 2090 end date as the app converts it (the app's own library and checks).
 import NepaliDate from '../../../../kundali/assets/v2/vendor/nepali-date.mjs';
 process.env.TZ = 'UTC';

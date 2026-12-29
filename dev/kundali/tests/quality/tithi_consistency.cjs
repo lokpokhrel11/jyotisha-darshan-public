@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Phase 4: calculator consistency. The course site's tithi calculator (public-preview.js, Nepali and English
 // editions) is given the Sun and Moon longitudes the Kundali app printed for each of the 240 test births,
 // and its tithi must equal the tithi the app printed. Positions are printed to the arcsecond, so a birth within

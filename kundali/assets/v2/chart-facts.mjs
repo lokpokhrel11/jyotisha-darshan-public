@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Shared with practical/reading.mjs. Ascendant 0, Sun 1 through Ketu 9. Signs 0–11, houses 1–12.
 export const lord=[3,6,4,2,1,4,6,3,5,7,7,5]
 export const exalt=[null,0,1,9,5,3,11,6,2,8]

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // UX navigation: the app opens on Home, each destination shows its view, the back button returns to the previous
 // view, services details open and close, and on a phone a finished chart shows one part at a time.
 'use strict';

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Results workspace (UX-5). The finished chart is grouped into sections: सारांश, ग्रह र भाव, दशा, KP, गणना विवरण.
 // On phones and tablets (under 1024 px) one section shows at a time and the bar above switches between them;
 // on wider screens every section stays on the page and the same bar jumps to it. Printing always shows everything.

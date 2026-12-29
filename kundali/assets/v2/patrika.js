@@ -1,7 +1,9 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // जन्मपत्रिका PDF: the chart already shown on screen, laid out as ten A4 sheets in the scroll design
 // (Gaṇeśa cover, Jaini headings, maroon and gold border). Built on demand and printed with the browser's
 // print dialog, or turned into a PDF file by pdf-file.js. Nothing is calculated here that the app does not
 // already show: every value comes from the last display() through getPatrika().
+import {CHECKOUT, payLink, refFor, refState, useRef} from './checkout.js';
 import {pdfFile} from './pdf-file.js';
 import {L, lang, names} from './i18n.js';
 import {mahadashas, DASHA_ORDER, DASHA_YEARS, runningIndex, todayLocal} from './milan-calc.js';
@@ -863,6 +865,15 @@ export function initPatrika(E) {
   window.addEventListener('chartready', applyLocks);
   for (const type of ['chartready', 'chartinvalidated']) window.addEventListener(type, () => orderMails());   // a request email never keeps an earlier chart's details
 
+  // A code for a payment reference: KK-XXXXXXXX-YYYYYYYY. The kind of PDF is part of it, so it opens only what was paid for.
+  const refCode = async (kind, ref) => b32(await sha('jd-ref-v1|' + kind + '|' + ref + '|fd91c39f9a18c37498c8d0693cc2542c'), 8);
+  async function openByRef(kind, order, typed) {
+    const m = /^KK([A-HJ-NP-Z2-9]{8})([A-HJ-NP-Z2-9]{8})$/.exec(typed); if (!m) return 'no';
+    const ref = 'KK-' + m[1], state = refState(ref);
+    if (await refCode(kind, ref) !== m[2]) return 'no';
+    if (state?.used && state.order !== order) return 'used';
+    useRef(ref, order); return 'ok';
+  }
   let dialog = null;
   function preview(doc) {
     const wrap = el('div', 'pj-preview');
@@ -946,7 +957,13 @@ export function initPatrika(E) {
       const steps = el('ol', 'pj-steps');
       const r = region();
       const s1 = el('li');
-      if (r === 'other') {
+      if (r === 'other' && CHECKOUT.live) {
+        const ref = refFor(order), card = payLink('stripe', kind, ref), wallet = payLink('paypal', kind, ref);
+        s1.append(L('मूल्य ', 'The price is ', 'मूल्य ')); s1.append(el('strong', null, priceText(r, kind))); s1.append(L('। तपाईंको भुक्तानी नम्बर: ', '. Your payment reference: ', '। आपका भुगतान नंबर: '), el('strong', 'pj-ref', ref));
+        for (const [href, text] of [[card, L('कार्डबाट तिर्नुहोस्', 'Pay by card', 'कार्ड से भुगतान करें')], [wallet, L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें')]]) if (href) { const a = el('a', 'pj-pay', text); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.referrerPolicy = 'no-referrer'; s1.append(el('br'), a); }
+        s1.append(el('p', 'pj-note-small', L('PayPal मा यो नम्बर नोटमा लेख्नुहोस्। जन्म विवरण वा प्रश्न कहिल्यै नलेख्नुहोस्।', 'With PayPal, write this reference in the note. Never write birth details or questions there.', 'PayPal में यह नंबर नोट में लिखें। जन्म विवरण या प्रश्न कभी न लिखें।')));
+        if (CHECKOUT.interac) s1.append(el('p', 'pj-note-small', L('क्यानाडाबाट Interac e-Transfer: ', 'From Canada, Interac e-Transfer: ', 'कनाडा से Interac e-Transfer: ') + CHECKOUT.interac + L('। सन्देशमा यही नम्बर मात्र लेख्नुहोस्।', '. Write only this reference in the message.', '। संदेश में केवल यही नंबर लिखें।')));
+      } else if (r === 'other') {
         s1.append(L('PayPal मा ', 'Pay ', 'PayPal पर ')); s1.append(el('strong', null, priceText(r, kind))); s1.append(L(' पठाउनुहोस्। "Add a note" मा यो अर्डर नम्बर लेख्नुहोस्: ', ' with PayPal. In "Add a note", write this order number: ', ' भेजें। "Add a note" में यह ऑर्डर नंबर लिखें: ')); s1.append(el('code', 'pj-order-no', order));
         const pay = el('a', 'pj-pay', L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें')); pay.href = PAYPAL; pay.target = '_blank'; pay.rel = 'noopener';
         s1.append(el('br'), pay);
@@ -975,7 +992,9 @@ export function initPatrika(E) {
       form.onsubmit = async e => {
         e.preventDefault();
         const typed = input.value.toUpperCase().replace(/[^A-Z0-9]/g, ''), want = (await P.code(order)).replace('-', '');
-        if (typed === want) { remember(order, await P.code(order)); openOrder(kind); }
+        const byRef = typed.startsWith('KK') ? await openByRef(kind, order, typed) : 'no';
+        if (typed === want || byRef === 'ok') { remember(order, await P.code(order)); openOrder(kind); }
+        else if (byRef === 'used') msg.textContent = L('यो कोड अर्को PDF का लागि प्रयोग भइसक्यो।', 'This code has already been used for another PDF.', 'यह कोड दूसरी PDF के लिए उपयोग हो चुका है।');
         else msg.textContent = L('कोड मिलेन। अर्डर नम्बर ' + order + ' को कोड हो कि जाँच्नुहोस्।', 'That code does not match. Check it is the code for order ' + order + '.', 'कोड नहीं मिला। जाँचें कि यह ऑर्डर ' + order + ' का कोड है।');
       };
       steps.append(s1, s2, s3);

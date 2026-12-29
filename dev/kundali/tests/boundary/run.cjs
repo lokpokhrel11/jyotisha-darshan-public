@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Runs the boundary births through the app and keeps, for each, what is shown on the page and what the saved file holds.
 const fs=require('fs'),path=require('path'),H=require('../lib/harness.cjs')
 const cases=JSON.parse(fs.readFileSync(process.argv[2],'utf8')), out={}

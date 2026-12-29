@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Nāmākṣara (name syllable) with the time to the nearest pāda boundary.
 
     python3 tools/namakshara.py YYYY-MM-DD HH:MM[:SS] ZONE [--uncertainty MIN] [--json]

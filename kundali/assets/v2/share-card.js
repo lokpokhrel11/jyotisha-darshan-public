@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // सेयर कार्ड: a square picture with the lagna, nakṣatra and one line, for WhatsApp and Facebook.
 // It never carries the birth date, time or place, nor the chart itself (the date can be worked out from a chart).
 // The picture is made on the device; a link opens another site only when its button is pressed.

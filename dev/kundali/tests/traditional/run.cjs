@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Traditional methodological validation: each check states a convention or a worked example and its source,
 // and asserts the app's result. A failure here means the app disagrees with the stated convention or example,
 // not merely that something changed (that is the regression suite's job).

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Shared-origin script policy check (P0.8).
 // Every page under lokpokhrel11.github.io shares one browser origin, so a script on any of them can read the
 // app's storage and DOM. Policy: no script, module, worker or frame source from another origin on any covered page.

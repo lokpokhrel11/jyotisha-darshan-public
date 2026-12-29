@@ -1,0 +1,21 @@
+name: Rebuild the Swiss Ephemeris engine from source
+on:
+  workflow_dispatch:
+  push:
+    paths: ['kundali/assets/v2/vendor/wasm/**', 'dev/kundali/tools/rebuild_engine.sh', 'dev/kundali/third-party/**', '.github/workflows/engine-rebuild.yml']
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git clone -q --depth 1 --branch 4.0.14 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          cd "$RUNNER_TEMP/emsdk" && ./emsdk install 4.0.14 > /dev/null && ./emsdk activate 4.0.14 > /dev/null
+      - name: From the two projects, then from the copy kept here
+        run: |
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh" 2> /dev/null
+          dev/kundali/tools/rebuild_engine.sh "$RUNNER_TEMP/a"
+          KEPT=1 dev/kundali/tools/rebuild_engine.sh "$RUNNER_TEMP/b"

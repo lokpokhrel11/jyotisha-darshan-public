@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 (() => {
   const root = document.documentElement, key = 'jyotisha-kundali-theme';
   let saved = null;

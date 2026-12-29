@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // P0.9: accessibility and basic usability review. Writes a report (a11y-report.json) and screenshots, and fails on
 // critical defects: horizontal overflow on phones, form controls without a name, targets under 24 px, missing focus
 // indication, body text under 4.5:1 contrast, the Devanagari font not loading, or print output failing.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Five destinations: गृह · कुण्डली · सेवा · सिक्नुहोस् · थप. One panel shows at a time.
 // Milān and naming are views inside कुण्डली; the gift panel is a view inside सेवा, so their tab stays lit.
 // Any link to an element (#milan, #lokta, #check, #chartConsult …) opens the panel that holds it, then scrolls

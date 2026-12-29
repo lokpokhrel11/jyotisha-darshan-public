@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Interface checks: input controls, credits, languages, layout width, and the security and privacy rules from P0.
 'use strict';
 const fs = require('fs');

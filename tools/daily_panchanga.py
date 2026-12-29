@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Daily pañcāṅga post in Nepali, English and Hindi, from the same ephemeris and conventions as Kuṇḍalī Kakṣā.
 
     python3 tools/daily_panchanga.py [YYYY-MM-DD] [OUT_DIR]

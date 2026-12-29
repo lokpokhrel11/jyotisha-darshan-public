@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Build the site search indexes: search-index.ne.json (root pages) and search-index.en.json (en/ pages).
 
 Each page's readable blocks (paragraphs, list items, table rows, headings…) are stored with the

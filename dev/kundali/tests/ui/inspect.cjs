@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 const H=require('../lib/harness.cjs'),assert=require('node:assert/strict')
 ;(async()=>{
   const srv=await H.serve(),b=await H.launch()

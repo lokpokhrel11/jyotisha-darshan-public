@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Compares the app's answers beside a boundary (run.cjs) with pyswisseph + JPL-based files and Python zoneinfo.
 Every category must match on both sides of the change. Usage: validate.py <ephe dir> <app output.json> [report.json]"""
 import sys, json, datetime as dt, collections

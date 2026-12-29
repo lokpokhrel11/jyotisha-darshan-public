@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Births placed a few seconds either side of a change: lagna sign, navamsa lagna, Moon sign, nakshatra, pada, tithi,
 sunrise and local midnight, plus lunar-year cases. The moments are found with pyswisseph and the JPL-based files, not
 with the app. Random samples almost never land this close to a boundary. Usage: gen.py <ephe dir> > cases.json"""

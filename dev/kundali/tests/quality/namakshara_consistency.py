@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The nāmākṣara tool (tools/namakshara.py) agrees with Kuṇḍalī Kakṣā and finds pāda boundaries correctly.
 
 1. For every Lahiri birth among the 240 regression births, its nakṣatra, pāda and syllable equal the app's

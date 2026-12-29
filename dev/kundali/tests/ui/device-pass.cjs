@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // UX-9 device and accessibility pass (run by hand: python3 -m http.server 8795 in the repo root, then node this file). Writes /tmp/ux9.json.
 const {chromium}=require('playwright');const fs=require('fs');
 const B='http://localhost:8795/kundali/';const tabs=['home','kundali','seva','learn','more'];

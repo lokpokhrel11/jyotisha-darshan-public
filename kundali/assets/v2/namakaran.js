@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // नामकरण: once a chart is made, show the nāmākṣara (the syllable of the birth nakṣatra's pāda) and the
 // letters of the Moon sign. The name list itself is written by Lok Raj Pokhrel in the paid package.
 import {L} from './i18n.js';

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // कुण्डलीको एक झलक: three short highlights under the charts, one open question, and the private consultation with its fees.
 // Each one states the placement it rests on. General traditional associations only: no illness, death, loss or
 // dated predictions, and nothing from the private consultation material. Everything is worked out on the device.

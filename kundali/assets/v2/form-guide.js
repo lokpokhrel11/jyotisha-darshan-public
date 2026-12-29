@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Birth form guide (UX-4): three steps shown above the form, a live "गणनाको आधार" summary of the conventions the
 // calculation will use, and a switch to the one-screen practitioner form. It only reads the form; it never changes
 // a value the calculation reads, and it keeps nothing in browser storage.

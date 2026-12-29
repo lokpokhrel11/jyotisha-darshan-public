@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // चिना जाँच diagnosis test with planted slips (Phase 2, session 2).
 // For each scenario a "चिना" is made by calculating the chart under ONE changed assumption (the planted cause),
 // then the true birth details are entered and the चिना values are given to the check. The check passes the test

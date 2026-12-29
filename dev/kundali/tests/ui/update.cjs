@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // P0.6: update, cache invalidation, rollback and offline behaviour of the installed app (service worker allowed).
 // Works on a temporary copy of kundali/, so the repository is not touched.
 'use strict';

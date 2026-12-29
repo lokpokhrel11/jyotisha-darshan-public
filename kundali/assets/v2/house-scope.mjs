@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // §2.5 is the common starting point. The body map (§9.10 क) is a study aid only.
 // Keep these labels separate from rules evaluating a specific D1 chart.
 export const scope=[

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // चिना जाँच: optional reading of a चिना photo with Claude (Anthropic API), using the user's own key.
 // Nothing is sent anywhere unless the user presses the read button.
 import {L} from './i18n.js';

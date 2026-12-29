@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Stage 2: the consultation desk (dev/consult/index.html) opens an intake copy and a chart file, checks that they
 // describe the same birth, and saves and reopens a notes file, without any network request.
 // With COURSE_DIR set, the intake copies are produced by the course site's own intake form (Nepali and English),

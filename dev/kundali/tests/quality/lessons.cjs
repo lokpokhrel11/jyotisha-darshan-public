@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Stage 1: lesson examples open from a link (?example=<id>) with an invented birth, and the results list
 // links to the free lessons on the public Jyotisha Darshan site in the user's language (chapters 1 and 2,
 // plus the study plan). Each linked lesson anchor exists on that site (this repository) and opens visibly.

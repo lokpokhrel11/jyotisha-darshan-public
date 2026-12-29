@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Kathmandu around the clock change of 1 January 1986, and every year 1950 to 2025, with the auditor's expected values:
 // true time, lagna, BS date, sunrise and iṣṭakāla; clock times that never happened and offsets that do not fit are refused.
 const fs=require('fs'),path=require('path'),H=require('../lib/harness.cjs')

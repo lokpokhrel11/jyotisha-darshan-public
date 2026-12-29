@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Clock changes, historical offsets, calendar conversion, bad dates, and the three chart layouts read back from what is drawn.
 const H=require('../lib/harness.cjs'); const res=[]; const check=(n,ok,d='')=>{res.push(!!ok);console.log((ok?'PASS ':'FAIL ')+n+(ok?'':'  '+String(d).slice(0,400)))}
 const P={ktm:{place:'Kathmandu',lat:'27.7172',lon:'85.324',zone:'Asia/Kathmandu'},ny:{place:'New York',lat:'40.7128',lon:'-74.006',zone:'America/New_York'},cal:{place:'Kolkata',lat:'22.5726',lon:'88.3639',zone:'Asia/Kolkata'},del:{place:'Delhi',lat:'28.6139',lon:'77.209',zone:'Asia/Kolkata'}}

@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
 @import url(fonts.css);
 /* Jyotisha Darshan · manuscript theme (ivory, ink, madder red, gold) */
 :root{--bg:#F7F2E8;--panel:#FFFCF6;--soft:#F0E9DB;--border:#E2D8C6;--field:#CDBFA6;--input:#FFFFFF;--ink:#1F2430;--muted:#545A68;--accent:#8E2C1F;--on-accent:#FFF8EE;--gold:#B89A6A;--error:#A3261A;
@@ -1031,3 +1032,8 @@ button.feature-btn:not(.ghost):not(:disabled):hover{background:var(--accent)!imp
 .summary-actions{margin:14px 0 0}.file-note{margin:6px 0 0}
 .header-actions a.donate-link{min-height:44px}.header-actions .dl{min-height:44px;align-items:center}
 @media(min-width:481px){.header-actions .dl{display:inline-flex}}
+/* Licence page, purchases panel, new-address bar */
+.licences main{max-width:52rem;margin:0 auto;padding:28px 20px 60px}.licences li{margin:10px 0;overflow-wrap:anywhere}.licences pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;max-height:60vh;overflow:auto}.licences summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+#purchases .purchases-count{font-weight:600}.purchases-open{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:44px}
+.move-bar{padding:12px 20px;text-align:center;background:var(--accent);color:var(--bg)}.move-bar a{color:inherit;font-weight:600;text-decoration:underline}
+@media print{#purchases,#about,.move-bar{display:none!important}}

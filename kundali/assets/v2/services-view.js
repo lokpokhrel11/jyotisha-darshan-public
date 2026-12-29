@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Services (UX-7): the सेवा view opens on the catalogue. A "विवरण हेर्नुहोस्" link opens that item's detail block
 // (product cards, the other-services cards or the licence page) and hides the rest; the सेवा tab returns to the
 // catalogue. Display only: prices, order emails and unlock codes are unchanged.

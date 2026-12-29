@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // कुण्डली मिलान: two births (वर and कन्या), each calculated with the same engine as the main chart.
 // The free view shows the 36-guṇa table and the three doṣa checks; the detailed report is the paid PDF
 // (built in patrika.js, which has the page design, seal and signature).

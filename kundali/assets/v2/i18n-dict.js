@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Static page text. Key: the Nepali text in index.html. Value: [English, Hindi].
 export const DICT = {
   __title: ['Kundali Kaksha · Private chart maker', 'कुंडली कक्ष · निजी गणक', 'कुण्डली कक्ष · Private chart builder'],
@@ -563,6 +564,18 @@ export const DICT = {
   'अनिर्णीत': ['Unresolved', 'अनिर्णीत'],
   '= कारण छुट्याउन स्रोतमा पर्याप्त विवरण छैन।': ['= the source does not give enough to identify the cause.', '= कारण पहचानने के लिए स्रोत में पर्याप्त विवरण नहीं।'],
   'जाँच पाना प्रिन्ट / PDF': ['Print check sheet / PDF', 'जाँच पत्र प्रिंट / PDF'],
+  'स्थान सूची: GeoNames, CC BY 4.0, छानिएको र छोट्याइएको। © OpenStreetMap योगदानकर्ता (ODbL)।': ['Place list: GeoNames, CC BY 4.0, filtered and shortened. © OpenStreetMap contributors (ODbL).', 'स्थान सूची: GeoNames, CC BY 4.0, छाँटी और संक्षिप्त की हुई। © OpenStreetMap योगदानकर्ता (ODbL)।'],
+  'स्रोत कोड र इजाजतपत्र': ['Source code and licence', 'स्रोत कोड और लाइसेंस'],
+  'कुण्डली कक्ष स्वतन्त्र सफ्टवेयर हो। GNU AGPL-3.0 वा पछिल्लो संस्करणअनुसार जोसुकैले यसको कोड हेर्न, प्रयोग गर्न, बदल्न र बाँड्न सक्छन्। यसमा कुनै वारेन्टी छैन।': ['Kundali Kaksha is free software. Under the GNU AGPL, version 3 or later, anyone may read, use, change and share its code. It comes with no warranty.', 'कुंडली कक्ष स्वतंत्र सॉफ़्टवेयर है। GNU AGPL-3.0 या बाद के संस्करण के अनुसार कोई भी इसका कोड देख, उपयोग कर, बदल और बाँट सकता है। इसकी कोई वारंटी नहीं है।'],
+  'ग्रह गणना Swiss Ephemeris (© Astrodienst AG) र sweph-wasm (© Pt. Prashant Tripathi) बाट हुन्छ; दुवै AGPL-3.0 मा छन्।': ['Planetary calculation comes from Swiss Ephemeris (© Astrodienst AG) and sweph-wasm (© Pt. Prashant Tripathi), both under AGPL-3.0.', 'ग्रह गणना Swiss Ephemeris (© Astrodienst AG) और sweph-wasm (© Pt. Prashant Tripathi) से होती है; दोनों AGPL-3.0 में हैं।'],
+  'पाठ, लेख, पुस्तक, परामर्शका प्रतिवेदन, नाम, चिह्न, हस्ताक्षर र छाप © लोकराज पोख्रेल; ती यो इजाजतपत्रमा पर्दैनन्।': ['The lessons, articles, books, consultation reports, names, marks, signature and seal are © Lok Raj Pokhrel and are not covered by this licence.', 'पाठ, लेख, पुस्तकें, परामर्श की रिपोर्ट, नाम, चिह्न, हस्ताक्षर और मुहर © लोकराज पोख्रेल; वे इस लाइसेंस में नहीं आते।'],
+  'यही संस्करणको स्रोत कोड': ['Source code of this version', 'इसी संस्करण का स्रोत कोड'],
+  'स्रोत कोड': ['Source code', 'स्रोत कोड'],
+  'इजाजतपत्र र आभार': ['Licence and credits', 'लाइसेंस और आभार'],
+  'सेवाका सर्त': ['Terms of service', 'सेवा की शर्तें'],
+  'गोपनीयता': ['Privacy', 'गोपनीयता'],
+  'रकम फिर्ता र रद्द': ['Refunds and cancellation', 'धनवापसी और रद्द करना'],
+  'ज्योतिषबारे सूचना': ['Astrology disclaimer', 'ज्योतिष संबंधी सूचना'],
   'जाँच र विश्वसनीयता': ['Verification and reliability', 'जाँच और विश्वसनीयता'],
   'स्वचालित गणनाका नतिजा JPL मा आधारित Swiss Ephemeris का उच्च-परिशुद्ध फाइलहरूबाट स्वतन्त्र रूपमा निकालिएका मानसँग १९०० देखि २०८० ई.सं. सम्मका २४० वटा नमुना जन्म-विवरणमा दाँजिएका छन्। (जाँच मिति: ६ डिसेम्बर २०२६)': ['Automatic results were compared with values computed independently from the high-precision, JPL-based Swiss Ephemeris files, for 240 sample births from 1900 to 2080. (Checked 6 December 2026.)', 'स्वचालित परिणामों की तुलना JPL आधारित Swiss Ephemeris की उच्च-परिशुद्धता फ़ाइलों से स्वतंत्र रूप से निकाले गए मानों से 1900 से 2080 ई. तक के 240 नमूना जन्म विवरणों पर की गई। (जाँच तिथि: 6 दिसंबर 2026)'],
   'ग्रह र लग्न:': ['Planets and lagna:', 'ग्रह और लग्न:'],
@@ -645,7 +658,7 @@ export const DICT = {
   'प्रारम्भिक संस्करण': ['Early version', 'प्रारंभिक संस्करण'],
   '© २०२६': ['© 2026', '© 2026'],
   '· कुण्डली कक्ष (प्रारम्भिक संस्करण)': ['· Kundali Kaksha (early version)', '· कुंडली कक्ष (प्रारंभिक संस्करण)'],
-  'ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: OpenStreetMap योगदानकर्ता': ['Planetary calculation: Swiss Ephemeris (Astrodienst AG) · Places: OpenStreetMap contributors', 'ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: OpenStreetMap योगदानकर्ता'],
+  'ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: GeoNames, OpenStreetMap योगदानकर्ता': ['Planetary calculation: Swiss Ephemeris (Astrodienst AG) · Places: GeoNames, OpenStreetMap contributors', 'ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: OpenStreetMap योगदानकर्ता'],
   '♡ सहयोग': ['♡ Donate', '♡ सहयोग'],
   'कुण्डली कक्षलाई सहयोग गर्नुहोस्': ['Support Kundali Kaksha', 'कुंडली कक्ष को सहयोग दें'],
   'कुण्डली बनाउने र चिना जाँच्ने सुविधा सबैका लागि सधैँ निःशुल्क रहनेछ। यो उपयोगी लागेमा, यसलाई चलाइराख्न र अझ राम्रो बनाउन तपाईं इच्छाअनुसार जति पनि रकम सहयोग गर्न सक्नुहुन्छ।': ['Making charts and checking old chinās will always be free for everyone. If you find it useful, you can give any amount you like to help keep it running and improving.', 'कुंडली बनाने और चिना जाँचने की सुविधा सबके लिए हमेशा निःशुल्क रहेगी। यदि यह आपके काम का है, तो इसे चलाते रहने और बेहतर बनाने के लिए आप अपनी इच्छा से कोई भी राशि दे सकते हैं।'],

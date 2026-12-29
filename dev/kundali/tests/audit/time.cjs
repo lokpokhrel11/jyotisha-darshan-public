@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Daśā in real time. (1) The period shown as current changes at the true moment, seen from any device time zone.
 // (2) The website, a phone, a saved and reopened file and the PDF sheets give the same values. (3) Iṣṭakāla across a clock change
 // with a sunrise typed in by hand. Usage: time.cjs [app dir]

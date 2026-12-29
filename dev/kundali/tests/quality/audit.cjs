@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Phase 4 application-quality audit (browser). Serves the whole site, drives Chromium and records findings in
 // tests/quality/audit-last-run.json. It does not change the app. Sections:
 //   errors   invalid inputs: a message is shown in the chosen language, no script error, no chart from bad input

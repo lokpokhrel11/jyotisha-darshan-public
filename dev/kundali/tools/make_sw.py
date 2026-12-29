@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Write sw.js: precaches every file the app needs so it opens offline once installed."""
 import hashlib, os, sys
 # App folder: first argument, or the repository's kundali/ folder.
@@ -5,7 +6,7 @@ ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(os.pa
 ROOT = os.path.normpath(ROOT)
 # Large files fetched only when needed (P0.7): not precached at install, cached on first use.
 ON_DEMAND = ['assets/v2/vendor/birthplaces.json', 'assets/v2/vendor/birthplaces-world.json']
-files = ['./', 'index.html', 'manifest.webmanifest']
+files = ['./', 'index.html', 'licences.html', 'manifest.webmanifest']
 for base, dirs, names in os.walk(os.path.join(ROOT, 'assets')):
     dirs.sort()
     for n in sorted(names):
@@ -24,9 +25,20 @@ const FILES = [
 ];
 // Fetched on first use and then kept for offline use.
 const ON_DEMAND = {ON_DEMAND!r};
+// Some hosts answer index.html with a redirect to ./ and a browser refuses a redirected answer for a page,
+// so the answer is stored as a plain one.
+const plain = r => r.redirected ? new Response(r.body, {{status: r.status, statusText: r.statusText, headers: r.headers}}) : r;
 self.addEventListener('install', event => {{
   event.waitUntil(caches.open(CACHE)
-    .then(cache => cache.addAll(FILES.map(file => new Request(file, {{cache: 'reload'}}))))
+    .then(cache => Promise.all(FILES.map(async file => {{
+      for (let turn = 1; ; turn += 1) {{   // a dropped connection gets two more tries before the update waits for the next visit
+        try {{
+          const answer = await fetch(new Request(file, {{cache: 'reload'}}));
+          if (!answer.ok) throw Error(file + ' ' + answer.status);
+          return await cache.put(file, plain(answer));
+        }} catch (e) {{ if (turn === 3) throw e; await new Promise(done => setTimeout(done, 400 * turn)); }}
+      }}
+    }})))
     .then(() => self.skipWaiting()));
 }});
 self.addEventListener('activate', event => {{

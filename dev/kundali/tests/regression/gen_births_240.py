@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 import random, json
 random.seed(108)
 places=[('Kathmandu',27.7172,85.324,'Asia/Kathmandu'),('Pokhara',28.2096,83.9856,'Asia/Kathmandu'),('Biratnagar',26.4525,87.2718,'Asia/Kathmandu'),('Nepalgunj',28.05,81.6167,'Asia/Kathmandu'),('Ghodagaun',28.35,82.67,'Asia/Kathmandu'),

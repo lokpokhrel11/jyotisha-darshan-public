@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 import {initPhoto} from './photo.js';
 import {L, names} from './i18n.js';
 import {splitYears, todayLocal} from './milan-calc.js';

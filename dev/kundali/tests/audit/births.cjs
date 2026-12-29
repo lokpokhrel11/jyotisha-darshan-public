@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The 447 births of the independent audit (28 December 2026), checked exactly: no tolerance on any date, year or length.
 // Usage: births.cjs [app dir] [report.json]
 const fs=require('fs'),path=require('path'),H=require('../lib/harness.cjs')

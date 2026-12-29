@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Services page (सेवा): the catalogue opens on a short header, three main services with pictures and one-line rows,
 // each with its price and one action. Prices follow the chosen country, the lokta product is shown only where it
 // is sold (North America), every visible label is translated, nothing overflows, and a row opens its detail.

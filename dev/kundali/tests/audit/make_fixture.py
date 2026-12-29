@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Builds births-447.json from the two tables of the independent audit of 28 December 2026.
 Kept: the auditors' inputs and expected values. Added here: all nine Vimshottari ends, worked out from the auditors'
 first end (UTC) with 365.25-day years and Python's own zoneinfo, and the lengths as whole days of a 360-day year.

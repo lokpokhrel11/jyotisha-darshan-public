@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Independent astronomical reference validation.
 
 Recomputes the 240 regression births with pyswisseph and the JPL-based Swiss Ephemeris files

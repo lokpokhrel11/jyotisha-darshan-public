@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Website findings of the audit of 28 December 2026: opening files, the free print, file names, phone and tablet controls,
 // today's date in documents, and the running daśā in kuṇḍalī milān. Usage: site.cjs [app dir]
 const fs=require('fs'),path=require('path'),os=require('os'),{execFileSync}=require('child_process'),H=require('../lib/harness.cjs')

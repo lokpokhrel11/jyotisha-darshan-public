@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Time entry as separate hour / minute / second / AM-PM menus.
 // The original input stays in the form as a hidden field holding 24-hour HH:MM:SS
 // (or YYYY-MM-DDTHH:MM:SS), so every reader of form values is unchanged.

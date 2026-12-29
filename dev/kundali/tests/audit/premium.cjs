@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Names on the three paid PDFs (independent premium audit, 28 December 2026).
 //  1. Names typed for one chart or pair never reach another, even one with the very same details.
 //  2. A name the user erases stays erased: in the sample, on reopening, after a language change and in the PDF.

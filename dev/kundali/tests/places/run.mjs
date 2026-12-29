@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Birthplace search. Nepal: every local level in English and Nepali, listed villages, one-letter slips. Abroad: places with their state and country in full and short form.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import {pathToFileURL, fileURLToPath} from 'node:url';
 const app = fileURLToPath(new URL('../../../../kundali/assets/v2/', import.meta.url)), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'places-'));

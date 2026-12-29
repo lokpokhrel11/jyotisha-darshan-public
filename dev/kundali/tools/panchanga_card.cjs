@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Image cards (1080×1350, for Instagram and WhatsApp) from a daily_panchanga.py JSON file.
 //   node tools/panchanga_card.cjs OUT_DIR/panchanga-YYYY-MM-DD.json
 // Writes panchanga-YYYY-MM-DD.{ne,en,hi}.png beside it, in the site's fonts and colours.

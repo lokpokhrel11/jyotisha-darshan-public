@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Independent validation of कुण्डली कक्ष (Phase 2 computational QA).
 
 Shares no code with the app or with Swiss Ephemeris:

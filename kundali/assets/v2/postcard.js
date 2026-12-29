@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // शुभकामना कार्ड: postcards for family occasions, each with a classical Sanskrit verse (source cited),
 // its meaning and a message in Nepali, Hindi or English. The card is drawn on a canvas in the browser;
 // the sample mark is removed with a CA$5 unlock code (JC- orders), after which it downloads as a PNG.

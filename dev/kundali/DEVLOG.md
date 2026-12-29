@@ -201,3 +201,12 @@ Branch `p15-cover-names`, not deployed. No calculation, order number or unlock c
 - An erased name came back from the chart. The chart's name is now offered once; after that an empty box stays empty in the sample, on reopening and in the PDF. In matching an erased name is left out of every sheet, which then say groom and bride.
 - Beside it: the name typed on the share picture stayed for the next chart; an earlier pair's report stayed open while a new pair was being matched. Both corrected.
 - `tests/audit/premium.cjs`: real downloads of the three PDFs in three languages, each sheet compared as a picture with the same PDF made in a new session.
+
+## 2026.12.29-p16 · Licence, purchases panel, policy pages; new address and hosted checkout prepared, not switched on
+Approved by the owner on 29 December 2026: the licence and publication on the present address. The Cloudflare move and the payment links are not approved yet.
+- Licence: AGPL-3.0-or-later for `kundali/`, `dev/kundali/`, `tools/` (`LICENSE.md`), notices and `licences.html` from `make_licences.py`, source links by version tag, engine source kept in `third-party/`. The engine rebuilds byte for byte (`rebuild_engine.sh`).
+- New address: `SITE_URL=... npm run build` writes the address everywhere and adds the Cloudflare files; `MOVE_TO=...` builds the old site with its notice. The service worker stores redirected answers as plain ones and retries a dropped file.
+- Purchases: `purchases.js` saves, opens and moves codes and counts, never birth details.
+- Checkout: `checkout.js`, `live: false`. Random KK references. The private code page cannot make KK codes yet.
+- Sales pages from `make_policies.py`; `--publish` refuses if the address or phone is missing.
+- Known, since before p14: in about 1 of 13 test runs an update is fully downloaded but waits for the next visit before it takes over.

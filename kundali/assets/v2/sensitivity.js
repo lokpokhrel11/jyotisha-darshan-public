@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // जन्म समयको संवेदनशीलता: how far the birth time can move before the lagna, navāṃśa lagna,
 // Moon sign, Moon nakṣatra or pāda changes. It does not find a "correct" minute; it shows which
 // parts of the chart hold for the recorded time and which depend on a few minutes either way.

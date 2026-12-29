@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Every daśā end date and length of the 240 test births, in all three systems, worked out again from the page's own UTC birth,
 bhayāta and bhabhoga with Python's datetime and zoneinfo. No tolerance in days: a date may differ only when the end lies within
 25 minutes of local midnight, because bhayāta is printed to half a vipala (0.2 s), which moves a 20-year period by up to that much.

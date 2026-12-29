@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Shared test harness for कुण्डली कक्ष: serves the app folder, drives a Chromium page,
 // fills the birth form and reads every calculated value back from the page.
 'use strict';

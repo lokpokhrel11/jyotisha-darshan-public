@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Upgrade from the pre-P0 baseline (db30764) on a device that had installed it and saved a key with "remember".
 // Checks that the new version replaces the cached old one and removes the stored key, so the old behaviour
 // does not come back from the cache.

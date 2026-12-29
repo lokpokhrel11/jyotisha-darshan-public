@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Desktop left rail: at 1024 px and up the five destinations sit in a column on the left, under the header, and
 // nothing in the page is hidden behind it. Narrower screens keep the bar under the header (tablet) or at the
 // bottom (phone). Writes screenshots to a11y-out/rail-*.png.

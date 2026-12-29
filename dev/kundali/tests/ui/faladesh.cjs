@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The public calculator and offline bundle must not distribute the consultation engine.
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict')
 const root=path.resolve(__dirname,'../../../../kundali')

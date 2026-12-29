@@ -4,3 +4,4 @@ dev/kundali/tests/*/last-*.json
 dev/kundali/tests/quality/*-last-run.json
 dist-preview/
 tools/__pycache__/
+__pycache__/

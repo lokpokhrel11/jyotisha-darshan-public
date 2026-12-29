@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // cold start and chart time with a 4x slower processor and a throttled link; medians of 3
 const H=require('../lib/harness.cjs');const med=a=>a.sort((x,y)=>x-y)[a.length>>1];
 (async()=>{const b=await H.launch();for(const [n,mb,lat] of [['4G 9 Mbps/80 ms',9,80],['slow 4 Mbps/100 ms',4,100],['very slow 1.6 Mbps/150 ms',1.6,150]]){const paint=[],use=[],first=[],second=[];let bytes=0;for(let i=0;i<3;i++){const s=await H.serve(process.argv[2]||H.APP_DIR,{gzip:true,bytesPerSec:mb*1e6/8,latencyMs:lat});const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,serviceWorkers:'block'});const p=await c.newPage();const cdp=await c.newCDPSession(p);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});

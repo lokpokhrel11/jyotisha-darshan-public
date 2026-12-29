@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 import {L, lang} from './i18n.js';
 import {normalize, compact, soundKey, distance, isDevanagari} from './place-names.mjs';
 import {COUNTRIES, REGIONS, CITIES} from './foreign-names.mjs';

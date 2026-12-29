@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Phone use: small widths, dark, 200% text, open keyboard, field errors, touch targets, Back, long names in the PDF,
 // an interrupted start, missing files, and the offline copy. Screens only; a real phone still needs a person.
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process'); const H=require('../lib/harness.cjs')

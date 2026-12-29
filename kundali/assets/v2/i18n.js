@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Interface language: नेपाली (ne), English (en), हिन्दी (hi).
 // Calculation never depends on the language; only labels, names and digits change.
 import {DICT} from './i18n-dict.js';

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The offline single-file edition opens from disk, calculates with the bundled birthplace list, and carries the P0 rules.
 //   node single.cjs <path to Jyotisha-Private.html>
 'use strict';

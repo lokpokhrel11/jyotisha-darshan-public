@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // P0.7: first-visit download size and load time, before and after. The local test server throttles its own
 // link (one shared bandwidth, fixed latency per response) and gzips text the way a static host would.
 // Figures compare builds under identical conditions; they are not field measurements.

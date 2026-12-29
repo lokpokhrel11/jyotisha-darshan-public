@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Turns the A4 sheets built by patrika.js into one PDF file, on the device.
 // The print window alone is not enough: phones and in-app browsers often have no "Save as PDF" there.
 // Each sheet is drawn as a picture (SVG foreignObject to canvas) and the pictures are wrapped in a small PDF.

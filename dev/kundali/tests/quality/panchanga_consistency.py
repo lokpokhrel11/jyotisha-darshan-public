@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The daily pañcāṅga generator (tools/daily_panchanga.py) agrees with Kuṇḍalī Kakṣā.
 
 For every Lahiri birth among the 240 regression births, the generator's tithi, yoga and karaṇa at the birth

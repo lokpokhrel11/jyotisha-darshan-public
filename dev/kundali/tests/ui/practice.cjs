@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Practice charts: the summary, the chart and every export describe the same record; nothing of a practice chart
 // (positions, name, source, sunrise) or of an earlier client carries over into a person's own chart.
 const fs=require('fs'), path=require('path'), {execFileSync}=require('child_process')

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Practice cases for चिना जाँच. Generated from cases/data.py; values computed independently with the JPL-based Swiss Ephemeris files.
 export const CASES = {
  "offset-1983": {

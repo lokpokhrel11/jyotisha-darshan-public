@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Spelling helpers for Nepali place names. They let इटहरी, Itahari and Itshari reach the same place.
 export const normalize = value => value.toLowerCase().normalize('NFD')
   .replace(/\p{Script=Latin}\p{M}+/gu, letter => letter[0])

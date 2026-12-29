@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Regression suite: detects any unintended change in what the app calculates or prints.
 // It does not say whether a value is astronomically or traditionally right; see ../reference and ../traditional.
 //

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Messages here appear before the language module loads, so they choose their own language.
 const startLang = (() => { try { const s = localStorage.getItem('jyotisha-kundali-lang'); if (s) return s; } catch (_) {} const n = (navigator.language || '').toLowerCase(); return n.startsWith('ne') ? 'ne' : n.startsWith('hi') ? 'hi' : n.startsWith('en') ? 'en' : 'ne'; })();
 const T = (ne, en, hi) => startLang === 'en' ? en : startLang === 'hi' ? hi : ne;

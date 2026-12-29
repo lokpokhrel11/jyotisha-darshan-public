@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Builds nepal-1986.json from the auditor's cases.csv (28 December 2026): Kathmandu births around the clock change of
 1 January 1986 and every year 1950 to 2025. Of the 900 skipped seconds, one in fifteen and the last are kept.
 Usage: make_nepal.py <cases.csv>"""

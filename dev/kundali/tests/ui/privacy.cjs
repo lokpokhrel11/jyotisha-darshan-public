@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Follows made-up names and birth details through every local feature and looks for them in requests, addresses, storage,
 // caches and the console. Then checks what is left after a reload, after leaving and coming back, and after clearing.
 const fs=require('fs'),path=require('path'),http=require('http'); const H=require('../lib/harness.cjs')

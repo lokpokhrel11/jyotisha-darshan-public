@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Every BS day 2000-2090 as the app converts it, against nepali-datetime (an independently maintained
 Python calendar dataset). Reports every day that differs and every month whose length differs.
 Usage: node bs_app_dump.mjs > app_bs.txt && python3 bs_calendar.py app_bs.txt"""

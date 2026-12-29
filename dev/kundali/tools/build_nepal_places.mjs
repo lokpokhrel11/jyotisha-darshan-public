@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Writes vendor/nepal-units.json (77 districts, 753 local levels, English and Nepali names) and ties every Nepal
 // record in vendor/birthplaces.json to its local level (8th field). Safe to run again.
 // Source: npm package nepali-geo-pro-max 2.0.0 (MIT). Usage: node build_nepal_places.mjs <unpacked package folder>

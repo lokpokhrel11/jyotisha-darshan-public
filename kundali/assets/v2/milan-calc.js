@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // कुण्डली मिलान: aṣṭakūṭa (36 guṇa), nāḍī and bhakūṭa doṣa, and maṅgala (bhauma) doṣa.
 // Pure calculation, no page code, so it can be tested on its own. Nakṣatra 0 = Aśvinī … 26 = Revatī;
 // sign 0 = Meṣa … 11 = Mīna; planet 0 Sun, 1 Moon, 2 Mars, 3 Mercury, 4 Jupiter, 5 Venus, 6 Saturn, 7 Rāhu, 8 Ketu.

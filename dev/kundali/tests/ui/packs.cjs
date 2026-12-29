@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Packs for jyotiṣīs: a wrong code is refused, a pack counts down once per PDF, the same PDF is free again,
 // removing and re-entering a code does not refill it, the PDF carries the jyotiṣī's name, Lok's offers are hidden.
 const path=require('node:path'), crypto=require('node:crypto'), fs=require('node:fs')
