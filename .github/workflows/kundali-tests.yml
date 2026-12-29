@@ -53,6 +53,15 @@ jobs:
       - name: Services page (catalogue, prices by country, translations)
         if: always()
         run: node tests/ui/seva.cjs
+      - name: Practice charts, client names and exports
+        if: always()
+        run: sudo apt-get install -y poppler-utils && node tests/ui/practice.cjs
+      - name: Privacy trace with made-up births
+        if: always()
+        run: node tests/ui/privacy.cjs
+      - name: Clock changes, BS and AD dates, chart layouts
+        if: always()
+        run: node tests/boundary/civil.cjs
       - name: Course tithi calculator agrees with the app (240 births, both editions)
         if: always()
         run: node tests/quality/tithi_consistency.cjs

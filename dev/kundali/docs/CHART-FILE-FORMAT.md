@@ -18,6 +18,7 @@ The file holds birth details. The app never uploads it; it is created on the use
 | Field | Meaning |
 |---|---|
 | `inputs` | Every birth-form field as the user entered it (strings). Calculation is repeated from these. |
+| `inputs.practice`, `practiceNote` | Only in practice charts: `positions` (invented planetary positions) or `birth` (an invented birth), and the label in words. Absent from a person's own chart. |
 | `dates.ad`, `dates.bs` | The birth date in both calendars as the app converted it; `bs` is null outside the 2000 to 2090 BS table. |
 | `positionsMas` | Sidereal longitudes in milliarcseconds (1° = 3,600,000), in this order: lagna, Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rāhu. Ketu is Rāhu + 180°. |
 | `astronomy` | Automatic mode only. `utc` and `jd` of the birth; `timezone` and `offset` used; `speeds` in degrees per day for Sun to Rāhu (negative means retrograde); `lunar` amānta month index (0 = Caitra, 7 = Kārttika) with adhika and kṣaya flags and the surrounding new moons (ms since 1970, UTC); `kp` cusps and planet longitudes in degrees. |

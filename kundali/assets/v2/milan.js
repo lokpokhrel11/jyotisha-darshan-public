@@ -23,7 +23,7 @@ export function initMilan(E) {
     form.elements[who + 'Place'].addEventListener('input', () => { choices[who] = []; const s = byId(who + 'PlaceChoice'); s.hidden = true; s.replaceChildren(); });
     syncCal(who);
   }
-  form.addEventListener('input', () => { if (result) { result = null; out.replaceChildren(); out.hidden = true; } });
+  form.addEventListener('input', () => { if (result) { result = null; out.replaceChildren(); out.hidden = true; byId('milanClear').hidden = true; } });
 
   async function place(who) {
     const sel = byId(who + 'PlaceChoice');
@@ -132,7 +132,7 @@ export function initMilan(E) {
       'Matching uses the birth nakṣatra and Moon sign. Tables for vaśya, gaṇa and the parihāras differ a little between traditions. This is a traditional cultural practice; the decision to marry belongs to the two people and their families.',
       'मिलान जन्म नक्षत्र और चंद्र राशि से होता है। वश्य, गण और परिहार की तालिकाएँ परंपरा अनुसार कुछ अलग हो सकती हैं। यह पारंपरिक सांस्कृतिक अभ्यास है; विवाह का निर्णय दोनों व्यक्ति और परिवार का है।')));
     labelTables?.(out);
-    out.hidden = false;
+    out.hidden = false; byId('milanClear').hidden = false;
   }
 
   form.addEventListener('submit', async e => {

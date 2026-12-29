@@ -27,6 +27,9 @@ CI runs the same commands on every push (`.github/workflows/kundali-tests.yml`).
 | `tests/quality/namakshara_consistency.py` | Does the nāmākṣara tool give the app's nakṣatra, pāda and syllable, find the pāda start and end to the second, and report the neighbouring syllable only when the birth time's stated uncertainty reaches a boundary? | The tool and the app disagree, or a boundary or the uncertainty rule is wrong. |
 | `tests/quality/chart_file.cjs` | Does the saved chart file keep the documented contract, and reopen? | The file format changed without a new version; see `docs/CHART-FILE-FORMAT.md`. |
 
+| `tests/boundary` | Do charts seconds from a change (lagna, Moon, tithi, sunrise, midnight, year) agree with the reference? `python3 gen.py <ephe> > cases.json`, `node run.cjs cases.json out.json`, `python3 validate.py <ephe> out.json`. `civil.cjs`: clock changes, BS and AD, layouts, PDF. | A category error at a boundary, or a civil-time fault. |
+| `tests/ui/practice.cjs`, `privacy.cjs`, `phone.cjs`, `upgrade-live.cjs` | Practice labels and carry-over; what leaves the device; phone widths, errors, interrupted start, offline copy; update from the live commit and rollback. | See the test's own line. |
+
 A regression pass does not show that a value is right; it shows that it has not changed since the expected files were written. The reference and traditional suites are the ones that say something about correctness, and each covers only what it names.
 
 ## Regression

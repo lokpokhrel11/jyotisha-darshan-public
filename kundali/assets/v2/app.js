@@ -26,7 +26,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.28-p10';
+const APP_VERSION = '2026.12.28-p11';
 // Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
 // against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
 const TESTED_FROM = 1900, TESTED_TO = 2080;
@@ -97,6 +97,54 @@ async function resolveBirthplace(record, isCurrent) {
   throw Error(L('यो नामका धेरै ठाउँ भेटिए। माथिको सूचीबाट जन्मस्थान छानेर फेरि कुण्डली बनाउनुहोस्।','Several places have this name. Select the birthplace in the list above and make the chart again.','इस नाम के कई स्थान मिले। ऊपर की सूची से जन्मस्थान चुनकर फिर कुंडली बनाएँ।'));
 }
 
+// Practice charts. kind 'positions': the house-counting sample, whose planetary positions are invented.
+// kind 'birth': a practice case or lesson example, an invented birth with calculated positions.
+// The kind travels with the chart's own record, so the screen, prints, PDFs and saved files all say the same.
+let practiceKind = '', practiceName = '';
+const practiceText = kind => kind === 'positions'
+  ? L('अभ्यास मात्र · काल्पनिक ग्रहस्थिति', 'Practice only · invented planetary positions', 'केवल अभ्यास · काल्पनिक ग्रह स्थिति')
+  : kind === 'birth' ? L('अभ्यास मात्र · काल्पनिक जन्म विवरण', 'Practice only · invented birth details', 'केवल अभ्यास · काल्पनिक जन्म विवरण') : '';
+// Files saved from the sample before it was labelled are recognised by its source line.
+const SAMPLE_SOURCES = ['काल्पनिक ग्रहस्पष्ट · भाव गणना अभ्यास', 'Invented longitudes · house counting practice', 'काल्पनिक भोगांश · भाव गणना अभ्यास'];
+const kindOf = inputs => ['positions','birth'].includes(inputs?.practice) ? inputs.practice : SAMPLE_SOURCES.includes(inputs?.source) && inputs.mode === 'manual' ? 'positions' : '';
+function setPractice(kind, name='') {
+  practiceKind = kind; practiceName = name;
+  for (const b of document.querySelectorAll('[data-own-chart]')) b.hidden = !kind;
+}
+function renderPracticeNote() {
+  const box = byId('practiceNote'); if (!box) return;
+  const kind = kindOf(current?.inputs);
+  box.hidden = !kind; box.replaceChildren(); if (!kind) return;
+  const strong = document.createElement('strong'); strong.textContent = practiceText(kind);
+  const how = document.createElement('span');
+  how.textContent = kind === 'positions'
+    ? L('ग्रहका अंश अभ्यासका लागि राखिएका हुन्; यो मितिको वास्तविक आकाश होइन। भाव, नवांश र दशा त्यही अंशबाट गनिएका हुन्।', 'The planets\' positions were made up for the exercise and are not the real sky of this date. The houses, navāṃśa and daśā are worked out from them.', 'ग्रहों के अंश अभ्यास के लिए रखे गए हैं; यह इस तिथि का वास्तविक आकाश नहीं है। भाव, नवांश और दशा इन्हीं अंशों से निकाले गए हैं।')
+    : L('जन्म विवरण काल्पनिक हो; ग्रहस्थिति त्यसैबाट गणना गरिएको हो।', 'The birth is invented; the positions are calculated from it.', 'जन्म विवरण काल्पनिक है; ग्रह स्थिति उसी से गणना की गई है।');
+  const own = document.createElement('button'); own.type = 'button'; own.className = 'feature-btn'; own.textContent = L('आफ्नो कुण्डली बनाउनुहोस्', 'Start my own chart', 'अपनी कुंडली बनाएँ');
+  own.addEventListener('click', startOwnChart);
+  box.append(strong, how, own);
+}
+// Leaves practice: every sample value goes, and the form is back at the automatic calculation.
+function startOwnChart() {
+  if (generate.disabled) return;
+  setPractice(''); reopening = null;
+  clearBirthplaceChoice();
+  resetForm();
+  form.elements.calendar.value = lang === 'ne' ? 'bs' : 'ad';
+  syncMode(); invalidate();
+  window.dispatchEvent(new Event('practiceended'));
+  const first = form.elements[lang === 'ne' ? 'bsDate' : 'date'];
+  first.focus({preventScroll:true}); form.scrollIntoView({block:'start'});
+}
+
+// A reset skips a disabled option, so "automatic sunrise" (disabled in manual mode) is enabled first.
+// Without this the next chart lost its sunrise and iṣṭakāla without saying so.
+let riseSetAside = false;
+function resetForm() {
+  form.elements.riseMode.querySelector('[value="auto"]').disabled = false;
+  riseSetAside = false;
+  form.reset();
+}
 function syncMode() {
   const auto = form.elements.mode.value === 'auto';
   const bs = form.elements.calendar.value === 'bs';
@@ -110,7 +158,8 @@ function syncMode() {
   for (const element of byId('manual').querySelectorAll('input')) element.disabled = auto;
   for (const element of byId('auto').querySelectorAll('input,select')) element.disabled = !auto;
   form.elements.riseMode.querySelector('[value="auto"]').disabled = !auto;
-  if (!auto && form.elements.riseMode.value === 'auto') form.elements.riseMode.value = '';
+  if (!auto && form.elements.riseMode.value === 'auto') { form.elements.riseMode.value = ''; riseSetAside = true; }
+  else if (auto && riseSetAside) { if (!form.elements.riseMode.value) form.elements.riseMode.value = 'auto'; riseSetAside = false; }
   byId('riseLongitude').hidden = form.elements.riseMode.value !== 'ktm';
   const manualRise = ['ktm','local'].includes(form.elements.riseMode.value);
   for (const key of ['rise','priorRise']) form.elements[key].closest('label').hidden = !manualRise;
@@ -119,6 +168,8 @@ function syncMode() {
   byId('ishtaField').hidden = !ishta;
   for (const s of byId('clockField').querySelectorAll('.tp-h,.tp-p')) s.required = !ishta;
   for (const s of byId('ishtaField').querySelectorAll('.tp-ig')) s.required = ishta;
+  // Every programmatic change of the form ends here, so the summary and the date preview follow it too.
+  window.dispatchEvent(new Event('formsync'));
 }
 for (const name of ['mode','riseMode','calendar','timeMode']) form.elements[name].addEventListener('change', syncMode);
 form.elements.preset.addEventListener('change',()=>{
@@ -199,7 +250,7 @@ function timeZone(record) {
   const shift = ascii(record.offset) ? offsetSeconds(record.offset)*1000 : null;
   if (!name && shift!==null) {
     const utc=wall=>wall-shift;
-    return {name:ascii(record.offset),local:utc=>utc+shift,utc,birthUtc:utc};
+    return {name:ascii(record.offset),local:utc=>utc+shift,utc,birthUtc:utc,dayStart:utc};
   }
   if (!name) throw Error(L('जन्मस्थान छान्नुहोस् वा समयक्षेत्र/UTC फरक लेख्नुहोस्।','Choose a birthplace or enter a time zone or UTC offset.','जन्मस्थान चुनें या समय क्षेत्र/UTC अंतर लिखें।'));
   let formatter;
@@ -212,10 +263,23 @@ function timeZone(record) {
   const utc=wall=>{
     const offsets=new Set([-2,-1,0,1,2].map(n=>{const instant=wall+n*dayMs;return local(instant)-instant;}));
     const matches=[...offsets].map(offset=>wall-offset).filter(candidate=>local(candidate)===wall);
-    if (matches.length!==1) throw Error(L('यो स्थानीय समय समयक्षेत्र परिवर्तनमा दोहोरिन्छ वा छुट्छ। जन्मक्षणको UTC फरक स्पष्ट राख्नुहोस्।','This local time is repeated or skipped by a clock change. Enter the UTC offset for the moment of birth.','यह स्थानीय समय घड़ी परिवर्तन में दोहराया या छूटा है। जन्म क्षण का UTC अंतर स्पष्ट लिखें।'));
+    if (!matches.length) throw Error(L('त्यस ठाउँमा यो समय घडीमा कहिल्यै आएन: घडी अगाडि सारिएको थियो। जन्म समय फेरि जाँच्नुहोस्।','This clock time never happened there: the clocks were moved forward past it. Check the birth time.','उस स्थान पर यह समय घड़ी में कभी आया ही नहीं: घड़ी आगे बढ़ाई गई थी। जन्म समय फिर जाँचें।'));
+    if (matches.length>1) {
+      const [first,second]=matches.sort((a,b)=>a-b).map(at=>signedOffset((wall-at)/1000));
+      throw Object.assign(Error(L('घडी पछाडि सारिएकाले त्यस दिन यो समय दुई पटक आयो। "थप विकल्प" को UTC फरकमा पहिलो पटक भए '+first+', दोस्रो पटक भए '+second+' राख्नुहोस्।','This clock time came twice that day, because the clocks were moved back. In "More settings", enter the UTC offset '+first+' for the first time or '+second+' for the second.','घड़ी पीछे किए जाने से उस दिन यह समय दो बार आया। "अधिक विकल्प" के UTC अंतर में पहली बार के लिए '+first+', दूसरी बार के लिए '+second+' लिखें।')),{needsOffset:true});
+    }
     return matches[0];
   };
-  return {name,local,utc,birthUtc:wall=>{
+  // The first moment of a civil day. Midnight itself can be missing or come twice (Nepal, 1 January 1986, went from
+  // 00:00 to 00:15), so the search moves on in five-minute steps and takes the earlier of two.
+  const dayStart=day=>{
+    for (let wall=day;wall<=day+3*3600000;wall+=300000) {
+      const at=[-2,-1,0,1,2].map(n=>{const instant=wall+n*dayMs;return wall-(local(instant)-instant);}).filter(candidate=>local(candidate)===wall);
+      if (at.length) return Math.min(...at);
+    }
+    throw Error('day');
+  };
+  return {name,local,utc,dayStart,birthUtc:wall=>{
     if (shift===null) return utc(wall);
     const instant=wall-shift;
     if (local(instant)!==wall) throw Error(L('दिएको UTC फरक यस समयक्षेत्रमा जन्मक्षणसँग मिलेन। गलत फरक सच्याउनुहोस् वा समयक्षेत्र हटाउनुहोस्।','The UTC offset given does not fit this time zone at the moment of birth. Correct it or clear the time zone.','दिया गया UTC अंतर इस समय क्षेत्र में जन्म क्षण से मेल नहीं खाता। अंतर सुधारें या समय क्षेत्र हटाएँ।'));
@@ -270,7 +334,7 @@ const fromJulian = jd => Math.round((jd-jdUnix)*86400)*1000;
 
 function sunriseForDay(swe, day, timezone, latitude, longitude) {
   let start;
-  try { start=timezone.utc(day); }
+  try { start=timezone.dayStart(day); }
   catch (_) { return null; }
   let jd;
   try {
@@ -654,7 +718,9 @@ function display(record, dates, position, rise, period, metadata, relabel=false)
   metrics.replaceChildren();
   const values = [[L('लग्न','Lagna','लग्न'),signPos(position[0])],[L('जन्मराशि','Moon sign','जन्म राशि'),signs[Math.floor(moon/signSize)]],[L('नक्षत्र र पाउ','Nakṣatra and pāda','नक्षत्र और चरण'),mansion.name+' · '+nep(pada+1)+' · '+L('नामाक्षर ','nāmākṣara ','नामाक्षर ')+mansion.syll[pada]],[L('जन्मक्षणको तिथि','Tithi at birth','जन्म क्षण की तिथि'),tithiText],[rise?L('वार (सूर्योदयअनुसार)','Weekday (from sunrise)','वार (सूर्योदय अनुसार)'):L('वार (मध्यरातअनुसार)','Weekday (from midnight)','वार (मध्यरात्रि अनुसार)'),weekday],[L('योग','Yoga','योग'),yoga],[L('करण','Karaṇa','करण'),karana],[L('नवांश लग्न','Navāṃśa lagna','नवांश लग्न'),signs[d9Sign(position[0])]]];
   const lunar=metadata?.lunar, G=Number(dates.ad.slice(0,4)), Gm=Number(dates.ad.slice(5,7));
-  const saka=lunar?G-(Gm<=4&&lunar.month>=9?79:78):null;
+  // The lunar year opens with Caitra (month 0). From January until then the birth is still in the year before;
+  // early January can fall in Mārgaśīrṣa (month 8), so every month from Kārttika on counts, not only Pauṣa on.
+  const saka=lunar?G-(Gm<=4&&lunar.month>=7?79:78):null;
   if (lunar) values.push([L('चान्द्र मास · अमान्त','Lunar month · amānta','चांद्र मास · अमांत'),(lunar.adhika?L('अधिक ','Adhika ','अधिक '):'')+n.lunarMonths[lunar.month]+' · '+L('शाके ','Śaka ','शक ')+nep(saka)+' · '+L('चान्द्र वि.सं. ','VS ','वि.सं. ')+nep(saka+135)]);
   if (rise) values.push([L('स्थानीय सूर्योदय','Local sunrise','स्थानीय सूर्योदय'),formatClock(rise.local)],[L('इष्टकाल','Iṣṭakāla','इष्टकाल'),duration(rise.elapsed)]);
   if (period) values.push([L('भयात','Bhayāta','भयात'),duration(period.elapsed)],[L('भभोग','Bhabhoga','भभोग'),duration(period.total)]);
@@ -756,6 +822,7 @@ function display(record, dates, position, rise, period, metadata, relabel=false)
     reopening = null;
   }
   renderCase(byId('caseRecord'));
+  renderPracticeNote();
   window.dispatchEvent(new CustomEvent('chartready',{detail:{relabel}}));
 }
 
@@ -768,13 +835,14 @@ async function loadEphemeris() {
   try { return await ephemeris; }
   catch (_) { throw Error(L('खगोलीय गणना खुल्न सकेन। पृष्ठ फेरि खोलेर प्रयास गर्नुहोस्।','Could not load the astronomical calculation. Reload the page and try again.','खगोलीय गणना नहीं खुली। पृष्ठ फिर खोलकर प्रयास करें।')); }
 }
+window.addEventListener('warmup', () => { loadEphemeris().catch(() => {}); }, {once:true});
 const formatClockAscii = s => [Math.floor(s/3600), Math.floor(s/60)%60, Math.round(s)%60].map(n => String(n).padStart(2,'0')).join(':');
 async function timeFromIshta(record) {
   const m = /^(\d{1,2}):(\d{1,2}):(\d{1,2})$/.exec(ascii(record.ishta || ''));
   if (!m || +m[1] > 59 || +m[2] > 59 || +m[3] > 59) throw Error(L('इष्टकालको घडी, पला र विपला छान्नुहोस्।','Choose the ghaṭī, pala and vipala of the iṣṭakāla.','इष्टकाल की घड़ी, पल और विपल चुनें।'));
   const ishta = (+m[1]) * 1440 + (+m[2]) * 24 + (+m[3]) * 0.4;
   const dates = calendars(record);
-  let rise, next = null;
+  let rise, next = null, wallAt = null;
   if (record.riseMode === 'auto') {
     const swe = await loadEphemeris();
     const latitude = numeric(record.lat,-89.9,89.9,L('अक्षांश','Latitude','अक्षांश'));
@@ -784,13 +852,15 @@ async function timeFromIshta(record) {
     if (!today) throw Error(L('यस स्थान र मितिमा सूर्योदय भेटिएन। इष्टकाल प्रयोग गर्न पात्रोको स्थानीय सूर्योदय राख्नुहोस्।','No sunrise was found for this place and date. Enter the local sunrise from an almanac to use iṣṭakāla.','इस स्थान और तिथि पर सूर्योदय नहीं मिला। इष्टकाल के लिए पंचांग का स्थानीय सूर्योदय लिखें।'));
     rise = today.seconds;
     next = sunriseForDay(swe,dates.day+dayMs,timezone,latitude,longitude);
+    // Counted in real time from the sunrise, then read off the local clock, so a clock change in between is kept.
+    wallAt = timezone.local(today.utc + Math.round(ishta) * 1000);
   } else if (['local','ktm'].includes(record.riseMode)) {
     const offset = record.riseMode === 'ktm' ? Math.round((numeric(record.riseLon,-180,180,L('सूर्योदयको देशान्तर','Sunrise longitude','सूर्योदय का देशांतर')) - (85 + 19/60))*240) : 0;
     rise = clock(record.rise, L('जन्मदिनको सूर्योदय','Sunrise on the birth day','जन्म दिन का सूर्योदय')) - offset;
   } else {
     throw Error(L('इष्टकालबाट जन्म समय निकाल्न सूर्योदय चाहिन्छ। "थप विकल्प" मा सूर्योदय स्रोत छान्नुहोस्।','Iṣṭakāla needs a sunrise. Choose the sunrise source under "More settings".','इष्टकाल से जन्म समय निकालने के लिए सूर्योदय चाहिए। "अधिक विकल्प" में सूर्योदय स्रोत चुनें।'));
   }
-  let t = Math.round(rise + ishta);
+  let t = wallAt === null ? Math.round(rise + ishta) : Math.round((wallAt - dates.day) / 1000);
   if (next && t >= 86400 + next.seconds) throw Error(L('यो इष्टकाल अर्को दिनको सूर्योदयपछि पर्छ। मिति र इष्टकाल जाँच्नुहोस्।','This iṣṭakāla falls after the next sunrise. Check the date and the iṣṭakāla.','यह इष्टकाल अगले सूर्योदय के बाद पड़ता है। तिथि और इष्टकाल जाँचें।'));
   const bs = (record.calendar || 'ad') === 'bs';
   const out = {ishtaDay: bs ? record.bsDate : record.date, ishtaRise: formatClockAscii(rise)};
@@ -826,13 +896,25 @@ function invalidate() {
   showResultsLayout(null);
   byId('results').hidden=true;
   byId('empty').hidden=false;
-  byId('recordLine').textContent=''; byId('rangeNote').hidden = true;
+  byId('recordLine').textContent=''; byId('rangeNote').hidden = true; renderPracticeNote();
   window.dispatchEvent(new Event('chartinvalidated'));
   calculationStatus.textContent = '';
   calculationError.textContent = '';
 }
 form.addEventListener('input',invalidate);
+form.addEventListener('input',event=>{
+  if (!event.isTrusted) return;
+  reopening = null;   // a changed form is no longer the file that was opened
+  const name = event.target.closest('label')?.querySelector('[name]')?.name || event.target.name;
+  if (practiceKind === 'positions' && name === 'mode' && form.elements.mode.value === 'auto') { startOwnChart(); return; }
+  // Typing your own date, place or name over an invented birth makes it your own entry.
+  if (practiceKind === 'birth' && ['date','bsDate','place','name','calendar'].includes(name)) {
+    if (name !== 'name' && practiceName && form.elements.name.value === practiceName) form.elements.name.value = '';
+    setPractice(''); window.dispatchEvent(new Event('practiceended'));
+  }
+});
 form.addEventListener('invalid', () => {
+  reopening = null;
   calculationError.textContent = L('चिन्ह लगाइएको विवरण मिलाउनुहोस्।','Complete or correct the highlighted field.','चिह्नित विवरण पूरा करें या ठीक करें।');
 }, true);
 
@@ -843,7 +925,8 @@ form.addEventListener('submit',async event=>{
   const timeText = normalizeTime(form.elements.time.value);
   if (timeText) form.elements.time.value = timeText;
   const record = Object.fromEntries(new FormData(form));
-  const signature = JSON.stringify(record);
+  if (practiceKind) record.practice = practiceKind;
+  const signature = JSON.stringify(Object.fromEntries(new FormData(form)));
   const isCurrent = () => JSON.stringify(Object.fromEntries(new FormData(form))) === signature;
   generate.disabled = true;
   sampleButton.disabled = true;
@@ -873,8 +956,10 @@ form.addEventListener('submit',async event=>{
     if (isCurrent()) {
       calculationStatus.textContent = '';
       calculationError.textContent = exception.message;
+      if (exception.needsOffset) byId('advanced').open = true;
     }
   } finally {
+    reopening = null;   // never let a file that failed to open describe the next chart
     generate.disabled = false;
     sampleButton.disabled = false;
     importField.disabled = false;
@@ -884,16 +969,16 @@ form.addEventListener('submit',async event=>{
 byId('save').addEventListener('click',()=>{
   if (!current) return;
   const {reopened, ...saved} = current;
-  const url = URL.createObjectURL(new Blob([JSON.stringify({...saved,appVersion:APP_VERSION,savedAt:new Date().toISOString(),caseCode:caseCode(current.inputs)},null,2)],{type:'application/json'}));
+  const url = URL.createObjectURL(new Blob([JSON.stringify({...saved,...(kindOf(current.inputs)?{practiceNote:practiceText(kindOf(current.inputs))}:{}),appVersion:APP_VERSION,savedAt:new Date().toISOString(),caseCode:caseCode(current.inputs)},null,2)],{type:'application/json'}));
   const link = document.createElement('a');
   link.href=url;
-  link.download='jyotisha-chart-'+current.dates.ad+'.json';
+  link.download=(kindOf(current.inputs)?'practice-chart-':'jyotisha-chart-')+current.dates.ad+'.json';
   link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 sampleButton.addEventListener('click',()=>{
   clearBirthplaceChoice();
-  form.reset();
+  resetForm();
   const sample = {
     mode:'manual',calendar:'bs',name:L('काल्पनिक अभ्यास','Practice example','काल्पनिक अभ्यास'),place:L('काठमाडौँ','Kathmandu','काठमांडू'),bsDate:'2083-08-08',time:'05:00:00',
     source:L('काल्पनिक ग्रहस्पष्ट · भाव गणना अभ्यास','Invented longitudes · house counting practice','काल्पनिक भोगांश · भाव गणना अभ्यास'),asc:'120',sun:'210',moon:'3/15/0',
@@ -901,6 +986,8 @@ sampleButton.addEventListener('click',()=>{
     riseMode:'local',rise:'06:00:00',priorRise:'06:00:00'
   };
   for (const [name,value] of Object.entries(sample)) form.elements.namedItem(name).value=value;
+  window.dispatchEvent(new Event('practiceended'));
+  setPractice('positions', sample.name);
   syncMode();
   generate.click();
 });
@@ -923,12 +1010,14 @@ importField.addEventListener('change',async event=>{
     if (record?.format!=='jyotisha-private-chart' || ![1,2].includes(record.version) || !record.inputs || !['manual','auto'].includes(record.inputs.mode)) throw Error(L('यो एपबाट बचत गरिएको चार्ट फाइल छान्नुहोस्।','Choose a chart file saved from this app.','इस ऐप से सहेजी गई चार्ट फ़ाइल चुनें।'));
     invalidate();
     clearBirthplaceChoice();
-    form.reset();
+    resetForm();
     for (const [key,value] of Object.entries(record.inputs)) {
       const control = form.elements.namedItem(key);
       if (control instanceof HTMLElement && 'value' in control && typeof value==='string') control.value=value.slice(0,180);
     }
     if (record.version===1) form.elements.calendar.value='ad';
+    window.dispatchEvent(new Event('practiceended'));
+    setPractice(kindOf(record.inputs), String(record.inputs.name||''));
     if (record.inputs.timeMode==='ishta' && record.inputs.ishtaDay) form.elements[record.inputs.calendar==='bs'?'bsDate':'date'].value=record.inputs.ishtaDay;
     syncMode();
     reopening = {appVersion:record.appVersion||null, savedAt:record.savedAt||null, positions:record.positionsMas, checkResult:record.check?.result||null};
@@ -1041,6 +1130,7 @@ window.addEventListener('langchange', () => { labelTables(byId('results')); labe
 function renderPrintSummary(record, dates, position, periods, metadata) {
   const box = byId('printSummary'); if (!box) return;
   box.replaceChildren();
+  if (kindOf(record)) addText(box, 'p', practiceText(kindOf(record))).className = 'practice-print';
   const moon = position[2], step = Math.floor(moon/padaSize), asc = Math.floor(position[0]/signSize);
   addText(box, 'p', L('कुण्डली कक्ष · जन्मकुण्डली · प्रस्तोता: लोक पोख्रेल','Kundali Kaksha · birth chart · developed by Lok Pokhrel','कुंडली कक्ष · जन्मकुंडली · प्रस्तुतकर्ता: लोक पोख्रेल')).className = 'kicker';
   addText(box, 'h2', record.name || L('जन्मकुण्डली','Birth chart','जन्मकुंडली'));
@@ -1080,6 +1170,7 @@ function offsetSourceText(record, chart) {
 function caseLines(extra=[]) {
   const c = current; if (!c) return [];
   const r = c.inputs, a = c.astronomy, lines = [];
+  if (kindOf(r)) lines.push([L('अभ्यास','Practice','अभ्यास'), practiceText(kindOf(r))]);
   lines.push([L('अभिलेख सङ्केत','Record code','अभिलेख कोड'), caseCode(r)]);
   lines.push([L('गणक','Calculator','गणक'), L('कुण्डली कक्ष (प्रस्तोता: लोक पोख्रेल) ','Kundali Kaksha (developed by Lok Pokhrel) ','कुंडली कक्ष (प्रस्तुतकर्ता: लोक पोख्रेल) ')+APP_VERSION+(a?' · Swiss Ephemeris (Moshier), WebAssembly':L(' · प्रयोगकर्ताका ग्रहस्पष्ट',' · user-entered longitudes',' · उपयोगकर्ता के भोगांश'))]);
   lines.push([L('मिति जसरी प्रविष्ट','Date as entered','तिथि जैसी डाली गई'), (r.calendar==='bs'?'BS '+ascii(r.bsDate):'AD '+r.date)+' → AD '+c.dates.ad+(c.dates.bs?' · BS '+c.dates.bs:'')+(r.calendar==='bs'?L(' (समाविष्ट २०००–२०९० तालिका)',' (included 2000–2090 table)',' (शामिल 2000–2090 तालिका)'):'')]);
@@ -1119,6 +1210,7 @@ function previewDate() {
 }
 for (const name of ['bsDate','date','calendar']) form.elements[name].addEventListener('input', previewDate);
 form.elements.calendar.addEventListener('change', previewDate);
+window.addEventListener('formsync', previewDate);
 window.addEventListener('langchange', () => { previewDate(); if (current) renderCase(byId('caseRecord')); });
 previewDate();
 
@@ -1151,16 +1243,35 @@ function renderPracticeBanner() {
   const ol = document.createElement('ol'); for (const q of c.questions) addText(ol, 'li', pick(q)); box.append(ol);
   const details = document.createElement('details'); addText(details, 'summary', L('उत्तर हेर्नुहोस्', 'Show the answer', 'उत्तर देखें')); addText(details, 'p', pick(c.answer)); box.append(details);
   const close = document.createElement('button'); close.type = 'button'; close.className = 'link-btn'; close.textContent = L('अभ्यास बन्द गर्नुहोस्', 'Close the practice case', 'अभ्यास बंद करें');
-  close.addEventListener('click', () => { practice = null; renderPracticeBanner(); try { history.replaceState(null, '', location.pathname); } catch (_) {} });
+  close.addEventListener('click', endPractice);
   box.append(close);
 }
+function endPractice() {
+  if (practice) {
+    practice = null; renderPracticeBanner();
+    window.dispatchEvent(new CustomEvent('checkrestore', {detail: {values: {}, run: false}}));   // the old chart's values go with the case
+    try { const q = new URLSearchParams(location.search); q.delete('case'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '')); } catch (_) {}
+  }
+  if (lessonExample) { lessonExample = null; renderLessons(); }
+}
+window.addEventListener('practiceended', endPractice);
+// Clear all: a fresh page is the surest way to drop every form, name, photo and chart held in memory.
+for (const b of document.querySelectorAll('[data-clear-all]')) b.addEventListener('click', () => {
+  for (const f of document.forms) f.reset();
+  document.body.hidden = true;
+  const q = new URLSearchParams(location.search); q.delete('case'); q.delete('example');
+  const to = location.pathname + (q.size ? '?' + q : '');
+  history.replaceState(null, '', to); location.reload();
+});
+for (const b of document.querySelectorAll('[data-own-chart]')) b.addEventListener('click', startOwnChart);
 function loadPractice(id) {
   const c = CASES[id]; if (!c) return;
   if (generate.disabled) { setTimeout(() => loadPractice(id), 60); return; }
-  practice = id;
+  endPractice();
+  practice = id; setPractice('birth', String(c.inputs.name || ''));
   try { const q = new URLSearchParams(location.search); q.set('case', id); history.replaceState(null, '', '?' + q.toString()); } catch (_) {}
   clearBirthplaceChoice();
-  form.reset();
+  resetForm();
   for (const [key, value] of Object.entries(c.inputs)) { const control = form.elements.namedItem(key); if (control && 'value' in control) control.value = value; }
   syncMode(); previewDate();
   window.dispatchEvent(new CustomEvent('checkrestore', {detail: {values: c.check, run: false}}));
@@ -1227,9 +1338,10 @@ function renderLessons() {
 function loadExample(id) {
   const e = EXAMPLES[id]; if (!e) return;
   if (generate.disabled) { setTimeout(() => loadExample(id), 60); return; }
-  lessonExample = id;
+  endPractice();
+  lessonExample = id; setPractice('birth', pick(e.title));
   clearBirthplaceChoice();
-  form.reset();
+  resetForm();
   for (const [key, value] of Object.entries({mode:'auto', name:pick(e.title), ...e.inputs})) { const control = form.elements.namedItem(key); if (control && 'value' in control) control.value = value; }
   syncMode(); previewDate();
   const done = () => { if (!byId('results').hidden) { renderLessons(); byId(e.focus)?.scrollIntoView({block:'start'}); } else setTimeout(done, 100); };
@@ -1255,11 +1367,11 @@ async function sweReady() {
 }
 initCheck({offsetSourceText, sourceText, renderCase, labelTables, byId,nep,ascii,signs,planets,nakshatras,dashaOrder,dashaYears,unit,cycle,signSize,padaSize,d9Sign,duration,formatClock,clock,ghadiInput,offsetSeconds,signedOffset,timeZone,calendars,computeChart,sweReady,mod,dayMs,jdUnix,fromJulian,longitudeText,
   getCurrent:()=>current});
-initFormGuide({byId});
+initFormGuide({byId, getRecord:()=>current?.inputs || null});
 initSensitivity({byId,nep,nakshatras,dashaOrder,dashaYears,planets,timeZone,sweReady,labelTables,getCurrent:()=>current});
 initHighlights({byId,nep,unit,signSize,dashaOrder,getPatrika:()=>patrika});
 initShareCard({byId,signSize,getPatrika:()=>patrika});
-const pj = initPatrika({byId,nep,signs,planets,planetShort,nakshatras,dashaOrder,unit,cycle,signSize,padaSize,mod,inSign,duration,formatClock,ayanNames,getPatrika:()=>patrika,kpChain,dmsText,sweReady});
+const pj = initPatrika({practiceText:record=>practiceText(kindOf(record)),byId,nep,signs,planets,planetShort,nakshatras,dashaOrder,unit,cycle,signSize,padaSize,mod,inSign,duration,formatClock,ayanNames,getPatrika:()=>patrika,kpChain,dmsText,sweReady});
 const milan = initMilan({byId,nep,ascii,signs,planets,nakshatras,computeChart,d9Sign,mod,unit,signSize,padaSize,cycle,labelTables,openMilanOrder:()=>pj.openMilanOrder()});
 pj.setMilanSource(()=>milan.get());
 initNamakaran({byId,nep,signs,nakshatras,signSize,getPatrika:()=>patrika});

@@ -105,7 +105,11 @@ export function initPostcards(E) {
   let timer = 0;
   function schedule() { clearTimeout(timer); timer = setTimeout(draw, 120); }
 
+  // The card is drawn only while its panel is open, so its fonts and pictures do not slow the start of the app.
+  const panel = canvas.closest('[data-tab-panel]');
+  if (panel) new MutationObserver(() => { if (!panel.hidden) draw(); }).observe(panel, {attributes: true, attributeFilter: ['hidden']});
   async function draw() {
+    if (panel?.hidden) return;
     const occ = f.elements.occasion.value, l = f.elements.cardLang.value, o = OCC[occ];
     const to = f.elements.to.value.trim(), from = f.elements.from.value.trim(), msg = f.elements.message.value.trim();
     const deva = l !== 'en', body = deva ? '"Tiro Devanagari Sanskrit", serif' : '"EB Garamond", "Tiro Devanagari Sanskrit", serif';

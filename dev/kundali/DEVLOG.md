@@ -170,3 +170,12 @@ The paid PDFs were only a print window, which some phones and in-app browsers ca
 
 ## 2026.12.28-p10 · Packs for jyotiṣīs
 A code can now carry a number of PDFs (P10 a pack of ten, P03 the free trial), tied to the jyotiṣī's name. Each different PDF uses one; making the same one again is free. Price a fifth of ten janmapatrikā PDFs (CA$40, NPR 1,000, INR 1,000). The yearly licence stays. With either code Lok's own offers and the highlights are hidden, so clients do not see them. Known limit: there is no server, so the count is kept on the device, and clearing the browser's data clears it.
+
+## 2026.12.28-p11 · Pre-launch audit
+Branch `prelaunch-audit`, not deployed. Evidence and commands: `docs/qa/PRELAUNCH-2026-12-28.md`.
+- Practice charts: the summary, chart and exports come from one record; "Practice only" label above D1, in prints, on every PDF sheet and in the saved file; "Start my own chart" clears everything.
+- Names typed for one client's PDF cover no longer reach the next client's cover; request emails drop an earlier chart's details.
+- Calculation output (rows in `CHANGES-OUTPUT.md`): lunar year for January births in Mārgaśīrṣa; sunrise on days whose midnight is missing or repeated; automatic sunrise kept after manual entry; iṣṭakāla counted in real time across a clock change.
+- Clock changes: separate messages for a time that never happened and one that came twice, naming the two offsets.
+- "Clear all details", privacy page corrected, forms not remembered by the browser.
+- Phone: 44 px targets, focused field clear of the bottom bar, "Try again" when loading fails, ephemeris fetched before the first chart, 157 KB less before the app is ready.

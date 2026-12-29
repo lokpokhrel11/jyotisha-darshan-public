@@ -1792,8 +1792,8 @@
     "Kṛṣṇa Pañcamī"
    ],
    [
-    "Weekday (from midnight)",
-    "Wednesday"
+    "Weekday (from sunrise)",
+    "Tuesday"
    ],
    [
     "Yoga",
@@ -1809,7 +1809,15 @@
    ],
    [
     "Lunar month · amānta",
-    "Mārgaśīrṣa · Śaka 1908 · VS 2043"
+    "Mārgaśīrṣa · Śaka 1907 · VS 2042"
+   ],
+   [
+    "Local sunrise",
+    "06:58:39"
+   ],
+   [
+    "Iṣṭakāla",
+    "43 ghaṭī 24 pala 5 vipala"
    ],
    [
     "Bhayāta",
@@ -2300,10 +2308,11 @@
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
    "Tithi from the Sun–Moon angle; nakṣatra and pāda from the Moon's sidereal longitude. A new division begins exactly at its boundary.",
    "Kathmandu · latitude 27.7172° · longitude 85.324°",
-   "No sunrise was found for this place and date. Iṣṭakāla needs the local sunrise from an almanac.",
+   "Local sunrise on the birth day 06:58:39 · Hindu sunrise from the Swiss Ephemeris, at sea level.",
+   "Iṣṭakāla 43 ghaṭī 24 pala 5 vipala · from sunrise at 06:43:22 on the previous day.",
    "Moon's nakṣatra boundaries · automatic · bhayāta 38 ghaṭī 49 pala 44 vipala · bhabhoga 61 ghaṭī 6 pala 19.5 vipala · pāda by the time method 3.",
    "Local nakṣatra period from 1985-12-31 08:33:06 to 1986-01-01 09:14:38.",
-   "Lunar month, new moon to new moon (amānta): Mārgaśīrṣa · pūrṇimānta (north India) Pauṣa · Śaka 1908 · Vikram Saṃvat (Caitrādi) 2043, Kārttikādi (Gujarat) 2043 · new moons 1985-12-12 06:24 and 1986-01-10 18:06. Month named from the sidereal Sun; check against the local almanac.",
+   "Lunar month, new moon to new moon (amānta): Mārgaśīrṣa · pūrṇimānta (north India) Pauṣa · Śaka 1907 · Vikram Saṃvat (Caitrādi) 2042, Kārttikādi (Gujarat) 2042 · new moons 1985-12-12 06:24 and 1986-01-10 18:06. Month named from the sidereal Sun; check against the local almanac.",
    "Indian national calendar: 11 Pauṣa Śaka 1907.",
    "Navāṃśa divides each sign into nine equal parts. Movable signs start from the same sign, fixed signs from the ninth, dual signs from the fifth."
   ],
@@ -6267,7 +6276,7 @@
   ]
  },
  "f12-dst-gap": {
-  "error": "This local time is repeated or skipped by a clock change. Enter the UTC offset for the moment of birth.",
+  "error": "This clock time never happened there: the clocks were moved forward past it. Check the birth time.",
   "status": "",
   "resultsShown": false,
   "record": "",
@@ -6857,7 +6866,7 @@
   ]
  },
  "f13-dst-overlap": {
-  "error": "This local time is repeated or skipped by a clock change. Enter the UTC offset for the moment of birth.",
+  "error": "This clock time came twice that day, because the clocks were moved back. In \"More settings\", enter the UTC offset −07:00 for the first time or −08:00 for the second.",
   "status": "",
   "resultsShown": false,
   "record": "",
@@ -8076,7 +8085,7 @@
    ],
    [
     "Lunar month · amānta",
-    "Mārgaśīrṣa · Śaka 1822 · VS 1957"
+    "Mārgaśīrṣa · Śaka 1821 · VS 1956"
    ],
    [
     "Local sunrise",
@@ -8580,7 +8589,7 @@
    "Iṣṭakāla 13 ghaṭī 22 pala 0 vipala · from sunrise at 06:39:12 on the same day.",
    "Moon's nakṣatra boundaries · automatic · bhayāta 2 ghaṭī 29 pala 8.5 vipala · bhabhoga 55 ghaṭī 5 pala 20.5 vipala · pāda by the time method 1.",
    "Local nakṣatra period from 1900-01-01 11:00:21 to 1900-01-02 09:02:29.",
-   "Lunar month, new moon to new moon (amānta): Mārgaśīrṣa · pūrṇimānta (north India) Pauṣa · Śaka 1822 · Vikram Saṃvat (Caitrādi) 1957, Kārttikādi (Gujarat) 1957 · new moons 1899-12-03 06:08 and 1900-01-01 19:13. Month named from the sidereal Sun; check against the local almanac.",
+   "Lunar month, new moon to new moon (amānta): Mārgaśīrṣa · pūrṇimānta (north India) Pauṣa · Śaka 1821 · Vikram Saṃvat (Caitrādi) 1956, Kārttikādi (Gujarat) 1956 · new moons 1899-12-03 06:08 and 1900-01-01 19:13. Month named from the sidereal Sun; check against the local almanac.",
    "Indian national calendar: 11 Pauṣa Śaka 1821.",
    "Navāṃśa divides each sign into nine equal parts. Movable signs start from the same sign, fixed signs from the ninth, dual signs from the fifth."
   ],
@@ -13560,8 +13569,8 @@
     "Kṛṣṇa Pañcamī"
    ],
    [
-    "Weekday (from midnight)",
-    "Monday"
+    "Weekday (from sunrise)",
+    "Sunday"
    ],
    [
     "Yoga",
@@ -13577,7 +13586,15 @@
    ],
    [
     "Lunar month · amānta",
-    "Mārgaśīrṣa · Śaka 1946 · VS 2081"
+    "Mārgaśīrṣa · Śaka 1945 · VS 2080"
+   ],
+   [
+    "Local sunrise",
+    "06:23:24"
+   ],
+   [
+    "Iṣṭakāla",
+    "44 ghaṭī 2 pala 17.5 vipala"
    ],
    [
     "Bhayāta",
@@ -14068,16 +14085,18 @@
    "Whole-sign houses: the lagna sign is the first house. Ketu = Rāhu + 180°.",
    "Tithi from the Sun–Moon angle; nakṣatra and pāda from the Moon's sidereal longitude. A new division begins exactly at its boundary.",
    "Doha · latitude 25.2854° · longitude 51.531°",
+   "Local sunrise on the birth day 06:23:24 · Hindu sunrise from the Swiss Ephemeris, at sea level.",
+   "Iṣṭakāla 44 ghaṭī 2 pala 17.5 vipala · from sunrise at 06:23:05 on the previous day.",
    "Moon's nakṣatra boundaries · automatic · bhayāta 51 ghaṭī 59 pala 27 vipala · bhabhoga 67 ghaṭī 15 pala 13.5 vipala · pāda by the time method 4.",
    "Local nakṣatra period from 2023-12-31 03:12:13 to 2024-01-01 06:06:19.",
-   "Lunar month, new moon to new moon (amānta): Mārgaśīrṣa · pūrṇimānta (north India) Pauṣa · Śaka 1946 · Vikram Saṃvat (Caitrādi) 2081, Kārttikādi (Gujarat) 2081 · new moons 2023-12-13 02:32 and 2024-01-11 14:57. Month named from the sidereal Sun; check against the local almanac.",
+   "Lunar month, new moon to new moon (amānta): Mārgaśīrṣa · pūrṇimānta (north India) Pauṣa · Śaka 1945 · Vikram Saṃvat (Caitrādi) 2080, Kārttikādi (Gujarat) 2080 · new moons 2023-12-13 02:32 and 2024-01-11 14:57. Month named from the sidereal Sun; check against the local almanac.",
    "Indian national calendar: 11 Pauṣa Śaka 1945.",
    "Navāṃśa divides each sign into nine equal parts. Movable signs start from the same sign, fixed signs from the ninth, dual signs from the fifth."
   ],
   "caseRecord": [
    [
     "Record code",
-    "DEB3-9199-B7E5"
+    "E120-AA52-F436"
    ],
    [
     "Calculator",
@@ -14109,7 +14128,7 @@
    ],
    [
     "Sunrise",
-    "Not used"
+    "Automatic Hindu sunrise: centre of the disc, no refraction, sea level"
    ],
    [
     "Bhayāta–bhabhoga",

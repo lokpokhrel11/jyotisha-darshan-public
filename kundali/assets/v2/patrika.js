@@ -16,7 +16,7 @@ const YONI = [0,1,2,3,3,4,5,2,5,6,6,7,8,9,8,9,10,10,4,11,12,11,13,0,13,7,1];
 const VARNA = [1,2,3,0,1,2,3,0,1,2,3,0];                                       // by Moon sign: 0 brāhmaṇa … 3 śūdra
 
 export function initPatrika(E) {
-  const {byId, nep, signs, planets, planetShort, nakshatras, dashaOrder, unit, cycle, signSize, padaSize, mod, inSign, duration, formatClock, ayanNames, getPatrika, kpChain, dmsText, sweReady} = E;
+  const {byId, nep, signs, planets, planetShort, nakshatras, dashaOrder, unit, cycle, signSize, padaSize, mod, inSign, duration, formatClock, ayanNames, getPatrika, kpChain, dmsText, sweReady, practiceText} = E;
   const button = byId('patrikaBtn');
   if (!button) return;
   const sync = () => { button.hidden = !getPatrika(); };
@@ -138,6 +138,11 @@ export function initPatrika(E) {
 
   // Names for the cover, typed in the order window. Kept in memory only, never saved or sent.
   let extra = {name: '', father: '', mother: '', gotra: ''};
+  // Cover names belong to one birth. When the birth changes they are dropped, so one client's name
+  // or parents can never be printed on another's cover. The key stays in memory only.
+  const keyOf = d => [d.record.name, d.dates.ad, d.record.time, d.record.place, d.record.lat, d.record.lon].join('|');
+  const milanKeyOf = m => [m.groom, m.bride].map(p => keyOf({record: p.record, dates: p.chart.dates})).join('||');
+  let extraFor = null, varshaFor = null, milanFor = null;
   function build(d) {
     const n = names(), {record, dates, position, all, houses, mansion, pada, moon, metadata, rise, period, lunar, saka, periods} = d;
     const moonSign = Math.floor(moon / signSize), moonDeg = (moon % signSize) / unit, nak = Math.floor(d.step / 4);
@@ -659,7 +664,7 @@ export function initPatrika(E) {
     const post = [L('पठाउने ठेगाना (उत्तर अमेरिका)', 'Mailing address (North America)', 'भेजने का पता (उत्तर अमेरिका)'), L('फोन', 'Phone', 'फ़ोन')];
     const zoom = [L('सजिलो हुने मिति र समय (दुई तीनवटा विकल्प)', 'Dates and times that suit you (two or three choices)', 'सुविधाजनक तिथि और समय (दो-तीन विकल्प)'), L('तपाईंको समय क्षेत्र वा सहर', 'Your time zone or city', 'आपका समय क्षेत्र या शहर')];
     // For a chart consultation, fill in the birth details of the chart on screen, if there is one.
-    const c = getPatrika();
+    const c = getPatrika()?.record.practice ? null : getPatrika();   // never order for an invented birth
     const one = [[L('जातकको नाम', 'Name of the person', 'जातक का नाम'), c?.record.name || ''], [L('जन्म मिति (वि.सं. वा ई.सं.)', 'Date of birth (AD or BS)', 'जन्म तिथि (ई. या वि.सं.)'), c ? 'AD ' + c.dates.ad + (c.dates.bs ? ' / BS ' + c.dates.bs : '') : ''],
       [L('जन्म समय', 'Time of birth', 'जन्म समय'), c?.record.time || ''], [L('जन्म स्थान', 'Place of birth', 'जन्म स्थान'), c ? (c.metadata?.birthplace || c.record.place || '') : '']];
     const ask = [L('मुख्य प्रश्न वा विषय', 'Main questions or topics', 'मुख्य प्रश्न या विषय')];
@@ -846,7 +851,7 @@ export function initPatrika(E) {
     if (id === lockRun) res.classList.toggle('is-full', ok || proOk);
   }
   window.addEventListener('chartready', applyLocks);
-  window.addEventListener('chartready', () => orderMails());
+  for (const type of ['chartready', 'chartinvalidated']) window.addEventListener(type, () => orderMails());   // a request email never keeps an earlier chart's details
 
   let dialog = null;
   function preview(doc) {
@@ -872,7 +877,7 @@ export function initPatrika(E) {
       orderNote: () => L('अर्डर नम्बर यही नाम, जन्म मिति, समय र स्थानबाट बन्छ। विवरण बदले नयाँ नम्बर आउँछ। तपाईंको जन्म विवरण हामीकहाँ पठाइँदैन।', 'The order number comes from this name, birth date, time and place; changing them gives a new number. Your birth details are not sent to us.', 'ऑर्डर नंबर इसी नाम, जन्म तिथि, समय और स्थान से बनता है; विवरण बदलने पर नया नंबर आता है। आपका जन्म विवरण हमें नहीं भेजा जाता।'),
       legend: () => L('जन्मपत्रिकाको आवरणमा लेखिने नाम', 'Names for the cover', 'जन्मपत्रिका के आवरण पर लिखे जाने वाले नाम'),
       fields: () => [['name', L('जातकको नाम', 'Name', 'जातक का नाम')], ['father', L('पिताको नाम', 'Father\'s name', 'पिता का नाम')], ['mother', L('माताको नाम', 'Mother\'s name', 'माता का नाम')], ['gotra', L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र')]],
-      extra: d => { extra = {name: extra.name || d.record.name || '', father: extra.father, mother: extra.mother, gotra: extra.gotra}; return extra; },
+      extra: d => { if (extraFor !== keyOf(d)) { extraFor = keyOf(d); extra = {name: '', father: '', mother: '', gotra: ''}; } extra = {name: extra.name || d.record.name || '', father: extra.father, mother: extra.mother, gotra: extra.gotra}; return extra; },
       unlocks: true},
     varsha: {get: () => getPatrika(), prepare: d => computeVarsha(d), order: varshaOrder, code: varshaCode, build: v => buildVarsha(v),
       title: () => L('वर्षफल PDF', 'Varṣaphala PDF', 'वर्षफल PDF'),
@@ -884,7 +889,7 @@ export function initPatrika(E) {
       orderNote: () => L('अर्डर नम्बर यही नाम, जन्म विवरण र वर्षबाट बन्छ। अर्को वर्षको वर्षफल नयाँ अर्डर हो। जन्म विवरण हामीकहाँ पठाइँदैन।', 'The order number comes from this name, the birth details and the year; next year\'s varṣaphala is a new order. Birth details are not sent to us.', 'ऑर्डर नंबर इसी नाम, जन्म विवरण और वर्ष से बनता है; अगले वर्ष का वर्षफल नया ऑर्डर है। जन्म विवरण हमें नहीं भेजा जाता।'),
       legend: () => L('आवरणमा लेखिने नाम', 'Name for the cover', 'आवरण पर लिखा जाने वाला नाम'),
       fields: () => [['name', L('जातकको नाम', 'Name', 'जातक का नाम')]],
-      extra: v => { varshaExtra = {name: varshaExtra.name || v.record.name || ''}; return varshaExtra; }},
+      extra: v => { if (varshaFor !== keyOf(v)) { varshaFor = keyOf(v); varshaExtra = {name: ''}; } varshaExtra = {name: varshaExtra.name || v.record.name || ''}; return varshaExtra; }},
     milan: {get: () => milanSource?.(), order: milanOrder, code: milanCode, build: m => buildMilan(m),
       title: () => L('कुण्डली मिलान रिपोर्ट PDF', 'Kuṇḍalī milān report PDF', 'कुंडली मिलान रिपोर्ट PDF'),
       intro: () => L('विवाहका लागि आठ पानाको मिलान रिपोर्ट: श्रीगणेश सहितको आवरण, दुवैको जन्म विवरण र अवकहडा, लग्न र नवांश कुण्डली, आठै कूटको व्याख्या र गुण, नाडी, भकूट र गण दोष तथा परिहार, भौम दोषका शास्त्रीय श्लोक, सप्तम भाव र महादशा, छाप र हस्ताक्षर। तल नमुना हेर्नुहोस्।',
@@ -895,11 +900,13 @@ export function initPatrika(E) {
       orderNote: () => L('अर्डर नम्बर दुवैको नाम, जन्म मिति, समय र स्थानबाट बन्छ। विवरण बदले नयाँ नम्बर आउँछ। जन्म विवरण हामीकहाँ पठाइँदैन।', 'The order number comes from both names, birth dates, times and places; changing them gives a new number. Birth details are not sent to us.', 'ऑर्डर नंबर दोनों के नाम, जन्म तिथि, समय और स्थान से बनता है; विवरण बदलने पर नया नंबर आता है। जन्म विवरण हमें नहीं भेजा जाता।'),
       legend: () => L('रिपोर्टको आवरणमा लेखिने नाम', 'Names for the cover', 'रिपोर्ट के आवरण पर लिखे जाने वाले नाम'),
       fields: () => [['groom', L('वरको नाम', 'Groom\'s name', 'वर का नाम')], ['groomGotra', L('वरको गोत्र', 'Groom\'s gotra', 'वर का गोत्र')], ['bride', L('कन्याको नाम', 'Bride\'s name', 'कन्या का नाम')], ['brideGotra', L('कन्याको गोत्र', 'Bride\'s gotra', 'कन्या का गोत्र')]],
-      extra: m => { milanExtra = {groom: milanExtra.groom || m.groom.name || '', bride: milanExtra.bride || m.bride.name || '', groomGotra: milanExtra.groomGotra, brideGotra: milanExtra.brideGotra}; return milanExtra; }}
+      extra: m => { if (milanFor !== milanKeyOf(m)) { milanFor = milanKeyOf(m); milanExtra = {groom: '', bride: '', groomGotra: '', brideGotra: ''}; } milanExtra = {groom: milanExtra.groom || m.groom.name || '', bride: milanExtra.bride || m.bride.name || '', groomGotra: milanExtra.groomGotra, brideGotra: milanExtra.brideGotra}; return milanExtra; }}
   };
+  // Every sheet of a practice chart says so.
+  const marked = (root, d) => { const t = d.record && practiceText(d.record); if (t) for (const p of root.querySelectorAll('.pj-page')) p.append(el('p', 'pj-practice', t)); return root; };
   async function openOrder(kind = 'patrika') {
     if (typeof kind !== 'string') kind = 'patrika';
-    const P = PRODUCTS[kind];
+    const base = PRODUCTS[kind], P = {...base, build: x => marked(base.build(x), x)};
     let d = P.get();
     if (!d) return;
     if (P.prepare) d = await P.prepare(d);
@@ -974,7 +981,7 @@ export function initPatrika(E) {
       try {
         const blob = await pdfFile(P.build(d), P.title(), (n, all) => { if (turn === making) told.textContent = L('PDF बन्दै छ: ' + nep(n) + ' / ' + nep(all) + ' पाना', 'Making the PDF: page ' + n + ' of ' + all, 'PDF बन रही है: ' + n + ' / ' + all + ' पृष्ठ'); });
         if (turn !== making) return;
-        const name = ({patrika: 'janmapatrika', milan: 'kundali-milan', varsha: 'varshaphala'}[kind] || kind) + '-' + order + '.pdf', file = new File([blob], name, {type: 'application/pdf'});
+        const name = (d.record && practiceText(d.record) ? 'practice-' : '') + ({patrika: 'janmapatrika', milan: 'kundali-milan', varsha: 'varshaphala'}[kind] || kind) + '-' + order + '.pdf', file = new File([blob], name, {type: 'application/pdf'});
         const save = el('a', 'pj-pay', L('PDF सुरक्षित गर्नुहोस्', 'Save the PDF', 'PDF सहेजें')); save.href = URL.createObjectURL(blob); save.download = name;
         files.replaceChildren(save);
         let can = false; try { can = !!navigator.canShare?.({files: [file]}); } catch (_) {}

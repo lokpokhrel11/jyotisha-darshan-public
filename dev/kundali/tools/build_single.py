@@ -80,7 +80,7 @@ html = re.sub(r'<script defer src="assets/v2/nakshatra-data.js"></script>',
 html = re.sub(r'<script defer src="assets/v2/start.js"></script>',
               lambda m: '<script type="module">window.JYOTISHA_WASM_URL="data:application/wasm;base64,' + wasm + '";\n' + js + '</script>', html)
 html = re.sub(r'<a class="dl"[^>]*>[^<]*</a>', '', html)
-html = re.sub(r'<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>\n?', '', html)
+html = re.sub(r'<link rel="(?:icon|apple-touch-icon|manifest|modulepreload)"[^>]*>\n?', '', html)
 html = html.replace(" manifest-src 'self'; worker-src 'self';", '')
 # pictures shown on the home and services screens travel inside the file (img-src allows data: only)
 _images = {}

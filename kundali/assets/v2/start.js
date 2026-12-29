@@ -20,9 +20,14 @@ import(chartScript.href).then(() => {
   document.getElementById('generate').disabled = false;
   document.getElementById('sample').disabled = false;
   document.getElementById('import').disabled = false;
+  // The astronomical engine is fetched quietly now, so the first chart does not wait for it. A failure here is harmless:
+  // the engine is asked for again when a chart is made.
+  setTimeout(() => window.dispatchEvent(new Event('warmup')), 300);
 }).catch(() => {
   clearTimeout(loadTimeout);
   calculationStatus.textContent = '';
+  const retry = document.getElementById('retryLoad');
+  if (retry) { retry.textContent = T('फेरि प्रयास गर्नुहोस्', 'Try again', 'फिर प्रयास करें'); retry.hidden = false; retry.addEventListener('click', () => location.reload()); }
   document.getElementById('error').textContent =
     T('गणक खुल्न सकेन। पृष्ठ फेरि खोल्नुहोस्।', 'Could not load the chart maker. Reload this page and try again.', 'गणक नहीं खुला। पृष्ठ फिर खोलें।');
 });

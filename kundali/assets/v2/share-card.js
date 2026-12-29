@@ -25,7 +25,7 @@ export function initShareCard({byId, signSize, getPatrika}) {
   let canvas, name, facts = null, kalash = null, timer = 0;
   window.addEventListener('chartinvalidated', () => { facts = null; box.hidden = true; box.open = false; });
   window.addEventListener('chartready', () => {
-    const p = getPatrika(); if (!p || p.record.mode !== 'auto') { box.hidden = true; return; }
+    const p = getPatrika(); if (!p || p.record.mode !== 'auto' || p.record.practice) { box.hidden = true; return; }
     const sign = Math.floor(p.position[0] / signSize);
     facts = {lagna: names().signs[sign], nak: p.mansion.name, line: LINE()[sign]};
     build(); box.hidden = false; if (box.open) draw();

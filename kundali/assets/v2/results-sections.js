@@ -49,7 +49,6 @@ window.addEventListener('chartready', () => {
   document.body.dataset.hasChart = '1';
   showView('results');
   showSection('overview');
-window.addEventListener('chartinvalidated', () => { delete document.body.dataset.hasChart; delete document.body.dataset.kview; });
   const kp = document.getElementById('kpSection'), link = document.getElementById('navKp');
   if (link) link.hidden = !kp || kp.hidden;
 });

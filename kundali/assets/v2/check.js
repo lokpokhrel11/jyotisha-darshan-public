@@ -43,7 +43,7 @@ export function initCheck(E) {
   function riseVariant(swe, record, dates, kind) {
     const tz = E.timeZone(record);
     const lon = +record.lon, lat = +record.lat;
-    let start; try { start = tz.utc(dates.day); } catch (_) { return null; }
+    let start; try { start = tz.dayStart(dates.day); } catch (_) { return null; }
     const at = (lo, la, flags) => { try { return E.fromJulian(swe.swe_rise_trans(E.jdUnix + start / E.dayMs, swe.SE_SUN, null, swe.SEFLG_MOSEPH, flags, [lo, la, 0], 0, 15)); } catch (_) { return null; } };
     let utc;
     if (kind === 'almanac') utc = at(lon, lat, swe.SE_CALC_RISE);

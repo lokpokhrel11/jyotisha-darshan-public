@@ -34,6 +34,14 @@ Scope: 237 sampled births are a sample, not a check of every date and place betw
 
 Browser time-zone data: the app takes UTC offsets from the browser. An outdated browser can give a wrong offset where clock rules have changed. Found on 6 December 2026: British Columbia moved to permanent UTC−07:00 in 2026, and an older Chromium build still applied −08:00 in winter. Check the UTC offset the app prints for births in such zones.
 
+## Boundary check · 28 December 2026
+
+Random births rarely fall close to a change, so 352 births were placed 1 to 12 seconds either side of one: a new lagna sign, navāṃśa lagna, Moon sign, nakṣatra, pāda or tithi, sunrise, or local midnight. The moments were found with the reference, not the app. With 175 births around the turn of the year, 527 charts were compared. Lagna, D9, Moon, nakṣatra, pāda, tithi, daśā lord, houses, weekday from sunrise, iṣṭakāla, UTC offset and lunar month agreed in all of them. The lunar year was wrong in 13 (early January births in Mārgaśīrṣa, one year too high) and is corrected in 2026.12.28-p11. In KP, 4,833 planets and cusps of the 237 births had the same sign, star, sub and sub-sub lord as the reference; 3 lay within the engine's tolerance of a sub boundary.
+
+Independent run without Swiss Ephemeris (Skyfield with JPL DE421 and DE405): 237 births within tolerance.
+
+Commands: `dev/kundali/tests/boundary/`.
+
 ## Earlier report · 30 November 2026
 
 The figures in this section came from the first validation run. They were measured with an earlier harness that was not kept in the repository, so they cannot be reproduced exactly; the current results above replace them. Both runs found every categorical value in agreement.
