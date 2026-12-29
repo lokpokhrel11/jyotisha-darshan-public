@@ -22,12 +22,13 @@ export function initShareCard({byId, signSize, getPatrika}) {
   if (!box) return;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   const link = () => APP + '?lang=' + lang;
-  let canvas, name, facts = null, kalash = null, timer = 0;
+  let canvas, name, facts = null, kalash = null, timer = 0, nameFor = null;
   window.addEventListener('chartinvalidated', () => { facts = null; box.hidden = true; box.open = false; });
   window.addEventListener('chartready', () => {
     const p = getPatrika(); if (!p || p.record.mode !== 'auto' || p.record.practice) { box.hidden = true; return; }
     const sign = Math.floor(p.position[0] / signSize);
     facts = {lagna: names().signs[sign], nak: p.mansion.name, line: LINE()[sign]};
+    if (nameFor !== p.session) { nameFor = p.session; if (name) name.value = ''; }   // a name belongs to one chart
     build(); box.hidden = false; if (box.open) draw();
   });
   box.addEventListener('toggle', () => { if (box.open && facts) draw(); });

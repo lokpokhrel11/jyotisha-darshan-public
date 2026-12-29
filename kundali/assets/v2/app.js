@@ -27,7 +27,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.29-p14';
+const APP_VERSION = '2026.12.29-p15';
 // Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
 // against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
 const TESTED_FROM = 1900, TESTED_TO = 2080;
@@ -39,6 +39,7 @@ const rangeCaution = ad => {
     'सावधानी: यह तिथि परीक्षित दायरा (ई. 1900–2080) से बाहर है। गणना होती है, पर इस तिथि के नतीजों की स्वतंत्र जाँच नहीं हुई है।');
 };
 let current = null;
+let chartSession = 0; // a new number for every chart made or opened; a language change keeps it
 let patrika = null; // values the janmapatrikā PDF reuses, refreshed by every display()
 let reopening = null;
 let ephemeris;
@@ -840,7 +841,8 @@ function display(record, dates, position, rise, period, metadata, relabel=false)
   showResultsLayout(record.mode==='auto');
   requestAnimationFrame(redrawCharts);
   renderPrintSummary(record, dates, position, periods, metadata);
-  patrika = {record,dates,position,all,houses,moon,step,mansion,pada,tithiText,weekday,yoga,karana,lunar,saka,rise,period,metadata,periods,born,signPos:signPos(position[0])};
+  if (!relabel) chartSession += 1;
+  patrika = {session:chartSession,record,dates,position,all,houses,moon,step,mansion,pada,tithiText,weekday,yoga,karana,lunar,saka,rise,period,metadata,periods,born,signPos:signPos(position[0])};
 
   labelTables(byId('results'));
   const previous = relabel ? current : null;

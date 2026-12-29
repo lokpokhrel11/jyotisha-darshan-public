@@ -96,3 +96,5 @@ Consequences:
 ## Independent audit of 28 December 2026
 
 `npm run test:audit` runs `tests/audit/`: 447 births with the auditors' expected values, compared exactly; every daśā date of the 240 births against Python; the current period a minute and three hours either side of a change on devices in three time zones; the same values on the website, a phone, a reopened file and the PDF sheets; and the website findings.
+
+`tests/audit/premium.cjs` checks the names on the three paid PDFs: changing clients, the same birth with another UTC offset, saved files, either partner replaced, and erased names. It makes real PDFs and compares them with PDFs made in a new session. `FAST=1` leaves the PDFs out; `LANGS=en` runs one language.

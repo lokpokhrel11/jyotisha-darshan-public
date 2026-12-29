@@ -8985,7 +8985,7 @@ function initShareCard({ byId: byId2, signSize: signSize2, getPatrika }) {
     return e3;
   };
   const link = () => APP + "?lang=" + lang;
-  let canvas, name, facts = null, kalash = null, timer = 0;
+  let canvas, name, facts = null, kalash = null, timer = 0, nameFor = null;
   window.addEventListener("chartinvalidated", () => {
     facts = null;
     box.hidden = true;
@@ -8999,6 +8999,10 @@ function initShareCard({ byId: byId2, signSize: signSize2, getPatrika }) {
     }
     const sign = Math.floor(p.position[0] / signSize2);
     facts = { lagna: names().signs[sign], nak: p.mansion.name, line: LINE()[sign] };
+    if (nameFor !== p.session) {
+      nameFor = p.session;
+      if (name) name.value = "";
+    }
     build2();
     box.hidden = false;
     if (box.open) draw();
@@ -9472,11 +9476,35 @@ function initPatrika(E2) {
     else w.append(ink, el2("span", "pj-sign-printed", L("\u091C\u094D\u092F\u094B./\u092A\u094D\u0930\u093E. \u0932\u094B\u0915\u0930\u093E\u091C \u092A\u094B\u0916\u094D\u0930\u0947\u0932", "Jyo./Pro. Lok Raj Pokhrel", "\u091C\u094D\u092F\u094B./\u092A\u094D\u0930\u093E. \u0932\u094B\u0915\u0930\u093E\u091C \u092A\u094B\u0916\u094D\u0930\u0947\u0932")), el2("span", "pj-sign-role", L("\u092A\u094D\u0930\u0938\u094D\u0924\u0941\u0924\u0915\u0930\u094D\u0924\u093E \xB7 \u091C\u094D\u092F\u094B\u0924\u093F\u0937 \u0926\u0930\u094D\u0936\u0928", "Presented by \xB7 Jyotisha Darshan", "\u092A\u094D\u0930\u0938\u094D\u0924\u0941\u0924\u0915\u0930\u094D\u0924\u093E \xB7 \u091C\u094D\u092F\u094B\u0924\u093F\u0937 \u0926\u0930\u094D\u0936\u0928")));
     return w;
   }
-  let extra = { name: "", father: "", mother: "", gotra: "" };
-  const keyOf = (d) => [d.record.name, d.dates.ad, d.record.time, d.record.place, d.record.lat, d.record.lon].join("|");
-  const milanKeyOf = (m) => [m.groom, m.bride].map((p) => keyOf({ record: p.record, dates: p.chart.dates })).join("||");
-  let extraFor = null, varshaFor = null, milanFor = null;
+  let extra = {}, extraFor = null, varshaExtra = {}, varshaFor = null, milanExtra = {}, milanFor = null;
+  const patrikaNames = (d) => {
+    if (extraFor !== d.session) {
+      extraFor = d.session;
+      extra = { name: d.record.name || "", father: "", mother: "", gotra: "" };
+    }
+    return extra;
+  };
+  const varshaNames = (v) => {
+    if (varshaFor !== v.session) {
+      varshaFor = v.session;
+      varshaExtra = { name: v.record.name || "" };
+    }
+    return varshaExtra;
+  };
+  const milanNames = (m) => {
+    if (milanFor !== m.session) {
+      milanFor = m.session;
+      milanExtra = { groom: m.groom.name || "", bride: m.bride.name || "", groomGotra: "", brideGotra: "" };
+    }
+    return milanExtra;
+  };
+  window.addEventListener("chartinvalidated", () => {
+    extra = {};
+    varshaExtra = {};
+    extraFor = varshaFor = null;
+  });
   function build2(d) {
+    patrikaNames(d);
     const n2 = names(), { record, dates, position, all, houses, mansion, pada, moon, metadata, rise, period, lunar, saka, periods } = d;
     const moonSign = Math.floor(moon / signSize2), moonDeg = moon % signSize2 / unit2, nak = Math.floor(d.step / 4);
     const asc = Math.floor(position[0] / signSize2);
@@ -9510,7 +9538,7 @@ function initPatrika(E2) {
       })(),
       divider(),
       el2("h1", "pj-title", L("\u091C\u0928\u094D\u092E\u092A\u0924\u094D\u0930\u093F\u0915\u093E", "Janmapatrik\u0101", "\u091C\u0928\u094D\u092E\u092A\u0924\u094D\u0930\u093F\u0915\u093E")),
-      fields([[L("\u091C\u093E\u0924\u0915\u0915\u094B \u0928\u093E\u092E", "Name", "\u091C\u093E\u0924\u0915 \u0915\u093E \u0928\u093E\u092E"), extra.name || record.name], [L("\u092A\u093F\u0924\u093E\u0915\u094B \u0928\u093E\u092E", "Father's name", "\u092A\u093F\u0924\u093E \u0915\u093E \u0928\u093E\u092E"), extra.father], [L("\u092E\u093E\u0924\u093E\u0915\u094B \u0928\u093E\u092E", "Mother's name", "\u092E\u093E\u0924\u093E \u0915\u093E \u0928\u093E\u092E"), extra.mother], [L("\u0935\u0902\u0936 / \u0917\u094B\u0924\u094D\u0930", "Family / gotra", "\u0935\u0902\u0936 / \u0917\u094B\u0924\u094D\u0930"), extra.gotra]]),
+      fields([[L("\u091C\u093E\u0924\u0915\u0915\u094B \u0928\u093E\u092E", "Name", "\u091C\u093E\u0924\u0915 \u0915\u093E \u0928\u093E\u092E"), extra.name], [L("\u092A\u093F\u0924\u093E\u0915\u094B \u0928\u093E\u092E", "Father's name", "\u092A\u093F\u0924\u093E \u0915\u093E \u0928\u093E\u092E"), extra.father], [L("\u092E\u093E\u0924\u093E\u0915\u094B \u0928\u093E\u092E", "Mother's name", "\u092E\u093E\u0924\u093E \u0915\u093E \u0928\u093E\u092E"), extra.mother], [L("\u0935\u0902\u0936 / \u0917\u094B\u0924\u094D\u0930", "Family / gotra", "\u0935\u0902\u0936 / \u0917\u094B\u0924\u094D\u0930"), extra.gotra]]),
       el2("p", "pj-blessing", "\u0965 \u0936\u0941\u092D\u092E\u0938\u094D\u0924\u0941 \u0965")
     ]));
     const rows2 = [];
@@ -9662,10 +9690,11 @@ function initPatrika(E2) {
     window.print();
   }
   const MILAN_SHEETS = 8;
-  let milanSource = null, milanExtra = { groom: "", bride: "", groomGotra: "", brideGotra: "" };
+  let milanSource = null;
   function buildMilan(m) {
+    milanNames(m);
     const { groom, bride, match } = m, T = m.T();
-    const who = (p) => (p.who === "groom" ? milanExtra.groom : milanExtra.bride) || p.name || (p.who === "groom" ? L("\u0935\u0930", "Groom", "\u0935\u0930") : L("\u0915\u0928\u094D\u092F\u093E", "Bride", "\u0915\u0928\u094D\u092F\u093E"));
+    const who = (p) => (p.who === "groom" ? milanExtra.groom : milanExtra.bride) || (p.who === "groom" ? L("\u0935\u0930", "Groom", "\u0935\u0930") : L("\u0915\u0928\u094D\u092F\u093E", "Bride", "\u0915\u0928\u094D\u092F\u093E"));
     const pg = (n2, inner, compact2) => page(n2, inner, MILAN_SHEETS, compact2);
     const root = el2("div", "pj-doc pj-milan");
     root.lang = lang === "en" ? "en" : lang;
@@ -9700,7 +9729,7 @@ function initPatrika(E2) {
       divider(),
       el2("h1", "pj-title", L("\u0915\u0941\u0923\u094D\u0921\u0932\u0940 \u092E\u093F\u0932\u093E\u0928", "Ku\u1E47\u1E0Dal\u012B Mil\u0101n", "\u0915\u0941\u0902\u0921\u0932\u0940 \u092E\u093F\u0932\u093E\u0928")),
       el2("p", "pj-subtitle", L("\u0935\u093F\u0935\u093E\u0939\u0915\u093E \u0932\u093E\u0917\u093F \u0905\u0937\u094D\u091F\u0915\u0942\u091F \u0917\u0941\u0923 \u092E\u093F\u0932\u093E\u0928", "A\u1E63\u1E6Dak\u016B\u1E6Da matching for marriage", "\u0935\u093F\u0935\u093E\u0939 \u0915\u0947 \u0932\u093F\u090F \u0905\u0937\u094D\u091F\u0915\u0942\u091F \u0917\u0941\u0923 \u092E\u093F\u0932\u093E\u0928")),
-      fields([[L("\u0935\u0930", "Groom", "\u0935\u0930"), who(groom)], [L("\u0935\u0930\u0915\u094B \u0917\u094B\u0924\u094D\u0930", "Groom's gotra", "\u0935\u0930 \u0915\u093E \u0917\u094B\u0924\u094D\u0930"), milanExtra.groomGotra], [L("\u0915\u0928\u094D\u092F\u093E", "Bride", "\u0915\u0928\u094D\u092F\u093E"), who(bride)], [L("\u0915\u0928\u094D\u092F\u093E\u0915\u094B \u0917\u094B\u0924\u094D\u0930", "Bride's gotra", "\u0915\u0928\u094D\u092F\u093E \u0915\u093E \u0917\u094B\u0924\u094D\u0930"), milanExtra.brideGotra]]),
+      fields([[L("\u0935\u0930", "Groom", "\u0935\u0930"), milanExtra.groom], [L("\u0935\u0930\u0915\u094B \u0917\u094B\u0924\u094D\u0930", "Groom's gotra", "\u0935\u0930 \u0915\u093E \u0917\u094B\u0924\u094D\u0930"), milanExtra.groomGotra], [L("\u0915\u0928\u094D\u092F\u093E", "Bride", "\u0915\u0928\u094D\u092F\u093E"), milanExtra.bride], [L("\u0915\u0928\u094D\u092F\u093E\u0915\u094B \u0917\u094B\u0924\u094D\u0930", "Bride's gotra", "\u0915\u0928\u094D\u092F\u093E \u0915\u093E \u0917\u094B\u0924\u094D\u0930"), milanExtra.brideGotra]]),
       el2("p", "pj-blessing", "\u0965 \u0936\u0941\u092D\u092E\u0938\u094D\u0924\u0941 \u0965")
     ]));
     const a2 = m.avak(groom), b = m.avak(bride);
@@ -9968,6 +9997,7 @@ function initPatrika(E2) {
     return { ...d, varsha: { year, start: start2, end, mds: mds.filter((x) => x.end > start2 && x.start < end), ads, pds, ingress, months, first: at(start2), last: at(end) } };
   }
   function buildVarsha(v) {
+    varshaNames(v);
     const d = v, V2 = v.varsha, record = d.record;
     const pg = (n2, inner, compact2) => page(n2, inner, VARSHA_SHEETS, compact2);
     const root = el2("div", "pj-doc pj-varsha");
@@ -10010,7 +10040,7 @@ function initPatrika(E2) {
       divider(),
       el2("h1", "pj-title", L("\u0935\u0930\u094D\u0937\u092B\u0932", "Var\u1E63aphala", "\u0935\u0930\u094D\u0937\u092B\u0932")),
       el2("p", "pj-subtitle", L("\u091C\u0928\u094D\u092E\u0926\u093F\u0928\u0926\u0947\u0916\u093F \u0905\u0930\u094D\u0915\u094B \u091C\u0928\u094D\u092E\u0926\u093F\u0928\u0938\u092E\u094D\u092E\u0915\u094B \u0935\u0930\u094D\u0937", "The year from one birthday to the next", "\u091C\u0928\u094D\u092E\u0926\u093F\u0928 \u0938\u0947 \u0905\u0917\u0932\u0947 \u091C\u0928\u094D\u092E\u0926\u093F\u0928 \u0924\u0915 \u0915\u093E \u0935\u0930\u094D\u0937")),
-      fields([[L("\u091C\u093E\u0924\u0915\u0915\u094B \u0928\u093E\u092E", "Name", "\u091C\u093E\u0924\u0915 \u0915\u093E \u0928\u093E\u092E"), varshaExtra.name || record.name], [L("\u0935\u0930\u094D\u0937", "Year", "\u0935\u0930\u094D\u0937"), yearText], [L("\u091C\u0928\u094D\u092E \u092E\u093F\u0924\u093F", "Date of birth", "\u091C\u0928\u094D\u092E \u0924\u093F\u0925\u093F"), nep2(d.dates.ad) + (d.dates.bs && lang === "ne" ? " \xB7 " + L("\u0935\u093F.\u0938\u0902. ", "BS ", "\u0935\u093F.\u0938\u0902. ") + nep2(d.dates.bs) : "")]]),
+      fields([[L("\u091C\u093E\u0924\u0915\u0915\u094B \u0928\u093E\u092E", "Name", "\u091C\u093E\u0924\u0915 \u0915\u093E \u0928\u093E\u092E"), varshaExtra.name], [L("\u0935\u0930\u094D\u0937", "Year", "\u0935\u0930\u094D\u0937"), yearText], [L("\u091C\u0928\u094D\u092E \u092E\u093F\u0924\u093F", "Date of birth", "\u091C\u0928\u094D\u092E \u0924\u093F\u0925\u093F"), nep2(d.dates.ad) + (d.dates.bs && lang === "ne" ? " \xB7 " + L("\u0935\u093F.\u0938\u0902. ", "BS ", "\u0935\u093F.\u0938\u0902. ") + nep2(d.dates.bs) : "")]]),
       el2("p", "pj-blessing", "\u0965 \u0936\u0941\u092D\u092E\u0938\u094D\u0924\u0941 \u0965")
     ]));
     const md = V2.mds.map((x) => planets3[x.lord]).join(L(" \u0930 ", " and ", " \u0914\u0930 "));
@@ -10091,7 +10121,6 @@ function initPatrika(E2) {
     ]));
     return root;
   }
-  let varshaExtra = { name: "" };
   async function varshaOrder(v) {
     const r2 = v.record;
     return "JV-" + b322(await sha2(["jd-varsha-v1", (r2.name || "").trim().toLowerCase(), v.dates.ad, r2.time, r2.lat, r2.lon, r2.ayan, v.varsha.year].join("|")), 6);
@@ -10590,14 +10619,7 @@ function initPatrika(E2) {
       orderNote: () => L("\u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930 \u092F\u0939\u0940 \u0928\u093E\u092E, \u091C\u0928\u094D\u092E \u092E\u093F\u0924\u093F, \u0938\u092E\u092F \u0930 \u0938\u094D\u0925\u093E\u0928\u092C\u093E\u091F \u092C\u0928\u094D\u091B\u0964 \u0935\u093F\u0935\u0930\u0923 \u092C\u0926\u0932\u0947 \u0928\u092F\u093E\u0901 \u0928\u092E\u094D\u092C\u0930 \u0906\u0909\u0901\u091B\u0964 \u0924\u092A\u093E\u0908\u0902\u0915\u094B \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923 \u0939\u093E\u092E\u0940\u0915\u0939\u093E\u0901 \u092A\u0920\u093E\u0907\u0901\u0926\u0948\u0928\u0964", "The order number comes from this name, birth date, time and place; changing them gives a new number. Your birth details are not sent to us.", "\u0911\u0930\u094D\u0921\u0930 \u0928\u0902\u092C\u0930 \u0907\u0938\u0940 \u0928\u093E\u092E, \u091C\u0928\u094D\u092E \u0924\u093F\u0925\u093F, \u0938\u092E\u092F \u0914\u0930 \u0938\u094D\u0925\u093E\u0928 \u0938\u0947 \u092C\u0928\u0924\u093E \u0939\u0948; \u0935\u093F\u0935\u0930\u0923 \u092C\u0926\u0932\u0928\u0947 \u092A\u0930 \u0928\u092F\u093E \u0928\u0902\u092C\u0930 \u0906\u0924\u093E \u0939\u0948\u0964 \u0906\u092A\u0915\u093E \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923 \u0939\u092E\u0947\u0902 \u0928\u0939\u0940\u0902 \u092D\u0947\u091C\u093E \u091C\u093E\u0924\u093E\u0964"),
       legend: () => L("\u091C\u0928\u094D\u092E\u092A\u0924\u094D\u0930\u093F\u0915\u093E\u0915\u094B \u0906\u0935\u0930\u0923\u092E\u093E \u0932\u0947\u0916\u093F\u0928\u0947 \u0928\u093E\u092E", "Names for the cover", "\u091C\u0928\u094D\u092E\u092A\u0924\u094D\u0930\u093F\u0915\u093E \u0915\u0947 \u0906\u0935\u0930\u0923 \u092A\u0930 \u0932\u093F\u0916\u0947 \u091C\u093E\u0928\u0947 \u0935\u093E\u0932\u0947 \u0928\u093E\u092E"),
       fields: () => [["name", L("\u091C\u093E\u0924\u0915\u0915\u094B \u0928\u093E\u092E", "Name", "\u091C\u093E\u0924\u0915 \u0915\u093E \u0928\u093E\u092E")], ["father", L("\u092A\u093F\u0924\u093E\u0915\u094B \u0928\u093E\u092E", "Father's name", "\u092A\u093F\u0924\u093E \u0915\u093E \u0928\u093E\u092E")], ["mother", L("\u092E\u093E\u0924\u093E\u0915\u094B \u0928\u093E\u092E", "Mother's name", "\u092E\u093E\u0924\u093E \u0915\u093E \u0928\u093E\u092E")], ["gotra", L("\u0935\u0902\u0936 / \u0917\u094B\u0924\u094D\u0930", "Family / gotra", "\u0935\u0902\u0936 / \u0917\u094B\u0924\u094D\u0930")]],
-      extra: (d) => {
-        if (extraFor !== keyOf(d)) {
-          extraFor = keyOf(d);
-          extra = { name: "", father: "", mother: "", gotra: "" };
-        }
-        extra = { name: extra.name || d.record.name || "", father: extra.father, mother: extra.mother, gotra: extra.gotra };
-        return extra;
-      },
+      extra: patrikaNames,
       unlocks: true
     },
     varsha: {
@@ -10617,14 +10639,7 @@ function initPatrika(E2) {
       orderNote: () => L("\u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930 \u092F\u0939\u0940 \u0928\u093E\u092E, \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923 \u0930 \u0935\u0930\u094D\u0937\u092C\u093E\u091F \u092C\u0928\u094D\u091B\u0964 \u0905\u0930\u094D\u0915\u094B \u0935\u0930\u094D\u0937\u0915\u094B \u0935\u0930\u094D\u0937\u092B\u0932 \u0928\u092F\u093E\u0901 \u0905\u0930\u094D\u0921\u0930 \u0939\u094B\u0964 \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923 \u0939\u093E\u092E\u0940\u0915\u0939\u093E\u0901 \u092A\u0920\u093E\u0907\u0901\u0926\u0948\u0928\u0964", "The order number comes from this name, the birth details and the year; next year's var\u1E63aphala is a new order. Birth details are not sent to us.", "\u0911\u0930\u094D\u0921\u0930 \u0928\u0902\u092C\u0930 \u0907\u0938\u0940 \u0928\u093E\u092E, \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923 \u0914\u0930 \u0935\u0930\u094D\u0937 \u0938\u0947 \u092C\u0928\u0924\u093E \u0939\u0948; \u0905\u0917\u0932\u0947 \u0935\u0930\u094D\u0937 \u0915\u093E \u0935\u0930\u094D\u0937\u092B\u0932 \u0928\u092F\u093E \u0911\u0930\u094D\u0921\u0930 \u0939\u0948\u0964 \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923 \u0939\u092E\u0947\u0902 \u0928\u0939\u0940\u0902 \u092D\u0947\u091C\u093E \u091C\u093E\u0924\u093E\u0964"),
       legend: () => L("\u0906\u0935\u0930\u0923\u092E\u093E \u0932\u0947\u0916\u093F\u0928\u0947 \u0928\u093E\u092E", "Name for the cover", "\u0906\u0935\u0930\u0923 \u092A\u0930 \u0932\u093F\u0916\u093E \u091C\u093E\u0928\u0947 \u0935\u093E\u0932\u093E \u0928\u093E\u092E"),
       fields: () => [["name", L("\u091C\u093E\u0924\u0915\u0915\u094B \u0928\u093E\u092E", "Name", "\u091C\u093E\u0924\u0915 \u0915\u093E \u0928\u093E\u092E")]],
-      extra: (v) => {
-        if (varshaFor !== keyOf(v)) {
-          varshaFor = keyOf(v);
-          varshaExtra = { name: "" };
-        }
-        varshaExtra = { name: varshaExtra.name || v.record.name || "" };
-        return varshaExtra;
-      }
+      extra: varshaNames
     },
     milan: {
       get: () => milanSource?.(),
@@ -10642,14 +10657,7 @@ function initPatrika(E2) {
       orderNote: () => L("\u0905\u0930\u094D\u0921\u0930 \u0928\u092E\u094D\u092C\u0930 \u0926\u0941\u0935\u0948\u0915\u094B \u0928\u093E\u092E, \u091C\u0928\u094D\u092E \u092E\u093F\u0924\u093F, \u0938\u092E\u092F \u0930 \u0938\u094D\u0925\u093E\u0928\u092C\u093E\u091F \u092C\u0928\u094D\u091B\u0964 \u0935\u093F\u0935\u0930\u0923 \u092C\u0926\u0932\u0947 \u0928\u092F\u093E\u0901 \u0928\u092E\u094D\u092C\u0930 \u0906\u0909\u0901\u091B\u0964 \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923 \u0939\u093E\u092E\u0940\u0915\u0939\u093E\u0901 \u092A\u0920\u093E\u0907\u0901\u0926\u0948\u0928\u0964", "The order number comes from both names, birth dates, times and places; changing them gives a new number. Birth details are not sent to us.", "\u0911\u0930\u094D\u0921\u0930 \u0928\u0902\u092C\u0930 \u0926\u094B\u0928\u094B\u0902 \u0915\u0947 \u0928\u093E\u092E, \u091C\u0928\u094D\u092E \u0924\u093F\u0925\u093F, \u0938\u092E\u092F \u0914\u0930 \u0938\u094D\u0925\u093E\u0928 \u0938\u0947 \u092C\u0928\u0924\u093E \u0939\u0948; \u0935\u093F\u0935\u0930\u0923 \u092C\u0926\u0932\u0928\u0947 \u092A\u0930 \u0928\u092F\u093E \u0928\u0902\u092C\u0930 \u0906\u0924\u093E \u0939\u0948\u0964 \u091C\u0928\u094D\u092E \u0935\u093F\u0935\u0930\u0923 \u0939\u092E\u0947\u0902 \u0928\u0939\u0940\u0902 \u092D\u0947\u091C\u093E \u091C\u093E\u0924\u093E\u0964"),
       legend: () => L("\u0930\u093F\u092A\u094B\u0930\u094D\u091F\u0915\u094B \u0906\u0935\u0930\u0923\u092E\u093E \u0932\u0947\u0916\u093F\u0928\u0947 \u0928\u093E\u092E", "Names for the cover", "\u0930\u093F\u092A\u094B\u0930\u094D\u091F \u0915\u0947 \u0906\u0935\u0930\u0923 \u092A\u0930 \u0932\u093F\u0916\u0947 \u091C\u093E\u0928\u0947 \u0935\u093E\u0932\u0947 \u0928\u093E\u092E"),
       fields: () => [["groom", L("\u0935\u0930\u0915\u094B \u0928\u093E\u092E", "Groom's name", "\u0935\u0930 \u0915\u093E \u0928\u093E\u092E")], ["groomGotra", L("\u0935\u0930\u0915\u094B \u0917\u094B\u0924\u094D\u0930", "Groom's gotra", "\u0935\u0930 \u0915\u093E \u0917\u094B\u0924\u094D\u0930")], ["bride", L("\u0915\u0928\u094D\u092F\u093E\u0915\u094B \u0928\u093E\u092E", "Bride's name", "\u0915\u0928\u094D\u092F\u093E \u0915\u093E \u0928\u093E\u092E")], ["brideGotra", L("\u0915\u0928\u094D\u092F\u093E\u0915\u094B \u0917\u094B\u0924\u094D\u0930", "Bride's gotra", "\u0915\u0928\u094D\u092F\u093E \u0915\u093E \u0917\u094B\u0924\u094D\u0930")]],
-      extra: (m) => {
-        if (milanFor !== milanKeyOf(m)) {
-          milanFor = milanKeyOf(m);
-          milanExtra = { groom: "", bride: "", groomGotra: "", brideGotra: "" };
-        }
-        milanExtra = { groom: milanExtra.groom || m.groom.name || "", bride: milanExtra.bride || m.bride.name || "", groomGotra: milanExtra.groomGotra, brideGotra: milanExtra.brideGotra };
-        return milanExtra;
-      }
+      extra: milanNames
     }
   };
   const marked = (root, d) => {
@@ -10860,7 +10868,7 @@ function initPatrika(E2) {
       lab.append(label2, inp);
       names3.append(lab);
     }
-    names3.append(el2("p", "pj-note-small", L("\u092F\u0940 \u0928\u093E\u092E \u0924\u092A\u093E\u0908\u0902\u0915\u094B \u0909\u092A\u0915\u0930\u0923\u092E\u0948 \u0930\u0939\u0928\u094D\u091B\u0928\u094D; \u0915\u0924\u0948 \u092A\u0920\u093E\u0907\u0901\u0926\u0948\u0928\u0928\u094D\u0964 \u0916\u093E\u0932\u0940 \u091B\u093E\u0921\u0947 \u0906\u0935\u0930\u0923\u092E\u093E \u0939\u093E\u0924\u0932\u0947 \u0932\u0947\u0916\u094D\u0928\u0947 \u0930\u0947\u0916\u093E \u0930\u0939\u0928\u094D\u091B\u0964", "These names stay on your device and are not sent anywhere. Leave one empty to keep a blank line for writing by hand.", "\u092F\u0947 \u0928\u093E\u092E \u0906\u092A\u0915\u0947 \u0909\u092A\u0915\u0930\u0923 \u092A\u0930 \u0939\u0940 \u0930\u0939\u0924\u0947 \u0939\u0948\u0902, \u0915\u0939\u0940\u0902 \u092D\u0947\u091C\u0947 \u0928\u0939\u0940\u0902 \u091C\u093E\u0924\u0947\u0964 \u0916\u093E\u0932\u0940 \u091B\u094B\u0921\u093C\u0928\u0947 \u092A\u0930 \u0906\u0935\u0930\u0923 \u092A\u0930 \u0939\u093E\u0925 \u0938\u0947 \u0932\u093F\u0916\u0928\u0947 \u0915\u0940 \u0930\u0947\u0916\u093E \u0930\u0939\u0924\u0940 \u0939\u0948\u0964")));
+    names3.append(el2("p", "pj-note-small", L("\u092F\u0940 \u0928\u093E\u092E \u0924\u092A\u093E\u0908\u0902\u0915\u094B \u0909\u092A\u0915\u0930\u0923\u092E\u0948 \u0930\u0939\u0928\u094D\u091B\u0928\u094D; \u0915\u0924\u0948 \u092A\u0920\u093E\u0907\u0901\u0926\u0948\u0928\u0928\u094D\u0964 \u092E\u0947\u091F\u093E\u090F\u0915\u094B \u0928\u093E\u092E PDF \u092E\u093E \u0915\u0924\u0948 \u0906\u0909\u0901\u0926\u0948\u0928; \u0906\u0935\u0930\u0923\u092E\u093E \u0939\u093E\u0924\u0932\u0947 \u0932\u0947\u0916\u094D\u0928\u0947 \u0930\u0947\u0916\u093E \u0930\u0939\u0928\u094D\u091B\u0964 \u0905\u0930\u094D\u0915\u094B \u0915\u0941\u0923\u094D\u0921\u0932\u0940 \u092C\u0928\u093E\u0909\u0901\u0926\u093E \u092F\u0940 \u0928\u093E\u092E \u092E\u0947\u091F\u093F\u0928\u094D\u091B\u0928\u094D\u0964", "These names stay on your device and are not sent anywhere. An erased name appears nowhere in the PDF; the cover keeps a blank line for writing by hand. Making another chart clears these names.", "\u092F\u0947 \u0928\u093E\u092E \u0906\u092A\u0915\u0947 \u0909\u092A\u0915\u0930\u0923 \u092A\u0930 \u0939\u0940 \u0930\u0939\u0924\u0947 \u0939\u0948\u0902, \u0915\u0939\u0940\u0902 \u092D\u0947\u091C\u0947 \u0928\u0939\u0940\u0902 \u091C\u093E\u0924\u0947\u0964 \u092E\u093F\u091F\u093E\u092F\u093E \u0939\u0941\u0906 \u0928\u093E\u092E PDF \u092E\u0947\u0902 \u0915\u0939\u0940\u0902 \u0928\u0939\u0940\u0902 \u0906\u0924\u093E; \u0906\u0935\u0930\u0923 \u092A\u0930 \u0939\u093E\u0925 \u0938\u0947 \u0932\u093F\u0916\u0928\u0947 \u0915\u0940 \u0930\u0947\u0916\u093E \u0930\u0939\u0924\u0940 \u0939\u0948\u0964 \u0926\u0942\u0938\u0930\u0940 \u0915\u0941\u0902\u0921\u0932\u0940 \u092C\u0928\u093E\u0928\u0947 \u092A\u0930 \u092F\u0947 \u0928\u093E\u092E \u092E\u093F\u091F \u091C\u093E\u0924\u0947 \u0939\u0948\u0902\u0964")));
     if (ok || spend) dialog.append(close, title, body, names3, shown);
     else dialog.append(close, title, intro, names3, shown, body);
     document.body.append(dialog);
@@ -11012,7 +11020,8 @@ function initMilan(E2) {
   };
   makeT();
   window.addEventListener("langchange", makeT);
-  const makeResult = (groom, bride) => ({ groom, bride, match: ashtakoota(groom.moon, bride.moon), T: () => T, avak, kootaName, kootaValue, bandText, band, score, ordinal });
+  let pairs = 0;
+  const makeResult = (groom, bride, session) => ({ session, groom, bride, match: ashtakoota(groom.moon, bride.moon), T: () => T, avak, kootaName, kootaValue, bandText, band, score, ordinal });
   const kootaName = (id) => ({
     varna: L("\u0935\u0930\u094D\u0923", "Var\u1E47a", "\u0935\u0930\u094D\u0923"),
     vashya: L("\u0935\u0936\u094D\u092F", "Va\u015Bya", "\u0935\u0936\u094D\u092F"),
@@ -11118,13 +11127,15 @@ function initMilan(E2) {
   }
   form2.addEventListener("submit", async (e3) => {
     e3.preventDefault();
+    result = null;
+    out.hidden = true;
     error.textContent = "";
     status.textContent = L("\u092E\u093F\u0932\u093E\u0928 \u0939\u0941\u0901\u0926\u0948 \u091B\u2026", "Matching\u2026", "\u092E\u093F\u0932\u093E\u0928 \u0939\u094B \u0930\u0939\u093E \u0939\u0948\u2026");
     const go = form2.querySelector("button[type=submit]");
     go.disabled = true;
     try {
       const groom = await person("groom"), bride = await person("bride");
-      result = makeResult(groom, bride);
+      result = makeResult(groom, bride, ++pairs);
       render();
       status.textContent = L("\u092E\u093F\u0932\u093E\u0928 \u0924\u092F\u093E\u0930 \u092D\u092F\u094B\u0964", "Matching ready.", "\u092E\u093F\u0932\u093E\u0928 \u0924\u0948\u092F\u093E\u0930 \u0939\u0948\u0964");
       out.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -11137,7 +11148,7 @@ function initMilan(E2) {
   });
   window.addEventListener("langchange", () => {
     if (result) {
-      result = makeResult(result.groom, result.bride);
+      result = makeResult(result.groom, result.bride, result.session);
       render();
     }
   });
@@ -11643,7 +11654,7 @@ var nep = num;
 var ascii = (value) => String(value ?? "").trim().replace(/[०-९]/g, (digit) => "\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F".indexOf(digit)).replaceAll("\u2212", "-");
 var mod2 = (n2, d) => (n2 % d + d) % d;
 var ayanNames = { ...names().ayan };
-var APP_VERSION = "2026.12.29-p14";
+var APP_VERSION = "2026.12.29-p15";
 var TESTED_FROM = 1900;
 var TESTED_TO = 2080;
 var rangeCaution = (ad) => {
@@ -11656,6 +11667,7 @@ var rangeCaution = (ad) => {
   );
 };
 var current = null;
+var chartSession = 0;
 var patrika = null;
 var reopening = null;
 var ephemeris;
@@ -12564,7 +12576,8 @@ function display(record, dates, position, rise, period, metadata, relabel2 = fal
   showResultsLayout(record.mode === "auto");
   requestAnimationFrame(redrawCharts);
   renderPrintSummary(record, dates, position, periods, metadata);
-  patrika = { record, dates, position, all, houses, moon, step, mansion, pada, tithiText, weekday, yoga, karana, lunar, saka, rise, period, metadata, periods, born, signPos: signPos(position[0]) };
+  if (!relabel2) chartSession += 1;
+  patrika = { session: chartSession, record, dates, position, all, houses, moon, step, mansion, pada, tithiText, weekday, yoga, karana, lunar, saka, rise, period, metadata, periods, born, signPos: signPos(position[0]) };
   labelTables(byId("results"));
   const previous = relabel2 ? current : null;
   current = { format: "jyotisha-private-chart", version: 2, inputs: record, dates: { ad: dates.ad, bs: dates.bs }, positionsMas: position, astronomy: metadata, sunrise: rise, nakshatraTiming: period };

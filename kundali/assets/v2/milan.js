@@ -74,7 +74,8 @@ export function initMilan(E) {
   }; };
   makeT();
   window.addEventListener('langchange', makeT);
-  const makeResult = (groom, bride) => ({groom, bride, match: ashtakoota(groom.moon, bride.moon), T: () => T, avak, kootaName, kootaValue, bandText, band, score, ordinal});
+  let pairs = 0;   // a new number for every pair matched; a language change keeps it
+  const makeResult = (groom, bride, session) => ({session, groom, bride, match: ashtakoota(groom.moon, bride.moon), T: () => T, avak, kootaName, kootaValue, bandText, band, score, ordinal});
   const kootaName = id => ({varna: L('वर्ण','Varṇa','वर्ण'), vashya: L('वश्य','Vaśya','वश्य'), tara: L('तारा','Tārā','तारा'), yoni: L('योनि','Yoni','योनि'),
     maitri: L('ग्रहमैत्री','Graha maitrī','ग्रहमैत्री'), gana: L('गण','Gaṇa','गण'), bhakoot: L('भकूट','Bhakūṭa','भकूट'), nadi: L('नाडी','Nāḍī','नाड़ी')})[id];
   const ordinal = n => L(nep(n) + 'औँ', n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({1: 'st', 2: 'nd', 3: 'rd'}[n % 10] || 'th')), nep(n) + 'वाँ');
@@ -137,17 +138,19 @@ export function initMilan(E) {
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    // The earlier pair goes first, so its report cannot be opened under the new people's details.
+    result = null; out.hidden = true;
     error.textContent = ''; status.textContent = L('मिलान हुँदै छ…', 'Matching…', 'मिलान हो रहा है…');
     const go = form.querySelector('button[type=submit]'); go.disabled = true;
     try {
       const groom = await person('groom'), bride = await person('bride');
-      result = makeResult(groom, bride);
+      result = makeResult(groom, bride, ++pairs);
       render();
       status.textContent = L('मिलान तयार भयो।', 'Matching ready.', 'मिलान तैयार है।');
       out.scrollIntoView({block: 'start', behavior: (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')});
     } catch (x) { status.textContent = ''; error.textContent = x.message; }
     finally { go.disabled = false; }
   });
-  window.addEventListener('langchange', () => { if (result) { result = makeResult(result.groom, result.bride); render(); } });
+  window.addEventListener('langchange', () => { if (result) { result = makeResult(result.groom, result.bride, result.session); render(); } });
   return {get: () => result};
 }

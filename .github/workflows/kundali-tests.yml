@@ -14,7 +14,7 @@ concurrency:
 jobs:
   browser-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: dev/kundali
@@ -74,6 +74,9 @@ jobs:
       - name: Independent audit, opening files, free print, file names, controls
         if: always()
         run: node tests/audit/site.cjs
+      - name: Independent audit, names on the three paid PDFs
+        if: always()
+        run: node tests/audit/premium.cjs
       - name: Clock changes, BS and AD dates, chart layouts
         if: always()
         run: node tests/boundary/civil.cjs

@@ -194,3 +194,10 @@ The auditor retested p13 (`6fa6212`): 447 births and 1,115 Nepal clock cases wit
 - A birth still to come was shown with a current mahādaśā. One shared lookup, `runningIndex` in `milan-calc.js` (start included, end not included), now serves the print summary, timeline, glimpse and matching report. Before birth the summary says "First mahādaśā at birth"; matching shows no running period and names the first as next.
 - Found beside it: the varṣaphala for a birth still to come covered the year before the birth. It now covers the first year.
 - `tests/audit/time.cjs`: fixed-clock checks a second either side of birth and of the first change, and after the last period, in three languages, in the printed PDF and in matching. `tests/audit/nepal.cjs`: 276 of the auditor's Nepal cases.
+
+## 2026.12.29-p15 · Names on the paid PDFs (independent premium audit)
+Branch `p15-cover-names`, not deployed. No calculation, order number or unlock code changed.
+- Cover names were kept against a key made from the birth details, without the UTC offset or zone, so two unnamed births that looked alike shared them. Each chart made or opened, and each pair matched, now has its own session number; names belong to that number. A language change keeps it. The number is in memory only.
+- An erased name came back from the chart. The chart's name is now offered once; after that an empty box stays empty in the sample, on reopening and in the PDF. In matching an erased name is left out of every sheet, which then say groom and bride.
+- Beside it: the name typed on the share picture stayed for the next chart; an earlier pair's report stayed open while a new pair was being matched. Both corrected.
+- `tests/audit/premium.cjs`: real downloads of the three PDFs in three languages, each sheet compared as a picture with the same PDF made in a new session.

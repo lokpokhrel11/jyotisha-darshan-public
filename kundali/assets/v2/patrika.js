@@ -137,13 +137,16 @@ export function initPatrika(E) {
   }
 
   // Names for the cover, typed in the order window. Kept in memory only, never saved or sent.
-  let extra = {name: '', father: '', mother: '', gotra: ''};
-  // Cover names belong to one birth. When the birth changes they are dropped, so one client's name
-  // or parents can never be printed on another's cover. The key stays in memory only.
-  const keyOf = d => [d.record.name, d.dates.ad, d.record.time, d.record.place, d.record.lat, d.record.lon].join('|');
-  const milanKeyOf = m => [m.groom, m.bride].map(p => keyOf({record: p.record, dates: p.chart.dates})).join('||');
-  let extraFor = null, varshaFor = null, milanFor = null;
+  // They belong to one chart. Every chart made or opened has its own session number, so names typed for one are never
+  // offered for another, not even for a birth with the same details. The chart's own name is offered once, when the
+  // window first opens; after that an empty box means empty, and stays so.
+  let extra = {}, extraFor = null, varshaExtra = {}, varshaFor = null, milanExtra = {}, milanFor = null;
+  const patrikaNames = d => { if (extraFor !== d.session) { extraFor = d.session; extra = {name: d.record.name || '', father: '', mother: '', gotra: ''}; } return extra; };
+  const varshaNames = v => { if (varshaFor !== v.session) { varshaFor = v.session; varshaExtra = {name: v.record.name || ''}; } return varshaExtra; };
+  const milanNames = m => { if (milanFor !== m.session) { milanFor = m.session; milanExtra = {groom: m.groom.name || '', bride: m.bride.name || '', groomGotra: '', brideGotra: ''}; } return milanExtra; };
+  window.addEventListener('chartinvalidated', () => { extra = {}; varshaExtra = {}; extraFor = varshaFor = null; });
   function build(d) {
+    patrikaNames(d);
     const n = names(), {record, dates, position, all, houses, mansion, pada, moon, metadata, rise, period, lunar, saka, periods} = d;
     const moonSign = Math.floor(moon / signSize), moonDeg = (moon % signSize) / unit, nak = Math.floor(d.step / 4);
     const asc = Math.floor(position[0] / signSize);
@@ -168,7 +171,7 @@ export function initPatrika(E) {
       (() => { const v = el('p', 'pj-verse'); v.append('जननी जन्मसौख्यानां वर्धनी कुलसम्पदाम् ।', el('br'), 'पदवी पूर्वपुण्यानां लिख्यते जन्मपत्रिका ॥'); return v; })(),
       divider(),
       el('h1', 'pj-title', L('जन्मपत्रिका', 'Janmapatrikā', 'जन्मपत्रिका')),
-      fields([[L('जातकको नाम', 'Name', 'जातक का नाम'), extra.name || record.name], [L('पिताको नाम', 'Father\'s name', 'पिता का नाम'), extra.father], [L('माताको नाम', 'Mother\'s name', 'माता का नाम'), extra.mother], [L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र'), extra.gotra]]),
+      fields([[L('जातकको नाम', 'Name', 'जातक का नाम'), extra.name], [L('पिताको नाम', 'Father\'s name', 'पिता का नाम'), extra.father], [L('माताको नाम', 'Mother\'s name', 'माता का नाम'), extra.mother], [L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र'), extra.gotra]]),
       el('p', 'pj-blessing', '॥ शुभमस्तु ॥')
     ]));
 
@@ -284,10 +287,12 @@ export function initPatrika(E) {
 
   // ---- कुण्डली मिलान report: eight sheets in the same design ----
   const MILAN_SHEETS = 8;
-  let milanSource = null, milanExtra = {groom: '', bride: '', groomGotra: '', brideGotra: ''};
+  let milanSource = null;
   function buildMilan(m) {
+    milanNames(m);
     const {groom, bride, match} = m, T = m.T();
-    const who = p => (p.who === 'groom' ? milanExtra.groom : milanExtra.bride) || p.name || (p.who === 'groom' ? L('वर', 'Groom', 'वर') : L('कन्या', 'Bride', 'कन्या'));
+    // An erased name is left out of the whole report: the cover keeps a blank line, the other sheets say groom and bride.
+    const who = p => (p.who === 'groom' ? milanExtra.groom : milanExtra.bride) || (p.who === 'groom' ? L('वर', 'Groom', 'वर') : L('कन्या', 'Bride', 'कन्या'));
     const pg = (n, inner, compact) => page(n, inner, MILAN_SHEETS, compact);
     const root = el('div', 'pj-doc pj-milan'); root.lang = lang === 'en' ? 'en' : lang;
     const showBs = p => p.chart.dates.bs && (lang === 'ne' || p.record.calendar === 'bs');
@@ -307,7 +312,7 @@ export function initPatrika(E) {
       divider(),
       el('h1', 'pj-title', L('कुण्डली मिलान', 'Kuṇḍalī Milān', 'कुंडली मिलान')),
       el('p', 'pj-subtitle', L('विवाहका लागि अष्टकूट गुण मिलान', 'Aṣṭakūṭa matching for marriage', 'विवाह के लिए अष्टकूट गुण मिलान')),
-      fields([[L('वर', 'Groom', 'वर'), who(groom)], [L('वरको गोत्र', 'Groom\'s gotra', 'वर का गोत्र'), milanExtra.groomGotra], [L('कन्या', 'Bride', 'कन्या'), who(bride)], [L('कन्याको गोत्र', 'Bride\'s gotra', 'कन्या का गोत्र'), milanExtra.brideGotra]]),
+      fields([[L('वर', 'Groom', 'वर'), milanExtra.groom], [L('वरको गोत्र', 'Groom\'s gotra', 'वर का गोत्र'), milanExtra.groomGotra], [L('कन्या', 'Bride', 'कन्या'), milanExtra.bride], [L('कन्याको गोत्र', 'Bride\'s gotra', 'कन्या का गोत्र'), milanExtra.brideGotra]]),
       el('p', 'pj-blessing', '॥ शुभमस्तु ॥')]));
 
     // 2 · both births and their avakahaḍā
@@ -510,6 +515,7 @@ export function initPatrika(E) {
   }
 
   function buildVarsha(v) {
+    varshaNames(v);
     const d = v, V = v.varsha, record = d.record;
     const pg = (n, inner, compact) => page(n, inner, VARSHA_SHEETS, compact);
     const root = el('div', 'pj-doc pj-varsha'); root.lang = lang === 'en' ? 'en' : lang;
@@ -535,7 +541,7 @@ export function initPatrika(E) {
       divider(),
       el('h1', 'pj-title', L('वर्षफल', 'Varṣaphala', 'वर्षफल')),
       el('p', 'pj-subtitle', L('जन्मदिनदेखि अर्को जन्मदिनसम्मको वर्ष', 'The year from one birthday to the next', 'जन्मदिन से अगले जन्मदिन तक का वर्ष')),
-      fields([[L('जातकको नाम', 'Name', 'जातक का नाम'), varshaExtra.name || record.name], [L('वर्ष', 'Year', 'वर्ष'), yearText], [L('जन्म मिति', 'Date of birth', 'जन्म तिथि'), nep(d.dates.ad) + (d.dates.bs && lang === 'ne' ? ' · ' + L('वि.सं. ', 'BS ', 'वि.सं. ') + nep(d.dates.bs) : '')]]),
+      fields([[L('जातकको नाम', 'Name', 'जातक का नाम'), varshaExtra.name], [L('वर्ष', 'Year', 'वर्ष'), yearText], [L('जन्म मिति', 'Date of birth', 'जन्म तिथि'), nep(d.dates.ad) + (d.dates.bs && lang === 'ne' ? ' · ' + L('वि.सं. ', 'BS ', 'वि.सं. ') + nep(d.dates.bs) : '')]]),
       el('p', 'pj-blessing', '॥ शुभमस्तु ॥')]));
 
     // 2 · the year at a glance
@@ -592,7 +598,6 @@ export function initPatrika(E) {
       el('p', 'pj-note', L('यो वर्षफल दशा र गोचरको खगोलीय गणनामा आधारित छ। फलादेशका लागि योग्य ज्योतिषीसँग परामर्श गर्नुहोस्।', 'This varṣaphala is based on astronomical calculation of daśā and transits. For interpretation, consult a qualified astrologer.', 'यह वर्षफल दशा और गोचर की खगोलीय गणना पर आधारित है। फलादेश के लिए योग्य ज्योतिषी से परामर्श करें।'))]));
     return root;
   }
-  let varshaExtra = {name: ''};
   async function varshaOrder(v) {
     const r = v.record;
     return 'JV-' + b32(await sha(['jd-varsha-v1', (r.name || '').trim().toLowerCase(), v.dates.ad, r.time, r.lat, r.lon, r.ayan, v.varsha.year].join('|')), 6);
@@ -882,7 +887,7 @@ export function initPatrika(E) {
       orderNote: () => L('अर्डर नम्बर यही नाम, जन्म मिति, समय र स्थानबाट बन्छ। विवरण बदले नयाँ नम्बर आउँछ। तपाईंको जन्म विवरण हामीकहाँ पठाइँदैन।', 'The order number comes from this name, birth date, time and place; changing them gives a new number. Your birth details are not sent to us.', 'ऑर्डर नंबर इसी नाम, जन्म तिथि, समय और स्थान से बनता है; विवरण बदलने पर नया नंबर आता है। आपका जन्म विवरण हमें नहीं भेजा जाता।'),
       legend: () => L('जन्मपत्रिकाको आवरणमा लेखिने नाम', 'Names for the cover', 'जन्मपत्रिका के आवरण पर लिखे जाने वाले नाम'),
       fields: () => [['name', L('जातकको नाम', 'Name', 'जातक का नाम')], ['father', L('पिताको नाम', 'Father\'s name', 'पिता का नाम')], ['mother', L('माताको नाम', 'Mother\'s name', 'माता का नाम')], ['gotra', L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र')]],
-      extra: d => { if (extraFor !== keyOf(d)) { extraFor = keyOf(d); extra = {name: '', father: '', mother: '', gotra: ''}; } extra = {name: extra.name || d.record.name || '', father: extra.father, mother: extra.mother, gotra: extra.gotra}; return extra; },
+      extra: patrikaNames,
       unlocks: true},
     varsha: {get: () => getPatrika(), prepare: d => computeVarsha(d), order: varshaOrder, code: varshaCode, build: v => buildVarsha(v),
       title: () => L('वर्षफल PDF', 'Varṣaphala PDF', 'वर्षफल PDF'),
@@ -894,7 +899,7 @@ export function initPatrika(E) {
       orderNote: () => L('अर्डर नम्बर यही नाम, जन्म विवरण र वर्षबाट बन्छ। अर्को वर्षको वर्षफल नयाँ अर्डर हो। जन्म विवरण हामीकहाँ पठाइँदैन।', 'The order number comes from this name, the birth details and the year; next year\'s varṣaphala is a new order. Birth details are not sent to us.', 'ऑर्डर नंबर इसी नाम, जन्म विवरण और वर्ष से बनता है; अगले वर्ष का वर्षफल नया ऑर्डर है। जन्म विवरण हमें नहीं भेजा जाता।'),
       legend: () => L('आवरणमा लेखिने नाम', 'Name for the cover', 'आवरण पर लिखा जाने वाला नाम'),
       fields: () => [['name', L('जातकको नाम', 'Name', 'जातक का नाम')]],
-      extra: v => { if (varshaFor !== keyOf(v)) { varshaFor = keyOf(v); varshaExtra = {name: ''}; } varshaExtra = {name: varshaExtra.name || v.record.name || ''}; return varshaExtra; }},
+      extra: varshaNames},
     milan: {get: () => milanSource?.(), order: milanOrder, code: milanCode, build: m => buildMilan(m),
       title: () => L('कुण्डली मिलान रिपोर्ट PDF', 'Kuṇḍalī milān report PDF', 'कुंडली मिलान रिपोर्ट PDF'),
       intro: () => L('विवाहका लागि आठ पानाको मिलान रिपोर्ट: श्रीगणेश सहितको आवरण, दुवैको जन्म विवरण र अवकहडा, लग्न र नवांश कुण्डली, आठै कूटको व्याख्या र गुण, नाडी, भकूट र गण दोष तथा परिहार, भौम दोषका शास्त्रीय श्लोक, सप्तम भाव र महादशा, छाप र हस्ताक्षर। तल नमुना हेर्नुहोस्।',
@@ -905,7 +910,7 @@ export function initPatrika(E) {
       orderNote: () => L('अर्डर नम्बर दुवैको नाम, जन्म मिति, समय र स्थानबाट बन्छ। विवरण बदले नयाँ नम्बर आउँछ। जन्म विवरण हामीकहाँ पठाइँदैन।', 'The order number comes from both names, birth dates, times and places; changing them gives a new number. Birth details are not sent to us.', 'ऑर्डर नंबर दोनों के नाम, जन्म तिथि, समय और स्थान से बनता है; विवरण बदलने पर नया नंबर आता है। जन्म विवरण हमें नहीं भेजा जाता।'),
       legend: () => L('रिपोर्टको आवरणमा लेखिने नाम', 'Names for the cover', 'रिपोर्ट के आवरण पर लिखे जाने वाले नाम'),
       fields: () => [['groom', L('वरको नाम', 'Groom\'s name', 'वर का नाम')], ['groomGotra', L('वरको गोत्र', 'Groom\'s gotra', 'वर का गोत्र')], ['bride', L('कन्याको नाम', 'Bride\'s name', 'कन्या का नाम')], ['brideGotra', L('कन्याको गोत्र', 'Bride\'s gotra', 'कन्या का गोत्र')]],
-      extra: m => { if (milanFor !== milanKeyOf(m)) { milanFor = milanKeyOf(m); milanExtra = {groom: '', bride: '', groomGotra: '', brideGotra: ''}; } milanExtra = {groom: milanExtra.groom || m.groom.name || '', bride: milanExtra.bride || m.bride.name || '', groomGotra: milanExtra.groomGotra, brideGotra: milanExtra.brideGotra}; return milanExtra; }}
+      extra: milanNames}
   };
   // Every sheet of a practice chart says so.
   const marked = (root, d) => { const t = d.record && practiceText(d.record); if (t) for (const p of root.querySelectorAll('.pj-page')) p.append(el('p', 'pj-practice', t)); return root; };
@@ -1009,7 +1014,7 @@ export function initPatrika(E) {
       inp.addEventListener('input', () => { store[key] = inp.value.trim(); making++; download.disabled = !ok; stale(); clearTimeout(timer); timer = setTimeout(() => { const next = preview(P.build(d)); shown.replaceWith(next); shown = next; }, 250); });
       lab.append(label, inp); names.append(lab);
     }
-    names.append(el('p', 'pj-note-small', L('यी नाम तपाईंको उपकरणमै रहन्छन्; कतै पठाइँदैनन्। खाली छाडे आवरणमा हातले लेख्ने रेखा रहन्छ।', 'These names stay on your device and are not sent anywhere. Leave one empty to keep a blank line for writing by hand.', 'ये नाम आपके उपकरण पर ही रहते हैं, कहीं भेजे नहीं जाते। खाली छोड़ने पर आवरण पर हाथ से लिखने की रेखा रहती है।')));
+    names.append(el('p', 'pj-note-small', L('यी नाम तपाईंको उपकरणमै रहन्छन्; कतै पठाइँदैनन्। मेटाएको नाम PDF मा कतै आउँदैन; आवरणमा हातले लेख्ने रेखा रहन्छ। अर्को कुण्डली बनाउँदा यी नाम मेटिन्छन्।', 'These names stay on your device and are not sent anywhere. An erased name appears nowhere in the PDF; the cover keeps a blank line for writing by hand. Making another chart clears these names.', 'ये नाम आपके उपकरण पर ही रहते हैं, कहीं भेजे नहीं जाते। मिटाया हुआ नाम PDF में कहीं नहीं आता; आवरण पर हाथ से लिखने की रेखा रहती है। दूसरी कुंडली बनाने पर ये नाम मिट जाते हैं।')));
     // Once unlocked, the file buttons come first; before that, the sample comes before the price.
     if (ok || spend) dialog.append(close, title, body, names, shown); else dialog.append(close, title, intro, names, shown, body);
     document.body.append(dialog);
