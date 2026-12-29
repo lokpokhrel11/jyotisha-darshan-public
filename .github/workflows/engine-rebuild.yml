@@ -1,0 +1,24 @@
+name: Rebuild the Swiss Ephemeris engine from source
+on:
+  workflow_dispatch:
+  push:
+    branches: [engine-rebuild]
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        emscripten: ['4.0.10', '4.0.11', '4.0.12', '4.0.13', '4.0.14']
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git clone -q --depth 1 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          cd "$RUNNER_TEMP/emsdk" && git fetch -q --depth 1 origin tag ${{ matrix.emscripten }} && git checkout -q ${{ matrix.emscripten }}
+          ./emsdk install ${{ matrix.emscripten }} > /dev/null && ./emsdk activate ${{ matrix.emscripten }} > /dev/null
+      - run: |
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh" 2> /dev/null
+          dev/kundali/tools/rebuild_engine.sh "$RUNNER_TEMP/engine"
