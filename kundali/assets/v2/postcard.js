@@ -3,6 +3,7 @@
 // its meaning and a message in Nepali, Hindi or English. The card is drawn on a canvas in the browser;
 // the sample mark is removed with a CA$5 unlock code (JC- orders), after which it downloads as a PNG.
 import {CHECKOUT, payFrom} from './checkout.js';
+import {nepalQr} from './nepal-qr.js';
 import {L, lang as pageLang} from './i18n.js';
 
 const OCC = {
@@ -178,7 +179,7 @@ export function initPostcards(E) {
     const pay = byId('cardPayHow'); pay.replaceChildren();
     const p = (t) => { const e = document.createElement('p'); e.textContent = t; pay.append(e); return e; };
     const bank = t => { const pre = document.createElement('pre'); pre.className = 'card-bank'; pre.textContent = t; pay.append(pre); };
-    if (r === 'np') { p(L('नेपालबाट: यो खातामा रु २०० तिरेर रसिदको फोटो र अर्डर नम्बर इमेल गर्नुहोस्।', 'From Nepal: pay NPR 200 to this account and email a photo of the receipt with the order number.', 'नेपाल से: इस खाते में नेपाली रु 200 जमा करके रसीद की फ़ोटो और ऑर्डर नंबर ईमेल करें।')); bank(BANK_DETAILS); }
+    if (r === 'np') { p(L('नेपालबाट: यो खातामा रु २०० तिरेर रसिदको फोटो र अर्डर नम्बर इमेल गर्नुहोस्।', 'From Nepal: pay NPR 200 to this account and email a photo of the receipt with the order number.', 'नेपाल से: इस खाते में नेपाली रु 200 जमा करके रसीद की फ़ोटो और ऑर्डर नंबर ईमेल करें।')); pay.append(nepalQr()); bank(BANK_DETAILS); }
     else {
       const interac = payFrom(r) === 'ca' && CHECKOUT.interac;
       if (interac) { p(L('क्यानाडाबाट Interac e-Transfer: यो इमेलमा CA$५ पठाउनुहोस्। सन्देशमा अर्डर नम्बर र कोड पठाउने इमेल मात्र लेख्नुहोस्।', 'From Canada, Interac e-Transfer: send CA$5 to this email. In the message, write only the order number and the email where you want the code.', 'कनाडा से Interac e-Transfer: इस ईमेल पर CA$5 भेजें। संदेश में केवल ऑर्डर नंबर और वह ईमेल लिखें जिस पर कोड चाहिए।')); bank(interac); p(L('वा PayPal बाट:', 'Or with PayPal:', 'या PayPal से:')); }

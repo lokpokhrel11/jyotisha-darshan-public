@@ -368,6 +368,8 @@ html.pj-print #patrika{display:block}
 .pj-note-small{font-size:.86rem;color:var(--muted)}
 .pj-way{margin:12px 0 0;padding:10px 14px 12px;border:1px solid var(--border);border-radius:8px}
 .pj-way p{margin:4px 0}
+.pj-qr img{display:block;width:200px;height:200px;max-width:100%;background:#fff;border:1px solid var(--border);border-radius:6px;image-rendering:pixelated}
+.pj-qr p{font-size:.92rem}
 .pj-way .pj-way-name{font-weight:700;color:var(--ink)}
 .pj-ref,.pj-order-no{white-space:nowrap}
 @media print{.pj-dialog{display:none!important}}

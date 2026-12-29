@@ -220,3 +220,8 @@ Approved by the owner on 29 December 2026: the licence and publication on the pr
 - India no longer sees the bank account in Nepal, or "UPI", which was never available. Nepal no longer sees eSewa and Khalti, for which there was no account. The fees pages no longer offer crypto, which had no link.
 - Prices, order numbers and codes are unchanged. No calculated value changed.
 - Tests: `tests/launch/payments.cjs`.
+
+## 2026-12-29 · p18 · QR of the bank account for buyers in Nepal (branch `nepal-qr-p18`)
+
+- `nepal-qr.js` holds the QR of the Everest Bank account already shown (the owner's own QR, read and drawn again from the same text). It appears with the bank transfer for Nepal, in the order window and with greeting cards, and on the fees pages. It can be saved, for paying from the same phone.
+- No price, order number, code or calculated value changed.
