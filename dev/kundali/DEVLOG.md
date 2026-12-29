@@ -167,3 +167,6 @@ A short written answer from Lok to a single question, requested by email (CA$15,
 
 ## 2026.12.28-p9 · A real PDF file
 The paid PDFs were only a print window, which some phones and in-app browsers cannot save from. `pdf-file.js` now makes a PDF file on the device (each sheet drawn as a picture), with buttons to save or share it. Printing stays as a second choice.
+
+## 2026.12.28-p10 · Packs for jyotiṣīs
+A code can now carry a number of PDFs (P10 a pack of ten, P03 the free trial), tied to the jyotiṣī's name. Each different PDF uses one; making the same one again is free. Price a fifth of ten janmapatrikā PDFs (CA$40, NPR 1,000, INR 1,000). The yearly licence stays. With either code Lok's own offers and the highlights are hidden, so clients do not see them. Known limit: there is no server, so the count is kept on the device, and clearing the browser's data clears it.

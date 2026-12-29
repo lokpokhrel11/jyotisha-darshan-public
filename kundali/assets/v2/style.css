@@ -655,6 +655,15 @@ thead th{background:var(--band);color:#FFF6E6}
 .pro-price{padding:16px;border-radius:8px;background:var(--accent);color:var(--on-accent);text-align:center}
 .pro-price p{margin:0;color:var(--on-accent)}
 .pro-price .lokta-price{color:var(--on-accent);font-size:2rem;font-family:var(--display)}
+.pro-plans{display:grid;gap:10px}
+.pro-plan-name{font-weight:700}
+.pro-price-alt{background:none;border:1px solid var(--accent)}
+.pro-price.pro-price-alt p,.pro-price-alt .lokta-price{color:var(--ink)}
+.pro-price-alt .lokta-price{font-size:1.35rem}
+.pj-spend{margin:8px 0}
+/* A jyotiṣī with a code works in front of clients, so Lok's own offers step back. */
+.is-pro :is(#jhalak,#chartConsult,.review-offer,.milan-offers,.nama-package,.nama-gift,#nextSteps a[href="#chartConsult"]){display:none!important}
+.is-pro #seva :is(.seva-feature,.seva-sub,.catalogue,.seva-how,.seva-hero){display:none!important}
 .pro-month{font-size:.95rem;opacity:.95}
 .pro-unl{margin-top:8px!important;padding-top:8px;border-top:1px solid rgba(255,246,230,.35);font-weight:700}
 .pro-sample{margin:0}
@@ -973,3 +982,5 @@ h1,h2{font-family:"Noto Serif Devanagari","EB Garamond",serif;font-weight:600}
 .pj-files .pj-share,.pj-print-btn{min-height:44px}
 .pj-files .pj-pay{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
 .pj-order .pj-msg.is-ready{color:inherit;font-weight:600}
+/* Filled buttons stay filled under a finger or pointer (the general button hover made the label unreadable). */
+button.feature-btn:not(.ghost):not(:disabled):hover{background:var(--accent)!important;color:var(--on-accent)!important;filter:brightness(1.12)}

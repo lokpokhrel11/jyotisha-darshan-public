@@ -112,8 +112,8 @@ export function initPatrika(E) {
     const ring = (href, text, size) => { const t = svg('text', {'font-size': size, fill: ink, 'text-anchor': 'middle', 'letter-spacing': lang === 'en' ? 1.5 : 0}); const tp = svg('textPath', {href: '#' + href, startOffset: '50%'}, text); t.append(tp); return t; };
     // A licensed jyotiṣī's seal carries their own words; the ring shrinks the type for longer text.
     const fit = (t, base) => Math.max(8, Math.min(base, Math.round(base * 14 / Math.max(14, [...t].length))));
-    const top = proOk ? (pro.sealTop || pro.name) : L('ज्योतिष दर्शन', 'JYOTISHA DARSHAN', 'ज्योतिष दर्शन');
-    const bottom = proOk ? (pro.sealBottom || L('ज्योतिष', 'JYOTISHA', 'ज्योतिष')) : L('कुण्डली कक्ष', 'KUNDALI KAKSHA', 'कुंडली कक्ष');
+    const top = ownName() ? (pro.sealTop || pro.name) : L('ज्योतिष दर्शन', 'JYOTISHA DARSHAN', 'ज्योतिष दर्शन');
+    const bottom = ownName() ? (pro.sealBottom || L('ज्योतिष', 'JYOTISHA', 'ज्योतिष')) : L('कुण्डली कक्ष', 'KUNDALI KAKSHA', 'कुंडली कक्ष');
     s.append(ring('pjSealTop', top, fit(top, lang === 'en' ? 13 : 17)));
     s.append(ring('pjSealBottom', bottom, fit(bottom, lang === 'en' ? 11 : 14)));
     s.append(svg('circle', {cx: 23, cy: 80, r: 2.4, fill: ink}), svg('circle', {cx: 137, cy: 80, r: 2.4, fill: ink}));
@@ -125,13 +125,13 @@ export function initPatrika(E) {
   function signature() {
     const w = el('div', 'pj-sign');
     const ink = el('div', 'pj-sign-ink');
-    ink.append(el('span', 'pj-sign-name', proOk ? pro.name : L('लोकराज पोख्रेल', 'Lok Raj Pokhrel', 'लोकराज पोख्रेल')));
+    ink.append(el('span', 'pj-sign-name', ownName() ? pro.name : L('लोकराज पोख्रेल', 'Lok Raj Pokhrel', 'लोकराज पोख्रेल')));
     // Pen stroke: a long underline that loops back under the name, as a hand-made signature ends.
     const flourish = svg('svg', {viewBox: '0 0 260 40', width: 260, height: 40, 'aria-hidden': 'true', class: 'pj-sign-stroke'});
     flourish.append(svg('path', {d: 'M6 22 C46 12 92 30 140 20 C178 12 214 10 246 14 C254 15 252 24 240 26 C200 32 150 30 118 34', fill: 'none', stroke: '#1E3466', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}));
     ink.append(flourish);
     // Under the signature: the full name in print, with the title, then the role.
-    if (proOk) w.append(ink, el('span', 'pj-sign-printed', (pro.title ? pro.title + ' ' : '') + pro.name), el('span', 'pj-sign-role', pro.role || L('ज्योतिषी', 'Jyotiṣī', 'ज्योतिषी')), el('span', 'pj-sign-role pj-credit', L('कुण्डली कक्षमा तयार', 'Prepared with Kundali Kaksha', 'कुंडली कक्ष में तैयार')));
+    if (ownName()) w.append(ink, el('span', 'pj-sign-printed', (pro.title ? pro.title + ' ' : '') + pro.name), el('span', 'pj-sign-role', pro.role || L('ज्योतिषी', 'Jyotiṣī', 'ज्योतिषी')), el('span', 'pj-sign-role pj-credit', L('कुण्डली कक्षमा तयार', 'Prepared with Kundali Kaksha', 'कुंडली कक्ष में तैयार')));
     else w.append(ink, el('span', 'pj-sign-printed', L('ज्यो./प्रा. लोकराज पोख्रेल', 'Jyo./Pro. Lok Raj Pokhrel', 'ज्यो./प्रा. लोकराज पोख्रेल')), el('span', 'pj-sign-role', L('प्रस्तुतकर्ता · ज्योतिष दर्शन', 'Presented by · Jyotisha Darshan', 'प्रस्तुतकर्ता · ज्योतिष दर्शन')));
     return w;
   }
@@ -625,6 +625,7 @@ export function initPatrika(E) {
     document.querySelectorAll('[data-price-restore]').forEach(n => { n.textContent = restorePrice(r); });
     document.querySelectorAll('[data-price-pro-month]').forEach(n => { n.textContent = r === 'np' ? L('महिनाको करिब रु ६७०', 'About NPR 670 a month', 'महीने का लगभग नेपाली रु 670') : r === 'in' ? L('महिनाको करिब भा.रु. ५००', 'About INR 500 a month', 'महीने का लगभग ₹500') : L('महिनाको करिब CA$१७', 'About CA$17 a month', 'महीने का लगभग CA$17'); });
     document.querySelectorAll('[data-price-pro]').forEach(n => { n.textContent = proPrice(r); });
+    document.querySelectorAll('[data-price-pack]').forEach(n => { n.textContent = packPrice(r); });
     document.querySelectorAll('[data-price-review]').forEach(n => { n.textContent = reviewPrice(r); });
     document.querySelectorAll('[data-price-reading]').forEach(n => { n.textContent = readingPrice(r); });
     document.querySelectorAll('[data-price-question]').forEach(n => { n.textContent = questionPrice(r); });
@@ -646,6 +647,8 @@ export function initPatrika(E) {
   const muhurtaPrice = r => r === 'np' ? L('रु २,१००', 'NPR 2,100', 'नेपाली रु 2,100') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : L('CA$५१', 'CA$51', 'CA$51');
   const restorePrice = r => r === 'np' ? L('रु २,०००', 'NPR 2,000', 'नेपाली रु 2,000') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : L('CA$४५', 'CA$45', 'CA$45');
   const proPrice = r => (r === 'np' ? L('रु ८,०००', 'NPR 8,000', 'नेपाली रु 8,000') : r === 'in' ? L('भा.रु. ६,०००', 'INR 6,000', '₹6,000') : L('CA$१९९', 'CA$199', 'CA$199')) + L(' / वर्ष', ' / year', ' / वर्ष');
+  // Pack of ten PDFs for jyotiṣīs: a fifth of the price of ten janmapatrikā PDFs.
+  const packPrice = r => r === 'np' ? L('रु १,०००', 'NPR 1,000', 'नेपाली रु 1,000') : r === 'in' ? L('भा.रु. १,०००', 'INR 1,000', '₹1,000') : L('CA$४०', 'CA$40', 'CA$40');
   const namaPrice = r => r === 'np' ? L('रु १,५००', 'NPR 1,500', 'नेपाली रु 1,500') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : L('CA$४०', 'CA$40', 'CA$40');
   // Order and request emails (scrolls, matching documents, consultations), written in the page's language.
   function orderMails() {
@@ -695,6 +698,12 @@ export function initPatrika(E) {
       pro: {what: L('ज्योतिषीका लागि वार्षिक लाइसेन्स (', 'the yearly licence for jyotiṣīs (', 'ज्योतिषियों के लिए वार्षिक लाइसेंस (') + proPrice(region()) + ')', fields: [
         L('PDF मा छापिने पूरा नाम', 'Full name as it should print on the PDFs', 'PDF पर छपने वाला पूरा नाम'), L('पद वा उपाधि (जस्तै ज्यो., पं., डा.)', 'Title (e.g. Jyo., Pt., Dr.)', 'पद या उपाधि (जैसे ज्यो., पं., डॉ.)'),
         L('नामको तलको पंक्ति (जस्तै ज्योतिषी, काठमाडौँ)', 'Line under the name (e.g. Jyotiṣī, Toronto)', 'नाम के नीचे की पंक्ति (जैसे ज्योतिषी, वाराणसी)'), L('फोन', 'Phone', 'फ़ोन')]},
+      pack: {what: L('ज्योतिषीका लागि १० PDF को प्याक (', 'a pack of 10 PDFs for jyotiṣīs (', 'ज्योतिषियों के लिए 10 PDF का पैक (') + packPrice(region()) + ')', fields: [
+        L('PDF मा छापिने पूरा नाम', 'Full name as it should print on the PDFs', 'PDF पर छपने वाला पूरा नाम'), L('पद वा उपाधि (जस्तै ज्यो., पं., डा.)', 'Title (e.g. Jyo., Pt., Dr.)', 'पद या उपाधि (जैसे ज्यो., पं., डॉ.)'),
+        L('नामको तलको पंक्ति (जस्तै ज्योतिषी, काठमाडौँ)', 'Line under the name (e.g. Jyotiṣī, Toronto)', 'नाम के नीचे की पंक्ति (जैसे ज्योतिषी, वाराणसी)'), L('फोन', 'Phone', 'फ़ोन')]},
+      trial: {what: L('ज्योतिषीका लागि ३ निःशुल्क PDF', 'the 3 free trial PDFs for jyotiṣīs', 'ज्योतिषियों के लिए 3 निःशुल्क PDF'), fields: [
+        L('PDF मा छापिने पूरा नाम', 'Full name as it should print on the PDFs', 'PDF पर छपने वाला पूरा नाम'), L('पद वा उपाधि (जस्तै ज्यो., पं., डा.)', 'Title (e.g. Jyo., Pt., Dr.)', 'पद या उपाधि (जैसे ज्यो., पं., डॉ.)'),
+        L('नामको तलको पंक्ति (जस्तै ज्योतिषी, काठमाडौँ)', 'Line under the name (e.g. Jyotiṣī, Toronto)', 'नाम के नीचे की पंक्ति (जैसे ज्योतिषी, वाराणसी)'), L('फोन', 'Phone', 'फ़ोन')]},
       milanBundle: {what: L('६० मिनेट परामर्श र विशेष हस्तलिखित मिलान पत्र (CA$२००)', 'the 60-minute consultation with the premium handwritten matching document (CA$200)', '60 मिनट परामर्श और विशेष हस्तलिखित मिलान पत्र (CA$200)'), fields: [...groom, ...bride, ...gotra, ...zoom, ...post]}};
     for (const link of document.querySelectorAll('[data-order-mail]')) {
       const k = KINDS[link.dataset.orderMail];
@@ -741,42 +750,86 @@ export function initPatrika(E) {
     const c = b32(await sha('jd-pro-v1|' + normName(name) + '|' + until + '|fd91c39f9a18c37498c8d0693cc2542c'), 10);
     return c.slice(0, 5) + '-' + c.slice(5);
   }
+  // ---- Packs: a code for a set number of PDFs, tied to the jyotiṣī's name (P10 = ten, P03 = the free trial) ----
+  // Each different PDF uses one; making the same one again is free. The count is kept on this device only.
+  const PACK_KEY = 'kundali-packs';
+  let packs = (() => { try { const v = JSON.parse(localStorage.getItem(PACK_KEY) || 'null'); return {codes: Array.isArray(v?.codes) ? v.codes : [], used: v?.used && typeof v.used === 'object' ? v.used : {}}; } catch (_) { return {codes: [], used: {}}; } })();
+  let packTotal = 0;
+  const savePacks = () => { try { localStorage.setItem(PACK_KEY, JSON.stringify(packs)); return true; } catch (_) { return false; } };
+  const plain = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  // A pack code reads P, two digits, three letters of its own, six check letters: P10-ABC-XXXXXX.
+  const packShape = c => /^P(\d\d)([A-Z0-9]{3})([A-Z0-9]{6})$/.exec(plain(c));
+  async function packSize(name, code) {
+    const m = packShape(code); if (!m) return 0;
+    const want = b32(await sha('jd-pack-v1|' + normName(name) + '|' + m[1] + '|' + m[2] + '|fd91c39f9a18c37498c8d0693cc2542c'), 6);
+    return want === m[3] ? Number(m[1]) : 0;
+  }
+  const packLeft = () => Math.max(0, packTotal - Object.keys(packs.used).length);
+  // The jyotiṣī's own name and seal: with a yearly licence, or once a pack has been entered.
+  const ownName = () => proOk || packTotal > 0;
+  const packUsed = order => packTotal > 0 && !!packs.used[order];
   const todayIso = () => new Date().toISOString().slice(0, 10);
   async function checkPro() {
     proOk = !!(pro && pro.name && pro.until >= todayIso() && (pro.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '') === (await proCode(pro.name, pro.until)).replace('-', ''));
-    document.documentElement.classList.toggle('is-pro', proOk);
+    let total = 0; if (pro?.name) for (const c of packs.codes) total += await packSize(pro.name, c);
+    packTotal = total;
+    document.documentElement.classList.toggle('is-pro', ownName());
     applyLocks();
     return proOk;
+  }
+  function proStatus() {
+    const parts = [];
+    if (proOk) parts.push(L('वार्षिक लाइसेन्स ' + nep(pro.until) + ' सम्म।', 'Yearly licence, valid until ' + pro.until + '.', 'वार्षिक लाइसेंस ' + pro.until + ' तक।'));
+    if (packTotal) parts.push(L('प्याकमा ' + nep(packTotal) + ' मध्ये ' + nep(packLeft()) + ' PDF बाँकी।', packLeft() + ' of ' + packTotal + ' PDFs left in your packs.', 'पैक में ' + packTotal + ' में से ' + packLeft() + ' PDF बाकी।'));
+    return parts.join(' ');
   }
   function openPro() {
     const dlg = el('dialog', 'pj-dialog pro-dialog'); dlg.setAttribute('aria-labelledby', 'proTitle');
     const close = el('button', 'pj-close', '×'); close.type = 'button'; close.setAttribute('aria-label', L('बन्द गर्नुहोस्', 'Close', 'बंद करें')); close.onclick = () => dlg.close();
-    const h = el('h2', null, L('ज्योतिषी लाइसेन्स', 'Jyotiṣī licence', 'ज्योतिषी लाइसेंस')); h.id = 'proTitle';
+    const h = el('h2', null, L('ज्योतिषी कोड', 'Jyotiṣī code', 'ज्योतिषी कोड')); h.id = 'proTitle';
     const form = el('form', 'pro-form');
     const cur = pro || {};
     const field = (key, label, hint, type = 'text') => { const lab = el('label'); const inp = el('input'); inp.name = key; inp.type = type; inp.value = cur[key] || ''; inp.autocomplete = 'off'; inp.maxLength = 60; lab.append(label, inp); if (hint) lab.append(el('small', null, hint)); form.append(lab); return inp; };
-    field('name', L('नाम (लाइसेन्समा जस्तै)', 'Name (exactly as on the licence)', 'नाम (लाइसेंस में जैसा)'));
+    field('name', L('नाम (इमेलमा जस्तै)', 'Name (exactly as in the email)', 'नाम (ईमेल में जैसा)'));
     field('title', L('पद वा उपाधि', 'Title', 'पद या उपाधि'), L('जस्तै ज्यो., पं., डा.', 'e.g. Jyo., Pt., Dr.', 'जैसे ज्यो., पं., डॉ.'));
     field('role', L('नामको तलको पंक्ति', 'Line under the name', 'नाम के नीचे की पंक्ति'), L('जस्तै ज्योतिषी, काठमाडौँ', 'e.g. Jyotiṣī, Toronto', 'जैसे ज्योतिषी, वाराणसी'));
     field('sealTop', L('छापको माथिल्लो अक्षर', 'Seal, upper ring', 'मुहर, ऊपरी घेरा'), L('खाली छाडे नाम', 'Your name if left empty', 'खाली छोड़ें तो नाम'));
     field('sealBottom', L('छापको तल्लो अक्षर', 'Seal, lower ring', 'मुहर, निचला घेरा'), L('जस्तै सहर वा संस्था', 'e.g. a city or practice name', 'जैसे शहर या संस्था'));
-    field('until', L('लाइसेन्स मान्य मिति', 'Valid until', 'लाइसेंस मान्य तिथि'), '', 'date');
-    field('code', L('लाइसेन्स कोड', 'Licence code', 'लाइसेंस कोड'), 'XXXXX-XXXXX');
+    const codeIn = field('code', L('कोड', 'Code', 'कोड'), L('प्याकको कोड P बाट सुरु हुन्छ', 'A pack code starts with P', 'पैक का कोड P से शुरू होता है')); codeIn.value = '';
+    const untilIn = field('until', L('मान्य मिति (वार्षिक लाइसेन्सका लागि मात्र)', 'Valid until (yearly licence only)', 'मान्य तिथि (केवल वार्षिक लाइसेंस के लिए)'), '', 'date');
+    const state = el('p', 'pj-ok');
+    const showState = () => { state.textContent = proStatus(); state.hidden = !state.textContent; };
     const msg = el('p', 'pj-msg'); msg.setAttribute('role', 'status');
     const save = el('button', 'feature-btn', L('सुरक्षित गर्नुहोस्', 'Save', 'सहेजें')); save.type = 'submit';
     const off = el('button', 'link-btn', L('लाइसेन्स हटाउनुहोस्', 'Remove licence', 'लाइसेंस हटाएँ')); off.type = 'button';
-    off.onclick = async () => { pro = null; try { localStorage.removeItem(PRO_KEY); } catch (_) {} await checkPro(); msg.textContent = L('लाइसेन्स हटाइयो।', 'Licence removed.', 'लाइसेंस हटाया गया।'); };
+    off.hidden = !pro; off.onclick = async () => {
+      // The count of used PDFs is kept, so entering the same code again does not refill the pack.
+      pro = null; packs.codes = []; savePacks(); try { localStorage.removeItem(PRO_KEY); } catch (_) {} await checkPro(); showState(); off.hidden = true; msg.textContent = L('कोड हटाइयो।', 'Code removed.', 'कोड हटाया गया।');
+    };
     form.append(save, off, msg);
     form.onsubmit = async e => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(form)); for (const k in f) f[k] = String(f[k]).normalize('NFC').trim().replace(/\s+/g, ' ');
-      pro = f; try { localStorage.setItem(PRO_KEY, JSON.stringify(f)); } catch (_) {}
-      const ok = await checkPro();
-      msg.textContent = ok ? L('लाइसेन्स सक्रिय भयो। अब सबै PDF तपाईंको नाम र छापसहित बन्छन्।', 'Licence active. All PDFs now carry your name and seal.', 'लाइसेंस सक्रिय हुआ। अब सभी PDF आपके नाम और मुहर सहित बनती हैं।')
-        : f.until && f.until < todayIso() ? L('यो लाइसेन्सको म्याद सकियो।', 'This licence has expired.', 'इस लाइसेंस की अवधि समाप्त हो गई।')
-        : L('नाम, मिति र कोड मिलेनन्। लाइसेन्स इमेलमा जस्तै लेख्नुहोस्।', 'The name, date and code do not match. Enter them exactly as in the licence email.', 'नाम, तिथि और कोड मेल नहीं खाते। लाइसेंस ईमेल में जैसा है वैसा लिखें।');
+      const typed = plain(f.code), isPack = !!packShape(typed), wrong = L('नाम र कोड मिलेनन्। इमेलमा जस्तै लेख्नुहोस्।', 'The name and code do not match. Enter them exactly as in the email.', 'नाम और कोड मेल नहीं खाते। ईमेल में जैसा है वैसा लिखें।');
+      const before = pro, codesBefore = packs.codes.slice();
+      if (!typed && !ownName()) { msg.textContent = L('इमेलमा आएको कोड राख्नुहोस्।', 'Enter the code from the email.', 'ईमेल में आया कोड डालें।'); return; }
+      if (isPack) {
+        if (!await packSize(f.name, typed)) { msg.textContent = wrong; return; }
+        if (packs.codes.includes(typed)) { msg.textContent = L('यो प्याक पहिले नै राखिएको छ।', 'This pack has already been added.', 'यह पैक पहले से जोड़ा गया है।'); return; }
+        packs.codes.push(typed);
+      } else if (typed && f.until && f.until < todayIso()) { msg.textContent = L('यो लाइसेन्सको म्याद सकियो।', 'This licence has expired.', 'इस लाइसेंस की अवधि समाप्त हो गई।'); return; }
+      // Adding a pack, or changing only the title or seal, leaves a yearly licence as it was.
+      if (isPack || !typed) { f.code = before?.code || ''; f.until = before?.until || ''; }
+      const left = packTotal, had = proOk;
+      pro = f; await checkPro();
+      // Wrong yearly code, or a changed name that the codes were not made for: put everything back.
+      if (isPack ? packTotal <= left : typed ? !proOk : ((had && !proOk) || packTotal < left)) { pro = before; packs.codes = codesBefore; await checkPro(); msg.textContent = wrong; return; }
+      let kept = savePacks(); try { localStorage.setItem(PRO_KEY, JSON.stringify(pro)); } catch (_) { kept = false; }
+      codeIn.value = ''; off.hidden = false; showState();
+      msg.textContent = kept ? L('सुरक्षित भयो। अब PDF तपाईंको नाम र छापसहित बन्छन्।', 'Saved. PDFs now carry your name and seal.', 'सहेजा गया। अब PDF आपके नाम और मुहर सहित बनेंगी।') : L('यो ब्राउजरले कोड सम्झन सकेन। Private window बन्द गरेर फेरि राख्नुहोस्।', 'This browser could not keep the code. Leave private browsing and enter it again.', 'यह ब्राउज़र कोड याद नहीं रख सका। Private window बंद करके फिर डालें।');
     };
-    dlg.append(close, h, el('p', null, L('ज्योतिष दर्शनबाट पाएको लाइसेन्सका विवरण राख्नुहोस्। विवरण यही उपकरणमा मात्र बस्छ।', 'Enter the details from your Jyotisha Darshan licence. They stay on this device only.', 'ज्योतिष दर्शन से मिले लाइसेंस का विवरण डालें। विवरण इसी उपकरण पर रहता है।')), form);
+    showState();
+    dlg.append(close, h, el('p', null, L('ज्योतिष दर्शनको इमेलमा आएको विवरण राख्नुहोस्। विवरण यही उपकरणमा मात्र बस्छ।', 'Enter the details from the Jyotisha Darshan email. They stay on this device only.', 'ज्योतिष दर्शन के ईमेल में आया विवरण डालें। विवरण इसी उपकरण पर रहता है।')), state, form);
     document.body.append(dlg); dlg.addEventListener('close', () => dlg.remove()); dlg.showModal();
   }
   byId('proOpen')?.addEventListener('click', openPro);
@@ -789,7 +842,7 @@ export function initPatrika(E) {
     const res = byId('results'), id = ++lockRun, d = getPatrika();
     if (!res) return;
     let ok = false;
-    if (d) { const order = await orderNumber(d), saved = unlocked()[order]; ok = !!saved && saved === await unlockCode(order); }
+    if (d) { const order = await orderNumber(d), saved = unlocked()[order]; ok = packUsed(order) || (!!saved && saved === await unlockCode(order)); }
     if (id === lockRun) res.classList.toggle('is-full', ok || proOk);
   }
   window.addEventListener('chartready', applyLocks);
@@ -851,7 +904,8 @@ export function initPatrika(E) {
     if (!d) return;
     if (P.prepare) d = await P.prepare(d);
     const order = await P.order(d), saved = unlocked()[order];
-    const ok = proOk || (saved && saved === await P.code(order));
+    const ok = proOk || packUsed(order) || (saved && saved === await P.code(order));
+    const spend = !ok && packLeft() > 0;
     dialog?.remove();
     dialog = el('dialog', 'pj-dialog'); dialog.setAttribute('aria-labelledby', 'pjDialogTitle');
     const close = el('button', 'pj-close', '×'); close.type = 'button'; close.setAttribute('aria-label', L('बन्द गर्नुहोस्', 'Close', 'बंद करें')); close.onclick = () => dialog.close();
@@ -862,10 +916,16 @@ export function initPatrika(E) {
     const sel = el('select'); for (const [v, t] of [['np', L('नेपाल', 'Nepal', 'नेपाल')], ['in', L('भारत', 'India', 'भारत')], ['other', L('अन्य देश', 'Other countries', 'अन्य देश')]]) { const o = el('option', null, t + ' (' + priceText(v, kind) + ')'); o.value = v; sel.append(o); }
     sel.value = region(); sel.onchange = () => { setRegion(sel.value); openOrder(kind); };
     where.append(sel);
-    if (!ok) body.append(where);
+    if (!ok && !spend) body.append(where);
     if (ok) {
-      body.append(el('p', 'pj-ok', proOk ? L('ज्योतिषी लाइसेन्स: ', 'Jyotiṣī licence: ', 'ज्योतिषी लाइसेंस: ') + pro.name + L(' (', ' (valid until ', ' (') + pro.until + L(' सम्म)', ')', ' तक)') : P.okText()));
+      body.append(el('p', 'pj-ok', proOk ? L('ज्योतिषी लाइसेन्स: ', 'Jyotiṣī licence: ', 'ज्योतिषी लाइसेंस: ') + pro.name + L(' (', ' (valid until ', ' (') + pro.until + L(' सम्म)', ')', ' तक)') : P.okText() + (packTotal ? ' ' + proStatus() : '')));
+    } else if (spend) {
+      // One tap uses one PDF from the pack; this same PDF can then be made again at no cost.
+      const use = el('button', 'feature-btn pj-spend', L('प्याकबाट १ PDF प्रयोग गर्नुहोस्', 'Use 1 PDF from your pack', 'पैक से 1 PDF उपयोग करें')); use.type = 'button';
+      use.onclick = async () => { packs.used[order] = todayIso(); if (!savePacks()) { delete packs.used[order]; use.disabled = true; use.after(el('p', 'pj-msg', L('यो ब्राउजरले गन्ती राख्न सकेन। Private window बन्द गर्नुहोस्।', 'This browser could not keep the count. Leave private browsing.', 'यह ब्राउज़र गिनती नहीं रख सका। Private window बंद करें।'))); return; } applyLocks(); openOrder(kind); };
+      body.append(el('p', 'pj-ok', proStatus()), use, el('p', 'pj-note-small', L('थिच्नुअघि जन्म मिति, समय र स्थान जाँच्नुहोस्। यही PDF फेरि बनाउँदा गन्ती घट्दैन; जन्म विवरण बदले नयाँ PDF गनिन्छ।', 'Check the birth date, time and place first. Making this same PDF again is free; changed birth details count as a new PDF.', 'पहले जन्म तिथि, समय और स्थान जाँचें। यही PDF फिर बनाने पर गिनती नहीं घटती; जन्म विवरण बदलने पर नई PDF गिनी जाती है।')));
     } else {
+      if (packTotal) body.append(el('p', 'pj-ok', proStatus() + ' ' + L('नयाँ प्याकका लागि सेवा खण्डबाट इमेल गर्नुहोस्।', 'Email from the services section for a new pack.', 'नए पैक के लिए सेवा खंड से ईमेल करें।')));
       const steps = el('ol', 'pj-steps');
       const r = region();
       const s1 = el('li');
@@ -939,7 +999,7 @@ export function initPatrika(E) {
     }
     names.append(el('p', 'pj-note-small', L('यी नाम तपाईंको उपकरणमै रहन्छन्; कतै पठाइँदैनन्। खाली छाडे आवरणमा हातले लेख्ने रेखा रहन्छ।', 'These names stay on your device and are not sent anywhere. Leave one empty to keep a blank line for writing by hand.', 'ये नाम आपके उपकरण पर ही रहते हैं, कहीं भेजे नहीं जाते। खाली छोड़ने पर आवरण पर हाथ से लिखने की रेखा रहती है।')));
     // Once unlocked, the file buttons come first; before that, the sample comes before the price.
-    if (ok) dialog.append(close, title, body, names, shown); else dialog.append(close, title, intro, names, shown, body);
+    if (ok || spend) dialog.append(close, title, body, names, shown); else dialog.append(close, title, intro, names, shown, body);
     document.body.append(dialog);
     const own = dialog; own.addEventListener('close', () => own.remove());
     dialog.showModal();
