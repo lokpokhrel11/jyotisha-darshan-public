@@ -226,3 +226,10 @@ Approved by the owner on 29 December 2026: the licence and publication on the pr
 - `nepal-qr.js` holds the QR of the Everest Bank account already shown (the owner's own QR, read and drawn again from the same text). It appears with the bank transfer for Nepal, in the order window and with greeting cards, and on the fees pages. It can be saved, for paying from the same phone.
 - No price, order number, code or calculated value changed.
 - On a phone the account number comes first with a button to copy it, and the QR is folded away. On a computer the QR comes first.
+
+## 2026-12-29 · p19 · Free edition: paid services switched off
+
+- One switch, `python3 tools/services_mode.py soon|open`: `data-services` on `<html>` in the app, and `<!--svc-->`/`<!--soon-->` blocks on the website. Shipped as `soon`.
+- Off: every price, order button, payment, donation link, the services tab, greeting cards and the locked-section teasers. On Home, a short note on the planned handwritten lokta chinā, which says there will be a fee.
+- Kept: all free tools; codes, packs and licences bought earlier (More > "Do you already have a code?"). Old links to services open the plan.
+- `tests/launch/free.cjs` tests the app as shipped. The older suites are served with services open, so the way back stays tested.

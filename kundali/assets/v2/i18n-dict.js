@@ -715,4 +715,11 @@ export const DICT = {
   "वार्षिक लाइसेन्स: आफ्नै नाम र छापमा असीमित PDF": ["Yearly licence: unlimited PDFs under your own name and seal", "वार्षिक लाइसेंस: अपने नाम और मुहर में असीमित PDF"],
   "विवाह, गृहप्रवेश, व्रतबन्ध वा व्यवसायका लागि शुभ दिन र समय": ["An auspicious day and time for a wedding, housewarming, vratabandha or a new business", "विवाह, गृहप्रवेश, व्रतबंध या व्यवसाय के लिए शुभ दिन और समय"],
   "संस्करण छान्नुहोस्": ["Choose an edition", "संस्करण चुनें"],
+  "हस्तलिखित चिनाको योजना": ["Handwritten chinā: the plan", "हस्तलिखित चिना की योजना"],
+  "आगामी योजना": ["What comes next", "आगामी योजना"],
+  "लोक्ता कागजमा हातले लेखिएको चिना": ["A chinā written by hand on lokta paper", "लोकता कागज पर हाथ से लिखी चिना"],
+  "हाम्रा हजुरबाका पालामा चिना नेपाली कागजमा हातले लेखिन्थ्यो। त्यो चलन जोगाउन बिस्तारै नेपाली लोक्ता कागजमा, पुरानै शैलीमा हातले लेखिएको चिना तयार गर्ने योजना छ। कागज र हातको मिहिनेतका लागि त्यसको दस्तुर लाग्नेछ। यो एपबाट कुण्डली बनाउने काम भने सधैँ निःशुल्क रहनेछ।": ["In our grandparents' time a chinā (traditional birth record) was written by hand on Nepali paper. To keep that custom alive, I plan to begin, gradually, preparing chinās written by hand on Nepali lokta paper in the old style. There will be a fee for the paper and the handwork. Making a kundali in this app will always be free.", "हमारे दादा-परदादा के समय चिना नेपाली कागज पर हाथ से लिखी जाती थी। उस परंपरा को बचाने के लिए धीरे-धीरे नेपाली लोकता कागज पर, पुरानी शैली में हाथ से लिखी चिना तैयार करने की योजना है। कागज और हाथ की मेहनत के लिए उसका शुल्क होगा। इस ऐप से कुंडली बनाना हमेशा निःशुल्क रहेगा।"],
+  "तपाईंको परिवारलाई यस्तो चिना चाहिएला? तपाईंको विचारले यो काम कसरी सुरु गर्ने भन्ने सोच्न मद्दत गर्छ।": ["Would your family like one? What you tell me will help me decide how to begin.", "क्या आपके परिवार को ऐसी चिना चाहिए? आपके विचार से मुझे तय करने में मदद मिलेगी कि यह काम कैसे शुरू हो।"],
+  "आफ्नो विचार लेख्नुहोस्": ["Write to me", "अपना विचार लिखें"],
+  "लोक्ता कागजमा हातले लेखिएको जन्मपत्रिकाको नमुना, रातो धागोले बाँधिएको": ["Sample of a janmapatrikā written by hand on lokta paper, tied with red thread", "लोकता कागज पर हाथ से लिखी जन्मपत्रिका का नमूना, लाल धागे से बँधी"],
 };

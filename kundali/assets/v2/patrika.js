@@ -20,6 +20,8 @@ const VARNA = [1,2,3,0,1,2,3,0,1,2,3,0];                                       /
 
 export function initPatrika(E) {
   const {byId, nep, signs, planets, planetShort, nakshatras, dashaOrder, unit, cycle, signSize, padaSize, mod, inSign, duration, formatClock, ayanNames, getPatrika, kpChain, dmsText, sweReady, practiceText} = E;
+  // Paid services switched off: nothing is sold, but a code that was already bought still opens its PDF.
+  const SOON = document.documentElement.dataset.services === 'soon';
   const button = byId('patrikaBtn');
   if (!button) return;
   const sync = () => { button.hidden = !getPatrika(); };
@@ -930,7 +932,7 @@ export function initPatrika(E) {
     if (typeof kind !== 'string') kind = 'patrika';
     const base = PRODUCTS[kind], P = {...base, build: x => marked(base.build(x), x)};
     let d = P.get();
-    if (!d) return;
+    if (!d) return false;
     if (P.prepare) d = await P.prepare(d);
     const order = await P.order(d), saved = unlocked()[order];
     const ok = proOk || packUsed(order) || (saved && saved === await P.code(order));
@@ -946,7 +948,7 @@ export function initPatrika(E) {
     const sel = el('select'); for (const [v, t] of [['np', L('नेपाल', 'Nepal', 'नेपाल')], ['in', L('भारत', 'India', 'भारत')], ['ca', L('क्यानाडा', 'Canada', 'कनाडा')], ['other', L('अन्य देश', 'Other countries', 'अन्य देश')]]) { const o = el('option', null, t + ' (' + priceText(v, kind) + ')'); o.value = v; sel.append(o); }
     sel.value = from; sel.onchange = () => { const v = sel.value; if (v === 'ca' || v === 'other') setPayFrom(v); setRegion(v === 'ca' ? 'other' : v); openOrder(kind); };
     where.append(sel);
-    if (!ok && !spend) body.append(where);
+    if (!ok && !spend && !SOON) body.append(where);
     if (ok) {
       body.append(el('p', 'pj-ok', proOk ? L('ज्योतिषी लाइसेन्स: ', 'Jyotiṣī licence: ', 'ज्योतिषी लाइसेंस: ') + pro.name + L(' (', ' (valid until ', ' (') + pro.until + L(' सम्म)', ')', ' तक)') : P.okText() + (packTotal ? ' ' + proStatus() : '')));
     } else if (spend) {
@@ -955,8 +957,8 @@ export function initPatrika(E) {
       use.onclick = async () => { packs.used[order] = todayIso(); if (!savePacks()) { delete packs.used[order]; use.disabled = true; use.after(el('p', 'pj-msg', L('यो ब्राउजरले गन्ती राख्न सकेन। Private window बन्द गर्नुहोस्।', 'This browser could not keep the count. Leave private browsing.', 'यह ब्राउज़र गिनती नहीं रख सका। Private window बंद करें।'))); return; } applyLocks(); openOrder(kind); };
       body.append(el('p', 'pj-ok', proStatus()), use, el('p', 'pj-note-small', L('थिच्नुअघि जन्म मिति, समय र स्थान जाँच्नुहोस्। यही PDF फेरि बनाउँदा गन्ती घट्दैन; जन्म विवरण बदले नयाँ PDF गनिन्छ।', 'Check the birth date, time and place first. Making this same PDF again is free; changed birth details count as a new PDF.', 'पहले जन्म तिथि, समय और स्थान जाँचें। यही PDF फिर बनाने पर गिनती नहीं घटती; जन्म विवरण बदलने पर नई PDF गिनी जाती है।')));
     } else {
-      if (packTotal) body.append(el('p', 'pj-ok', proStatus() + ' ' + L('नयाँ प्याकका लागि सेवा खण्डबाट इमेल गर्नुहोस्।', 'Email from the services section for a new pack.', 'नए पैक के लिए सेवा खंड से ईमेल करें।')));
-      const steps = el('ol', 'pj-steps');
+      if (packTotal) body.append(el('p', 'pj-ok', proStatus() + ' ' + (SOON ? '' : L('नयाँ प्याकका लागि सेवा खण्डबाट इमेल गर्नुहोस्।', 'Email from the services section for a new pack.', 'नए पैक के लिए सेवा खंड से ईमेल करें।'))));
+      const steps = el(SOON ? 'div' : 'ol', SOON ? 'pj-had' : 'pj-steps');
       const r = region();
       const s1 = el('li');
       // A random reference is used wherever a new way to pay is on; otherwise the order number, as before.
@@ -981,7 +983,7 @@ export function initPatrika(E) {
       s1.append(el('p', 'pj-note-small', L('भुक्तानीसँग जन्म विवरण वा प्रश्न कहिल्यै नलेख्नुहोस्।', 'Never write birth details or questions with a payment.', 'भुगतान के साथ जन्म विवरण या प्रश्न कभी न लिखें।')));
       const s2 = el('li', null, r === 'np' ? L('भुक्तानी जाँचेपछि ' + EMAIL + ' बाट अनलक कोड इमेलमा आउँछ (प्रायः २४ घण्टाभित्र)।', 'Once the payment is checked, an unlock code arrives by email from ' + EMAIL + ' (usually within 24 hours).', 'भुगतान जाँचने के बाद ' + EMAIL + ' से अनलॉक कोड ईमेल पर आता है (प्रायः 24 घंटे में)।')
         : L('भुक्तानीपछि ' + EMAIL + ' बाट अनलक कोड इमेलमा आउँछ (प्रायः २४ घण्टाभित्र)। PayPal बाट तिरेमा कोड PayPal मा भएको इमेलमै आउँछ।', 'After payment, an unlock code arrives by email from ' + EMAIL + ' (usually within 24 hours). If you paid with PayPal, it goes to the email on your PayPal account.', 'भुगतान के बाद ' + EMAIL + ' से अनलॉक कोड ईमेल पर आता है (प्रायः 24 घंटे में)। PayPal से भुगतान किया हो तो कोड PayPal वाले ईमेल पर आता है।'));
-      const s3 = el('li'); s3.append(L('कोड यहाँ राख्नुहोस्:', 'Enter the code here:', 'कोड यहाँ डालें:'));
+      const s3 = el(SOON ? 'div' : 'li'); s3.append(L('कोड यहाँ राख्नुहोस्:', 'Enter the code here:', 'कोड यहाँ डालें:'));
       const form = el('form', 'pj-unlock'); const input = el('input'); input.name = 'code'; input.placeholder = 'XXXX-XXXX'; input.autocomplete = 'off'; input.setAttribute('aria-label', L('अनलक कोड', 'Unlock code', 'अनलॉक कोड'));
       const go = el('button', null, L('खोल्नुहोस्', 'Unlock', 'खोलें')); go.type = 'submit';
       const msg = el('p', 'pj-msg'); msg.setAttribute('role', 'status');
@@ -994,8 +996,14 @@ export function initPatrika(E) {
         else if (opened === 'used') msg.textContent = L('यो कोड अर्को PDF का लागि प्रयोग भइसक्यो।', 'This code has already been used for another PDF.', 'यह कोड दूसरी PDF के लिए उपयोग हो चुका है।');
         else msg.textContent = L('कोड मिलेन। अर्डर नम्बर ' + note + ' को कोड हो कि जाँच्नुहोस्।', 'That code does not match. Check it is the code for ' + note + '.', 'कोड नहीं मिला। जाँचें कि यह ' + note + ' का कोड है।');
       };
-      steps.append(s1, s2, s3);
-      body.append(steps, el('p', 'pj-note-small', ref ? L('यो भुक्तानी नम्बर संयोगले बनेको हो, जन्म विवरणबाट होइन। जन्म विवरण हामीकहाँ पठाइँदैन।', 'This reference is random. It is not made from the birth details, and those are not sent to us.', 'यह भुगतान नंबर यादृच्छिक है, जन्म विवरण से नहीं बना। जन्म विवरण हमें नहीं भेजा जाता।') : P.orderNote()));
+      if (SOON) {
+        steps.append(el('p', null, L('अहिले नयाँ अर्डर लिइँदैन। पहिले किनेको कोड भने यहीँ चल्छ।', 'New orders are not being taken now. A code you already have still works here.', 'अभी नए ऑर्डर नहीं लिए जा रहे। पहले से मिला कोड यहीं चलेगा।')), s3);
+        const help = el('p', 'pj-note-small', L('अप्ठ्यारो परे लेख्नुहोस्: ', 'If something does not work, write to ', 'कठिनाई हो तो लिखें: ')), mail = el('a', null, EMAIL); mail.href = 'mailto:' + EMAIL; help.append(mail, ' · ' + note);
+        body.append(steps, help);
+      } else {
+        steps.append(s1, s2, s3);
+        body.append(steps, el('p', 'pj-note-small', ref ? L('यो भुक्तानी नम्बर संयोगले बनेको हो, जन्म विवरणबाट होइन। जन्म विवरण हामीकहाँ पठाइँदैन।', 'This reference is random. It is not made from the birth details, and those are not sent to us.', 'यह भुगतान नंबर यादृच्छिक है, जन्म विवरण से नहीं बना। जन्म विवरण हमें नहीं भेजा जाता।') : P.orderNote()));
+      }
     }
     const download = el('button', 'pj-download', L('PDF फाइल बनाउनुहोस्', 'Make the PDF file', 'PDF फ़ाइल बनाएँ')); download.type = 'button'; download.disabled = !ok;
     const files = el('div', 'pj-files'), told = el('p', 'pj-msg'); told.setAttribute('role', 'status');
@@ -1047,6 +1055,6 @@ export function initPatrika(E) {
   document.querySelector('[data-goto="check"]')?.addEventListener('click', e => { const c = byId('check'); if (getPatrika() && c && !c.hidden) { e.preventDefault(); c.scrollIntoView({behavior: (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')}); } });
   checkPro();
   return {build, varga, orderNumber, unlockCode, buildMilan, milanOrder, milanCode,
-    setMilanSource: f => { milanSource = f; }, openMilanOrder: () => openOrder('milan'),
+    openOrder, openPro, setMilanSource: f => { milanSource = f; }, openMilanOrder: () => openOrder('milan'),
     region, PAYPAL, EMAIL, BANK_DETAILS};
 }

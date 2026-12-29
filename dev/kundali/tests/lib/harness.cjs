@@ -21,7 +21,7 @@ const TYPES = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs'
   '.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf','.txt':'text/plain'};
 
 // gzip: compress text types the way a static host typically does (GitHub Pages compresses text; this is an approximation).
-function serve(dir = APP_DIR, {gzip = false, bytesPerSec = 0, latencyMs = 0} = {}) {
+function serve(dir = APP_DIR, {gzip = false, bytesPerSec = 0, latencyMs = 0, asShipped = false} = {}) {
   const stats = {bytes: 0, requests: []};
   // Optional throttle shared by all connections: one link of bytesPerSec, plus latencyMs before each response.
   let linkFreeAt = 0;
@@ -42,6 +42,8 @@ function serve(dir = APP_DIR, {gzip = false, bytesPerSec = 0, latencyMs = 0} = {
     const file = path.join(dir, p);
     if (!file.startsWith(dir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
     let body = fs.readFileSync(file);
+    // The full app is what the older suites cover; tests/launch/free.cjs covers it as shipped, with paid services off.
+    if (/index\.html$/.test(file) && !asShipped) body = Buffer.from(body.toString('utf8').replace('data-services="soon"', 'data-services="open"'));
     const type = TYPES[path.extname(file)] || 'application/octet-stream';
     const headers = {'Content-Type': type, 'Cache-Control': 'no-store'};
     if (gzip && /text|javascript|json|svg|manifest/.test(type) && /gzip/.test(req.headers['accept-encoding'] || '')) { body = require('zlib').gzipSync(body, {level: 6}); headers['Content-Encoding'] = 'gzip'; }

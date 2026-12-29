@@ -59,6 +59,10 @@ jobs:
       - name: Privacy trace with made-up births
         if: always()
         run: node tests/ui/privacy.cjs
+
+      - name: The free edition, as shipped
+        working-directory: dev/kundali
+        run: node tests/launch/free.cjs
       - name: Independent audit, 447 births checked exactly
         if: always()
         run: node tests/audit/births.cjs

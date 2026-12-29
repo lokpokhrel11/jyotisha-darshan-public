@@ -124,7 +124,7 @@ export function initMilan(E) {
     const mg = p => p.mangala.dosha ? L('मा भौम दोष छ (मङ्गल लग्नबाट ', ': maṅgala doṣa (Mars in house ', ' में भौम दोष है (मंगल लग्न से ') + nep(p.mangala.fromLagna) + L(' औँ भावमा)', ' from the lagna)', 'वें भाव में)') : L('मा भौम दोष छैन', ': no maṅgala doṣa', ' में भौम दोष नहीं है');
     line(groom.mangala.dosha, who(groom) + mg(groom) + (groom.mangala.dosha && groom.mangala.cancels.length ? L(', परिहार पनि छ।', ', with a parihāra.', ', परिहार भी है।') : L('।', '.', '।')));
     line(bride.mangala.dosha, who(bride) + mg(bride) + (bride.mangala.dosha && bride.mangala.cancels.length ? L(', परिहार पनि छ।', ', with a parihāra.', ', परिहार भी है।') : L('।', '.', '।')));
-    const more = el('div', 'milan-more');
+    const more = el('div', 'milan-more milan-report');
     more.append(el('p', null, L('विस्तृत मिलान रिपोर्टमा दुवैको लग्न र नवांश कुण्डली, आठै कूटको व्याख्या, दोष र परिहार, भौम दोषका शास्त्रीय श्लोक, सप्तम भाव र चलिरहेको दशा, छाप र हस्ताक्षर हुन्छन्।',
       'The detailed report has both lagna and navāṃśa charts, each kūṭa explained, the doṣas with their parihāras, the classical verses on maṅgala doṣa, the seventh house and running daśā of each, with seal and signature.',
       'विस्तृत मिलान रिपोर्ट में दोनों की लग्न और नवांश कुंडली, आठों कूट की व्याख्या, दोष और परिहार, भौम दोष के शास्त्रीय श्लोक, सप्तम भाव और चल रही दशा, मुहर और हस्ताक्षर होते हैं।')));

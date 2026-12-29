@@ -7,10 +7,13 @@ const panels = [...document.querySelectorAll('[data-tab-panel]')];
 const tabs = [...document.querySelectorAll('#tabbar [data-tab]')];
 const GROUP = {milan: 'kundali', nama: 'kundali', upahar: 'seva'};
 
+// Paid services switched off (<html data-services="soon">): an old link to one of them opens the plan on Home instead.
+const SOON = document.documentElement.dataset.services === 'soon';
+const PAID = '[data-tab-panel="seva"],[data-tab-panel="upahar"],#chartConsult,.review-offer,.milan-offers,.nama-package,.nama-gift';
 function panelOf(el) { return el?.closest?.('[data-tab-panel]') || null; }
 
 export function showTab(name, {focus = false} = {}) {
-  if (!panels.some(p => p.dataset.tabPanel === name)) name = 'home';
+  if (!panels.some(p => p.dataset.tabPanel === name) || (SOON && (name === 'seva' || name === 'upahar'))) name = 'home';
   for (const p of panels) p.hidden = p.dataset.tabPanel !== name;
   const lit = GROUP[name] || name;
   for (const t of tabs) { const on = t.dataset.tab === lit; t.setAttribute('aria-selected', String(on)); t.classList.toggle('is-on', on); if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); }
@@ -20,8 +23,9 @@ export function showTab(name, {focus = false} = {}) {
 
 // Open the panel holding an element and scroll to it. Returns false if there is no such element.
 export function reveal(id, {smooth = true} = {}) {
-  const el = id && document.getElementById(id);
+  let el = id && document.getElementById(id);
   if (!el) return false;
+  if (SOON && el.closest(PAID)) el = document.getElementById('plans');
   const p = panelOf(el);
   const changed = !!(p && p.hidden);
   if (changed) showTab(p.dataset.tabPanel);

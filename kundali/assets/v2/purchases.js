@@ -48,7 +48,8 @@ export function merge(d) {
 const pack64 = d => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unpack64 = t => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
 
-export function initPurchases() {
+export function initPurchases({openOrder, openPro} = {}) {
+  const SOON = document.documentElement.dataset.services === 'soon';
   const box = document.getElementById('purchases'); if (!box) return;
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const say = d => { const c = count(d), parts = [];
@@ -74,8 +75,22 @@ export function initPurchases() {
   };
   function render() {
     const d = collect(); box.replaceChildren();
+    // Paid services switched off: this stays folded away for everyone who has bought nothing.
+    let out = box;
+    if (SOON) {
+      out = el('details', 'had-code'); out.open = any(d) || !!note; box.append(out);
+      out.append(el('summary', null, L('पहिले किनेको कोड छ?', 'Do you already have a code?', 'पहले से मिला कोड है?')), el('p', 'hint', L('उही जन्म विवरणले कुण्डली फेरि बनाउनुहोस्, अनि आफ्नो PDF छान्नुहोस्।', 'Make the chart again with the same birth details, then choose your PDF.', 'उसी जन्म विवरण से कुंडली फिर बनाएँ, फिर अपनी PDF चुनें।')));
+      const pick = el('div', 'actions'), miss = el('p', 'pj-msg'); miss.setAttribute('role', 'status');
+      for (const [kind, text] of [['patrika', L('जन्मपत्रिका PDF', 'Janmapatrikā PDF', 'जन्मपत्रिका PDF')], ['varsha', L('वर्षफल PDF', 'Varṣaphala PDF', 'वर्षफल PDF')], ['milan', L('मिलान रिपोर्ट PDF', 'Matching report PDF', 'मिलान रिपोर्ट PDF')], ['pro', L('ज्योतिषी कोड', 'Jyotiṣī code', 'ज्योतिषी कोड')]]) {
+        const b = el('button', null, text); b.type = 'button'; pick.append(b);
+        b.onclick = async () => { miss.textContent = ''; if (kind === 'pro') return openPro?.(); if (await openOrder?.(kind) === false) miss.textContent = kind === 'milan' ? L('पहिले कुण्डली मिलान गर्नुहोस्।', 'Match the two charts first.', 'पहले कुंडली मिलान करें।') : L('पहिले कुण्डली बनाउनुहोस्।', 'Make the chart first.', 'पहले कुंडली बनाएँ।'); };
+      }
+      const rules = el('p', 'hint'), site = 'https://lokpokhrel11.github.io/jyotisha-darshan-public/' + (document.documentElement.lang === 'ne' ? '' : 'en/');
+      for (const [page, text] of [['terms', L('सेवाका सर्त', 'Terms of service', 'सेवा की शर्तें')], ['refunds', L('रकम फिर्ता र रद्द', 'Refunds and cancellation', 'रकम वापसी और रद्द')]]) { const a = el('a', null, text); a.href = site + page + '.html'; a.target = '_blank'; a.rel = 'noopener'; if (rules.childNodes.length) rules.append(' · '); rules.append(a); }
+      out.append(pick, miss, rules);
+    }
     const h = el('h2', null, L('तपाईंका खरिद', 'Your purchases', 'आपकी ख़रीद')); h.id = 'purchasesTitle';
-    box.append(h, el('p', 'purchases-count', say(d)), el('p', 'hint', L('किनेका कोड यही ब्राउजरमा मात्र बस्छन्। फोन वा ब्राउजर बदल्नुअघि, वा ब्राउजरको विवरण मेटाउनुअघि, प्रति सुरक्षित गर्नुहोस्। प्रतिमा जन्म विवरण हुँदैन।', 'Codes you bought are kept in this browser only. Save a copy before you change phone or browser, or clear the browser. The copy holds no birth details.', 'ख़रीदे कोड केवल इसी ब्राउज़र में रहते हैं। फ़ोन या ब्राउज़र बदलने या ब्राउज़र का डेटा मिटाने से पहले प्रति सहेजें। प्रति में जन्म विवरण नहीं होता।')));
+    out.append(h, el('p', 'purchases-count', say(d)), el('p', 'hint', L('किनेका कोड यही ब्राउजरमा मात्र बस्छन्। फोन वा ब्राउजर बदल्नुअघि, वा ब्राउजरको विवरण मेटाउनुअघि, प्रति सुरक्षित गर्नुहोस्। प्रतिमा जन्म विवरण हुँदैन।', 'Codes you bought are kept in this browser only. Save a copy before you change phone or browser, or clear the browser. The copy holds no birth details.', 'ख़रीदे कोड केवल इसी ब्राउज़र में रहते हैं। फ़ोन या ब्राउज़र बदलने या ब्राउज़र का डेटा मिटाने से पहले प्रति सहेजें। प्रति में जन्म विवरण नहीं होता।')));
     const row = el('div', 'actions'), msg = el('p', 'pj-msg', note); msg.setAttribute('role', 'status'); note = '';
     const save = el('button', null, L('प्रति सुरक्षित गर्नुहोस्', 'Save a copy', 'प्रति सहेजें')); save.type = 'button'; save.disabled = !any(d);
     save.onclick = () => { const a = el('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(collect(), null, 1)], {type: 'application/json'})); a.download = 'kundali-purchases.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
@@ -84,7 +99,7 @@ export function initPurchases() {
       if (x && any(x)) ask(x); else msg.textContent = L('यो खरिदको फाइल होइन।', 'This is not a purchases file.', 'यह ख़रीद की फ़ाइल नहीं है।'); };
     row.append(save, lab);
     if (MOVE_TO && any(d)) { const go = el('a', 'feature-btn', L('नयाँ ठेगानामा लैजानुहोस्', 'Take them to the new address', 'नए पते पर ले जाएँ')); go.rel = 'noopener'; go.href = MOVE_TO + '/kundali/#move=' + pack64(collect()); row.prepend(go); }
-    box.append(row, msg);
+    out.append(row, msg);
   }
   render(); window.addEventListener('langchange', () => setTimeout(render, 0)); window.addEventListener('focus', render);
   // The old address says where the app has gone.

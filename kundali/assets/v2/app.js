@@ -28,7 +28,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.29-p18';
+const APP_VERSION = '2026.12.29-p19';
 // Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
 // against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
 const TESTED_FROM = 1900, TESTED_TO = 2080;
@@ -1125,6 +1125,12 @@ function syncDonateLinks() {
     : 'https://lokpokhrel11.github.io/jyotisha-darshan-public/en/services.html#donate';
   for (const el of document.querySelectorAll('a[data-donate]')) el.href = url;
 }
+// The plan on Home: a note with a subject already written, in the reader's language.
+function syncPlansMail() {
+  const a = document.getElementById('plansMail'); if (!a) return;
+  a.href = 'mailto:lokpokhrel11@yahoo.com?subject=' + encodeURIComponent(L('हातले लेखिएको चिनाबारे', 'About the handwritten chinā', 'हस्तलिखित चिना के बारे में'))
+    + '&body=' + encodeURIComponent(L('नमस्कार,\n\nहातले लेखिएको चिनाबारे मेरो विचार:\n', 'Namaste,\n\nMy thoughts on the handwritten chinā:\n', 'नमस्ते,\n\nहस्तलिखित चिना के बारे में मेरा विचार:\n'));
+}
 window.addEventListener('langchange', syncDonateLinks);
 syncDonateLinks();
 translateDOM();
@@ -1438,7 +1444,8 @@ const pj = initPatrika({practiceText:record=>practiceText(kindOf(record)),byId,n
 const milan = initMilan({byId,nep,ascii,signs,planets,nakshatras,computeChart,birthClock,d9Sign,mod,unit,signSize,padaSize,cycle,labelTables,openMilanOrder:()=>pj.openMilanOrder()});
 pj.setMilanSource(()=>milan.get());
 initNamakaran({byId,nep,signs,nakshatras,signSize,getPatrika:()=>patrika});
-initPurchases();
+initPurchases({openOrder:pj.openOrder,openPro:pj.openPro});
+syncPlansMail(); window.addEventListener('langchange', syncPlansMail);
 for (const a of document.querySelectorAll('[data-source]')) a.href = 'https://github.com/lokpokhrel11/jyotisha-darshan-public/tree/kundali-' + APP_VERSION;   // the source of this very version
 initPostcards({byId,region:pj.region,PAYPAL:pj.PAYPAL,EMAIL:pj.EMAIL,BANK_DETAILS:pj.BANK_DETAILS});
 { const id = new URLSearchParams(location.search).get('case'); if (id && CASES[id]) setTimeout(() => loadPractice(id), 0); }
