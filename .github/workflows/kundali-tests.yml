@@ -59,6 +59,18 @@ jobs:
       - name: Privacy trace with made-up births
         if: always()
         run: node tests/ui/privacy.cjs
+      - name: Independent audit, 447 births checked exactly
+        if: always()
+        run: node tests/audit/births.cjs
+      - name: Independent audit, daśā end dates and lengths of the 240 births
+        if: always()
+        run: python3 tests/audit/dasha_dates.py
+      - name: Independent audit, current daśā period and agreement of site, phone, saved file and PDF
+        if: always()
+        run: node tests/audit/time.cjs
+      - name: Independent audit, opening files, free print, file names, controls
+        if: always()
+        run: node tests/audit/site.cjs
       - name: Clock changes, BS and AD dates, chart layouts
         if: always()
         run: node tests/boundary/civil.cjs

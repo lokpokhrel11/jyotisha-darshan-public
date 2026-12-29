@@ -4,7 +4,7 @@
 // already show: every value comes from the last display() through getPatrika().
 import {pdfFile} from './pdf-file.js';
 import {L, lang, names} from './i18n.js';
-import {mahadashas, DASHA_ORDER, DASHA_YEARS} from './milan-calc.js';
+import {mahadashas, DASHA_ORDER, DASHA_YEARS, todayLocal} from './milan-calc.js';
 const GANESHA_URL = new URL('./patrika-ganesha.jpg', import.meta.url).href;
 const KALASH_URL = new URL('./patrika-kalash.png', import.meta.url).href;
 
@@ -254,7 +254,6 @@ export function initPatrika(E) {
     root.append(page(9, p9));
 
     // 10 · closing
-    const today = new Date();
     const calc = record.mode === 'auto'
       ? 'Moshier / Swiss Ephemeris · ' + ayanNames[record.ayan] + ' · ' + (record.node === 'mean' ? L('मध्यम राहु', 'mean Rāhu', 'मध्यम राहु') : L('स्पष्ट राहु', 'true Rāhu', 'स्पष्ट राहु'))
       : L('प्रविष्ट ग्रहस्पष्ट', 'Longitudes as entered', 'प्रविष्ट भोगांश');
@@ -264,7 +263,7 @@ export function initPatrika(E) {
       (() => { const t = el('div', 'pj-space pj-tippani'); t.append(el('span', 'pj-tippani-label', L('टिप्पणी', 'Notes', 'टिप्पणी'))); return t; })(),
       el('p', 'pj-blessing pj-big', '॥ शुभं भूयात् ॥ कल्याणमस्तु ॥'),
       divider(),
-      fields([[L('तयार गरिएको मिति', 'Prepared on', 'तैयार करने की तिथि'), nep(today.toISOString().slice(0, 10))], [L('गणना आधार', 'Calculation', 'गणना आधार'), calc]]),
+      fields([[L('तयार गरिएको मिति', 'Prepared on', 'तैयार करने की तिथि'), nep(todayLocal())], [L('गणना आधार', 'Calculation', 'गणना आधार'), calc]]),
       foot,
       el('p', 'pj-note', L('यो जन्मपत्रिका खगोलीय गणनामा आधारित छ। फलादेशका लागि योग्य ज्योतिषीसँग परामर्श गर्नुहोस्।', 'This janmapatrikā is based on astronomical calculation. For interpretation, consult a qualified astrologer.', 'यह जन्मपत्रिका खगोलीय गणना पर आधारित है। फलादेश के लिए योग्य ज्योतिषी से परामर्श करें।'))]));
     return root;
@@ -408,8 +407,7 @@ export function initPatrika(E) {
     const at = (p, i) => signs[p.signs[i]] + ' · ' + ord(house(p, p.signs[i])) + L(' भाव', ' house', ' भाव');
     const now = Date.now();
     const dashaNow = p => { const i = p.dashas.findIndex(x => x.end > now); return i < 0 ? null : [p.dashas[i], p.dashas[i + 1]]; };
-    const ad = ms => nep(new Date(ms).toISOString().slice(0, 10));
-    const dRow = (p, k) => { const d = dashaNow(p); if (!d || !d[k]) return '—'; return planets[d[k].lord] + ' · ' + ad(d[k].start) + L(' देखि ', ' to ', ' से ') + ad(d[k].end); };
+    const dRow = (p, k) => { const d = dashaNow(p), ad = ms => nep(new Date(p.born.local(ms)).toISOString().slice(0, 10)); if (!d || !d[k]) return '—'; return planets[d[k].lord] + ' · ' + ad(d[k].start) + L(' देखि ', ' to ', ' से ') + ad(d[k].end); };
     root.append(pg(7, [heading(L('सप्तम भाव र दशा', 'Seventh house and daśā', 'सप्तम भाव और दशा'), L('विवाहको भाव, कारक ग्रह र चलिरहेको महादशा', 'The house of marriage, its significators and the running mahādaśā', 'विवाह का भाव, कारक ग्रह और चल रही महादशा')),
       table(['', L('वर', 'Groom', 'वर'), L('कन्या', 'Bride', 'कन्या')], [
         mrow(L('सप्तम भावको राशि', 'Sign of the 7th house', 'सप्तम भाव की राशि'), p => signs[(p.asc + 6) % 12]),
@@ -432,7 +430,6 @@ export function initPatrika(E) {
     li(L('नाडी दोष: ', 'Nāḍī doṣa: ', 'नाड़ी दोष: ') + yes(match.nadiDosha) + (match.nadiDosha && match.nadiExceptions.length ? L(' (प्रचलित परिहार सहित)', ' (with a common parihāra)', ' (प्रचलित परिहार सहित)') : ''));
     li(L('भकूट दोष: ', 'Bhakūṭa doṣa: ', 'भकूट दोष: ') + yes(match.bhakootDosha) + (match.bhakootDosha && match.bhakootExceptions.length ? L(' (प्रचलित परिहार सहित)', ' (with a common parihāra)', ' (प्रचलित परिहार सहित)') : ''));
     li(L('भौम दोष: वर ', 'Maṅgala doṣa: groom ', 'भौम दोष: वर ') + yes(groom.mangala.dosha) + L(', कन्या ', ', bride ', ', कन्या ') + yes(bride.mangala.dosha) + (bothMangal ? L(' (दोष साम्य)', ' (balanced)', ' (दोष साम्य)') : ''));
-    const today = new Date();
     const calc = 'Moshier / Swiss Ephemeris · ' + ayanNames[groom.record.ayan] + ' · ' + (groom.record.node === 'mean' ? L('मध्यम राहु', 'mean Rāhu', 'मध्यम राहु') : L('स्पष्ट राहु', 'true Rāhu', 'स्पष्ट राहु'));
     const foot = el('div', 'pj-foot'); foot.append(seal(), signature());
     root.append(pg(8, [heading(L('निष्कर्ष र शुभकामना', 'Summary and blessing', 'निष्कर्ष और शुभकामना')), summary,
@@ -441,7 +438,7 @@ export function initPatrika(E) {
       el('p', 'pj-cite', L('ऋग्वेद १०.८५.४७', 'Ṛgveda 10.85.47', 'ऋग्वेद 10.85.47')),
       el('p', 'pj-blessing pj-big', '॥ शुभं भवतु ॥'),
       divider(),
-      fields([[L('तयार गरिएको मिति', 'Prepared on', 'तैयार करने की तिथि'), nep(today.toISOString().slice(0, 10))], [L('गणना आधार', 'Calculation', 'गणना आधार'), calc]]),
+      fields([[L('तयार गरिएको मिति', 'Prepared on', 'तैयार करने की तिथि'), nep(todayLocal())], [L('गणना आधार', 'Calculation', 'गणना आधार'), calc]]),
       foot,
       el('p', 'pj-note', L('यो मिलान परम्परागत अष्टकूट पद्धतिमा आधारित सांस्कृतिक अध्ययन हो, वैज्ञानिक परीक्षण होइन। विवाहको निर्णय दुवै व्यक्ति र परिवारको हो।', 'This matching is a cultural study by the traditional aṣṭakūṭa method, not a scientific test. The decision to marry belongs to the two people and their families.', 'यह मिलान पारंपरिक अष्टकूट पद्धति पर आधारित सांस्कृतिक अध्ययन है, वैज्ञानिक परीक्षण नहीं। विवाह का निर्णय दोनों व्यक्ति और परिवार का है।'))]));
     return root;
@@ -451,14 +448,16 @@ export function initPatrika(E) {
   const VARSHA_SHEETS = 6, YEAR_MS = 365.25 * 864e5;
   async function computeVarsha(d) {
     const swe = await sweReady();
-    const r = d.record, [hh, mm, ss] = String(r.time).split(':').map(Number);
-    const birthWall = d.dates.day + ((hh * 60 + mm) * 60 + (ss || 0)) * 1000, b = new Date(birthWall);
+    const r = d.record;
+    const b = new Date(d.dates.day), born = d.born;
     const bd = y => Date.UTC(y, b.getUTCMonth(), b.getUTCDate());
-    let year = new Date().getUTCFullYear(); if (bd(year) > Date.now()) year--;
-    const start = bd(year), end = bd(year + 1);
+    // The year runs from midnight to midnight at the birthplace; "now" is read on the same calendar.
+    const nowWall = born.local(Date.now());
+    let year = new Date(nowWall).getUTCFullYear(); if (bd(year) > nowWall) year--;
+    const start = born.toUtc(bd(year)), end = born.toUtc(bd(year + 1));
     const nak = Math.floor(d.step / 4);
     const fraction = d.period ? d.period.elapsed / d.period.total : (d.moon % (4 * padaSize)) / (4 * padaSize);
-    const mds = mahadashas(nak, fraction, birthWall), ads = [];
+    const mds = mahadashas(nak, fraction, born.utc), ads = [];
     for (const md of mds) {
       if (md.end <= start || md.start >= end) continue;
       const k = DASHA_ORDER.indexOf(md.lord), yrs = DASHA_YEARS[k];
@@ -479,27 +478,33 @@ export function initPatrika(E) {
         pds.push({md: a.md, ad: a.ad, pd: DASHA_ORDER[kp], start: Math.max(s0, a.start), end: e0});
       }
     }
-    // Transits: sidereal longitudes at noon UT each day, with the chart's own ayanāṃśa and Rāhu option.
+    // Transits: sidereal longitudes looked at every day, and each change of sign then found to the minute, with the chart's own ayanāṃśa and Rāhu option.
     const modes = {lahiri: swe.SE_SIDM_LAHIRI, raman: swe.SE_SIDM_RAMAN, krishnamurti: swe.SE_SIDM_KRISHNAMURTI};
     swe.swe_set_sid_mode(modes[r.ayan] ?? swe.SE_SIDM_LAHIRI, 0, 0);
     const flags = swe.SEFLG_MOSEPH | swe.SEFLG_SIDEREAL | swe.SEFLG_SPEED;
     const BODIES = [[0, swe.SE_SUN], [4, swe.SE_JUPITER], [6, swe.SE_SATURN], [7, r.node === 'true' ? swe.SE_TRUE_NODE : swe.SE_MEAN_NODE]];
-    const at = ms => { const jd = (ms + 432e5) / 864e5 + 2440587.5, o = {}; for (const [i, code] of BODIES) { const x = swe.swe_calc_ut(jd, code, flags); o[i] = {lon: mod(x[0], 360), retro: x[3] < 0}; } o[8] = {lon: mod(o[7].lon + 180, 360), retro: o[7].retro}; return o; };
+    const at = ms => { const jd = ms / 864e5 + 2440587.5, o = {}; for (const [i, code] of BODIES) { const x = swe.swe_calc_ut(jd, code, flags); o[i] = {lon: mod(x[0], 360), retro: x[3] < 0}; } o[8] = {lon: mod(o[7].lon + 180, 360), retro: o[7].retro}; return o; };
     const sg = v => Math.floor(v / 30);
     const ingress = [];
-    let prev = at(start - 864e5);
-    for (let t = start; t <= end; t += 864e5) {
-      const now = at(t);
-      for (const i of [4, 6, 7, 8]) if (sg(now[i].lon) !== sg(prev[i].lon)) ingress.push({planet: i, from: sg(prev[i].lon), to: sg(now[i].lon), date: t, retro: now[i].retro});
+    let prev = at(start);
+    for (let t = start; t < end; t += 864e5) {
+      const next = Math.min(t + 864e5, end), now = at(next);
+      for (const i of [4, 6, 7, 8]) if (sg(now[i].lon) !== sg(prev[i].lon)) {
+        let a = t, z = next;
+        while (z - a > 6e4) { const m = (a + z) / 2; if (sg(at(m)[i].lon) === sg(prev[i].lon)) a = m; else z = m; }
+        ingress.push({planet: i, from: sg(prev[i].lon), to: sg(now[i].lon), date: z, retro: now[i].retro});
+      }
       prev = now;
     }
     const months = [];
     for (let m = 0; m < 12; m++) {
-      const t = Date.UTC(year, b.getUTCMonth() + m, b.getUTCDate()), o = at(t);
-      months.push({t, pos: o, ad: ads.find(a => a.start <= t && t < a.end)});
+      // A birthday on the 29th to 31st falls on the last day of a shorter month, not in the month after.
+      const last = new Date(Date.UTC(year, b.getUTCMonth() + m + 1, 0)).getUTCDate();
+      const t = born.toUtc(Date.UTC(year, b.getUTCMonth() + m, Math.min(b.getUTCDate(), last)));
+      months.push({t, pos: at(t), ad: ads.find(a => a.start <= t && t < a.end)});
     }
     swe.swe_set_sid_mode(modes[r.ayan] ?? swe.SE_SIDM_LAHIRI, 0, 0);
-    return {...d, varsha: {year, start, end, mds: mds.filter(x => x.end > start && x.start < end), ads, pds, ingress, months, first: at(start), last: at(end), birthWall}};
+    return {...d, varsha: {year, start, end, mds: mds.filter(x => x.end > start && x.start < end), ads, pds, ingress, months, first: at(start), last: at(end)}};
   }
 
   function buildVarsha(v) {
@@ -507,7 +512,7 @@ export function initPatrika(E) {
     const pg = (n, inner, compact) => page(n, inner, VARSHA_SHEETS, compact);
     const root = el('div', 'pj-doc pj-varsha'); root.lang = lang === 'en' ? 'en' : lang;
     const asc = Math.floor(d.position[0] / signSize), moonSign = Math.floor(d.moon / signSize);
-    const day = ms => nep(new Date(ms).toISOString().slice(0, 10));
+    const day = ms => nep(new Date(d.born.local(ms)).toISOString().slice(0, 10));
     const enOrd = n => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({1: 'st', 2: 'nd', 3: 'rd'}[n % 10] || 'th'));
     const ord = n => L(nep(n) + 'औँ', enOrd(n), nep(n) + 'वाँ');
     const from = (base, s) => ((s - base + 12) % 12) + 1;
@@ -570,19 +575,17 @@ export function initPatrika(E) {
       el('h3', 'pj-sub', L('राशि परिवर्तन', 'Changes of sign', 'राशि परिवर्तन')), t4]));
 
     // 5 · month by month
-    const ym = ms => nep(new Date(ms).toISOString().slice(0, 10));
     root.append(pg(5, [heading(L('महिनाअनुसार', 'Month by month', 'माह अनुसार'), L('हरेक महिनाको सुरुमा ग्रह र दशा', 'Planets and daśā at the start of each month', 'हर माह के आरंभ में ग्रह और दशा')),
       table([L('मिति', 'Date', 'तिथि'), L('सूर्य', 'Sun', 'सूर्य'), L('बृहस्पति', 'Jupiter', 'बृहस्पति'), L('शनि', 'Saturn', 'शनि'), L('राहु', 'Rāhu', 'राहु'), L('अन्तर्दशा', 'Antardaśā', 'अंतर्दशा')],
-        V.months.map(m => [ym(m.t), signs[sg(m.pos[0])], signs[sg(m.pos[4])] + ' · ' + nep(from(moonSign, sg(m.pos[4]))), signs[sg(m.pos[6])] + ' · ' + nep(from(moonSign, sg(m.pos[6]))), signs[sg(m.pos[7])], m.ad ? planets[m.ad.md] + '–' + planets[m.ad.ad] : '—']), [16, 14, 19, 19, 14, 18]),
+        V.months.map(m => [day(m.t), signs[sg(m.pos[0])], signs[sg(m.pos[4])] + ' · ' + nep(from(moonSign, sg(m.pos[4]))), signs[sg(m.pos[6])] + ' · ' + nep(from(moonSign, sg(m.pos[6]))), signs[sg(m.pos[7])], m.ad ? planets[m.ad.md] + '–' + planets[m.ad.ad] : '—']), [16, 14, 19, 19, 14, 18]),
       el('p', 'pj-note', L('ग्रहसँगको अङ्क चन्द्र राशिबाट गनिएको स्थान हो। सूर्यको राशिले सौर मास जनाउँछ।', 'The number after a planet is its place counted from the Moon sign. The Sun\'s sign marks the solar month.', 'ग्रह के साथ का अंक चंद्र राशि से गिना गया स्थान है। सूर्य की राशि सौर मास बताती है।'))], true));
 
     // 6 · blessing, seal and signature
     const foot = el('div', 'pj-foot'); foot.append(seal(), signature());
-    const today = new Date();
     root.append(pg(6, [heading(L('शुभकामना', 'Blessing', 'शुभकामना')),
       (() => { const t = el('div', 'pj-space pj-tippani'); t.append(el('span', 'pj-tippani-label', L('टिप्पणी', 'Notes', 'टिप्पणी'))); return t; })(),
       el('p', 'pj-blessing pj-big', '॥ शुभं भूयात् ॥ कल्याणमस्तु ॥'), divider(),
-      fields([[L('तयार गरिएको मिति', 'Prepared on', 'तैयार करने की तिथि'), nep(today.toISOString().slice(0, 10))], [L('गणना आधार', 'Calculation', 'गणना आधार'), 'Moshier / Swiss Ephemeris · ' + (ayanNames[record.ayan] || ayanNames.lahiri)]]),
+      fields([[L('तयार गरिएको मिति', 'Prepared on', 'तैयार करने की तिथि'), nep(todayLocal())], [L('गणना आधार', 'Calculation', 'गणना आधार'), 'Moshier / Swiss Ephemeris · ' + (ayanNames[record.ayan] || ayanNames.lahiri)]]),
       foot,
       el('p', 'pj-note', L('यो वर्षफल दशा र गोचरको खगोलीय गणनामा आधारित छ। फलादेशका लागि योग्य ज्योतिषीसँग परामर्श गर्नुहोस्।', 'This varṣaphala is based on astronomical calculation of daśā and transits. For interpretation, consult a qualified astrologer.', 'यह वर्षफल दशा और गोचर की खगोलीय गणना पर आधारित है। फलादेश के लिए योग्य ज्योतिषी से परामर्श करें।'))]));
     return root;
@@ -773,7 +776,7 @@ export function initPatrika(E) {
   // The jyotiṣī's own name and seal: with a yearly licence, or once a pack has been entered.
   const ownName = () => proOk || packTotal > 0;
   const packUsed = order => packTotal > 0 && !!packs.used[order];
-  const todayIso = () => new Date().toISOString().slice(0, 10);
+  const todayIso = todayLocal;
   async function checkPro() {
     proOk = !!(pro && pro.name && pro.until >= todayIso() && (pro.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '') === (await proCode(pro.name, pro.until)).replace('-', ''));
     let total = 0; if (pro?.name) for (const c of packs.codes) total += await packSize(pro.name, c);

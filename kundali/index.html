@@ -58,12 +58,13 @@
 <nav class="tabbar" id="tabbar" role="tablist" aria-label="खण्ड"><a class="tab" href="#home" data-tab="home" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>गृह</span></a><a class="tab" href="#kundali" data-tab="kundali" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-kundali"/></svg><span>कुण्डली</span></a><a class="tab" href="#seva" data-tab="seva" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-seva"/></svg><span>सेवा</span></a><a class="tab" href="#learn" data-tab="learn" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-learn"/></svg><span>सिक्नुहोस्</span></a><a class="tab" href="#more" data-tab="more" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg><span>थप</span></a></nav>
 <nav id="sectionNav" class="section-nav" aria-label="कुण्डलीका खण्ड" hidden><a href="#chartForm">जन्म विवरण</a><a href="#resultTitle" data-rsec-link="overview">सारांश</a><a href="#secPlanets" data-rsec-link="planets">ग्रह र भाव</a><a href="#secDasha" data-rsec-link="dasha">दशा</a><a href="#kpSection" data-rsec-link="kp" id="navKp" hidden>KP</a><a href="#secRecord" data-rsec-link="audit">गणना विवरण</a><a href="#check" id="navCheck">चिना जाँच</a></nav>
 <main>
+<div id="importError" class="import-error" role="alert" data-no-i18n hidden></div>
 <p id="updateNote" class="update-note" role="status" hidden>नयाँ संस्करण तयार छ। <button type="button" id="updateReload" class="link-btn">पाना फेरि खोल्नुहोस्</button></p>
 <div class="tab-panel" id="home" data-tab-panel="home" role="tabpanel" hidden>
 <section class="home" aria-labelledby="homeTitle">
   <p class="home-invocation">॥ श्रीगणेशाय नमः ॥</p>
   <h1 id="homeTitle" tabindex="-1">जन्मकुण्डली, हिसाबसहित</h1>
-  <p class="home-lead">कुण्डली बनाउन र पुरानो चिना जाँच्न सधैँ निःशुल्क। सबै गणना तपाईंकै उपकरणमा हुन्छ।</p>
+  <p class="home-lead">कुण्डली बनाउन र पुरानो चिना जाँच्न सधैँ निःशुल्क। सबै गणना तपाईंकै उपकरणमा हुन्छ। चिनाको फोटो पढ्ने सुविधा छुट्टै हो: तपाईंले मञ्जुरी दिएपछि मात्र फोटो Anthropic मा पठाइन्छ।</p>
   <div class="home-primary">
     <a class="home-action is-main" href="#chartForm"><svg class="ic" aria-hidden="true"><use href="#i-kundali"/></svg><span><strong>निःशुल्क कुण्डली बनाउनुहोस्</strong><small>लग्न, नवांश, पञ्चाङ्ग, दशा</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
     <a class="home-action" href="#checkStart"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><strong>पुरानो चिना जाँच्नुहोस्</strong><small>हरेक अङ्कको हिसाब मिलाएर</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
@@ -186,6 +187,8 @@
         <figure class="chart-fig"><figcaption><h3>लग्न कुण्डली · D1</h3></figcaption><canvas id="chart" width="720" height="720" role="img" aria-label="जन्मकुण्डली"></canvas></figure>
         <figure class="chart-fig"><figcaption><h3>नवांश कुण्डली · D9</h3></figcaption><canvas id="navamsa" width="720" height="720" role="img" aria-label="नवांश कुण्डली"></canvas></figure>
       </div>
+      <div data-rsec="overview" class="actions summary-actions"><button type="button" data-press="save">फाइल सुरक्षित गर्नुहोस्</button><button type="button" data-press="print">प्रिन्ट / PDF</button></div>
+      <p data-rsec="overview" class="hint file-note">यो फाइल जससँग छ, उसले यसमा भएको नाम र जन्म विवरण पढ्न सक्छ।</p>
       <p data-rsec="overview" class="lock-teaser lock-vargas">होरा (D2), द्रेष्काण (D3), सप्तांश (D7), दशांश (D10), द्वादशांश (D12) र त्रिंशांश (D30) कुण्डली, चन्द्र कुण्डली र अवकहडा चक्र जन्मपत्रिका PDF मा छन्। <button type="button" class="link-btn" data-open-patrika>नमुना हेर्नुहोस्</button></p><p class="hint" id="chartHintFixed" hidden></p><p class="hint" id="chartHint">चार्टमा अङ्कले राशि जनाउँछ (१ = मेष, ६ = कन्या)। माथिको बीचको कोठा लग्न हो। ग्रहहरू सू. (सूर्य), च. (चन्द्र), मं. (मङ्गल), बु. (बुध), गु. (बृहस्पति), शु. (शुक्र), श. (शनि), रा. (राहु), के. (केतु) का रूपमा लेखिएका छन्।</p>
       <section id="jhalak" class="jhalak" data-rsec="overview" data-no-i18n aria-labelledby="jhalakTitle" hidden></section>
       <details id="shareCard" class="share-card" data-rsec="overview" data-no-i18n hidden></details>
@@ -211,6 +214,7 @@
       <details data-rsec="audit" open><summary>गणनाको आधार</summary><ul id="audit"></ul></details>
       <details data-rsec="audit" open class="case-box sec" id="secRecord"><summary>गणना विवरण</summary><dl id="caseRecord" class="case-record"></dl></details>
       <div data-rsec="audit" class="actions"><button type="button" id="save">फाइल सुरक्षित गर्नुहोस्</button><button type="button" id="print">प्रिन्ट / PDF</button><button type="button" id="patrikaBtn" hidden>जन्मपत्रिका PDF</button></div>
+      <p data-rsec="audit" class="hint file-note">यो फाइल जससँग छ, उसले यसमा भएको नाम र जन्म विवरण पढ्न सक्छ।</p>
       <div class="clear-row"><button type="button" class="clear-all" id="clearAll" data-clear-all>सबै विवरण मेटाउनुहोस्</button><span class="hint">साझा फोन वा कम्प्युटरमा काम सकेपछि यो थिच्नुहोस्। तपाईंले सुरक्षित गरेका फाइल र PDF भने उपकरणमै रहन्छन्; ती आफैँ मेटाउनुहोस्।</span></div>
       <p data-rsec="audit" class="support-line">कुण्डली बनाउने र चिना जाँच्ने सुविधा निःशुल्क छ। उपयोगी लागेमा <a href="https://lokpokhrel11.github.io/jyotisha-darshan-public/services.html#donate" target="_blank" rel="noopener" data-donate>इच्छाअनुसार सहयोग गर्नुहोस्</a>।</p>
     </div>

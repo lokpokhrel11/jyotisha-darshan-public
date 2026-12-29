@@ -85,7 +85,7 @@ export function initHighlights({byId, nep, unit, signSize, dashaOrder, getPatrik
     const next = at >= 0 ? list[at + 1] : null;
     if (at >= 0) {
       const d = list[at], house = p.all[dashaOrder[(Math.floor(p.step / 4) + at) % 9]].house;
-      const ad = new Date(d.end).getUTCFullYear(), bs = lang === 'ne' && /वि\.सं\. ([०-९]{4})/.exec(d.endText)?.[1];
+      const ad = new Date(p.born.local(d.end)).getUTCFullYear(), bs = lang === 'ne' && /वि\.सं\. ([०-९]{4})/.exec(d.endText)?.[1];
       items.push([L('अहिलेको समय', 'Now', 'अभी का समय'),
         L(`${bs ? 'वि.सं. ' + bs : 'ई.सं. ' + nep(ad)} सम्म ${d.name}को महादशा छ। यो ${area[house - 1]}का विषय अगाडि आउने समय मानिन्छ।`,
           `The ${d.name} mahādaśā runs until ${ad}. It is held to bring forward ${area[house - 1]}.`,

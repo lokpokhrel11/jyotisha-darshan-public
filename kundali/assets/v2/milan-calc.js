@@ -99,6 +99,19 @@ export function mangala(asc, signs) {
     moonDosha: CORE.includes(fromMoon), venusDosha: CORE.includes(fromVenus), cancels};
 }
 
+// A length in years as years, months and days (12 months of 30 days). Rounded once, as a whole number of days,
+// so 29.6 days becomes a month and "30 days" is never written.
+export function splitYears(years) {
+  const days = Math.round(years * 360);
+  return [Math.floor(days / 360), Math.floor(days % 360 / 30), days % 30];
+}
+// Today's date on this device's own calendar (toISOString would give the date in Greenwich).
+export function todayLocal() {
+  const d = new Date(), two = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
+}
+
+// birthMs is the true moment of birth (UTC), so every end is a true moment and can be compared with now.
 // Viṃśottarī mahādaśā sequence from birth: lord order Ketu, Venus, Sun, Moon, Mars, Rāhu, Jupiter, Saturn, Mercury.
 export const DASHA_ORDER = [8,5,0,1,2,7,4,6,3], DASHA_YEARS = [7,20,6,10,7,18,16,19,17];
 export function mahadashas(nak, fraction, birthMs) {

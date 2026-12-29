@@ -92,3 +92,7 @@ Consequences:
 
 - CI now runs Google Chrome stable (`PW_CHANNEL=chrome`), and `run.cjs` prints a warning when the browser's time-zone probe differs from the one recorded in `expected/meta.json`.
 - For users, the same risk exists in any out-of-date browser. The app already prints the UTC offset it used in the audit list and the case record; users in recently changed zones should check it. A visible caution for such zones is proposed for approval, not implemented in P0.
+
+## Independent audit of 28 December 2026
+
+`npm run test:audit` runs `tests/audit/`: 447 births with the auditors' expected values, compared exactly; every daśā date of the 240 births against Python; the current period a minute and three hours either side of a change on devices in three time zones; the same values on the website, a phone, a reopened file and the PDF sheets; and the website findings.

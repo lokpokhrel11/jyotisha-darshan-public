@@ -113,3 +113,8 @@ Delhi, 15 July 1944, 10:00. The browser's time-zone data gives India's wartime o
 - The 1971 +05:45 test chart, entered with lagna and navāṃśa only and a 09:10–10:10 time range, gives two explanations (UTC +05:45, or a birth at 09:23:53–09:26:08 on +05:30) and names sunrise (05:29:49 against 05:14:49) as the value that separates them. (Re-run 6 December 2026 with an invented birth; the 1 December run used a real birth and has been removed.)
 - The Bombay 1950 test gives two explanations (Bombay Time and local mean time) and says that no chart value separates them.
 - A saved case reopened in a new session reproduced every position exactly and every check status; a file with one position altered by 7.2″ was reported as differing by 7.20″.
+
+## Daśā dates, 29 December 2026
+
+An independent audit of 447 Kathmandu births found that daśā ends were counted from the birth clock time as if it were UTC, so the running period could change several hours early or late and a few end dates were one day out. Ends are now counted from the true moment of birth and dated on the birthplace's calendar. All 4,023 end dates of those births, and all 6,240 of the 240 test births (three daśā systems), agree with an independent calculation. Year length stays 365.25 days.
+

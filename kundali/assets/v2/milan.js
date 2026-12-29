@@ -6,7 +6,7 @@ import {findBirthplaces} from './birthplace.js';
 import {ashtakoota, mangala, band, mahadashas, vashyaClass, VARNA, YONI, GANA, NADI, RULER} from './milan-calc.js';
 
 export function initMilan(E) {
-  const {byId, nep, ascii, signs, planets, nakshatras, computeChart, d9Sign, mod, unit, signSize, padaSize, cycle, labelTables, openMilanOrder} = E;
+  const {byId, nep, ascii, signs, planets, nakshatras, computeChart, birthClock, d9Sign, mod, unit, signSize, padaSize, cycle, labelTables, openMilanOrder} = E;
   const section = byId('milan'), form = byId('milanForm'), out = byId('milanOut'), error = byId('milanError'), status = byId('milanStatus');
   if (!section || !form) return {get: () => null};
   let result = null;
@@ -58,9 +58,9 @@ export function initMilan(E) {
     const moon = pos[2], step = Math.floor(moon / padaSize), nak = Math.floor(step / 4);
     const deg = (moon % signSize) / unit;
     const fraction = c.period ? c.period.elapsed / c.period.total : (moon % (4 * padaSize)) / (4 * padaSize);
-    const birthWall = c.dates.day + c.birth * 1000;
+    const born = birthClock(record, c.dates, c.metadata);
     return {who, name, record, chart: c, place: p.label, asc, lon, signs: sgn, d9: lon.map(d9Sign), d9asc: d9Sign(pos[0]),
-      moon: {nak, pada: step % 4, sign: sgn[1], deg}, dashas: mahadashas(nak, fraction, birthWall), birthWall, mangala: mangala(asc, sgn)};
+      moon: {nak, pada: step % 4, sign: sgn[1], deg}, dashas: mahadashas(nak, fraction, born.utc), born, mangala: mangala(asc, sgn)};
   }
 
   // ---- names used by the free view and the report ----

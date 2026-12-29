@@ -1,5 +1,6 @@
 import {initPhoto} from './photo.js';
 import {L, names} from './i18n.js';
+import {splitYears, todayLocal} from './milan-calc.js';
 // चिना जाँच: compare an existing चिना (handwritten, another app or a पञ्चाङ्ग) with this chart, step by step.
 export function initCheck(E) {
   const {byId, nep, ascii, signs, planets, nakshatras, dashaOrder, dashaYears, unit, cycle, signSize, padaSize, d9Sign, duration, formatClock} = E;
@@ -13,7 +14,7 @@ export function initCheck(E) {
   const arcText = d => { const m = Math.round(Math.abs(d) * 60); return m >= 60 ? nep(Math.floor(m / 60)) + '°' + nep(m % 60) + '′' : nep(m) + '′'; };
   const H = () => L(' घण्टा ', ' h ', ' घंटे '), Mi = () => L(' मिनेट', ' min', ' मिनट'), S = () => L(' सेकेन्ड', ' s', ' सेकंड');
   const secText = s => { s = Math.round(Math.abs(s)); return s >= 3600 ? nep(Math.floor(s / 3600)) + H() + nep(Math.floor(s / 60) % 60) + Mi() : s >= 60 ? nep(Math.floor(s / 60)) + Mi() + ' ' + nep(s % 60) + S() : nep(s) + S(); };
-  const ymd = years => { const y = Math.floor(years + 1e-9), mf = (years - y) * 12, m = Math.floor(mf + 1e-9); let d = Math.round((mf - m) * 30); return nep(y) + L(' वर्ष ', ' y ', ' वर्ष ') + nep(m) + L(' महिना ', ' m ', ' माह ') + nep(d) + L(' दिन', ' d', ' दिन'); };
+  const ymd = years => { const [y, m, d] = splitYears(years); return nep(y) + L(' वर्ष ', ' y ', ' वर्ष ') + nep(m) + L(' महिना ', ' m ', ' माह ') + nep(d) + L(' दिन', ' d', ' दिन'); };
   const nakName = i => nakshatras[i].name;
   const lordOf = nak => planets[dashaOrder[nak % 9]];
   const yearsOf = nak => dashaYears[nak % 9];
@@ -489,7 +490,7 @@ export function initCheck(E) {
       else sayFirst(L('कुनै एउटा परिवर्तनले चिनाका सबै मान मिलेनन्; कारण अनिर्णीत छ। तलको तालिकामा कुन मान कुन परिवर्तनले मिल्छ हेर्नुहोस्।', 'No single change matches all the chart\'s values, so the cause is unresolved. The table below shows which value each change matches.', 'किसी एक परिवर्तन से कुंडली के सभी मान नहीं मिले; कारण अनिर्णीत है। नीचे की तालिका में देखें कौन सा मान किस परिवर्तन से मिलता है।'));
       if (scan && hitCols.length && !baseFull && !scan.segments.length) say(L('दिएको समय दायराभित्र पनि चिनाका सबै मान मिल्ने जन्म समय भेटिएन।', 'No birth time within the given range matches all the chart\'s values.', 'दी गई समय दायरा में भी सभी मान मिलाने वाला जन्म समय नहीं मिला।'));
       if (fits.length > 1) renderFits(exBox, fits, cols);
-      say(L('स्रोत: ', 'Source: ', 'स्रोत: ') + v.source + (v.ref ? ' · ' + v.ref : '') + L('। जाँच मिति: ', '. Checked on ', '। जाँच तिथि: ') + nep(new Date().toISOString().slice(0, 10)) + L('।', '.', '।'));
+      say(L('स्रोत: ', 'Source: ', 'स्रोत: ') + v.source + (v.ref ? ' · ' + v.ref : '') + L('। जाँच मिति: ', '. Checked on ', '। जाँच तिथि: ') + nep(todayLocal()) + L('।', '.', '।'));
 
       // Counts by kind of finding (display only): match, birth-detail or convention difference, arithmetic slip, carried, unresolved.
       const countsBox = byId('checkCounts');

@@ -272,6 +272,7 @@ label small,.check-table td small,.field-hint{font-size:.875rem}
 =======
 /* जन्मपत्रिका PDF: eight A4 sheets, built only while printing (patrika.js) */
 #patrika{display:none}
+@page{margin:12mm}
 @page patrika{size:A4;margin:0}
 @media print{
 html.pj-print body>*:not(#patrika){display:none!important}
@@ -445,6 +446,20 @@ html.pj-print #patrika{display:block}
 #results.is-full .lock-teaser{display:none}
 #results:not(.is-full) details[data-lock] > :not(summary):not(.lock-teaser){display:none!important}
 @media print{.lock-teaser{display:none!important}}
+/* The free print holds the chart and what it is entitled to: no site menus, no page banner, no empty locked sections. */
+@media print{
+  .tabbar,.hero,.check-start,.tab-panel:not(#kundali),.import-error,.clear-row,.file-note,.support-wrap,.chart-consult,.next-steps,.share-card{display:none!important}
+  #results:not(.is-full) details[data-lock]{display:none!important}
+  .output{box-shadow:none!important;padding:0!important;margin:0!important}
+  .output::before,#practiceNote{display:none!important}
+  .charts,.chart-fig,.metrics,.print-summary{break-inside:avoid}
+  .chart-fig canvas{max-width:300px!important;margin:4px auto!important}
+  #secPlanets,#kpSection{break-before:auto!important}
+  summary{break-after:avoid}
+  #results summary::before{content:none!important}
+  #results details[data-rsec="audit"]{break-inside:auto}
+  tr{break-inside:avoid}
+}
 .pj-doc .pj-compact .pj-table th,.pj-doc .pj-compact .pj-table td{padding:5px 7px;font-size:13.5px;line-height:1.3}
 .pj-doc .pj-compact .pj-head h2{font-size:30px}
 .pj-doc .pj-compact .pj-head{margin-bottom:6px}
@@ -992,7 +1007,7 @@ button.feature-btn:not(.ghost):not(:disabled):hover{background:var(--accent)!imp
 .practice-note .feature-btn{min-height:44px;margin:0}
 .practice-print{font-weight:700;border:2px solid #000;padding:6px 10px}
 @media print{.practice-note .feature-btn{display:none!important}.practice-note{border-color:#000}.practice-note strong{color:#000}}
-.pj-practice{position:absolute;left:60px;right:60px;top:62px;z-index:5;text-align:center;font:700 15px/1.3 "Noto Sans Devanagari","EB Garamond",sans-serif;color:#9B1C1C;background:rgba(255,255,255,.86);padding:3px 0}
+.pj-practice{position:absolute;left:60px;right:60px;top:38px;z-index:5;text-align:center;font:700 15px/1.3 "Noto Sans Devanagari","EB Garamond",sans-serif;color:#9B1C1C;background:rgba(255,255,255,.86);padding:3px 0}
 .clear-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0 4px;padding-top:14px;border-top:1px solid var(--border)}
 .clear-row[hidden]{display:none}
 .clear-row .hint{flex:1 1 240px;margin:0}
@@ -1009,3 +1024,10 @@ button.feature-btn:not(.ghost):not(:disabled):hover{background:var(--accent)!imp
 }
 .retry{min-height:44px;margin:8px 0}
 .retry[hidden]{display:none}
+
+/* An error from opening a file, shown on every page */
+.import-error{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:0 0 14px;padding:10px 14px;border:2px solid var(--error);border-radius:8px;background:var(--panel);color:var(--ink);font-weight:600}
+.import-error[hidden]{display:none}.import-error p{margin:0;flex:1 1 16em}
+.summary-actions{margin:14px 0 0}.file-note{margin:6px 0 0}
+.header-actions a.donate-link{min-height:44px}.header-actions .dl{min-height:44px;align-items:center}
+@media(min-width:481px){.header-actions .dl{display:inline-flex}}

@@ -180,3 +180,12 @@ Branch `prelaunch-audit`, not deployed. Evidence and commands: `docs/qa/PRELAUNC
 - "Clear all details", privacy page corrected, forms not remembered by the browser.
 - Phone: 44 px targets, focused field clear of the bottom bar, "Try again" when loading fails, ephemeris fetched before the first chart, 157 KB less before the app is ready.
 - Found while making the before and after pictures: a chart made by typing one's own positions over the practice sample stayed marked as invented. The label now ends when every invented position has been replaced, or when the chart is calculated automatically.
+
+## 2026.12.29-p13 · Two independent audits (p11 and p12 were never released)
+Branch `prelaunch-audit`, not deployed. The audits looked at p10; 447 births and a website review.
+- Already corrected in p11: Śaka and Vikram year (47 of the 447), weekday and sunrise at the 1986 clock change (3).
+- New in p13: daśā ends are true moments read on the birthplace's calendar; the running period is right to the minute from any device; lengths never show 30 days; hand-entered sunrise counted in real time; varṣaphala and milān follow the same clock; "prepared on" and "printed" use the reader's own date.
+- Website: an error from opening a file is shown on every page; the free print has no menus or empty locked sections; saved files are named by record code, not birth date; Save and Print on the Summary; 44 px header links; the home page separates photo reading from calculation on the device.
+- Why the older tests missed the daśā dates: the reference checks allowed 1.5 days. `tests/audit/` allows none.
+- `tests/audit/make_fixture.py` builds the 447 births from the auditors' two tables. Their written report arrived damaged and was not read.
+

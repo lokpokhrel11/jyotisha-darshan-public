@@ -1,0 +1,46 @@
+// Daśā in real time. (1) The period shown as current changes at the true moment, seen from any device time zone.
+// (2) The website, a phone, a saved and reopened file and the PDF sheets give the same values. (3) Iṣṭakāla across a clock change
+// with a sunrise typed in by hand. Usage: time.cjs [app dir]
+const fs=require('fs'),path=require('path'),os=require('os'),H=require('../lib/harness.cjs'); const DAY=864e5
+const YEARS={Ketu:7,Venus:20,Sun:6,Moon:10,Mars:7,'Rāhu':18,Jupiter:16,Saturn:19,Mercury:17}, ORDER=Object.keys(YEARS)
+const KTM={place:'Kathmandu',lat:'27.7172',lon:'85.324',zone:'Asia/Kathmandu'}, NYC={place:'New York',lat:'40.7128',lon:'-74.006',zone:'America/New_York'}, SYD={place:'Sydney',lat:'-33.8688',lon:'151.2093',zone:'Australia/Sydney'}
+const base={calendar:'ad',mode:'auto',riseMode:'auto',ayan:'lahiri',node:'mean',name:'QA'}
+const res=[],check=(n,ok,d='')=>{res.push(!!ok);console.log((ok?'PASS ':'FAIL ')+n+(ok?'':'  '+d))}
+const localDate=(ms,zone)=>new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(ms)
+const save=async p=>{const [d]=await Promise.all([p.waitForEvent('download'),p.evaluate(()=>document.getElementById('save').click())]);const f=path.join(os.tmpdir(),'audit-'+d.suggestedFilename());await d.saveAs(f);return {f,name:d.suggestedFilename(),j:JSON.parse(fs.readFileSync(f,'utf8'))}}
+// The nine ends from the saved file's own bhayāta and bhabhoga, by plain arithmetic from the UTC birth.
+const ends=(j,first)=>{let t=Date.parse(j.astronomy.utc),k=ORDER.indexOf(first);const f=1-j.nakshatraTiming.elapsed/j.nakshatraTiming.total;return ORDER.map((_,i)=>{const l=ORDER[(k+i)%9];t+=(i?1:f)*YEARS[l]*365.25*DAY;return {lord:l,end:t}})}
+const shown=p=>p.evaluate(()=>({print:[...document.querySelectorAll('#printSummary dt')].find(d=>/Current mahādaśā/.test(d.textContent))?.nextElementSibling.textContent||'',line:document.querySelector('#dashaTimeline svg')?.getAttribute('aria-label')||'',glimpse:[...document.querySelectorAll('#jhalak li')].find(l=>/^Now/.test(l.textContent))?.textContent||''}))
+const sheets=async(p,sel)=>{await p.evaluate(s=>[...document.querySelectorAll(s)].pop().click(),sel);await p.waitForFunction(n=>document.querySelectorAll('dialog[open] .pj-page').length>=n,sel.includes('varsha')?6:10,{timeout:30000});const t=await p.evaluate(()=>[...document.querySelectorAll('dialog[open] .pj-page')].map(x=>x.textContent).join('\n'));await p.evaluate(()=>document.querySelector('dialog[open]').close());return t}
+;(async()=>{ const s=await H.serve(process.argv[2]||H.APP_DIR),b=await H.launch()
+ // 1 · the current period, around a true change of mahādaśā, on devices in three time zones
+ for(const device of ['Asia/Kathmandu','America/Vancouver','Pacific/Auckland']) for(const [label,c] of [['Kathmandu',{...base,...KTM,date:'1995-07-12',time:'14:20:00'}],['New York',{...base,...NYC,date:'1988-07-04',time:'23:30:00'}]]){
+  const {page:p}=await H.openApp(b,s.url,'en',{timezoneId:device}); await H.fillForm(p,c); await H.generate(p); const r=await H.extract(p),{j}=await save(p),e=ends(j,r.dasha[0][0].split(' · ')[0]), i=e.findIndex(x=>x.end>Date.parse('2020-01-01T00:00:00Z'))
+  for(const [when,ms,want] of [['1 minute before',-6e4,i],['1 minute after',6e4,i+1],['3 hours before',-108e5,i],['3 hours after',108e5,i+1]]){
+   await p.clock.setFixedTime(e[i].end+ms); await H.fillForm(p,c); await H.generate(p); const x=await shown(p),w=e[want].lord
+   check(`${label} birth, device in ${device}, ${when} the change: ${w}`,x.print.startsWith(w)&&x.line.endsWith('now '+w)&&x.glimpse.includes('The '+w+' '),JSON.stringify({print:x.print,line:x.line,glimpse:x.glimpse.slice(0,60)}))
+   if(ms===-108e5||ms===108e5){ const v=await sheets(p,'[data-open-varsha]'); const now=(/Mahādaśā this year: ([^.]*)\./.exec(v)||[])[1]||''; check(`  and the year's report names it`,now.includes(w),now) } }
+  await p.close() }
+ // the running mahādaśā in the matching report
+ { const c={...base,...KTM,date:'1995-07-12',time:'14:20:00'},{page:p}=await H.openApp(b,s.url,'en'); await H.fillForm(p,c); await H.generate(p); const r=await H.extract(p),{j}=await save(p),e=ends(j,r.dasha[0][0].split(' · ')[0]),i=e.findIndex(x=>x.end>Date.parse('2020-01-01T00:00:00Z'))
+  await p.evaluate(()=>{const f=document.getElementById('milanForm').elements,set=(n,v)=>{f[n].value=v;f[n].dispatchEvent(new Event('input',{bubbles:true}));f[n].dispatchEvent(new Event('change',{bubbles:true}))};for(const w of ['groom','bride']){set(w+'Cal','ad');set(w+'Name','QA '+w);set(w+'Date','1995-07-12');set(w+'Time','14:20');set(w+'Place','Kathmandu')}document.getElementById('milanForm').requestSubmit()})
+  for(let n=0;n<4&&await p.evaluate(()=>document.getElementById('milanOut').hidden);n++){await p.waitForTimeout(1200);await p.evaluate(()=>{for(const w of ['groom','bride']){const c=document.getElementById(w+'PlaceChoice');if(!c.hidden&&c.selectedIndex<1)c.selectedIndex=1}if(document.getElementById('milanOut').hidden)document.getElementById('milanForm').requestSubmit()})}
+  await p.waitForTimeout(800); for(const [when,ms,k] of [['3 hours before',-108e5,i],['3 hours after',108e5,i+1]]){ await p.clock.setFixedTime(e[i].end+ms); await p.evaluate(()=>[...document.querySelectorAll('#milanOut button')].find(x=>/Matching report PDF/.test(x.textContent)).click()); await p.waitForFunction(()=>document.querySelectorAll('dialog[open] .pj-page').length>=6,null,{timeout:20000}); await p.waitForTimeout(500)
+   const t=await p.evaluate(()=>[...document.querySelectorAll('dialog[open] .pj-page tr')].find(x=>/^Running mahādaśā/.test(x.textContent))?.cells[1].textContent||''); check('matching report, '+when+' the change: '+e[k].lord,t.startsWith(e[k].lord)&&t.includes(localDate(e[k].end,c.zone)),t); await p.evaluate(()=>document.querySelector('dialog[open]').close()) } await p.close() }
+ // 2 · the same values everywhere
+ const CASES=[['1986 clock change',{...base,...KTM,date:'1986-01-01',time:'02:17:23'}],['1986, day after, before sunrise',{...base,...KTM,date:'1986-01-02',time:'05:00:00'}],['1952, +05:30',{...base,...KTM,date:'1952-01-01',time:'02:17:23'}],['January 2024, Mārgaśīrṣa',{...base,...KTM,date:'2024-01-01',time:'00:00:00'}],['length that rolls to a month',{...base,...KTM,date:'2024-05-14',time:'02:58:14'}],['New York summer',{...base,...NYC,date:'1988-07-04',time:'23:30:00'}],['Sydney summer',{...base,...SYD,date:'2001-01-10',time:'00:20:00'}]]
+ for(const [label,c] of CASES){ const {page:p}=await H.openApp(b,s.url,'en'),{page:m}=await H.openApp(b,s.url,'en',{viewport:{width:390,height:844},isMobile:true,hasTouch:true}); const strip=r=>JSON.stringify([r.metrics,r.planets,r.houses,r.dasha,r.tribhagi,r.yogini,r.kp,r.chart,r.navamsa,r.audit])
+  await H.fillForm(p,c); await H.generate(p); const web=await H.extract(p),{f,name,j}=await save(p)
+  const right=ends(j,web.dasha[0][0].split(' · ')[0]).every((x,i)=>web.dasha[i][2].includes(localDate(x.end,c.zone))); check(label+': every daśā end is the true date at the birthplace',right,JSON.stringify(web.dasha.map(x=>x[2])))
+  check(label+': no length shows 30 days',![...web.dasha,...web.tribhagi,...web.yogini].some(x=>/\b30 d/.test(x[1])))
+  await H.fillForm(m,c); await H.generate(m); const phone=await H.extract(m); check(label+': phone the same as the website',strip(phone)===strip(web))
+  await m.setInputFiles('#import',f); await m.waitForTimeout(1200); const back=await H.extract(m); check(label+': reopened file the same',strip(back)===strip(web)); check(label+': file name holds no birth date',!name.includes(c.date),name)
+  const pdf=await sheets(p,'[data-open-patrika]'), metric=Object.fromEntries(web.metrics), miss=[]; const need=(k,v)=>{if(!v||!pdf.includes(v))miss.push(k+': '+v)}
+  web.dasha.forEach(x=>{need('daśā length',x[1]);need('daśā end',x[2].split(' · ')[0])}); web.tribhagi.forEach(x=>need('tribhāgī end',x[2].split(' · ')[0])); web.yogini.forEach(x=>need('yoginī end',x[2].split(' · ')[0]))
+  for(const k of ['Tithi at birth','Yoga','Karaṇa','Iṣṭakāla','Bhayāta','Bhabhoga','Local sunrise']) need(k,metric[k]); need('weekday',metric['Weekday (from sunrise)']); need('Śaka',/Śaka (\d+)/.exec(metric['Lunar month · amānta'])[1])
+  check(label+': PDF sheets the same as the website',!miss.length,miss.slice(0,6).join(' | ')); await p.close(); await m.close() }
+ // 3 · a sunrise typed in by hand, counted in real time across the clock change of 1 January 1986
+ { const {page:p}=await H.openApp(b,s.url,'en'); const c={...base,...KTM,date:'1986-01-01',time:'02:17:23'}; await H.fillForm(p,c); await H.generate(p); const auto=(await save(p)).j.sunrise
+  const hms=x=>[x/3600|0,(x/60|0)%60,x%60].map(n=>String(n).padStart(2,'0')).join(':'); await H.fillForm(p,{...c,riseMode:'local',rise:hms(auto?.local??24900),priorRise:hms(auto?.reference??23880)}); await H.generate(p); const hand=(await save(p)).j.sunrise
+  check('typed-in sunrise gives the same iṣṭakāla as the automatic one across the 1986 change',auto&&Math.abs(auto.elapsed-hand.elapsed)<1,JSON.stringify({auto:auto?.elapsed,hand:hand?.elapsed})); await p.close() }
+ console.log((res.every(Boolean)?'PASS: ':'FAIL: ')+res.filter(Boolean).length+' of '+res.length); await b.close(); process.exit(res.every(Boolean)?0:1) })().catch(e=>{console.error(e);process.exit(1)})
