@@ -243,3 +243,11 @@ Approved by the owner on 29 December 2026: the licence and publication on the pr
 - Lok's decision before temples share the link: the optional reading of a chinā photo with Claude is hidden in the public app. The app may no longer connect to any other site (Content Security Policy). Values can still be typed by hand and compared.
 - `tools/photo_mode.py off|on` is the switch: app, Home sentence and both privacy pages. The offline file follows the app. Older suites are served with it on; `tests/launch/free.cjs` and `tests/ui/single.cjs` cover it as shipped, off.
 - The private site keeps photo reading: run `photo_mode.py on` when this version is carried over there.
+
+## 2026-12-29 · Indian villages in the birthplace search (2026.12.29-p22)
+
+- A friend of Lok's, born in Makailum, Karbi Anglong, Assam, could not find his village. The list had 94 places in Assam and about 4,900 in India.
+- New: about 551,000 Indian towns, villages and hamlets in 640 districts (`vendor/india/`, 21 files, 17 MB), from OpenStreetMap, the DataMeet village maps and India Post. One search downloads the index and one file, only when the main list has no match. Coverage is fullest where DataMeet has village maps, thinner in Assam (4,754), Uttar Pradesh, West Bengal and the north-east.
+- Names of districts and states are read in English and Nepali, old and new. A village not in the list brings up the towns of its district.
+- Mokoilum (census village 295695, also Makoilum, Makailum, मकैलुम) was in none of the sources and is set by hand at 25.63, 92.57, good to about 2 km.
+- The offline file does not carry this list, as with the worldwide one.

@@ -2,6 +2,7 @@
 import {L, lang} from './i18n.js';
 import {normalize, compact, soundKey, distance, isDevanagari} from './place-names.mjs';
 import {COUNTRIES, REGIONS, CITIES} from './foreign-names.mjs';
+import {findIndia} from './india-places.js';
 const gazetteerUrl = new URL('./vendor/birthplaces.json', import.meta.url);
 // Towns of 1,000+ people outside Nepal (GeoNames Cities 1000), fetched only when the main list has no match.
 const worldUrl = new URL('./vendor/birthplaces-world.json', import.meta.url);
@@ -189,7 +190,7 @@ function searchForeign(query, places, countries, indexes, {spelling = false} = {
     if (parts.length) for (const p of named(key)) if (fits(p, parts) && namesOf(p).includes(key)) add(p);
     if (out.length) return {places: out.slice(0, 30), named: parts.length > 0, country};
   }
-  if (!spelling) return {places: [], named: last.parts.length > 0, country};
+  if (!spelling) return {places: [], named: last.parts.length > 0, country, india: last.parts.some(p => p.some(t => t[0] === 'IN'))};
   for (const {name, parts} of ways) {
     const key = compact(name), native = isDevanagari(name), sound = soundKey(name), limit = key.length < 5 ? 0 : parts.length && key.length > 6 ? 2 : 1, ranked = [];
     for (const p of places) if (fits(p, parts)) {
@@ -201,7 +202,7 @@ function searchForeign(query, places, countries, indexes, {spelling = false} = {
     ranked.sort((a, b) => a[0] - b[0]).forEach(r => add(r[1]));
     if (out.length) return {places: out.slice(0, 12), named: parts.length > 0, country};
   }
-  return {places: [], named: last.parts.length > 0, country};
+  return {places: [], named: last.parts.length > 0, country, india: last.parts.some(p => p.some(t => t[0] === 'IN'))};
 }
 
 export async function findBirthplaces(query) {
@@ -229,6 +230,13 @@ export async function findBirthplaces(query) {
     foreign = searchForeign(query, places, countries, [placeIndex]);
     if (foreign.places.length) found = [...foreign.places, ...(foreign.named ? [] : found.filter(p => !foreign.places.some(q => q === p || sameCity(p, q))))];
   }
+  // India: its villages by state and district. A district of Nepal written exactly comes first.
+  const nepalNamed = np && (w => [w[0], w.at(-1), w.slice(-2).join(' ')].some(t => t && np.districtNames.some(d => d[1] === compact(t))))(words(query));
+  let india = null;
+  if (!found.length && (foreign.india || !foreign.country && !foreign.named)) {
+    india = await findIndia(query);
+    if (india?.signal && india.places.length && (india.sure || !nepalNamed)) ({places: found, approximate, nearest = false} = india);
+  }
   // A place in Nepal with its district, or named exactly, needs no worldwide list.
   if (!found.length && np && !foreign.country) {
     local = searchNepal(query, places, np);
@@ -246,7 +254,7 @@ export async function findBirthplaces(query) {
       if (!foreign.country && (!foreign.named || district && !foreign.places.length)) local ??= np ? searchNepal(query, places, np) : null; else local = null;
       if (local?.byDistrict) ({places: found, approximate, nearest = false} = local);
       // No district was given: similar names in Nepal first, then elsewhere.
-      else { found = [...(local?.places || []), ...foreign.places]; approximate = true; }
+      else { found = [...(india && !india.signal ? india.places : []), ...(local?.places || []), ...foreign.places]; approximate = true; }
     }
   }
   const list = found.map(place => {

@@ -28,7 +28,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.29-p21';
+const APP_VERSION = '2026.12.29-p22';
 // Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
 // against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
 const TESTED_FROM = 1900, TESTED_TO = 2080;
@@ -95,7 +95,7 @@ async function resolveBirthplace(record, isCurrent) {
   });
   birthplaceChoice.hidden = false;
   birthplaceMatches.focus();
-  if (matches.nearest) throw Error(L('यो गाउँ सूचीमा भेटिएन। माथिको सूचीबाट आफ्नो वा नजिकको पालिका छानेर फेरि कुण्डली बनाउनुहोस्।','This village is not in the list. Select its municipality, or the nearest one, in the list above and make the chart again.','यह गाँव सूची में नहीं मिला। ऊपर की सूची से अपनी या पास की पालिका चुनकर फिर कुंडली बनाएँ।'));
+  if (matches.nearest) throw Error(L('यो गाउँ सूचीमा भेटिएन। माथिको सूचीबाट आफ्नो वा नजिकको पालिका वा सहर छानेर फेरि कुण्डली बनाउनुहोस्।','This village is not in the list. Select its municipality, or the nearest town, in the list above and make the chart again.','यह गाँव सूची में नहीं मिला। ऊपर की सूची से अपनी या पास की पालिका या शहर चुनकर फिर कुंडली बनाएँ।'));
   if (matches.approximate) throw Error(L('मिल्दोजुल्दो ठाउँ भेटियो। माथिको सूचीबाट आफ्नो जन्मस्थान छानेर फेरि कुण्डली बनाउनुहोस्।','Similar places were found. Select your birthplace in the list above and make the chart again.','मिलते-जुलते स्थान मिले। ऊपर की सूची से अपना जन्मस्थान चुनकर फिर कुंडली बनाएँ।'));
   throw Error(L('यो नामका धेरै ठाउँ भेटिए। माथिको सूचीबाट जन्मस्थान छानेर फेरि कुण्डली बनाउनुहोस्।','Several places have this name. Select the birthplace in the list above and make the chart again.','इस नाम के कई स्थान मिले। ऊपर की सूची से जन्मस्थान चुनकर फिर कुंडली बनाएँ।'));
 }

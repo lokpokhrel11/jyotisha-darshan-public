@@ -42,6 +42,11 @@ bp = bp.replace("""  const response = await fetch(unitsUrl);
 assert 'nepalUnits' in bp and 'birthplaceData' in bp and 'fetch(' not in bp, 'birthplace.js changed shape; update build_single.py'
 open(os.path.join(T, 'birthplace.js'), 'w').write(bp)
 
+# the Indian village list (17 MB) is left out in the same way
+ind = open(os.path.join(T, 'india-places.js')).read()
+assert 'export async function findIndia(query)' in ind
+open(os.path.join(T, 'india-places.js'), 'w').write('// left out of the offline file\nexport async function findIndia() { return null; }\n')
+
 # 3. entry: run the app, then do what start.js does after a successful load
 open(os.path.join(T, 'entry.js'), 'w').write("""import './app.js';
 document.getElementById('calculationStatus').textContent = '';

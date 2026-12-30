@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import {pathToFileURL, fileURLToPath} from 'node:url';
 const app = fileURLToPath(new URL('../../../../kundali/assets/v2/', import.meta.url)), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'places-'));
 fs.writeFileSync(tmp + '/birthplace.mjs', fs.readFileSync(app + 'birthplace.js', 'utf8').replace("'./i18n.js'", "'./i18n.mjs'"));
-for (const f of ['place-names.mjs', 'foreign-names.mjs']) fs.copyFileSync(app + f, tmp + '/' + f);
+for (const f of ['place-names.mjs', 'foreign-names.mjs', 'india-places.js']) fs.copyFileSync(app + f, tmp + '/' + f);
 fs.writeFileSync(tmp + '/i18n.mjs', "export const lang='ne';export const L=a=>a;"); fs.symlinkSync(app + 'vendor', tmp + '/vendor');
 globalThis.fetch = async u => ({ok: true, json: async () => JSON.parse(fs.readFileSync(new URL(u)))});
 const {findBirthplaces} = await import(pathToFileURL(tmp + '/birthplace.mjs'));
@@ -32,4 +32,12 @@ for (const c of Object.keys(NAME)) {
 }
 const cases = {'New York': 'New York City, New York, United States', 'Vancouver, BC, Canada': 'Vancouver, British Columbia, Canada', 'Surrey, BC': 'Surrey, British Columbia, Canada', 'भ्यानकुभर, क्यानडा': 'Vancouver, British Columbia, Canada', 'Vancuver, Canada': 'Vancouver, British Columbia, Canada', 'Paris, Ontario': 'Paris, Ontario, Canada', 'London, UK': 'London, England, United Kingdom', 'Gorakhpur, UP': 'Gorakhpur, Uttar Pradesh, India', 'Dallas, TX': 'Dallas, Texas, United States', 'Calcutta': 'Kolkata, West Bengal, India', 'Itahari Sunsari': 'Itahari, Sunsari, Nepal', 'Itshari Sunsari': 'Itahari, Sunsari, Nepal', 'इटहरी, सुनसरी': 'Itahari, Sunsari, Nepal', 'Itahari-4, Sunsari': 'Itahari, Sunsari, Nepal', 'घोडागाउँ, रोल्पा': 'Ghodagaun, Rolpa, Nepal', 'Vancouver, Canada': 'Vancouver, British Columbia, Canada', 'Delhi': 'Delhi, India'};
 report('named cases', Object.keys(cases).length, (await Promise.all(Object.entries(cases).map(async ([q, w]) => (await findBirthplaces(q))[0]?.label === w ? '' : q))).filter(Boolean));
+// India: every state's villages, written with district and state; spellings heard from users; a village that is not listed.
+{ const dir = app + 'vendor/india/', ix = JSON.parse(fs.readFileSync(dir + 'index.json')), rows = ix.files.flatMap(f => JSON.parse(fs.readFileSync(dir + f + '.json')));
+  report('Indian places: ' + rows.length + ', all inside India', rows.length, rows.filter(r => !(r[1] > 6000 && r[1] < 37200 && r[2] > 68000 && r[2] < 97500 && ix.districts[r[3]])).map(r => r[0]));
+  const pick = rows.filter((_, i) => i % 1500 === 0); await every('Indian villages, name, district and state', pick.map(r => [r[0] + ', ' + ix.districts[r[3]][0] + ', ' + ix.states[ix.districts[r[3]][1]], r[1] / 1000, r[2] / 1000]), Math.ceil(pick.length / 50));
+  const first = async (q, w) => { const r = await findBirthplaces(q); return r[0]?.label === w && !r.nearest ? '' : q + ' => ' + r[0]?.label; }, M = 'Mokoilum, Karbi Anglong, Assam, India', named = {'Makailum': M, 'Makoilum, Karbi Anglong': M, 'Mokoilum, Assam': M, 'मकैलुम': M, 'मकैलुम, कार्विआङ्ग्लोङ्ग': M, 'मकैलुम, कार्बी आङलोङ, असम': M, 'Makailum, West Karbi Anglong, Assam, India': M,
+    'Kheroni, Assam': 'Kheroni, Karbi Anglong, Assam, India', 'Sukna, Darjeeling': 'Sukna, Darjiling, West Bengal, India', 'Namthang, Sikkim': 'Namthang, South Sikkim, Sikkim, India', 'Rampur, Ballia, UP': 'Rampur, Ballia, Uttar Pradesh, India', 'Itshari, Sunsari': 'Itahari, Sunsari, Nepal', 'Ghodagaun, Rolpa': 'Ghodagaun, Rolpa, Nepal', 'Paris, Ontario': 'Paris, Ontario, Canada'};
+  report('named in India, and Nepal unchanged', Object.keys(named).length, (await Promise.all(Object.entries(named).map(([q, w]) => first(q, w)))).filter(Boolean));
+  const none = await findBirthplaces('Nosuchplace, Karbi Anglong, Assam'); report('a village not listed offers the towns of its district', 1, none.nearest && none.some(r => r.label.startsWith('Diphu,')) && none.every(r => r.zone === 'Asia/Kolkata') ? [] : ['no']); }
 fs.rmSync(tmp, {recursive: true}); process.exit(failed ? 1 : 0);
