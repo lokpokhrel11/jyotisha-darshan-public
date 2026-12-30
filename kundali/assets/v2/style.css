@@ -307,6 +307,17 @@ html.pj-print #patrika{display:block}
 .pj-doc .pj-title{margin:4px 0 0;text-align:center;font-family:"Jaini Purva",Jaini,"Tiro Devanagari Sanskrit",serif;font-weight:400;font-size:76px;line-height:1.15;color:#7A1F1F}
 .pj-doc .pj-blessing{margin:0;text-align:center;font-family:"Tiro Devanagari Sanskrit",serif;font-size:22px}
 .pj-doc .pj-blessing.pj-big{font-size:30px}
+.pj-doc .pj-invocation2{margin:-10px 0 0;text-align:center;font-family:"Tiro Devanagari Sanskrit",serif;font-size:21px;word-spacing:4px;white-space:pre-wrap}
+.pj-doc .pj-prose{border:1px solid #B8862B;border-left:0;border-right:0;padding:12px 6px}
+.pj-doc .pj-prose p{margin:0 0 10px;font-family:"Tiro Devanagari Sanskrit",serif;font-size:21px;line-height:1.75;text-align:left}
+.pj-doc .pj-prose p:last-child{margin:0;text-align:center;color:#7A1F1F}
+.pj-doc .pj-meaning{margin:0;font-size:14.5px;line-height:1.65;color:#3C2A1C}
+.pj-doc .pj-tight .pj-body{gap:4px;top:64px}.pj-doc .pj-tight .pj-head h2{font-size:28px;line-height:1.1}.pj-doc .pj-tight .pj-prose{padding:6px}.pj-doc .pj-tight .pj-prose p{font-size:12.5px;line-height:1.45;margin-bottom:3px}.pj-doc .pj-tight .pj-meaning{font-size:12px;line-height:1.45}.pj-doc .pj-tight .pj-fields dt{font-size:11.5px;padding:3px 0 1px}.pj-doc .pj-tight .pj-fields dd{font-size:11.5px;padding:3px 4px 1px;line-height:1.3}
+.pj-doc .pj-two .pj-family{grid-template-columns:104px minmax(0,1fr) 104px minmax(0,1fr)}.pj-doc .pj-family dd,.pj-doc .pj-fields dd{overflow-wrap:anywhere}
+.pj-doc .pj-wish{margin:0;text-align:center;font-family:"Tiro Devanagari Sanskrit",serif;font-size:23px;color:#7A1F1F}
+.pj-doc .pj-dense .pj-body{gap:14px}
+.pj-doc .pj-dense .pj-fields dt{font-size:14px;padding:6px 0 3px}.pj-doc .pj-dense .pj-fields dd{font-size:14.5px;padding:6px 4px 3px;min-height:18px}
+.pj-doc .pj-dense .pj-prose p{font-size:18.5px;line-height:1.65;margin-bottom:7px}.pj-doc .pj-dense .pj-meaning{font-size:13px}
 .pj-doc .pj-divider{display:flex;align-items:center;justify-content:center;gap:12px}
 .pj-doc .pj-divider span{width:120px;border-top:2px solid #B8862B}
 .pj-doc .pj-divider i{width:10px;height:10px;background:#B5432B;transform:rotate(45deg)}
@@ -385,6 +396,18 @@ html.pj-print #patrika{display:block}
 .pj-names label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
 .pj-names .pj-note-small{grid-column:1/-1;margin:2px 0}
 .pj-names input{padding:8px 10px;border:1px solid var(--field);border-radius:6px;font-size:16px;background:var(--input);color:var(--ink);min-height:40px}
+.pj-names select{padding:8px 10px;border:1px solid var(--field);border-radius:6px;font-size:16px;background:var(--input);color:var(--ink);min-height:40px}
+.pj-gotra,.pj-more{grid-column:1/-1;border:1px solid var(--border);border-radius:8px;padding:6px 12px 8px;margin:0;min-width:0}
+.pj-names .pj-gotra-modes{display:flex;flex-wrap:wrap;gap:4px 18px}
+.pj-names .pj-gotra-modes label,.pj-names .pj-gotra-ok{flex-direction:row;align-items:center;gap:8px;min-height:44px;color:var(--ink)}
+.pj-names .pj-gotra-modes input,.pj-names .pj-gotra-ok input{min-height:0;width:20px;height:20px;flex:none;margin:0;accent-color:var(--accent)}
+.pj-names .pj-gotra-ok[hidden]{display:none}
+.pj-gotra-work input[name=gotra]{width:min(100%,340px);box-sizing:border-box}
+.pj-gotra-hits{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.pj-gotra-hits button{min-height:44px;padding:4px 14px;border:1px solid var(--border);border-radius:22px;background:var(--soft);color:var(--ink);font:inherit;cursor:pointer}
+.pj-gotra-say{margin:8px 0 0;line-height:1.6}.pj-warn{color:var(--error)}
+.pj-more summary{min-height:40px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.pj-more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px;padding-bottom:6px}
 .pj-doc .pj-asis{font-size:24px;line-height:1.75}
 .pj-doc .pj-tippani{height:150px;align-items:flex-start;justify-content:flex-start;padding:8px 12px}
 .pj-doc .pj-tippani-label{font-family:Jaini,"Tiro Devanagari Sanskrit",serif;font-size:18px;color:#7A1F1F}

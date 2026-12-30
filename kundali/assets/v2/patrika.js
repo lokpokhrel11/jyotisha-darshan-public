@@ -1,17 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// जन्मपत्रिका PDF: the chart already shown on screen, laid out as ten A4 sheets in the scroll design
+// जन्मपत्रिका PDF: the chart already shown on screen, laid out as eleven A4 sheets in the scroll design
 // (Gaṇeśa cover, Jaini headings, maroon and gold border). Built on demand and printed with the browser's
 // print dialog, or turned into a PDF file by pdf-file.js. Nothing is calculated here that the app does not
 // already show: every value comes from the last display() through getPatrika().
 import {CHECKOUT, PRIORITY, payFrom, payLink, refFor, refState, setPayFrom, useRef} from './checkout.js';
 import {nepalBank} from './nepal-qr.js';
 import {pdfFile} from './pdf-file.js';
+import {searchGotra, gotraPhrase, badText} from './gotras.js';
+import {narrative, purnimanta, ayanaOf, seasonOf, PERSON} from './patrika-sanskrit.js';
 import {L, lang, names} from './i18n.js';
 import {mahadashas, DASHA_ORDER, DASHA_YEARS, runningIndex, todayLocal} from './milan-calc.js';
 const GANESHA_URL = new URL('./patrika-ganesha.jpg', import.meta.url).href;
 const KALASH_URL = new URL('./patrika-kalash.png', import.meta.url).href;
 
-const SHEETS = 10;
+const SHEETS = 11;
 // Avakahaḍā data by nakṣatra (0 = Aśvinī … 26 = Revatī).
 const GANA = [0,1,2,1,0,1,0,0,2,2,1,1,0,2,0,2,0,2,2,1,1,0,2,2,1,1,0];          // 0 deva, 1 manuṣya, 2 rākṣasa
 const NADI = [0,1,2,2,1,0,0,1,2,2,1,0,0,1,2,2,1,0,0,1,2,2,1,0,0,1,2];          // 0 ādi, 1 madhya, 2 antya
@@ -82,8 +84,8 @@ export function initPatrika(E) {
     return box;
   }
 
-  // Sheets 7–9 carry long tables, so they use a tighter table style.
-  function page(n, inner, total = SHEETS, compact = total === SHEETS && n >= 7 && n <= 9) {
+  // Sheets 8–10 carry long tables, so they use a tighter table style.
+  function page(n, inner, total = SHEETS, compact = total === SHEETS && n >= 8 && n <= 10) {
     const p = el('section', 'pj-page' + (compact ? ' pj-compact' : ''));
     p.append(el('div', 'pj-band pj-left'), el('div', 'pj-band pj-right'), el('div', 'pj-rule pj-left'), el('div', 'pj-rule pj-right'));
     if (n === 1) p.append(el('div', 'pj-cap pj-top'), el('div', 'pj-caprule pj-top'));
@@ -103,6 +105,10 @@ export function initPatrika(E) {
     for (const r of rows) { const tr = tb.insertRow(); r.forEach((c, i) => { const cell = el(i === 0 ? 'th' : 'td', null, c); if (i === 0) cell.scope = 'row'; if (!head && widths) cell.style.width = widths[i] + '%'; tr.append(cell); }); }
     return t;
   }
+
+  // Four-column fact tables: the third column is a heading as well.
+  const rowHeads = t => { for (const tr of t.tBodies[0].rows) { const c = tr.cells[2], th = el('th', null, c.textContent); th.scope = 'row'; if (c.style.width) th.style.width = c.style.width; c.replaceWith(th); } return t; };
+  const hours = sec => { const m = Math.round(sec / 60); return nep(Math.floor(m / 60)) + L(' घण्टा ', ' h ', ' घंटे ') + nep(m % 60) + L(' मिनेट', ' min', ' मिनट'); };
 
   // Round vermilion seal: name around the ring, an eight-petal lotus in the centre.
   function seal() {
@@ -146,7 +152,9 @@ export function initPatrika(E) {
   // offered for another, not even for a birth with the same details. The chart's own name is offered once, when the
   // window first opens; after that an empty box means empty, and stays so.
   let extra = {}, extraFor = null, varshaExtra = {}, varshaFor = null, milanExtra = {}, milanFor = null;
-  const patrikaNames = d => { if (extraFor !== d.session) { extraFor = d.session; extra = {name: d.record.name || '', father: '', mother: '', gotra: ''}; } return extra; };
+  const patrikaNames = d => { if (extraFor !== d.session) { extraFor = d.session; extra = {name: d.record.name || '', father: '', mother: '', gotra: '', sex: '', gotraMode: '', gotraOk: false}; } return extra; };
+  // Gotra as it may be printed. Typed text counts only after the family has ticked that it is theirs.
+  const gotraOf = x => x.gotraMode === 'hide' ? {hide: true} : x.gotraMode === 'unknown' ? {text: 'अज्ञातम्'} : x.gotra && x.gotraOk && !badText(x.gotra) ? {text: x.gotra, known: x.gotra} : {text: ''};
   const varshaNames = v => { if (varshaFor !== v.session) { varshaFor = v.session; varshaExtra = {name: v.record.name || ''}; } return varshaExtra; };
   const milanNames = m => { if (milanFor !== m.session) { milanFor = m.session; milanExtra = {groom: m.groom.name || '', bride: m.bride.name || '', groomGotra: '', brideGotra: ''}; } return milanExtra; };
   window.addEventListener('chartinvalidated', () => { extra = {}; varshaExtra = {}; extraFor = varshaFor = null; });
@@ -160,6 +168,11 @@ export function initPatrika(E) {
     const showBs = dates.bs && (lang === 'ne' || record.calendar === 'bs');
     const birthplace = metadata?.birthplace || record.place || '';
     const root = el('div', 'pj-doc'); root.lang = lang === 'en' ? 'en' : lang;
+    const gotra = gotraOf(extra), ix = d.index, sunSign = Math.floor(position[1] / signSize), month = lunar ? purnimanta(lunar, ix.tithi) : null;
+    const H = (sa, en) => L(sa, en, sa);   // headings are Sanskrit in the Nepali and Hindi editions
+    const leapWord = k => k === 'adhika' ? L('अधिक ', 'Adhika ', 'अधिक ') : k === 'nija' ? L('निज (शुद्ध) ', 'Nija (true) ', 'निज (शुद्ध) ') : '';
+    const ayanaName = [L('उत्तरायण', 'Uttarāyaṇa', 'उत्तरायण'), L('दक्षिणायन', 'Dakṣiṇāyana', 'दक्षिणायन')][ayanaOf(sunSign)];
+    const seasonName = [L('वसन्त', 'Vasanta (spring)', 'वसंत'), L('ग्रीष्म', 'Grīṣma (summer)', 'ग्रीष्म'), L('वर्षा', 'Varṣā (rains)', 'वर्षा'), L('शरद्', 'Śarad (autumn)', 'शरद'), L('हेमन्त', 'Hemanta (early winter)', 'हेमंत'), L('शिशिर', 'Śiśira (late winter)', 'शिशिर')][seasonOf(sunSign)];
 
     // 1 · cover
     // Cover art: Raja Ravi Varma's Riddhi-Siddhi Ganapati (public domain) in a gold frame between two kalaśas (photograph, mirrored on the right).
@@ -172,35 +185,67 @@ export function initPatrika(E) {
     root.append(page(1, [
       art,
       el('p', 'pj-invocation', '॥ श्रीगणेशाय नमः ॥'),
+      el('p', 'pj-invocation2', '॥ श्रीसरस्वत्यै नमः ॥  ॥ श्रीगुरुभ्यो नमः ॥'),
       divider(),
       (() => { const v = el('p', 'pj-verse'); v.append('जननी जन्मसौख्यानां वर्धनी कुलसम्पदाम् ।', el('br'), 'पदवी पूर्वपुण्यानां लिख्यते जन्मपत्रिका ॥'); return v; })(),
       divider(),
-      el('h1', 'pj-title', L('जन्मपत्रिका', 'Janmapatrikā', 'जन्मपत्रिका')),
-      fields([[L('जातकको नाम', 'Name', 'जातक का नाम'), extra.name], [L('पिताको नाम', 'Father\'s name', 'पिता का नाम'), extra.father], [L('माताको नाम', 'Mother\'s name', 'माता का नाम'), extra.mother], [L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र'), extra.gotra]]),
+      el('h1', 'pj-title', L('॥ अथ जन्मपत्रिका ॥', 'Janmapatrikā', '॥ अथ जन्मपत्रिका ॥')),
+      fields([[L('जातकको नाम', 'Name', 'जातक का नाम'), extra.name], [L('पिताको नाम', 'Father\'s name', 'पिता का नाम'), extra.father], [L('माताको नाम', 'Mother\'s name', 'माता का नाम'), extra.mother], ...(gotra.hide ? [] : [[L('गोत्र', 'Gotra', 'गोत्र'), gotra.text]])]),
       el('p', 'pj-blessing', '॥ शुभमस्तु ॥')
     ]));
 
-    // 2 · birth record
+    // 2 · the birth statement in Sanskrit, its meaning, and the family
+    const sex = extra.sex || 'neutral';
+    const said = narrative({saka: lunar ? saka : null, sun: sunSign, month, tithi: ix.tithi, karana: ix.half, yoga: ix.yoga, weekday: rise ? ix.weekday : null,
+      star: nak, pada, lagna: asc, ishta: rise?.elapsed ?? null, bhayata: period?.elapsed ?? null, bhabhoga: period?.total ?? null}, {...extra, gotra: gotra.known});
+    const prose = el('div', 'pj-prose'); prose.lang = 'sa'; for (const t of said) prose.append(el('p', null, t.replace(/ (?=[।॥])/g, '\u00a0').replace(/([०-९])।(?=[०-९])/g, '$1\u2060।\u2060')));   // a daṇḍa never starts a line
+    const when = [lunar && L('चान्द्र वि.सं. ', 'lunar Vikram Saṃvat ', 'चांद्र वि.सं. ') + nep(saka + 135) + L(', शाके ', ', Śaka ', ', शक ') + nep(saka), ayanaName, seasonName + L(' ऋतु', '', ' ऋतु'),
+      month && leapWord(month.kind) + n.lunarMonths[month.month] + L(' महिना', ' month', ' मास'), d.tithiText + L(' तिथि', '', ' तिथि'), rise && d.weekday, mansion.name + L(' नक्षत्रको चरण ', ' nakṣatra, pāda ', ' नक्षत्र का चरण ') + nep(pada + 1),
+      d.yoga + L(' योग', ' yoga', ' योग'), d.karana + L(' करण', ' karaṇa', ' करण'), signs[asc] + L(' लग्न', ' lagna', ' लग्न'), gotra.known && gotra.known + L(' गोत्र', ' gotra', ' गोत्र')].filter(Boolean).join(', ');
+    const meaning = el('p', 'pj-meaning'); meaning.append(el('strong', null, L('अर्थ: ', 'Meaning: ', 'अर्थ: ')),
+      {male: L('यी अङ्गमा बालकको जन्म भयो: ', 'A boy was born under these: ', 'इन अंगों में बालक का जन्म हुआ: '), female: L('यी अङ्गमा बालिकाको जन्म भयो: ', 'A girl was born under these: ', 'इन अंगों में बालिका का जन्म हुआ: '), neutral: L('यी अङ्गमा जन्म भयो: ', 'The birth took place under these: ', 'इन अंगों में जन्म हुआ: ')}[sex]
+      + when + L('। जन्मसमयको ग्रहस्थितिअनुसार यो जन्मपत्रिका लेखिएको हो।', '. This janmapatrikā is written from the positions of the planets at birth.', '। जन्म समय की ग्रहस्थिति के अनुसार यह जन्मपत्रिका लिखी गई है।'));
+    // Each fact has its own line and only what the family gave is shown.
+    const family = [[L('नाम', 'Name', 'नाम'), extra.name], [L('बोलाउने नाम', 'Everyday name', 'पुकारने का नाम'), extra.usualName], [L('न्वारनको नाम', 'Name given at the naming ceremony', 'नामकरण का नाम'), extra.ritualName],
+      [L('गोत्र', 'Gotra', 'गोत्र'), gotra.hide ? '' : gotra.text], [L('प्रवर', 'Pravara', 'प्रवर'), extra.pravara], [L('वंश', 'Vaṃśa', 'वंश'), extra.vamsha], [L('थर', 'Surname', 'उपनाम'), extra.thar], [L('कुलदेवता', 'Kuladevatā', 'कुलदेवता'), extra.deity],
+      [L('पिता', 'Father', 'पिता'), extra.father], [L('माता', 'Mother', 'माता'), extra.mother], [L('पितामह (हजुरबुबा)', 'Father\'s father', 'पितामह (दादा)'), extra.grandfather], [L('पितामही (हजुरआमा)', 'Father\'s mother', 'पितामही (दादी)'), extra.grandmother], [L('प्रपितामह', 'Great-grandfather', 'प्रपितामह'), extra.greatGrandfather], [L('पुर्ख्यौली स्थान', 'Ancestral place', 'पैतृक स्थान'), extra.origin]].filter(x => x[1]);
+    const p2 = [heading(H('जन्मकालविवरणम्', 'The birth statement')), prose, meaning];
+    if (family.length) { const f = fields(family); f.classList.add('pj-family'); p2.push(heading(H('कुलपरिचयः', 'The family'), L('परिवारले दिएको विवरण', 'As given by the family', 'परिवार द्वारा दिया गया विवरण')), f); }
+    const sheet2 = page(2, p2); if (family.length > 8) sheet2.classList.add('pj-dense', 'pj-two'); if (family.reduce((t, x) => t + x[1].length, 0) > 380) sheet2.classList.add('pj-tight'); root.append(sheet2);
+
+    // 3 · almanac at birth
     const rows2 = [];
     if (showBs) rows2.push([L('विक्रम संवत् (सौर)', 'Vikram Saṃvat (solar, BS)', 'विक्रम संवत् (सौर)'), nep(dates.bs)]);
     rows2.push([L('ईस्वी संवत्', 'Gregorian date', 'ईस्वी सन्'), nep(dates.ad)]);
     if (lunar) rows2.push([L('शाके · चान्द्र वि.सं.', 'Śaka · Vikram Saṃvat (lunar)', 'शक · विक्रम संवत्'), nep(saka) + ' · ' + nep(saka + 135)],
-      [L('चान्द्र मास (अमान्त)', 'Lunar month (amānta)', 'चांद्र मास (अमांत)'), (lunar.adhika ? L('अधिक ', 'Adhika ', 'अधिक ') : '') + n.lunarMonths[lunar.month]]);
-    rows2.push([L('तिथि', 'Tithi', 'तिथि'), d.tithiText], [L('वार', 'Weekday', 'वार'), d.weekday],
+      [L('चान्द्र मास (पूर्णिमान्त)', 'Lunar month (pūrṇimānta)', 'चांद्र मास (पूर्णिमांत)'), leapWord(month.kind) + n.lunarMonths[month.month] + L(' · अमान्तमा ', ' · amānta ', ' · अमांत में ') + leapWord(lunar.adhika ? 'adhika' : lunar.nija ? 'nija' : '') + n.lunarMonths[lunar.month]]);
+    if (lunar?.kshaya) rows2.push([L('क्षयमास', 'Omitted month', 'क्षय मास'), n.lunarMonths[(lunar.month + 1) % 12]]);
+    if (extra.samvatsara) rows2.push([L('संवत्सर (पात्रोअनुसार)', 'Saṃvatsara (from the almanac)', 'संवत्सर (पंचांग अनुसार)'), extra.samvatsara]);
+    rows2.push([L('अयन · ऋतु', 'Ayana · season', 'अयन · ऋतु'), ayanaName + ' · ' + seasonName]);
+    rows2.push([L('तिथि', 'Tithi', 'तिथि'), d.tithiText], [rise ? L('वार (सूर्योदयअनुसार)', 'Weekday (from sunrise)', 'वार (सूर्योदय अनुसार)') : L('वार (मध्यरातअनुसार)', 'Weekday (from midnight)', 'वार (मध्यरात्रि अनुसार)'), d.weekday + (rise?.previous ? L(' · सूर्योदयअघिको जन्म', ' · born before sunrise', ' · सूर्योदय से पहले जन्म') : '')],
       [L('नक्षत्र · पाउ', 'Nakṣatra · pāda', 'नक्षत्र · चरण'), mansion.name + ' · ' + nep(pada + 1)],
       [L('नामाक्षर', 'Name syllable', 'नामाक्षर'), mansion.syll[pada]],
       [L('योग', 'Yoga', 'योग'), d.yoga], [L('करण', 'Karaṇa', 'करण'), d.karana]);
-    if (rise) rows2.push([L('सूर्योदय', 'Sunrise', 'सूर्योदय'), formatClock(rise.local)], [L('इष्टकाल', 'Iṣṭakāla', 'इष्टकाल'), duration(rise.elapsed)]);
+    if (rise?.previous) rows2.push([L('जन्म मितिको सूर्योदय', 'Sunrise on the birth date', 'जन्म तिथि का सूर्योदय'), formatClock(rise.local) + L(' (जन्मपछि)', ' (after the birth)', ' (जन्म के बाद)')]);
     rows2.push([L('जन्म समय (स्थानीय)', 'Birth time (local)', 'जन्म समय (स्थानीय)'), nep(record.time) + (metadata ? ' · UTC ' + metadata.offset : '')]);
     if (birthplace) rows2.push([L('जन्म स्थान', 'Birthplace', 'जन्म स्थान'), birthplace]);
     if (record.lat !== undefined && record.lat !== '') rows2.push([L('अक्षांश · देशान्तर', 'Latitude · longitude', 'अक्षांश · देशांतर'), nep(record.lat) + '° · ' + nep(record.lon) + '°']);
     if (metadata) rows2.push([L('समय क्षेत्र', 'Time zone', 'समय क्षेत्र'), metadata.timezone]);
     if (record.mode === 'auto') rows2.push([L('अयनांश', 'Ayanāṃśa', 'अयनांश'), ayanNames[record.ayan]]);
     rows2.push([L('लग्न', 'Lagna', 'लग्न'), d.signPos]);
-    root.append(page(2, [heading(L('जन्म विवरण', 'Birth record', 'जन्म विवरण'), L('जन्म समयको पञ्चाङ्ग र स्थान', 'Almanac and place at the moment of birth', 'जन्म समय का पंचांग और स्थान')), fields(rows2)]));
+// Traditional time measures, all from the sunrise the iṣṭakāla counts from.
+    const spanRows = [];
+    if (rise) {
+      spanRows.push([L('सूर्योदय', 'Sunrise', 'सूर्योदय'), formatClock(Math.round(rise.reference ?? rise.local)) + (rise.previous ? L(' (अघिल्लो दिन)', ' (previous day)', ' (पिछला दिन)') : ''), L('सूर्यास्त', 'Sunset', 'सूर्यास्त'), rise.set !== undefined ? formatClock(rise.set) : '—']);
+      if (rise.dayLength) spanRows.push([L('दिनमान', 'Dinamāna', 'दिनमान'), duration(rise.dayLength), L('रात्रिमान', 'Rātrimāna', 'रात्रिमान'), duration(rise.nightLength)]);
+    }
+    if (period) spanRows.push([L('भयात', 'Bhayāta', 'भयात'), duration(period.elapsed), L('भभोग', 'Bhabhoga', 'भभोग'), duration(period.total)]);
+    if (rise) spanRows.push([L('इष्टकाल', 'Iṣṭakāla', 'इष्टकाल'), duration(rise.elapsed), L('घडीमा', 'In hours', 'घंटे में'), hours(rise.elapsed)]);
+    const p3a = [heading(H('जन्मकालीनपञ्चाङ्गम्', 'Almanac at birth'), L('जन्म समयको पञ्चाङ्ग र स्थान', 'Almanac and place at the moment of birth', 'जन्म समय का पंचांग और स्थान')), fields(rows2)];
+    if (spanRows.length) p3a.push(heading(H('इष्टकालविवरणम्', 'Traditional time measures'), L('१ घडी = २४ मिनेट, ६० पला = १ घडी, ६० विपला = १ पला', '1 ghaṭī = 24 minutes; 60 pala = 1 ghaṭī; 60 vipala = 1 pala', '1 घड़ी = 24 मिनट, 60 पल = 1 घड़ी, 60 विपल = 1 पल')), rowHeads(table(null, spanRows, [16, 34, 16, 34])));
+    const sheet3 = page(3, p3a); sheet3.classList.add('pj-dense'); root.append(sheet3);
 
-    // 3 · avakahaḍā and planets
-    const first = periods?.dashaRows?.[0];
+    // 4 · avakahaḍā and planets
     const av = [
       [L('वर्ण', 'Varṇa', 'वर्ण'), varnaName(VARNA[moonSign]), L('वश्य', 'Vaśya', 'वश्य'), vashya(moonSign, moonDeg)],
       [L('योनि', 'Yoni', 'योनि'), yoniName(YONI[nak]), L('गण', 'Gaṇa', 'गण'), ganaName(GANA[nak])],
@@ -208,48 +253,52 @@ export function initPatrika(E) {
       [L('नक्षत्र स्वामी', 'Nakṣatra lord', 'नक्षत्र स्वामी'), planets[dashaOrder[nak % 9]], L('नामाक्षर', 'Name syllable', 'नामाक्षर'), mansion.syll[pada]],
       [L('जन्म राशि', 'Moon sign', 'जन्म राशि'), signs[moonSign], L('जन्म नक्षत्र', 'Birth nakṣatra', 'जन्म नक्षत्र'), mansion.name]
     ];
-    if (period) av.push([L('भयात', 'Bhayāta', 'भयात'), duration(period.elapsed), L('भभोग', 'Bhabhoga', 'भभोग'), duration(period.total)]);
-    const avt = table(null, av, [22, 28, 22, 28]);
-    for (const tr of avt.tBodies[0].rows) { const c = tr.cells[2]; const th = el('th', null, c.textContent); th.scope = 'row'; c.replaceWith(th); }
+    const avt = rowHeads(table(null, av, [22, 28, 22, 28]));
     const retro = p => p.index >= 2 && p.index <= 6 && metadata?.speeds?.[p.index] < 0;
-    const graha = [[L('लग्न', 'Lagna', 'लग्न'), signs[asc], inSign(position[0]), nakshatras[Math.floor(position[0] / padaSize / 4)].name, nep(Math.floor(position[0] / padaSize) % 4 + 1)],
-      ...all.map(p => [planets[p.index] + (retro(p) ? L(' (वक्री)', ' (R)', ' (वक्री)') : ''), signs[p.sign], inSign(p.value), nakshatras[Math.floor(p.step / 4)].name, nep(p.step % 4 + 1)])];
-    const p3 = [heading(L('अवकहडा चक्र', 'Avakahaḍā', 'अवकहड़ा चक्र')), avt,
-      heading(L('ग्रह स्पष्ट', 'Planetary positions', 'ग्रह स्पष्ट'), L('निरयण, जन्म क्षणको', 'Sidereal, at the moment of birth', 'निरयण, जन्म क्षण का')),
-      table([L('ग्रह', 'Planet', 'ग्रह'), L('राशि', 'Sign', 'राशि'), L('अंश कला विकला', 'Degree', 'अंश कला विकला'), L('नक्षत्र', 'Nakṣatra', 'नक्षत्र'), L('पाउ', 'Pāda', 'चरण')], graha, [22, 18, 22, 26, 12])];
-    if (first) p3.push(fields([[L('जन्म समयको दशा शेष', 'Daśā balance at birth', 'जन्म समय का दशा शेष'), first.name + ' · ' + first.span]]));
-    root.append(page(3, p3));
+    // Daily motion in kalā and vikalā; the lagna has none, and Ketu moves with Rāhu.
+    const gati = i => { const v = metadata?.speeds?.[i === 8 ? 7 : i]; if (v === undefined || v === null) return '—'; const t = Math.round(Math.abs(v) * 3600); return nep(Math.floor(t / 60)) + '′' + nep(String(t % 60).padStart(2, '0')) + '″'; };
+    const starCells = step => { const k = Math.floor(step / 4); return [nakshatras[k].name, nep(step % 4 + 1), planets[dashaOrder[k % 9]]]; };
+    const graha = [[L('लग्न', 'Lagna', 'लग्न'), signs[asc], inSign(position[0]), ...starCells(Math.floor(position[0] / padaSize)), '—'],
+      ...all.map(p => [planets[p.index] + (retro(p) ? L(' (वक्री)', ' (R)', ' (वक्री)') : ''), signs[p.sign], inSign(p.value), ...starCells(p.step), gati(p.index)])];
+    const p3 = [heading(H('अवकहडाचक्रम्', 'Avakahaḍā')), avt,
+      heading(H('जन्मकालीनग्रहस्पष्टम्', 'Planetary positions'), L('निरयण, जन्म क्षणको', 'Sidereal, at the moment of birth', 'निरयण, जन्म क्षण का')),
+      table([L('ग्रह', 'Planet', 'ग्रह'), L('राशि', 'Sign', 'राशि'), L('अंश कला विकला', 'Degree', 'अंश कला विकला'), L('नक्षत्र', 'Nakṣatra', 'नक्षत्र'), L('पाउ', 'Pāda', 'चरण'), L('न. स्वामी', 'Star lord', 'न. स्वामी'), L('दैनिक गति', 'Daily motion', 'दैनिक गति')], graha, [18, 13, 17, 19, 7, 13, 13])];
+    p3.push(el('p', 'pj-note', L('गति कला (′) र विकला (″) मा, एक दिनको। राशि, नक्षत्र र पाउ पूरा शुद्धताबाट निकालिएका छन्; अंश नजिकको विकलामा देखाइएको छ।', 'Motion is in minutes and seconds of arc per day. Sign, nakṣatra and pāda come from full precision; degrees are shown to the nearest second.', 'गति कला (′) और विकला (″) में, एक दिन की। राशि, नक्षत्र और चरण पूरी शुद्धता से निकाले गए हैं; अंश निकटतम विकला में दिखाए गए हैं।')));
+    const balance = [[L('विंशोत्तरी', 'Viṃśottarī', 'विंशोत्तरी'), periods?.dashaRows], [L('त्रिभागी', 'Tribhāgī', 'त्रिभागी'), periods?.triRows], [L('योगिनी', 'Yoginī', 'योगिनी'), periods?.yoginiRows]].filter(x => x[1]?.balance).map(([k, x]) => [k, x.balance.name, x.balance.full, x.balance.bhukta, x.balance.bhogya]);
+    if (balance.length) p3.push(heading(H('जन्मकालीनदशाशेषः', 'Daśā balance at birth'), L('भुक्त = जन्मअघि बितेको, भोग्य = जन्मपछि बाँकी', 'Bhukta passed before birth; bhogya remained at birth', 'भुक्त = जन्म से पहले बीता, भोग्य = जन्म के बाद शेष')),
+      table([L('दशा', 'System', 'दशा'), L('स्वामी', 'Lord', 'स्वामी'), L('पूर्ण अवधि', 'Full period', 'पूर्ण अवधि'), L('भुक्त', 'Bhukta', 'भुक्त'), L('भोग्य', 'Bhogya', 'भोग्य')], balance, [14, 20, 22, 22, 22]));
+    root.append(page(4, p3, SHEETS, true));
 
-    // 4–6 · charts
+    // 5–7 · charts
     const wide = (...c) => { const w = el('div', 'pj-row'); w.append(...c); return w; };
-    root.append(page(4, [heading(L('जन्म कुण्डली', 'Birth chart', 'जन्म कुंडली'), L('राशि चक्र (D1)', 'Rāśi (D1)', 'राशि चक्र (D1)')),
+    root.append(page(5, [heading(H('लग्नकुण्डली चन्द्रकुण्डली च', 'Birth chart'), L('राशि चक्र (D1)', 'Rāśi (D1)', 'राशि चक्र (D1)')),
       wide(chart(470, L('लग्न कुण्डली', 'Lagna chart', 'लग्न कुंडली'), asc, bodies(1))),
       wide(chart(290, L('चन्द्र कुण्डली', 'Moon chart', 'चंद्र कुंडली'), moonSign, bodies(1)))]));
-    root.append(page(5, [heading(L('नवांश कुण्डली', 'Navāṃśa', 'नवांश कुंडली'), 'D9'),
+    root.append(page(6, [heading(H('नवांशकुण्डली', 'Navāṃśa'), 'D9'),
       wide(chart(470, L('नवांश (D9)', 'Navāṃśa (D9)', 'नवांश (D9)'), ascOf(9), bodies(9))),
       wide(chart(290, L('होरा (D2)', 'Horā (D2)', 'होरा (D2)'), ascOf(2), bodies(2)), chart(290, L('द्रेष्काण (D3)', 'Drekkāṇa (D3)', 'द्रेष्काण (D3)'), ascOf(3), bodies(3)))]));
     const grid = el('div', 'pj-grid');
     grid.append(chart(290, L('सप्तांश (D7)', 'Saptāṃśa (D7)', 'सप्तांश (D7)'), ascOf(7), bodies(7)), chart(290, L('दशांश (D10)', 'Daśāṃśa (D10)', 'दशांश (D10)'), ascOf(10), bodies(10)),
       chart(290, L('द्वादशांश (D12)', 'Dvādaśāṃśa (D12)', 'द्वादशांश (D12)'), ascOf(12), bodies(12)), chart(290, L('त्रिंशांश (D30)', 'Triṃśāṃśa (D30)', 'त्रिंशांश (D30)'), ascOf(30), bodies(30)));
-    root.append(page(6, [heading(L('षड्वर्ग र अन्य वर्ग', 'Divisional charts', 'षड्वर्ग और अन्य वर्ग')), grid,
+    root.append(page(7, [heading(H('वर्गकुण्डल्यः', 'Divisional charts')), grid,
       el('p', 'pj-note', L('वर्ग कुण्डली पराशर विधिअनुसार: होरामा सूर्य र चन्द्रको होरा, त्रिंशांशमा विषम र सम राशिका पाँच असमान भाग।', 'Divisional charts by the Parāśara method: horā of the Sun and Moon; triṃśāṃśa in five unequal parts for odd and even signs.', 'वर्ग कुंडली पराशर विधि से: होरा में सूर्य और चंद्र की होरा, त्रिंशांश में विषम और सम राशि के पाँच असमान भाग।'))]));
 
-    // 7 · daśā
+    // 8 · daśā
     const dashaRows = list => (list || []).map((r, i) => [r.name, r.span, r.startText, r.endText].map((c, j) => j === 0 && i === 0 ? c + L(' (भोग्य)', ' (balance)', ' (भोग्य)') : c));
     const dh = first => [first, L('अवधि', 'Length', 'अवधि'), L('आरम्भ', 'From', 'आरंभ'), L('समाप्ति', 'To', 'समाप्ति')];
-    root.append(page(7, [heading(L('विंशोत्तरी दशा', 'Viṃśottarī daśā', 'विंशोत्तरी दशा'), L('जन्म नक्षत्रको स्वामीबाट क्रमशः', 'In order from the lord of the birth nakṣatra', 'जन्म नक्षत्र के स्वामी से क्रमशः')),
+    root.append(page(8, [heading(H('विंशोत्तरीमहादशाचक्रम्', 'Viṃśottarī daśā'), L('जन्म नक्षत्रको स्वामीबाट क्रमशः', 'In order from the lord of the birth nakṣatra', 'जन्म नक्षत्र के स्वामी से क्रमशः')),
       table(dh(L('महादशा', 'Mahādaśā', 'महादशा')), dashaRows(periods?.dashaRows), [18, 22, 30, 30]),
-      heading(L('योगिनी दशा', 'Yoginī daśā', 'योगिनी दशा')),
+      heading(H('योगिनीदशाचक्रम्', 'Yoginī daśā')),
       table(dh(L('योगिनी', 'Yoginī', 'योगिनी')), dashaRows(periods?.yoginiRows), [18, 22, 30, 30])]));
 
-    // 8 · Tribhāgī daśā and the twelve houses
+    // 9 · Tribhāgī daśā and the twelve houses
     const bhava = (houses || []).map((h, i) => [nep(i + 1), signs[h.sign], planets[h.lord], nep(all[h.lord]?.house ?? ''), h.planets.map(q => planets[q.index]).join(', ') || '—']);
-    root.append(page(8, [heading(L('त्रिभागी दशा', 'Tribhāgī daśā', 'त्रिभागी दशा'), L('विंशोत्तरीको दुई तिहाइ अवधि, ८० वर्षको चक्र', 'Two thirds of each Viṃśottarī period, an 80-year cycle', 'विंशोत्तरी की दो तिहाई अवधि, 80 वर्ष का चक्र')),
+    root.append(page(9, [heading(H('त्रिभागीदशाचक्रम्', 'Tribhāgī daśā'), L('विंशोत्तरीको दुई तिहाइ अवधि, ८० वर्षको चक्र', 'Two thirds of each Viṃśottarī period, an 80-year cycle', 'विंशोत्तरी की दो तिहाई अवधि, 80 वर्ष का चक्र')),
       table(dh(L('दशा', 'Daśā', 'दशा')), dashaRows(periods?.triRows), [18, 22, 30, 30]),
-      heading(L('द्वादश भाव र भावेश', 'The twelve houses and their lords', 'द्वादश भाव और भावेश'), L('लग्न राशिलाई पहिलो भाव मानेर', 'Whole-sign houses from the lagna', 'लग्न राशि को पहला भाव मानकर')),
+      heading(H('द्वादशभावा भावेशाश्च', 'The twelve houses and their lords'), L('लग्न राशिलाई पहिलो भाव मानेर', 'Whole-sign houses from the lagna', 'लग्न राशि को पहला भाव मानकर')),
       table([L('भाव', 'House', 'भाव'), L('राशि', 'Sign', 'राशि'), L('भावेश', 'Lord', 'भावेश'), L('भावेश बसेको भाव', 'Lord in house', 'भावेश स्थित भाव'), L('ग्रह', 'Planets', 'ग्रह')], bhava, [10, 18, 18, 20, 34])]));
 
-    // 9 · KP: Placidus cusps and sub-lords (only when the chart was calculated, not entered by hand)
+    // 10 · KP: Placidus cusps and sub-lords (only when the chart was calculated, not entered by hand)
     const kp = metadata?.kp, kpRows = [];
     const kpLine = (label, deg) => [label, dmsText(deg), ...kpChain(deg).map(i => planets[i])];
     const kpHead = [L('बिन्दु', 'Point', 'बिंदु'), L('स्पष्ट', 'Longitude', 'स्पष्ट'), L('राशि स्वामी', 'Sign lord', 'राशि स्वामी'), L('नक्षत्र स्वामी', 'Star lord', 'नक्षत्र स्वामी'), L('उप', 'Sub', 'उप'), L('उप-उप', 'Sub-sub', 'उप-उप')], kpW = [14, 26, 15, 15, 15, 15];
@@ -259,17 +308,19 @@ export function initPatrika(E) {
       p9.push(el('h3', 'pj-sub', L('ग्रह', 'Planets', 'ग्रह')), table(kpHead, kp.planets.map((deg, i) => kpLine(planets[i], deg)), kpW));
       p9.push(el('p', 'pj-note', L('कृष्णमूर्ति अयनांशमा। नक्षत्र, उप र उप-उप स्वामी विंशोत्तरी अनुपातमा।', 'In the Krishnamurti ayanāṃśa. Star, sub and sub-sub lords follow Viṃśottarī proportions.', 'कृष्णमूर्ति अयनांश में। नक्षत्र, उप और उप-उप स्वामी विंशोत्तरी अनुपात में।') + (kp.cusps ? '' : L(' यस अक्षांशमा प्लेसिडस भावारम्भ परिभाषित हुँदैनन्।', ' Placidus cusps are not defined at this latitude.', ' इस अक्षांश पर प्लेसिडस भाव संधि परिभाषित नहीं होतीं।'))));
     } else p9.push(el('p', 'pj-note', L('KP गणना जन्म मिति, समय र स्थानबाट स्वचालित गणना गर्दा मात्र बन्छ। यो कुण्डलीका ग्रहस्पष्ट हातले राखिएका छन्।', 'KP needs the automatic calculation from birth date, time and place; this chart\'s longitudes were entered by hand.', 'KP गणना जन्म तिथि, समय और स्थान से स्वचालित गणना करने पर ही बनती है। इस कुंडली के भोगांश हाथ से डाले गए हैं।')));
-    root.append(page(9, p9));
+    root.append(page(10, p9));
 
-    // 10 · closing
+    // 11 · closing
     const calc = record.mode === 'auto'
       ? 'Moshier / Swiss Ephemeris · ' + ayanNames[record.ayan] + ' · ' + (record.node === 'mean' ? L('मध्यम राहु', 'mean Rāhu', 'मध्यम राहु') : L('स्पष्ट राहु', 'true Rāhu', 'स्पष्ट राहु'))
       : L('प्रविष्ट ग्रहस्पष्ट', 'Longitudes as entered', 'प्रविष्ट भोगांश');
     const foot = el('div', 'pj-foot'); foot.append(seal(), signature());
-    root.append(page(10, [heading(L('आशीर्वचन', 'Blessing', 'आशीर्वचन')),
-      (() => { const v = el('p', 'pj-verse pj-asis'); v.append('आदित्याद्या ग्रहाः सर्वे सनक्षत्राः सराशयः ।', el('br'), 'दीर्घमायुः प्रयच्छन्तु यस्यैषा जन्मपत्रिका ॥'); return v; })(),
+    // The verse says यस्य, "whose", of a man. A girl's reads यस्याः सा, in the same metre; without a stated sex the verse is left out.
+    const lastVerse = sex === 'neutral' ? [] : [(() => { const v = el('p', 'pj-verse pj-asis'); v.append('आदित्याद्या ग्रहाः सर्वे सनक्षत्राः सराशयः ।', el('br'), 'दीर्घमायुः प्रयच्छन्तु ' + (sex === 'female' ? 'यस्याः सा' : 'यस्यैषा') + ' जन्मपत्रिका ॥'); return v; })()];
+    root.append(page(11, [heading(H('आशीर्वचनम्', 'Blessing')), ...lastVerse,
+      el('p', 'pj-wish', PERSON[sex].wish + ' सर्वमङ्गलानि भवन्तु ॥'),
       (() => { const t = el('div', 'pj-space pj-tippani'); t.append(el('span', 'pj-tippani-label', L('टिप्पणी', 'Notes', 'टिप्पणी'))); return t; })(),
-      el('p', 'pj-blessing pj-big', '॥ शुभं भूयात् ॥ कल्याणमस्तु ॥'),
+      el('p', 'pj-blessing pj-big', '॥ शुभं भूयात् ॥ इति जन्मपत्रिका समाप्ता ॥'),
       divider(),
       fields([[L('तयार गरिएको मिति', 'Prepared on', 'तैयार करने की तिथि'), nep(todayLocal())], [L('गणना आधार', 'Calculation', 'गणना आधार'), calc]]),
       foot,
@@ -890,17 +941,60 @@ export function initPatrika(E) {
     });
     return wrap;
   }
+  // Family details for the janmapatrikā: the child's sex for the Sanskrit grammar, the gotra, and optional lines.
+  // changed() redraws the sample and drops a file already made.
+  function familyForm(store, changed) {
+    const out = [], option = (v, t) => { const o = el('option', null, t); o.value = v; return o; };
+    const sexLab = el('label'), sexSel = el('select'); sexSel.name = 'sex';
+    sexSel.append(option('', L('नखुलाउने', 'Not stated', 'नहीं बताना')), option('male', L('पुरुष', 'Male', 'पुरुष')), option('female', L('महिला', 'Female', 'महिला')));
+    sexSel.value = store.sex; sexSel.onchange = () => { store.sex = sexSel.value; showGotra(); changed(); };
+    sexLab.append(L('लिङ्ग (संस्कृत वाक्यका लागि)', 'Sex (for the Sanskrit wording)', 'लिंग (संस्कृत वाक्य के लिए)'), sexSel);
+
+    const box = el('fieldset', 'pj-gotra'); box.append(el('legend', null, L('गोत्र', 'Gotra', 'गोत्र')));
+    const modes = el('div', 'pj-gotra-modes'), group = 'pjGotra' + Math.random().toString(36).slice(2);
+    for (const [v, t] of [['known', L('गोत्र थाहा छ', 'We know it', 'गोत्र पता है')], ['unknown', L('थाहा छैन (अज्ञातम् लेख्ने)', 'Not known (print अज्ञातम्)', 'पता नहीं (अज्ञातम् लिखें)')], ['hide', L('पत्रिकामा नदेखाउने', 'Leave it out', 'पत्रिका में न दिखाएँ')]]) {
+      const lab = el('label'), radio = el('input'); radio.type = 'radio'; radio.name = group; radio.value = v; radio.checked = store.gotraMode === v;
+      radio.onchange = () => { store.gotraMode = v; showGotra(); changed(); }; lab.append(radio, t); modes.append(lab);
+    }
+    const work = el('div', 'pj-gotra-work'), inp = el('input'); inp.name = 'gotra'; inp.value = store.gotra; inp.maxLength = 60; inp.autocomplete = 'off'; inp.placeholder = L('जस्तै: काश्यप', 'e.g. काश्यप or Kashyap', 'जैसे: काश्यप'); inp.setAttribute('aria-label', L('गोत्रको नाम', 'Gotra name', 'गोत्र का नाम'));
+    const hits = el('div', 'pj-gotra-hits'), say = el('p', 'pj-gotra-say'), sure = el('label', 'pj-gotra-ok'), tick = el('input'); tick.type = 'checkbox'; tick.name = 'gotraOk'; say.setAttribute('role', 'status');
+    sure.append(tick, L('यो हाम्रो परिवारले भनेको गोत्र हो। हिज्जे ठीक छ।', 'This is the gotra our family has told us, spelled correctly.', 'यह हमारे परिवार का बताया हुआ गोत्र है। वर्तनी ठीक है।'));
+    tick.onchange = () => { store.gotraOk = tick.checked; showGotra(); changed(); };
+    // Any edit takes the confirmation back: a new spelling has to be confirmed again.
+    const setName = v => { store.gotra = v.normalize('NFC').trim(); store.gotraOk = false; if (store.gotra) store.gotraMode = 'known'; for (const x of modes.querySelectorAll('input')) x.checked = x.value === store.gotraMode; showGotra(); changed(); };
+    inp.addEventListener('input', () => setName(inp.value));
+    work.append(inp, hits, say, sure);
+    function showGotra() {
+      work.hidden = store.gotraMode === 'unknown' || store.gotraMode === 'hide'; tick.checked = !!store.gotraOk; hits.replaceChildren();
+      const bad = badText(store.gotra), g = store.gotra;
+      sure.hidden = !g || bad; say.classList.toggle('pj-warn', bad);
+      if (!g) { say.textContent = ''; return; }
+      if (bad) { say.textContent = L('« » जस्ता चिह्न हटाउनुहोस्।', 'Please remove quotation marks such as « ».', '« » जैसे चिह्न हटाएँ।'); return; }
+      if (!store.gotraOk) for (const x of searchGotra(g)) if (x.name !== g) { const pick = el('button', null, x.name); pick.type = 'button'; pick.onclick = () => { inp.value = x.name; setName(x.name); inp.focus(); }; hits.append(pick); }
+      say.replaceChildren((hits.children.length ? L('सूचीका मिल्दा हिज्जे माथि छन्; आफ्नै हिज्जे पनि राख्न मिल्छ। ', 'Similar spellings from the list are above; you can also keep your own. ', 'सूची की मिलती वर्तनी ऊपर है; अपनी वर्तनी भी रख सकते हैं। ') : '') + L('पत्रिकामा यसरी लेखिन्छ: ', 'It will be written: ', 'पत्रिका में ऐसे लिखा जाएगा: '), el('strong', null, gotraPhrase(g) + ' ' + PERSON[store.sex || 'neutral'].birth));
+      if (!store.gotraOk) say.append(el('span', 'pj-warn', L(' पुष्टि नगरेसम्म PDF मा आउँदैन।', ' It is not in the PDF until you confirm it.', ' पुष्टि होने तक PDF में नहीं आएगा।')));
+    }
+    box.append(modes, work, el('p', 'pj-note-small', L('परिवारमा प्रचलित गोत्र जस्ताको तस्तै लेख्नुहोस्। थरका आधारमा गोत्र निर्धारण गरिँदैन। केही नछाने आवरणमा हातले लेख्ने रेखा रहन्छ।', 'Write the gotra as your family says it. It is never worked out from a surname. If you choose nothing, the cover keeps a blank line for writing by hand.', 'परिवार में प्रचलित गोत्र ज्यों का त्यों लिखें। उपनाम से गोत्र तय नहीं किया जाता। कुछ न चुनें तो आवरण पर हाथ से लिखने की रेखा रहेगी।')));
+    const rest = el('details', 'pj-more'); rest.append(el('summary', null, L('थप पारिवारिक विवरण (ऐच्छिक)', 'More family details (optional)', 'और पारिवारिक विवरण (वैकल्पिक)')));
+    const grid = el('div', 'pj-more-grid');
+    for (const [k, t] of [['usualName', L('बोलाउने नाम', 'Everyday name', 'पुकारने का नाम')], ['ritualName', L('न्वारनको नाम', 'Naming-ceremony name', 'नामकरण का नाम')], ['grandfather', L('पितामह (हजुरबुबा)', 'Father\'s father', 'पितामह (दादा)')], ['grandmother', L('पितामही (हजुरआमा)', 'Father\'s mother', 'पितामही (दादी)')], ['greatGrandfather', L('प्रपितामह', 'Great-grandfather', 'प्रपितामह')],
+      ['pravara', L('प्रवर', 'Pravara', 'प्रवर')], ['vamsha', L('वंश', 'Vaṃśa', 'वंश')], ['thar', L('थर', 'Surname', 'उपनाम')], ['deity', L('कुलदेवता', 'Kuladevatā', 'कुलदेवता')], ['origin', L('पुर्ख्यौली स्थान', 'Ancestral place', 'पैतृक स्थान')], ['samvatsara', L('संवत्सर (पात्रोबाट)', 'Saṃvatsara (from an almanac)', 'संवत्सर (पंचांग से)')]]) {
+      const lab = el('label'), i = el('input'); i.name = k; i.value = store[k] || ''; i.maxLength = 60; i.autocomplete = 'off'; i.addEventListener('input', () => { store[k] = i.value.trim(); changed(); }); lab.append(t, i); grid.append(lab);
+    }
+    rest.append(grid); showGotra(); out.push(sexLab, box, rest); return out;
+  }
   const PRODUCTS = {
     patrika: {get: () => getPatrika(), order: orderNumber, code: unlockCode, build: d => build(d),
       title: () => L('जन्मपत्रिका PDF', 'Janmapatrikā PDF', 'जन्मपत्रिका PDF'),
-      intro: () => L('तपाईंको कुण्डलीबाट बनेको दश पानाको परम्परागत जन्मपत्रिका: श्रीगणेश सहितको आवरण, जन्म विवरण, अवकहडा, ग्रह स्पष्ट, दश कुण्डली, विंशोत्तरी, योगिनी र त्रिभागी दशा, द्वादश भाव, KP, छाप र हस्ताक्षर। यसले एपमा पनि यस कुण्डलीका यी विवरण खोल्छ। तल नमुना हेर्नुहोस्।',
-        'A ten-sheet traditional janmapatrikā made from your chart: Gaṇeśa cover, birth record, avakahaḍā, planet positions, ten charts, Viṃśottarī, Yoginī and Tribhāgī daśā, the twelve houses, KP, seal and signature. It also opens these details for this chart in the app. See the sample below.',
-        'आपकी कुंडली से बनी दस पृष्ठ की पारंपरिक जन्मपत्रिका: श्रीगणेश सहित आवरण, जन्म विवरण, अवकहड़ा, ग्रह स्पष्ट, दस कुंडली, विंशोत्तरी, योगिनी और त्रिभागी दशा, द्वादश भाव, KP, मुहर और हस्ताक्षर। इससे ऐप में भी इस कुंडली के ये विवरण खुलते हैं। नीचे नमूना देखें।'),
+      intro: () => L('तपाईंको कुण्डलीबाट बनेको एघार पानाको परम्परागत जन्मपत्रिका: श्रीगणेश सहितको आवरण, संस्कृतमा जन्मकालविवरण र कुलपरिचय, पञ्चाङ्ग, अवकहडा, ग्रह स्पष्ट, दश कुण्डली, विंशोत्तरी, योगिनी र त्रिभागी दशा, द्वादश भाव, KP, छाप र हस्ताक्षर। यसले एपमा पनि यस कुण्डलीका यी विवरण खोल्छ। तल नमुना हेर्नुहोस्।',
+        'An eleven-sheet traditional janmapatrikā made from your chart: Gaṇeśa cover, the birth statement in Sanskrit with the family, almanac, avakahaḍā, planet positions, ten charts, Viṃśottarī, Yoginī and Tribhāgī daśā, the twelve houses, KP, seal and signature. It also opens these details for this chart in the app. See the sample below.',
+        'आपकी कुंडली से बनी ग्यारह पृष्ठ की पारंपरिक जन्मपत्रिका: श्रीगणेश सहित आवरण, संस्कृत में जन्मकाल विवरण और कुल परिचय, पंचांग, अवकहड़ा, ग्रह स्पष्ट, दस कुंडली, विंशोत्तरी, योगिनी और त्रिभागी दशा, द्वादश भाव, KP, मुहर और हस्ताक्षर। इससे ऐप में भी इस कुंडली के ये विवरण खुलते हैं। नीचे नमूना देखें।'),
       okText: () => L('यो कुण्डलीको जन्मपत्रिका खुला छ।', 'This chart\'s janmapatrikā is unlocked.', 'इस कुंडली की जन्मपत्रिका खुली है।'),
       subject: () => L('जन्मपत्रिका PDF अर्डर ', 'Janmapatrikā PDF order ', 'जन्मपत्रिका PDF ऑर्डर '),
       orderNote: () => L('अर्डर नम्बर यही नाम, जन्म मिति, समय र स्थानबाट बन्छ। विवरण बदले नयाँ नम्बर आउँछ। तपाईंको जन्म विवरण हामीकहाँ पठाइँदैन।', 'The order number comes from this name, birth date, time and place; changing them gives a new number. Your birth details are not sent to us.', 'ऑर्डर नंबर इसी नाम, जन्म तिथि, समय और स्थान से बनता है; विवरण बदलने पर नया नंबर आता है। आपका जन्म विवरण हमें नहीं भेजा जाता।'),
       legend: () => L('जन्मपत्रिकाको आवरणमा लेखिने नाम', 'Names for the cover', 'जन्मपत्रिका के आवरण पर लिखे जाने वाले नाम'),
-      fields: () => [['name', L('जातकको नाम', 'Name', 'जातक का नाम')], ['father', L('पिताको नाम', 'Father\'s name', 'पिता का नाम')], ['mother', L('माताको नाम', 'Mother\'s name', 'माता का नाम')], ['gotra', L('वंश / गोत्र', 'Family / gotra', 'वंश / गोत्र')]],
+      fields: () => [['name', L('जातकको नाम', 'Name', 'जातक का नाम')], ['father', L('पिताको नाम', 'Father\'s name', 'पिता का नाम')], ['mother', L('माताको नाम', 'Mother\'s name', 'माता का नाम')]],
+      more: familyForm,
       extra: patrikaNames,
       unlocks: true},
     varsha: {get: () => getPatrika(), prepare: d => computeVarsha(d), order: varshaOrder, code: varshaCode, build: v => buildVarsha(v),
@@ -1033,16 +1127,18 @@ export function initPatrika(E) {
     const store = P.extra(d);
     let shown = preview(P.build(d));
     let timer = null;
+    const changed = () => { making++; download.disabled = !ok; stale(); clearTimeout(timer); timer = setTimeout(() => { const next = preview(P.build(d)); shown.replaceWith(next); shown = next; }, 250); };
     for (const [key, label] of P.fields()) {
       const lab = el('label'); const inp = el('input'); inp.value = store[key] || ''; inp.autocomplete = 'off'; inp.maxLength = 60;
-      inp.addEventListener('input', () => { store[key] = inp.value.trim(); making++; download.disabled = !ok; stale(); clearTimeout(timer); timer = setTimeout(() => { const next = preview(P.build(d)); shown.replaceWith(next); shown = next; }, 250); });
+      inp.name = key; inp.addEventListener('input', () => { store[key] = inp.value.trim(); changed(); });
       lab.append(label, inp); names.append(lab);
     }
+    if (P.more) names.append(...P.more(store, changed));
     names.append(el('p', 'pj-note-small', L('यी नाम तपाईंको उपकरणमै रहन्छन्; कतै पठाइँदैनन्। मेटाएको नाम PDF मा कतै आउँदैन; आवरणमा हातले लेख्ने रेखा रहन्छ। अर्को कुण्डली बनाउँदा यी नाम मेटिन्छन्।', 'These names stay on your device and are not sent anywhere. An erased name appears nowhere in the PDF; the cover keeps a blank line for writing by hand. Making another chart clears these names.', 'ये नाम आपके उपकरण पर ही रहते हैं, कहीं भेजे नहीं जाते। मिटाया हुआ नाम PDF में कहीं नहीं आता; आवरण पर हाथ से लिखने की रेखा रहती है। दूसरी कुंडली बनाने पर ये नाम मिट जाते हैं।')));
     // Once unlocked, the file buttons come first; before that, the sample comes before the price.
     if (ok || spend) dialog.append(close, title, body, names, shown); else dialog.append(close, title, intro, names, shown, body);
     document.body.append(dialog);
-    const own = dialog; own.addEventListener('close', () => own.remove());
+    const own = dialog; own.addEventListener('close', () => { making++; clearTimeout(timer); stale(); own.remove(); });   // a file half made for this chart is dropped
     dialog.showModal();
   }
   button.addEventListener('click', openOrder);
@@ -1054,7 +1150,7 @@ export function initPatrika(E) {
   sample?.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => sample.close()));
   document.querySelector('[data-goto="check"]')?.addEventListener('click', e => { const c = byId('check'); if (getPatrika() && c && !c.hidden) { e.preventDefault(); c.scrollIntoView({behavior: (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')}); } });
   checkPro();
-  return {build, varga, orderNumber, unlockCode, buildMilan, milanOrder, milanCode,
+  return {build, varga, familyOf: patrikaNames, orderNumber, unlockCode, buildMilan, milanOrder, milanCode,
     openOrder, openPro, setMilanSource: f => { milanSource = f; }, openMilanOrder: () => openOrder('milan'),
     region, PAYPAL, EMAIL, BANK_DETAILS};
 }

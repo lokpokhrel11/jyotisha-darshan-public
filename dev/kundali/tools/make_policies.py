@@ -15,7 +15,7 @@ if '--publish' in sys.argv and '[[' in ADDRESS + PHONE: sys.exit('Fill in ADDRES
 
 # (Nepali, English), what is received, when, CAD, NPR, INR
 P = [
- ('जन्मपत्रिका PDF', 'Janmapatrikā PDF', 'दश पानाको PDF: जन्म विवरण, ग्रह स्पष्ट, दश कुण्डली, दशा, बाह्र भाव र KP', 'A ten-sheet PDF: birth record, planet positions, ten charts, daśās, the twelve houses and KP', 'pdf', 20, 500, 500),
+ ('जन्मपत्रिका PDF', 'Janmapatrikā PDF', 'एघार पानाको PDF: जन्म विवरण, ग्रह स्पष्ट, दश कुण्डली, दशा, बाह्र भाव र KP', 'An eleven-sheet PDF: birth record, planet positions, ten charts, daśās, the twelve houses and KP', 'pdf', 20, 500, 500),
  ('कुण्डली मिलान रिपोर्ट PDF', 'Kuṇḍalī milān (matching) report PDF', 'आठ पानाको PDF: दुवैको विवरण, आठ कूट, दोष र परिहार', 'An eight-sheet PDF: both births, the eight kūṭas, doṣas and parihāras', 'pdf', 20, 500, 500),
  ('वर्षफल PDF', 'Varṣaphala PDF', 'एउटा जन्मदिनदेखि अर्कोसम्मको छ पानाको PDF', 'A six-sheet PDF from one birthday to the next', 'pdf', 25, 700, 700),
  ('शुभकामना कार्ड', 'Greeting card', 'आफ्ना नाम र सन्देशसहितको एउटा चित्र फाइल', 'One picture file with your names and message', 'pdf', 5, 200, 150),

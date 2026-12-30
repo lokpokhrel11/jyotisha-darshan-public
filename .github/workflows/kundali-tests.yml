@@ -81,6 +81,12 @@ jobs:
       - name: Independent audit, names on the three paid PDFs
         if: always()
         run: node tests/audit/premium.cjs
+      - name: Janmapatrikā, Sanskrit statement and gotra list
+        if: always()
+        run: node tests/patrika/text.mjs
+      - name: Janmapatrikā, family form and one client after another
+        if: always()
+        run: node tests/patrika/family.cjs
       - name: Clock changes, BS and AD dates, chart layouts
         if: always()
         run: node tests/boundary/civil.cjs
@@ -237,6 +243,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chrome
       - run: pip install pyswisseph==2.10.3.2 tzdata nepali-datetime==1.0.8.5
+      - name: Sunset, day length and added months, worked out a second time
+        run: node tests/patrika/almanac.cjs
       - name: Fetch JPL-based Swiss Ephemeris files (reference only, not deployed)
         run: |
           mkdir -p "$RUNNER_TEMP/ephe"

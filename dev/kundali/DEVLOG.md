@@ -255,3 +255,11 @@ Approved by the owner on 29 December 2026: the licence and publication on the pr
 ## 2026-12-30 · Share previews for the website and course page
 
 - `share-home.jpg` and `share-course.jpg` (1200 × 630) drawn for this site with its own fonts; Open Graph tags on `index.html`, `course.html` and their English pages. No change to the app or its version.
+
+## 2026-12-30 · Śāstrīya janmapatrikā: Sanskrit statement, gotra and family (2026.12.30-p23)
+
+- From Lok's Janmapatrika Sanskrit Package v2, reviewed first: `docs/patrika/SANSKRIT-REVIEW.md` lists what was corrected and what still needs a paṇḍit.
+- The PDF has 11 sheets instead of 10. New: birth statement in Sanskrit with its meaning, family page, sunset, dinamāna and rātrimāna, ayana and season, pūrṇimānta month beside amānta, daily motion and star lords, bhukta and bhogya for the three daśās. Same design.
+- `gotras.js` (110 spellings) and `patrika-sanskrit.js` hold text only. A gotra is printed only after the family ticks that it is theirs; an edit takes the tick back. Family details live in memory for one chart and are dropped with it.
+- Engine: existing values unchanged. Added beside them: sunset and next sunrise, whether a neighbouring month is added, indexes of tithi, karaṇa, yoga and weekday, and the split of the daśā at birth.
+- Tests: `tests/patrika/text.mjs`, `family.cjs`, `almanac.cjs`.

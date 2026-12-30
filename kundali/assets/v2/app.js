@@ -28,7 +28,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.29-p22';
+const APP_VERSION = '2026.12.30-p23';
 // Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
 // against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
 const TESTED_FROM = 1900, TESTED_TO = 2080;
@@ -385,7 +385,17 @@ function automaticSunrise(swe, day, timezone, latitude, longitude, utc) {
   const previous=utc<today.utc;
   const reference=previous?sunriseForDay(swe,day-dayMs,timezone,latitude,longitude):today;
   if (!reference) return null;
-  return {local:today.seconds,reference:reference.seconds,elapsed:(utc-reference.utc)/1000,previous,automatic:true};
+  return {local:today.seconds,reference:reference.seconds,elapsed:(utc-reference.utc)/1000,previous,automatic:true,...daylight(swe,reference.utc,timezone,latitude,longitude)};
+}
+// Sunset after the sunrise the iṣṭakāla counts from, and the next sunrise: dinamāna and rātrimāna in seconds.
+// Same rule as the sunrise (centre of the disc, no refraction, sea level). Nothing is returned where the Sun does not set.
+function daylight(swe,riseUtc,timezone,latitude,longitude) {
+  const next=(from,event)=>fromJulian(swe.swe_rise_trans(jdUnix+from/dayMs,swe.SE_SUN,null,swe.SEFLG_MOSEPH,event|swe.SE_BIT_HINDU_RISING,[longitude,latitude,0],0,15));
+  try {
+    const set=next(riseUtc+60000,swe.SE_CALC_SET), again=next(set+60000,swe.SE_CALC_RISE);
+    if (!(set-riseUtc<dayMs&&again-set<dayMs)) return {};
+    return {set:Math.round(mod(timezone.local(set),dayMs)/1000),dayLength:(set-riseUtc)/1000,nightLength:(again-set)/1000};
+  } catch (_) { return {}; }
 }
 
 function automaticNakshatra(swe,jd,flags,moon,timezone) {
@@ -415,8 +425,12 @@ function lunarMonth(swe,jd,flags) {
   let prev=conjunction(jd-e0/12.19), next=conjunction(jd+(360-e0)/12.19);
   if (prev>jd) { next=prev; prev=conjunction(prev-29.53); }
   if (next<=jd) { prev=next; next=conjunction(next+29.53); }
-  const sp=Math.floor(at(prev).sun/30)%12, sn=Math.floor(at(next).sun/30)%12;
-  return {month:(sp+1)%12,adhika:sp===sn,kshaya:mod(sn-sp,12)===2,newMoon:fromJulian(prev),nextNewMoon:fromJulian(next)};
+  const signAt=t=>Math.floor(at(t).sun/30)%12, sp=signAt(prev), sn=signAt(next);
+  // Neighbouring months, for the true (nija) month around an added one: before opened in the same sign as this month,
+  // or the month after this one has no saṅkrānti.
+  const before=signAt(conjunction(prev-29.53)), after=signAt(conjunction(next+29.53));
+  return {month:(sp+1)%12,adhika:sp===sn,kshaya:mod(sn-sp,12)===2,newMoon:fromJulian(prev),nextNewMoon:fromJulian(next),
+    nija:sp!==sn&&before===sp,nextMonth:(sn+1)%12,nextAdhika:after===sn};
 }
 // Indian national (Śaka) civil calendar: 1 Caitra = 22 March, or 21 March in a Gregorian leap year.
 function nationalDate(ad) {
@@ -713,6 +727,9 @@ function dashaChart(step, moon, period, born, calendar) {
       sum+=span; list.push({name:names[index], start:i===0?born.utc:list[i-1].end, end:born.utc+sum*365.25*dayMs, endText:endDate(sum), span:ymd(span), startText:i===0?endDate(0):list[i-1].endText});
       return [names[index]+(i===0?L(' · भोग्य दशा',' · balance at birth',' · भोग्य दशा'):''),ymd(span),endDate(sum)+L(' · उमेर ',' · age ',' · आयु ')+ym(sum)];
     }));
+    // Balance at birth on a 360-day count, so that bhukta + bhogya is exactly the full period.
+    const days=n=>{const [y,m,d]=splitYears(n);return y*360+m*30+d;}, whole=days(years[start]), left=days(years[start]*(1-fraction));
+    list.balance={name:names[start],full:ymd(years[start]),bhogya:ymd(years[start]*(1-fraction)),bhukta:ymd((whole-left)/360)};
     periods[id]=list;
   }
   const names=dashaOrder.map(index=>planets[index]);
@@ -843,7 +860,7 @@ function display(record, dates, position, rise, period, metadata, relabel=false)
   requestAnimationFrame(redrawCharts);
   renderPrintSummary(record, dates, position, periods, metadata);
   if (!relabel) chartSession += 1;
-  patrika = {session:chartSession,record,dates,position,all,houses,moon,step,mansion,pada,tithiText,weekday,yoga,karana,lunar,saka,rise,period,metadata,periods,born,signPos:signPos(position[0])};
+  patrika = {session:chartSession,record,dates,position,all,houses,moon,step,mansion,pada,tithiText,weekday,yoga,karana,index:{tithi,half:halfTithi,yoga:Math.floor(mod(position[1]+moon,cycle)/(4*padaSize)),weekday:new Date(dates.day-(rise?.previous?dayMs:0)).getUTCDay()},lunar,saka,rise,period,metadata,periods,born,signPos:signPos(position[0])};
 
   labelTables(byId('results'));
   const previous = relabel ? current : null;

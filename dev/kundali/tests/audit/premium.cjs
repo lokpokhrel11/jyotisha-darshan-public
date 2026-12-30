@@ -17,7 +17,7 @@ const POK={calendar:'ad',date:'1991-04-17',time:'14:35:00',name:'',place:'Pokhar
 const A={...POK,name:'AmberQA',zone:'Asia/Kathmandu'},B={...POK,name:'BlueQA',date:'1975-09-02',time:'07:45:00',place:'Kathmandu',lat:'27.7172',lon:'85.324',zone:'Asia/Kathmandu'}
 const NY={...POK,date:'1990-10-28',time:'01:30:00',place:'New York',lat:'40.7128',lon:'-74.006',zone:'America/New_York'}
 const P1={name:'AmberQA',date:'1991-04-17',time:'14:35:00',place:'Pokhara'},P2={name:'BlueQA',date:'1994-09-02',time:'07:45:00',place:'Kathmandu'},P3={name:'CoralQA',date:'1989-01-20',time:'10:10:00',place:'Pokhara'}
-const TYPED={patrika:['MarkName','MarkFather','MarkMother','MarkGotra'],varsha:['MarkYear'],milan:['MarkGroom','MarkGgotra','MarkBride','MarkBgotra']},KINDS=['patrika','varsha'],SHEETS={patrika:10,varsha:6,milan:8}
+const TYPED={patrika:['MarkName','MarkFather','MarkMother','MarkGotra'],varsha:['MarkYear'],milan:['MarkGroom','MarkGgotra','MarkBride','MarkBgotra']},KINDS=['patrika','varsha'],SHEETS={patrika:11,varsha:6,milan:8}
 const DEVA='अम्बर देवी',GROOM={en:'Groom',ne:'वर',hi:'वर'},BRIDE={en:'Bride',ne:'कन्या',hi:'कन्या'}
 ;(async()=>{
 const srv=await H.serve(H.APP_DIR),b=await H.launch(),t0=Date.now()
@@ -29,8 +29,9 @@ for(const lang of LANGS){
   X.chart=async x=>{await H.fillForm(p,x);await H.generate(p);const e=await p.textContent('#error');if(e.trim())throw Error(e)}
   X.open=async k=>{await p.evaluate(k=>[...document.querySelectorAll(k==='milan'?'.milan-more button':'[data-open-'+k+']')].pop().click(),k);await p.waitForSelector('dialog[open] .pj-page')}
   X.close=()=>p.evaluate(()=>document.querySelector('dialog[open]').close())
-  X.vals=()=>p.locator('dialog[open] .pj-names input').evaluateAll(a=>a.map(i=>i.value))
-  X.type=async v=>{const i=p.locator('dialog[open] .pj-names input');for(const [n,t] of v.entries())if(t!==null)await i.nth(n).fill(t);await p.waitForTimeout(450)}   // the sample is redrawn 250 ms after typing
+  const BOXES='dialog[open] .pj-names > label input, dialog[open] .pj-names input[name=gotra]'   // the four names on the cover, or the names of the other PDFs
+  X.vals=()=>p.locator(BOXES).evaluateAll(a=>a.map(i=>i.value))
+  X.type=async v=>{const i=p.locator(BOXES);for(const [n,t] of v.entries())if(t!==null)await i.nth(n).fill(t);const ok=p.locator('dialog[open] input[name=gotraOk]');if(await ok.count()&&await ok.isVisible()&&!await ok.isChecked())await ok.check();await p.waitForTimeout(450)}   // the sample is redrawn 250 ms after typing
   X.sheets=()=>p.locator('dialog[open] .pj-page').allTextContents()
   X.cover=()=>p.evaluate(()=>[...document.querySelectorAll('dialog[open] .pj-page')[0].querySelectorAll('.pj-fields dd')].map(d=>d.textContent))
   X.pdf=async id=>{await p.waitForFunction(()=>{const d=document.querySelector('dialog[open] .pj-download');return d&&!d.disabled});await p.click('dialog[open] .pj-download');await p.waitForSelector('dialog[open] .pj-files a')

@@ -42,10 +42,10 @@ const OWN={calendar:'ad',date:'1991-04-17',time:'14:35:00',name:'ZZ Synthetic',p
   const printed=await pdf('sample-print'), text=execFileSync('pdftotext',['-layout',printed,'-']).toString()
   if(lang==='en') check(T('sample: print carries the label'),text.includes(LABEL.en),text.slice(0,300))
   else check(T('sample: print carries the label'),await p.evaluate(l=>document.querySelector('#printSummary .practice-print')?.textContent===l,LABEL[lang]))
-  for(const [sel,sheets] of [['[data-open-patrika]',10],['[data-open-varsha]',6]]){
+  for(const [sel,sheets] of [['[data-open-patrika]',11],['[data-open-varsha]',6]]){
    await p.evaluate(x=>[...document.querySelectorAll(x)].pop().click(),sel); await p.waitForFunction(n=>document.querySelectorAll('dialog[open] .pj-page').length===n,sheets,{timeout:20000})
    check(T(`sample: all ${sheets} sheets of ${sel} marked`),await p.evaluate(l=>[...document.querySelectorAll('dialog[open] .pj-page')].every(x=>x.querySelector('.pj-practice')?.textContent===l),LABEL[lang]))
-   if(lang==='en'&&sheets===10) await p.screenshot({path:`${OUT}/sample-pdf-preview.png`})
+   if(lang==='en'&&sheets===11) await p.screenshot({path:`${OUT}/sample-pdf-preview.png`})
    await p.evaluate(()=>document.querySelector('dialog[open]').close())
   }
   // language change keeps label and values together
