@@ -449,6 +449,7 @@ export const DICT = {
   'सिक्नुहोस्': ['Learn', 'सीखें'],
   'थप': ['More', 'और'],
   'जन्मकुण्डली, हिसाबसहित': ['Your birth chart, with the arithmetic shown', 'जन्मकुंडली, हिसाब सहित'],
+  'कुण्डली बनाउन र पुरानो चिना जाँच्न सधैँ निःशुल्क। सबै गणना तपाईंकै उपकरणमा हुन्छ, र यहाँ लेखेका जन्म विवरण कतै पठाइँदैनन्।': ['Making a kundali and checking an old chinā are always free. Every calculation runs on your own device, and the birth details you type here are not sent anywhere.', 'कुंडली बनाना और पुरानी कुंडली जाँचना हमेशा निःशुल्क। सारी गणना आपके अपने उपकरण पर होती है, और यहाँ लिखे जन्म विवरण कहीं नहीं भेजे जाते।'],
   'कुण्डली बनाउन र पुरानो चिना जाँच्न सधैँ निःशुल्क। सबै गणना तपाईंकै उपकरणमा हुन्छ। चिनाको फोटो पढ्ने सुविधा छुट्टै हो: तपाईंले मञ्जुरी दिएपछि मात्र फोटो Anthropic मा पठाइन्छ।': ['Making a kundali and checking an old chinā are always free. Every calculation runs on your own device. Reading a photo of a chinā is separate: the photo is sent to Anthropic only after you agree.', 'कुंडली बनाना और पुरानी कुंडली जाँचना हमेशा निःशुल्क। सारी गणना आपके अपने उपकरण पर होती है। पुरानी कुंडली का फ़ोटो पढ़ना अलग सुविधा है: आपकी सहमति के बाद ही फ़ोटो Anthropic को भेजा जाता है।'],
   'निःशुल्क कुण्डली बनाउनुहोस्': ['Create a free kundali', 'निःशुल्क कुंडली बनाएँ'],
   'लग्न, नवांश, पञ्चाङ्ग, दशा': ['Lagna, navāṃśa, pañcāṅga, daśā', 'लग्न, नवांश, पंचांग, दशा'],

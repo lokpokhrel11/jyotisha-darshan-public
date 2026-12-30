@@ -42,8 +42,9 @@ function serve(dir = APP_DIR, {gzip = false, bytesPerSec = 0, latencyMs = 0, asS
     const file = path.join(dir, p);
     if (!file.startsWith(dir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
     let body = fs.readFileSync(file);
-    // The full app is what the older suites cover; tests/launch/free.cjs covers it as shipped, with paid services off.
-    if (/index\.html$/.test(file) && !asShipped) body = Buffer.from(body.toString('utf8').replace('data-services="soon"', 'data-services="open"'));
+    // The full app is what the older suites cover; tests/launch/free.cjs covers it as shipped, with paid services and photo reading off.
+    if (/index\.html$/.test(file) && !asShipped) body = Buffer.from(body.toString('utf8').replace('data-services="soon"', 'data-services="open"')
+      .replace(/<!--photo--><template>([\s\S]*?)<\/template><!--\/photo-->/g, '<!--photo-->$1<!--/photo-->').replace(/<!--nophoto-->[\s\S]*?<!--\/nophoto-->/g, '').replace("connect-src 'self';", "connect-src 'self' https://api.anthropic.com;"));
     const type = TYPES[path.extname(file)] || 'application/octet-stream';
     const headers = {'Content-Type': type, 'Cache-Control': 'no-store'};
     if (gzip && /text|javascript|json|svg|manifest/.test(type) && /gzip/.test(req.headers['accept-encoding'] || '')) { body = require('zlib').gzipSync(body, {level: 6}); headers['Content-Encoding'] = 'gzip'; }

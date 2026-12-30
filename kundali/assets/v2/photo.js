@@ -31,11 +31,11 @@ export function initPhoto(E) {
   const keyInput = byId('cApiKey'), consent = byId('cConsent'), form = byId('checkForm');
   // The key lives only in this input while the page is open: never in storage, the case record, exports or logs.
   try { localStorage.removeItem(LEGACY_KEY); sessionStorage.removeItem(LEGACY_KEY); } catch (_) {}
+  if (!file) return;   // switched off by tools/photo_mode.py
   keyInput.value = '';
   addEventListener('pagehide', () => { keyInput.value = ''; });
   let framed = true;
   try { framed = window.self !== window.parent; } catch (_) {}
-  if (!file) return;
   const jump = byId('cPhotoJump');
   jump?.addEventListener('click', () => { const first = form.querySelector('.from-photo'); if (first) { first.scrollIntoView({block: 'center'}); first.focus({preventScroll: true}); } });
   let image = null; // {data, media}

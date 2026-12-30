@@ -237,3 +237,9 @@ Approved by the owner on 29 December 2026: the licence and publication on the pr
 ## 2026-12-29 · p20 · The plan on Home names four things to come
 
 - Handwritten lokta chinā, a detailed janmapatrikā, personal consultations, more lessons; individual work may carry a fee, told beforehand. Same text on the website. No price anywhere. The last "Prices and delivery" links in the policy pages' footers are gone.
+
+## 2026-12-29 · Photo reading switched off for now (2026.12.29-p21)
+
+- Lok's decision before temples share the link: the optional reading of a chinā photo with Claude is hidden in the public app. The app may no longer connect to any other site (Content Security Policy). Values can still be typed by hand and compared.
+- `tools/photo_mode.py off|on` is the switch: app, Home sentence and both privacy pages. The offline file follows the app. Older suites are served with it on; `tests/launch/free.cjs` and `tests/ui/single.cjs` cover it as shipped, off.
+- The private site keeps photo reading: run `photo_mode.py on` when this version is carried over there.

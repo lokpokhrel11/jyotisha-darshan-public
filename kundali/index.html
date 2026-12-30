@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F7F2E8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://api.anthropic.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>कुण्डली कक्ष · Private chart builder</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ज्योतिष दर्शन · Jyotisha Darshan">
@@ -64,7 +64,8 @@
 <section class="home" aria-labelledby="homeTitle">
   <p class="home-invocation">॥ श्रीगणेशाय नमः ॥</p>
   <h1 id="homeTitle" tabindex="-1">जन्मकुण्डली, हिसाबसहित</h1>
-  <p class="home-lead">कुण्डली बनाउन र पुरानो चिना जाँच्न सधैँ निःशुल्क। सबै गणना तपाईंकै उपकरणमा हुन्छ। चिनाको फोटो पढ्ने सुविधा छुट्टै हो: तपाईंले मञ्जुरी दिएपछि मात्र फोटो Anthropic मा पठाइन्छ।</p>
+<!--photo--><template>  <p class="home-lead">कुण्डली बनाउन र पुरानो चिना जाँच्न सधैँ निःशुल्क। सबै गणना तपाईंकै उपकरणमा हुन्छ। चिनाको फोटो पढ्ने सुविधा छुट्टै हो: तपाईंले मञ्जुरी दिएपछि मात्र फोटो Anthropic मा पठाइन्छ।</p></template><!--/photo-->
+<!--nophoto-->  <p class="home-lead">कुण्डली बनाउन र पुरानो चिना जाँच्न सधैँ निःशुल्क। सबै गणना तपाईंकै उपकरणमा हुन्छ, र यहाँ लेखेका जन्म विवरण कतै पठाइँदैनन्।</p><!--/nophoto-->
   <div class="home-primary">
     <a class="home-action is-main" href="#chartForm"><svg class="ic" aria-hidden="true"><use href="#i-kundali"/></svg><span><strong>निःशुल्क कुण्डली बनाउनुहोस्</strong><small>लग्न, नवांश, पञ्चाङ्ग, दशा</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
     <a class="home-action" href="#checkStart"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><strong>पुरानो चिना जाँच्नुहोस्</strong><small>हरेक अङ्कको हिसाब मिलाएर</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
@@ -236,7 +237,7 @@
   <div id="practiceBanner" class="practice-banner" hidden data-no-i18n></div>
   <p>हातले बनाएको चिना, विद्यार्थीको अभ्यास, अर्को एप वा पञ्चाङ्गका मान यहाँ राख्नुहोस्। माथिको गणनासँग चरणअनुसार दाँजेर पहिलो फरक कहाँ सुरु भयो र त्यसले पछिका कुन भाग बदल्यो भनेर देखाउँछ। थाहा भएका मान मात्र भर्नुहोस्; बाँकी खाली छोड्नुहोस्।</p>
   <form id="checkForm" autocomplete="off" novalidate>
-    <details class="photo-read">
+<!--photo--><template>    <details class="photo-read">
       <summary>चिनाको फोटोबाट भर्नुहोस् <small>वैकल्पिक</small></summary>
       <div class="photo-grid">
         <div>
@@ -252,6 +253,7 @@
         <img id="cPhotoPreview" alt="चिनाको फोटो" hidden>
       </div>
     </details>
+</template><!--/photo-->
     <div class="fields">
       <label>चिनाको स्रोत<select name="cSource"><option value="hand">हस्तलिखित चिना</option><option value="student">विद्यार्थीको अभ्यास</option><option value="app">अर्को सफ्टवेयर वा एप</option><option value="almanac">मुद्रित पञ्चाङ्ग</option></select></label>
       <label>संस्करण, पृष्ठ वा टिपोट<input name="cRef" maxlength="160" placeholder="जस्तै: सूर्य पञ्चाङ्ग २०४५, पृ. ४२"></label>

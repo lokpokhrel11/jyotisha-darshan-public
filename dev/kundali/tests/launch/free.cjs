@@ -39,6 +39,19 @@ const BIRTH = {calendar: 'ad', date: '1991-04-17', time: '14:35:00', name: 'प�
     const mail = await p.getAttribute('#plansMail', 'href'); ok(/^mailto:lokpokhrel11@yahoo\.com\?subject=/.test(mail), 'the plan has a way to write');
     ok(!/CA\$|NPR|PayPal/.test(await p.textContent('#plans')) && await p.locator('#plans li').count() === 4, 'four plans, no price'); ok(/may carry a fee/.test(await p.textContent('#plans')) && /always be free/.test(await p.textContent('#plans')), 'the plan says individual work may carry a fee and the kundali stays free'); await ctx.close();
   }
+  { // Photo reading is switched off
+    for (const lang of ['ne', 'en', 'hi']) { const {ctx, page: p, errors} = await H.openApp(b, srv.url, lang); const out = []; p.on('request', r => { if (!r.url().startsWith(srv.url) && !/^(blob|data):/.test(r.url())) out.push(r.url()); });
+      const home = await p.textContent('.home-lead'); ok(await p.locator('.home-lead').count() === 1 && !/Anthropic|Claude|फोटो|फ़ोटो|photo/i.test(home), lang + ': Home does not speak of photos: ' + home.slice(0, 60));
+      if (lang === 'en') ok(/not sent anywhere/.test(home), 'Home says details are not sent anywhere'); if (lang === 'hi') ok(/कहीं नहीं भेजे/.test(home), 'the same in Hindi');
+      await H.fillForm(p, BIRTH); await H.generate(p); await p.waitForTimeout(400);
+      ok(await p.evaluate(() => !document.querySelector('.photo-read, #cPhoto, #cApiKey, #cConsent') && !!document.getElementById('checkForm')), lang + ': the old-chart check has no photo box or key box');
+      const said = await p.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = true; }); return document.body.textContent; }); ok(!/API key|sk-ant/i.test(said), lang + ': no API key anywhere on the page');
+      const blocked = await p.evaluate(() => fetch('https://api.anthropic.com/v1/messages', {method: 'POST', body: '{}'}).then(() => 'sent', () => 'blocked')); ok(blocked === 'blocked' && !/https:/.test(await p.getAttribute('meta[http-equiv=Content-Security-Policy]', 'content')), lang + ': the browser refuses a connection to Claude');
+      ok(!errors.length && !out.length, lang + ': no errors, no other site ' + errors[0] + out[0]); await ctx.close(); }
+    const {ctx, page: p} = await H.openApp(b, srv.url, 'en'); await H.fillForm(p, BIRTH); await H.generate(p); await p.waitForTimeout(300);
+    await p.evaluate(() => { const f = document.getElementById('checkForm').elements, set = (k, v) => { f[k].value = v; f[k].dispatchEvent(new Event('input', {bubbles: true})); f[k].dispatchEvent(new Event('change', {bubbles: true})); }; const nak = [...f].find(e => /nak/i.test(e.name)); set(nak.name, nak.options ? nak.options[3].value : '3'); document.getElementById('checkForm').requestSubmit(); }); await p.waitForTimeout(800);
+    ok(await p.evaluate(() => { const c = document.getElementById('checkOut') || document.querySelector('#check [id*=esult], #check [id*=Out]'); return !!c && !c.hidden && c.textContent.trim().length > 20; }), 'values typed by hand are still compared'); await ctx.close();
+  }
   { // Someone who bought earlier
     const {ctx, page: p} = await H.openApp(b, srv.url, 'en', {timezoneId: 'America/Vancouver'});
     await p.click('#tabbar [data-tab=more]'); await p.click('.had-code summary'); await p.click('.had-code .actions button >> nth=0'); ok(/Make the chart first/.test(await p.textContent('.had-code')), 'asks for the chart first');
