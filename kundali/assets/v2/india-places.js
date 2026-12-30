@@ -64,7 +64,7 @@ export async function findIndia(query) {
   const place = r => [r[0], districts[r[3]][0] + (compact(states[districts[r[3]][1]]) === compact(districts[r[3]][0]) ? '' : ', ' + states[districts[r[3]][1]]), 'IN', r[1] / 1000, r[2] / 1000, 'Asia/Kolkata', []];
   const fits = (r, way) => (!way.ids || way.ids.includes(r[3])) && (way.state === null || districts[r[3]][1] === way.state);
   const file = name => { const c = /^[a-z]/.exec(soundKey(name))?.[0] ?? '0'; return index.files.includes(c) ? load(c) : []; };
-  const all = r => r[4] ? [r[0], ...r[4]] : [r[0]], keysOf = r => r.keys_ ??= all(r).map(compact), soundsOf = r => r.sounds_ ??= all(r).map(soundKey), done = (rows, more) => ({places: rows.map(place), signal, sure, ...more});
+  const all = r => r[4] ? [r[0], ...r[4]] : [r[0]], keysOf = r => r.keys_ ??= all(r).map(compact), soundsOf = r => r.sounds_ ??= all(r).map(soundKey), done = (rows, more) => ({places: rows.map(place), signal, sure, district: ways.some(x => x.ids), ...more});
   for (const way of ways) {                                    // the name as written
     const key = compact(way.name); if (!key) continue;
     const rows = (await file(way.name) || []).filter(r => fits(r, way) && keysOf(r).includes(key));

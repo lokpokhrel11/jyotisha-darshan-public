@@ -236,6 +236,12 @@ export async function findBirthplaces(query) {
   if (!found.length && (foreign.india || !foreign.country && !foreign.named)) {
     india = await findIndia(query);
     if (india?.signal && india.places.length && (india.sure || !nepalNamed)) ({places: found, approximate, nearest = false} = india);
+    // With a state but no district, a town of that name in the worldwide list comes before the villages.
+    if (india?.signal && india.sure && !india.district) {
+      worldIndexPromise ??= loadWorldIndex(countries).catch(() => { worldIndexPromise = undefined; return null; });
+      const world = await worldIndexPromise, towns = world ? searchForeign(query, places, countries, [placeIndex, world.index]).places : [];
+      if (towns.length) { found = [...towns, ...(approximate ? [] : found.filter(p => !towns.some(t => near(p, t))))]; approximate = nearest = false; }
+    }
   }
   // A place in Nepal with its district, or named exactly, needs no worldwide list.
   if (!found.length && np && !foreign.country) {
