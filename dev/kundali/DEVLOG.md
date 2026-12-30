@@ -251,3 +251,7 @@ Approved by the owner on 29 December 2026: the licence and publication on the pr
 - Names of districts and states are read in English and Nepali, old and new. A village not in the list brings up the towns of its district.
 - Mokoilum (census village 295695, also Makoilum, Makailum, मकैलुम) was in none of the sources and is set by hand at 25.63, 92.57, good to about 2 km.
 - The offline file does not carry this list, as with the worldwide one.
+
+## 2026-12-30 · Share previews for the website and course page
+
+- `share-home.jpg` and `share-course.jpg` (1200 × 630) drawn for this site with its own fonts; Open Graph tags on `index.html`, `course.html` and their English pages. No change to the app or its version.
