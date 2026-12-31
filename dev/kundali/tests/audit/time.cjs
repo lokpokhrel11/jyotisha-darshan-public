@@ -19,7 +19,7 @@ const sheets=async(p,sel)=>{await p.evaluate(s=>[...document.querySelectorAll(s)
   const {page:p}=await H.openApp(b,s.url,'en',{timezoneId:device}); await H.fillForm(p,c); await H.generate(p); const r=await H.extract(p),{j}=await save(p),e=ends(j,r.dasha[0][0].split(' · ')[0]), i=e.findIndex(x=>x.end>Date.parse('2020-01-01T00:00:00Z'))
   for(const [when,ms,want] of [['1 minute before',-6e4,i],['1 minute after',6e4,i+1],['3 hours before',-108e5,i],['3 hours after',108e5,i+1]]){
    await p.clock.setFixedTime(e[i].end+ms); await H.fillForm(p,c); await H.generate(p); const x=await shown(p),w=e[want].lord
-   check(`${label} birth, device in ${device}, ${when} the change: ${w}`,x.print.startsWith(w)&&x.line.endsWith('now '+w)&&x.glimpse.includes('The '+w+' '),JSON.stringify({print:x.print,line:x.line,glimpse:x.glimpse.slice(0,60)}))
+   check(`${label} birth, device in ${device}, ${when} the change: ${w}`,x.print.startsWith(w)&&x.line.endsWith('now '+w)&&x.glimpse.includes(w+' mahādaśā'),JSON.stringify({print:x.print,line:x.line,glimpse:x.glimpse.slice(0,60)}))
    if(ms===-108e5||ms===108e5){ const v=await sheets(p,'[data-open-varsha]'); const now=(/Mahādaśā this year: ([^.]*)\./.exec(v)||[])[1]||''; check(`  and the year's report names it`,now.includes(w),now) } }
   await p.close() }
  // the running mahādaśā in the matching report

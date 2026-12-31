@@ -21,6 +21,8 @@ const BIRTH = {calendar: 'ad', date: '1991-04-17', time: '14:35:00', name: 'рдкр
     for (const s of await p.evaluate(() => [...new Set([...document.querySelectorAll('#sectionNav [data-rsec-link]')].map(a => a.dataset.rsecLink))])) { await p.evaluate(x => document.querySelector(`#sectionNav [data-rsec-link=${x}]`)?.click(), s); await p.waitForTimeout(120); all.push(...hits(await seen(p))); }
     ok(!all.length, tag + 'a finished chart has no price or offer ' + JSON.stringify([...new Set(all)].slice(0, 5)));
     ok(await p.evaluate(() => document.querySelector('#jhalak .jhalak-list')?.children.length > 0), tag + 'the short glimpse is still there');
+    await p.evaluate(() => document.querySelector('#sectionNav [data-rsec-link=overview]')?.click()); await p.waitForTimeout(150);
+    ok(await p.evaluate(() => { const a = document.querySelector('#jhalak .jhalak-ask'), m = document.querySelector('#jhalak .jhalak-more'); return !!a && a.offsetHeight > 0 && /\?/.test(a.textContent) && !!m && m.offsetHeight === 0; }), tag + 'the glimpse ends with its question and shows no offer');
     for (const id of ['milan', 'namakaran']) { await p.evaluate(x => { location.hash = x; }, id); await p.waitForTimeout(250); const h = hits(await seen(p)); ok(!h.length, tag + id + ' has no price or offer ' + JSON.stringify(h.slice(0, 4))); }
     ok(!(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), tag + 'nothing runs off the side');
     ok(!errors.length, tag + 'no errors ' + errors[0]); await ctx.close();

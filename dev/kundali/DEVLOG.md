@@ -277,3 +277,7 @@ Approved by the owner on 29 December 2026: the licence and publication on the pr
 ## 2026-12-31 · Source link out of the footer (2026.12.31-p26)
 
 The source link is no longer in the footer of every screen. It stays in थप → स्रोत कोड र इजाजतपत्र and at the top of licences.html, because the AGPL (Swiss Ephemeris) requires the source to be offered to users.
+
+## 2026-12-31 · The glimpse rewritten (2026.12.31-p27)
+
+The owner found the glimpse stiff and flat. Each line is now said plainly, by lagna and by house (work, or learning under 18; the running mahādaśā), with the placement it rests on in small print. The closing question had been hidden together with the offer when paid services were switched off; it now stays. The rules are unchanged: no illness, death, loss or dated events, and it says that it is only a glimpse and not a fixed prediction.
