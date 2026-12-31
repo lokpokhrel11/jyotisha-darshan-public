@@ -81,6 +81,9 @@ jobs:
       - name: Independent audit, names on the three paid PDFs
         if: always()
         run: node tests/audit/premium.cjs
+      - name: BS dates typed on a number keypad
+        if: always()
+        run: node tests/ui/datekeys.cjs
       - name: Janmapatrikā, Sanskrit statement and gotra list
         if: always()
         run: node tests/patrika/text.mjs

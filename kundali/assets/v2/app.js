@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import {runningIndex, splitYears, todayLocal} from './milan-calc.js';
+import {dateKeys} from './date-keys.js';
 import {inspector} from './chart-inspector.js';
 import './tabs.js';
 import './results-sections.js';
@@ -28,7 +29,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.30-p23';
+const APP_VERSION = '2026.12.30-p24';
 // Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
 // against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
 const TESTED_FROM = 1900, TESTED_TO = 2080;
@@ -635,7 +636,8 @@ function chartText(houses, id) {
 }
 let resizeTimer = null;
 window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(redrawCharts, 150); });
-function redrawCharts() { for (const [id,houses] of Object.entries(drawn)) chartGraphic(houses,id); }
+function redrawCharts() { if (!patrika) return;   // the form changed and the charts are put away
+  for (const [id,houses] of Object.entries(drawn)) chartGraphic(houses,id); }
 window.addEventListener('themechange', redrawCharts);
 if (document.fonts) document.fonts.load('600 24px "Noto Sans Devanagari"').then(redrawCharts).catch(()=>{});
 
@@ -1293,6 +1295,7 @@ function previewDate() {
     datePreview.textContent = '= ' + (values.calendar==='bs' ? L('ई.सं. ','AD ','ई. ')+nep(d.ad) : d.bs ? L('वि.सं. ','BS ','वि.सं. ')+nep(d.bs)+(lang==='ne'?'':L('',' (Nepal)',' (नेपाल)')) : L('ई.सं. ','AD ','ई. ')+nep(d.ad)) + ' · ' + weekday + L(' (मध्यरातअनुसार)',' (from midnight)',' (मध्यरात्रि अनुसार)');
   } catch (e) { datePreview.textContent = ascii(form.elements.bsDate.value).length>=8 || form.elements.calendar.value==='ad' ? e.message : ''; }
 }
+dateKeys(form.elements.bsDate);
 for (const name of ['bsDate','date','calendar']) form.elements[name].addEventListener('input', previewDate);
 form.elements.calendar.addEventListener('change', previewDate);
 window.addEventListener('formsync', previewDate);

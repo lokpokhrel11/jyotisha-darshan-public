@@ -4,6 +4,7 @@
 // (built in patrika.js, which has the page design, seal and signature).
 import {L, lang} from './i18n.js';
 import {findBirthplaces} from './birthplace.js';
+import {dateKeys} from './date-keys.js';
 import {ashtakoota, mangala, band, mahadashas, vashyaClass, VARNA, YONI, GANA, NADI, RULER} from './milan-calc.js';
 
 export function initMilan(E) {
@@ -22,6 +23,7 @@ export function initMilan(E) {
   for (const who of ['groom', 'bride']) {
     form.elements[who + 'Cal'].addEventListener('change', () => syncCal(who));
     form.elements[who + 'Place'].addEventListener('input', () => { choices[who] = []; const s = byId(who + 'PlaceChoice'); s.hidden = true; s.replaceChildren(); });
+    dateKeys(form.elements[who + 'Bs']);
     syncCal(who);
   }
   form.addEventListener('input', () => { if (result) { result = null; out.replaceChildren(); out.hidden = true; byId('milanClear').hidden = true; } });

@@ -263,3 +263,9 @@ Approved by the owner on 29 December 2026: the licence and publication on the pr
 - `gotras.js` (110 spellings) and `patrika-sanskrit.js` hold text only. A gotra is printed only after the family ticks that it is theirs; an edit takes the tick back. Family details live in memory for one chart and are dropped with it.
 - Engine: existing values unchanged. Added beside them: sunset and next sunrise, whether a neighbouring month is added, indexes of tithi, karaṇa, yoga and weekday, and the split of the daśā at birth.
 - Tests: `tests/patrika/text.mjs`, `family.cjs`, `almanac.cjs`.
+
+## 2026-12-30 · BS dates on a phone's number keypad (2026.12.30-p24)
+
+- Reported by Lok: in kuṇḍalī milān a BS date could not be entered, because the number keypad has no hyphen or slash. `date-keys.js` puts the hyphens in while digits are typed, in the milān form and the birth form. Hyphen, slash, dot and space still work.
+- Turning the phone after changing the birth form no longer raises a hidden script error (`redrawCharts`).
+- Test: `tests/ui/datekeys.cjs`.

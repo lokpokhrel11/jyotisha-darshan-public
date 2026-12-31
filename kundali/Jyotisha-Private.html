@@ -1341,7 +1341,7 @@ async function e(e3 = {}) {
   function b(e4, r3) {
     return e4[k(e4, r3, "loading")];
   }
-  function D(e4, r3, t3) {
+  function D2(e4, r3, t3) {
     return e4[k(e4, r3, "storing")] = t3;
   }
   var S3, F = false;
@@ -2222,11 +2222,11 @@ async function e(e3 = {}) {
     }
     return o3 + "/" + r3;
   }, writeStat(e4, r3) {
-    D(_2, e4 >> 2, r3.dev), D(_2, e4 + 4 >> 2, r3.mode), D(_2, e4 + 8 >> 2, r3.nlink), D(_2, e4 + 12 >> 2, r3.uid), D(_2, e4 + 16 >> 2, r3.gid), D(_2, e4 + 20 >> 2, r3.rdev), D(p, e4 + 24 >> 3, BigInt(r3.size)), D(f, e4 + 32 >> 2, 4096), D(f, e4 + 36 >> 2, r3.blocks);
+    D2(_2, e4 >> 2, r3.dev), D2(_2, e4 + 4 >> 2, r3.mode), D2(_2, e4 + 8 >> 2, r3.nlink), D2(_2, e4 + 12 >> 2, r3.uid), D2(_2, e4 + 16 >> 2, r3.gid), D2(_2, e4 + 20 >> 2, r3.rdev), D2(p, e4 + 24 >> 3, BigInt(r3.size)), D2(f, e4 + 32 >> 2, 4096), D2(f, e4 + 36 >> 2, r3.blocks);
     var t3 = r3.atime.getTime(), o3 = r3.mtime.getTime(), n3 = r3.ctime.getTime();
-    return D(p, e4 + 40 >> 3, BigInt(Math.floor(t3 / 1e3))), D(_2, e4 + 48 >> 2, t3 % 1e3 * 1e3 * 1e3), D(p, e4 + 56 >> 3, BigInt(Math.floor(o3 / 1e3))), D(_2, e4 + 64 >> 2, o3 % 1e3 * 1e3 * 1e3), D(p, e4 + 72 >> 3, BigInt(Math.floor(n3 / 1e3))), D(_2, e4 + 80 >> 2, n3 % 1e3 * 1e3 * 1e3), D(p, e4 + 88 >> 3, BigInt(r3.ino)), 0;
+    return D2(p, e4 + 40 >> 3, BigInt(Math.floor(t3 / 1e3))), D2(_2, e4 + 48 >> 2, t3 % 1e3 * 1e3 * 1e3), D2(p, e4 + 56 >> 3, BigInt(Math.floor(o3 / 1e3))), D2(_2, e4 + 64 >> 2, o3 % 1e3 * 1e3 * 1e3), D2(p, e4 + 72 >> 3, BigInt(Math.floor(n3 / 1e3))), D2(_2, e4 + 80 >> 2, n3 % 1e3 * 1e3 * 1e3), D2(p, e4 + 88 >> 3, BigInt(r3.ino)), 0;
   }, writeStatFs(e4, r3) {
-    D(_2, e4 + 4 >> 2, r3.bsize), D(_2, e4 + 60 >> 2, r3.bsize), D(p, e4 + 8 >> 3, BigInt(r3.blocks)), D(p, e4 + 16 >> 3, BigInt(r3.bfree)), D(p, e4 + 24 >> 3, BigInt(r3.bavail)), D(p, e4 + 32 >> 3, BigInt(r3.files)), D(p, e4 + 40 >> 3, BigInt(r3.ffree)), D(_2, e4 + 48 >> 2, r3.fsid), D(_2, e4 + 64 >> 2, r3.flags), D(_2, e4 + 56 >> 2, r3.namelen);
+    D2(_2, e4 + 4 >> 2, r3.bsize), D2(_2, e4 + 60 >> 2, r3.bsize), D2(p, e4 + 8 >> 3, BigInt(r3.blocks)), D2(p, e4 + 16 >> 3, BigInt(r3.bfree)), D2(p, e4 + 24 >> 3, BigInt(r3.bavail)), D2(p, e4 + 32 >> 3, BigInt(r3.files)), D2(p, e4 + 40 >> 3, BigInt(r3.ffree)), D2(_2, e4 + 48 >> 2, r3.fsid), D2(_2, e4 + 64 >> 2, r3.flags), D2(_2, e4 + 56 >> 2, r3.namelen);
   }, doMsync(e4, r3, t3, o3, n3) {
     if (!oe.isFile(r3.node.mode)) throw new oe.ErrnoError(43);
     if (2 & o3) return 0;
@@ -2258,25 +2258,25 @@ async function e(e3 = {}) {
     switch (t3.endsWith("*") && (t3 = "*"), t3) {
       case "i1":
       case "i8":
-        D(u, e4, r3);
+        D2(u, e4, r3);
         break;
       case "i16":
-        D(m, e4 >> 1, r3);
+        D2(m, e4 >> 1, r3);
         break;
       case "i32":
-        D(f, e4 >> 2, r3);
+        D2(f, e4 >> 2, r3);
         break;
       case "i64":
-        D(p, e4 >> 3, BigInt(r3));
+        D2(p, e4 >> 3, BigInt(r3));
         break;
       case "float":
-        D(w2, e4 >> 2, r3);
+        D2(w2, e4 >> 2, r3);
         break;
       case "double":
-        D(h2, e4 >> 3, r3);
+        D2(h2, e4 >> 3, r3);
         break;
       case "*":
-        D(_2, e4 >> 2, r3);
+        D2(_2, e4 >> 2, r3);
         break;
       default:
         x(`invalid type for setValue: ${t3}`);
@@ -2323,7 +2323,7 @@ async function e(e3 = {}) {
           return o3.flags |= n3, 0;
         case 12:
           n3 = L2();
-          return D(m, n3 + 0 >> 1, 2), 0;
+          return D2(m, n3 + 0 >> 1, 2), 0;
       }
       return -28;
     } catch (e5) {
@@ -2346,8 +2346,8 @@ async function e(e3 = {}) {
           if (!o3.tty) return -59;
           if (o3.tty.ops.ioctl_tcgets) {
             var n3 = o3.tty.ops.ioctl_tcgets(o3), a3 = L2();
-            D(f, a3 >> 2, n3.c_iflag || 0), D(f, a3 + 4 >> 2, n3.c_oflag || 0), D(f, a3 + 8 >> 2, n3.c_cflag || 0), D(f, a3 + 12 >> 2, n3.c_lflag || 0);
-            for (var s3 = 0; s3 < 32; s3++) D(u, a3 + s3 + 17, n3.c_cc[s3] || 0);
+            D2(f, a3 >> 2, n3.c_iflag || 0), D2(f, a3 + 4 >> 2, n3.c_oflag || 0), D2(f, a3 + 8 >> 2, n3.c_cflag || 0), D2(f, a3 + 12 >> 2, n3.c_lflag || 0);
+            for (var s3 = 0; s3 < 32; s3++) D2(u, a3 + s3 + 17, n3.c_cc[s3] || 0);
             return 0;
           }
           return 0;
@@ -2365,7 +2365,7 @@ async function e(e3 = {}) {
         case 21519:
           if (!o3.tty) return -59;
           a3 = L2();
-          return D(f, a3 >> 2, 0), 0;
+          return D2(f, a3 >> 2, 0), 0;
         case 21520:
           return o3.tty ? -28 : -59;
         case 21537:
@@ -2377,7 +2377,7 @@ async function e(e3 = {}) {
           if (o3.tty.ops.ioctl_tiocgwinsz) {
             var w3 = o3.tty.ops.ioctl_tiocgwinsz(o3.tty);
             a3 = L2();
-            D(m, a3 >> 1, w3[0]), D(m, a3 + 2 >> 1, w3[1]);
+            D2(m, a3 >> 1, w3[0]), D2(m, a3 + 2 >> 1, w3[1]);
           }
           return 0;
         default:
@@ -2401,7 +2401,7 @@ async function e(e3 = {}) {
     try {
       if (r3 = ae.getStr(r3), r3 = ae.calculateAt(e4, r3), o3 <= 0) return -28;
       var n3 = oe.readlink(r3), a3 = Math.min(o3, V2(n3)), s3 = b(u, t3 + a3);
-      return se(n3, t3, o3 + 1), D(u, t3 + a3, s3), a3;
+      return se(n3, t3, o3 + 1), D2(u, t3 + a3, s3), a3;
     } catch (e5) {
       if (void 0 === oe || "ErrnoError" !== e5.name) throw e5;
       return -e5.errno;
@@ -2422,15 +2422,15 @@ async function e(e3 = {}) {
     var t3 = 0, o3 = 0;
     for (var n3 of ue()) {
       var a3 = r3 + t3;
-      D(_2, e4 + o3 >> 2, a3), t3 += se(n3, a3, 1 / 0) + 1, o3 += 4;
+      D2(_2, e4 + o3 >> 2, a3), t3 += se(n3, a3, 1 / 0) + 1, o3 += 4;
     }
     return 0;
   }, i: (e4, r3) => {
     var t3 = ue();
-    D(_2, e4 >> 2, t3.length);
+    D2(_2, e4 >> 2, t3.length);
     var o3 = 0;
     for (var n3 of t3) o3 += V2(n3) + 1;
-    return D(_2, r3 >> 2, o3), 0;
+    return D2(_2, r3 >> 2, o3), 0;
   }, c: function(e4) {
     try {
       var r3 = ae.getStreamFromFD(e4);
@@ -2451,7 +2451,7 @@ async function e(e3 = {}) {
         }
         return n4;
       })(ae.getStreamFromFD(e4), r3, t3);
-      return D(_2, o3 >> 2, n3), 0;
+      return D2(_2, o3 >> 2, n3), 0;
     } catch (e5) {
       if (void 0 === oe || "ErrnoError" !== e5.name) throw e5;
       return e5.errno;
@@ -2462,7 +2462,7 @@ async function e(e3 = {}) {
     try {
       if (isNaN(r3)) return 61;
       var a3 = ae.getStreamFromFD(e4);
-      return oe.llseek(a3, r3, t3), D(p, o3 >> 3, BigInt(a3.position)), a3.getdents && 0 === r3 && 0 === t3 && (a3.getdents = null), 0;
+      return oe.llseek(a3, r3, t3), D2(p, o3 >> 3, BigInt(a3.position)), a3.getdents && 0 === r3 && 0 === t3 && (a3.getdents = null), 0;
     } catch (e5) {
       if (void 0 === oe || "ErrnoError" !== e5.name) throw e5;
       return e5.errno;
@@ -2479,7 +2479,7 @@ async function e(e3 = {}) {
         }
         return n4;
       })(ae.getStreamFromFD(e4), r3, t3);
-      return D(_2, o3 >> 2, n3), 0;
+      return D2(_2, o3 >> 2, n3), 0;
     } catch (e5) {
       if (void 0 === oe || "ErrnoError" !== e5.name) throw e5;
       return e5.errno;
@@ -2489,7 +2489,7 @@ async function e(e3 = {}) {
   } };
   function pe() {
     var e4;
-    _e(), 0 == (e4 = ce()) && (e4 += 4), D(_2, e4 >> 2, 34821223), D(_2, e4 + 4 >> 2, 2310721022);
+    _e(), 0 == (e4 = ce()) && (e4 += 4), D2(_2, e4 >> 2, 34821223), D2(_2, e4 + 4 >> 2, 2310721022);
   }
   return we = await async function() {
     function e4(e5, r4) {
@@ -3662,6 +3662,48 @@ function mahadashas(nak, fraction, birthMs) {
   return out;
 }
 
+// v2/date-keys.js
+var D = "[0-9\u0966-\u096F]";
+var value = (c) => /[०-९]/.test(c) ? c.charCodeAt(0) - 2406 : Number(c);
+function dated(text) {
+  let v = text.trim().replace(/[\s./\\,–—−‑।-]+/g, "-").replace(new RegExp(`[^0-9\u0966-\u096F-]`, "g"), "");
+  const m = new RegExp(`^(${D}{4})-?(.*)$`).exec(v);
+  if (!m) return v;
+  const zero = /[०-९]/.test(m[1][0]) ? "\u0966" : "0";
+  let rest = m[2], month, day;
+  const cut = rest.indexOf("-");
+  if (cut === 0) rest = rest.slice(1);
+  if (cut > 0) {
+    month = rest.slice(0, cut);
+    day = rest.slice(cut + 1);
+    if (month.length === 1) month = zero + month;
+  } else if (rest.length && value(rest[0]) > 1) {
+    month = zero + rest[0];
+    day = rest.slice(1);
+  } else if (rest.length >= 2) {
+    month = rest.slice(0, 2);
+    day = rest.slice(2);
+  } else return m[1] + "-" + rest;
+  return m[1] + "-" + month + "-" + day.replace(/-/g, "").slice(0, 2);
+}
+function dateKeys(input) {
+  input.addEventListener("input", (e3) => {
+    if (/^delete/.test(e3.inputType || "") || input.selectionStart !== null && input.selectionStart !== input.value.length) return;
+    const next = dated(input.value);
+    if (next !== input.value) {
+      input.value = next;
+      try {
+        input.setSelectionRange(next.length, next.length);
+      } catch (_2) {
+      }
+    }
+  }, true);
+  input.addEventListener("change", () => {
+    const v = dated(input.value);
+    if (new RegExp(`^${D}{4}-${D}{2}-${D}{1,2}$`).test(v)) input.value = v;
+  }, true);
+}
+
 // v2/i18n-dict.js
 var DICT = {
   __title: ["Kundali Kaksha \xB7 Private chart maker", "\u0915\u0941\u0902\u0921\u0932\u0940 \u0915\u0915\u094D\u0937 \xB7 \u0928\u093F\u091C\u0940 \u0917\u0923\u0915", "\u0915\u0941\u0923\u094D\u0921\u0932\u0940 \u0915\u0915\u094D\u0937 \xB7 Private chart builder"],
@@ -4425,7 +4467,7 @@ function detect() {
 }
 var lang = detect();
 var L = (ne, en, hi) => lang === "en" ? en : lang === "hi" ? hi ?? ne : ne;
-var num = (value) => lang === "ne" ? String(value).replace(/[0-9]/g, (d) => "\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F"[Number(d)]) : String(value);
+var num = (value2) => lang === "ne" ? String(value2).replace(/[0-9]/g, (d) => "\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F"[Number(d)]) : String(value2);
 var N = {
   ne: {
     signs: "\u092E\u0947\u0937 \u0935\u0943\u0937 \u092E\u093F\u0925\u0941\u0928 \u0915\u0930\u094D\u0915\u091F \u0938\u093F\u0902\u0939 \u0915\u0928\u094D\u092F\u093E \u0924\u0941\u0932\u093E \u0935\u0943\u0936\u094D\u091A\u093F\u0915 \u0927\u0928\u0941 \u092E\u0915\u0930 \u0915\u0941\u092E\u094D\u092D \u092E\u0940\u0928".split(" "),
@@ -4508,8 +4550,8 @@ function translateDOM(root = document.body) {
     if (!key) return text;
     const t2 = DICT[key];
     if (!t2 || lang === "ne") return text;
-    const value = lang === "en" ? t2[0] : t2[1] ?? t2[0];
-    return text.replace(key, value);
+    const value2 = lang === "en" ? t2[0] : t2[1] ?? t2[0];
+    return text.replace(key, value2);
   };
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   for (let node; node = walker.nextNode(); ) {
@@ -6677,8 +6719,8 @@ var NepaliDate = (
 );
 
 // v2/place-names.mjs
-var normalize = (value) => value.toLowerCase().normalize("NFD").replace(/\p{Script=Latin}\p{M}+/gu, (letter) => letter[0]).replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
-var compact = (value) => normalize(value).replaceAll(" ", "");
+var normalize = (value2) => value2.toLowerCase().normalize("NFD").replace(/\p{Script=Latin}\p{M}+/gu, (letter) => letter[0]).replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
+var compact = (value2) => normalize(value2).replaceAll(" ", "");
 var CONSONANT = {
   "\u0915": "k",
   "\u0916": "k",
@@ -6715,15 +6757,15 @@ var CONSONANT = {
   "\u0939": "h"
 };
 var VOWEL = { "\u0907": "i", "\u0908": "i", "\u0909": "u", "\u090A": "u", "\u090F": "e", "\u0910": "e", "\u0913": "o", "\u0914": "o", "\u090B": "ri", "\u093F": "i", "\u0940": "i", "\u0941": "u", "\u0942": "u", "\u0947": "e", "\u0948": "e", "\u094B": "o", "\u094C": "o", "\u0943": "ri", "\u0902": "n" };
-var isDevanagari = (value) => /[\u0900-\u097f]/.test(value);
-function soundKey(value) {
+var isDevanagari = (value2) => /[\u0900-\u097f]/.test(value2);
+function soundKey(value2) {
   let s2;
-  if (isDevanagari(value)) {
-    s2 = value.normalize("NFC").replace(/गा(उँ|ँउ|उ|ऊँ|ऊ|व)/g, "\u0917\u094C").replace(/क्ष/g, "\u091B").replace(/ज्ञ/g, "\u0917\u094D\u092F");
+  if (isDevanagari(value2)) {
+    s2 = value2.normalize("NFC").replace(/गा(उँ|ँउ|उ|ऊँ|ऊ|व)/g, "\u0917\u094C").replace(/क्ष/g, "\u091B").replace(/ज्ञ/g, "\u0917\u094D\u092F");
     s2 = [...s2.normalize("NFD")].map((c) => CONSONANT[c] ?? VOWEL[c] ?? "").join("");
     s2 = s2.replace(/gu$/, "go");
   } else {
-    s2 = compact(value).replace(/ga+(un|on|u|o|wn|w)(?=$)/, "go").replace(/ksh/g, "c").replace(/ch+/g, "c").replace(/sh/g, "s").replace(/ph|f/g, "p").replace(/([bcdgjkt])h/g, "$1").replace(/[vw]/g, "b").replace(/z/g, "j").replace(/q/g, "k").replace(/x/g, "ks").replace(/ee/g, "i").replace(/oo/g, "u").replace(/a[iy]/g, "e").replace(/a[uw]|ou/g, "o").replace(/a/g, "");
+    s2 = compact(value2).replace(/ga+(un|on|u|o|wn|w)(?=$)/, "go").replace(/ksh/g, "c").replace(/ch+/g, "c").replace(/sh/g, "s").replace(/ph|f/g, "p").replace(/([bcdgjkt])h/g, "$1").replace(/[vw]/g, "b").replace(/z/g, "j").replace(/q/g, "k").replace(/x/g, "ks").replace(/ee/g, "i").replace(/oo/g, "u").replace(/a[iy]/g, "e").replace(/a[uw]|ou/g, "o").replace(/a/g, "");
   }
   return s2.replace(/y$/, "i").replace(/n(?=[pbm])/g, "m").replace(/(.)\1+/g, "$1");
 }
@@ -6850,8 +6892,8 @@ var aliases = {
   birgunj: ["\u0935\u0940\u0930\u0917\u091E\u094D\u091C", "\u092C\u0940\u0930\u0917\u0902\u091C"],
   nepalgunj: ["\u0928\u0947\u092A\u093E\u0932\u0917\u091E\u094D\u091C", "\u0928\u0947\u092A\u093E\u0932\u0917\u0902\u091C", "Nepalganj"]
 };
-var keys = (value) => [value, ...Object.hasOwn(aliases, value.toLowerCase()) ? aliases[value.toLowerCase()] : []].map(compact);
-var plain = (value) => value.normalize("NFD").replace(/([aeiouAEIOU])(\p{M}*)\u0303\p{M}*(?=\p{L})/gu, "$1n").replace(/(\p{Script=Latin})\p{M}+/gu, "$1");
+var keys = (value2) => [value2, ...Object.hasOwn(aliases, value2.toLowerCase()) ? aliases[value2.toLowerCase()] : []].map(compact);
+var plain = (value2) => value2.normalize("NFD").replace(/([aeiouAEIOU])(\p{M}*)\u0303\p{M}*(?=\p{L})/gu, "$1n").replace(/(\p{Script=Latin})\p{M}+/gu, "$1");
 var label = ([name, region, country], countries) => [country === "NP" ? plain(name) : name, region !== name ? region : "", countries[country]].filter(Boolean).join(", ");
 var placeIndexPromise;
 function indexPlaces(places, countries) {
@@ -6973,7 +7015,7 @@ var NOISE = /* @__PURE__ */ new Set([
   "\u0905\u091E\u094D\u091A\u0932",
   "\u0905\u0902\u091A\u0932"
 ]);
-var words = (value) => normalize(value).split(" ").filter((w2) => w2 && !NOISE.has(w2) && !/^\p{N}+$/u.test(w2));
+var words = (value2) => normalize(value2).split(" ").filter((w2) => w2 && !NOISE.has(w2) && !/^\p{N}+$/u.test(w2));
 function districtOf(text, np) {
   const plainKey = compact(text), sound = soundKey(text);
   let hit = np.districtNames.find((d) => d[1] === plainKey) || np.districtNames.find((d) => d[0] === sound);
@@ -7188,9 +7230,9 @@ var pad = (n2) => String(n2).padStart(2, "0");
 var digits = (s2) => lang === "ne" ? String(s2).replace(/[0-9]/g, (d) => "\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F"[d]) : String(s2);
 var toAscii = (s2) => String(s2 || "").replace(/[०-९]/g, (d) => "\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F".indexOf(d));
 var INCOMPLETE = "--";
-function option(select, value, text) {
+function option(select, value2, text) {
   const o2 = document.createElement("option");
-  o2.value = value;
+  o2.value = value2;
   o2.textContent = text;
   select.append(o2);
 }
@@ -7261,8 +7303,8 @@ function build(src, { seconds = true, withDate = false, required = false } = {})
     period.setAttribute("aria-label", lbl(L("\u092A\u0942\u0930\u094D\u0935\u093E\u0939\u094D\u0928 \u0935\u093E \u0905\u092A\u0930\u093E\u0939\u094D\u0928", "AM or PM", "\u092A\u0942\u0930\u094D\u0935\u093E\u0939\u094D\u0928 \u092F\u093E \u0905\u092A\u0930\u093E\u0939\u094D\u0928")));
     date?.setAttribute("aria-label", lbl(L("\u092E\u093F\u0924\u093F (\u0908.\u0938\u0902.)", "date (AD)", "\u0924\u093F\u0925\u093F (\u0908\u0938\u094D\u0935\u0940)")));
   };
-  const show = (value) => {
-    let d = "", t2 = toAscii(value).trim();
+  const show = (value2) => {
+    let d = "", t2 = toAscii(value2).trim();
     if (withDate) [d, t2 = ""] = t2.split("T");
     if (date) date.value = /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : "";
     const m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(t2);
@@ -7360,8 +7402,8 @@ function initIshtaPicker(src) {
       s2.setAttribute("aria-label", (name ? name + ": " : "") + w2[i2]);
     });
   };
-  const show = (value) => {
-    const m = /^(\d{1,2}):(\d{1,2}):(\d{1,2})$/.exec(toAscii(value).trim());
+  const show = (value2) => {
+    const m = /^(\d{1,2}):(\d{1,2}):(\d{1,2})$/.exec(toAscii(value2).trim());
     if (!m || +m[1] > 59 || +m[2] > 59 || +m[3] > 59) {
       parts.forEach((s2) => {
         s2.value = "";
@@ -7727,9 +7769,9 @@ function initPhoto(E2) {
   function fill(j) {
     const filled = [];
     for (const el2 of form2.querySelectorAll(".from-photo")) el2.classList.remove("from-photo");
-    const put = (name, value, ok) => {
-      if (value === void 0 || value === null || value === "") return;
-      const v = String(value).trim();
+    const put = (name, value2, ok) => {
+      if (value2 === void 0 || value2 === null || value2 === "") return;
+      const v = String(value2).trim();
       if (!ok(v)) return;
       const el2 = form2.elements[name];
       el2.value = v;
@@ -8207,9 +8249,9 @@ function initCheck(E2) {
     byId2("checkCase").textContent = byId2("recordLine").textContent;
     if (pending) {
       form2.reset();
-      for (const [key, value] of Object.entries(pending)) {
+      for (const [key, value2] of Object.entries(pending)) {
         const el2 = form2.elements.namedItem(key);
-        if (el2 && "value" in el2 && typeof value === "string") el2.value = key === "cSource" ? OLD_SOURCE[value] || value : value.slice(0, 160);
+        if (el2 && "value" in el2 && typeof value2 === "string") el2.value = key === "cSource" ? OLD_SOURCE[value2] || value2 : value2.slice(0, 160);
       }
       if (form2.cSource.selectedIndex < 0) form2.cSource.selectedIndex = 0;
       pending = null;
@@ -10913,12 +10955,12 @@ function initPatrika(E2) {
   });
   const B32 = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const b322 = (bytes, n2) => {
-    let bits = 0, value = 0, out = "";
+    let bits = 0, value2 = 0, out = "";
     for (const b of bytes) {
-      value = value << 8 | b;
+      value2 = value2 << 8 | b;
       bits += 8;
       while (bits >= 5 && out.length < n2) {
-        out += B32[value >>> bits - 5 & 31];
+        out += B32[value2 >>> bits - 5 & 31];
         bits -= 5;
       }
     }
@@ -11661,6 +11703,7 @@ function initMilan(E2) {
       s2.hidden = true;
       s2.replaceChildren();
     });
+    dateKeys(form2.elements[who + "Bs"]);
     syncCal(who);
   }
   form2.addEventListener("input", () => {
@@ -11999,12 +12042,12 @@ async function sha(text) {
   return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
 }
 function b32(bytes, n2) {
-  let out = "", bits = 0, value = 0;
+  let out = "", bits = 0, value2 = 0;
   for (const b of bytes) {
-    value = value << 8 | b;
+    value2 = value2 << 8 | b;
     bits += 8;
     while (bits >= 5 && out.length < n2) {
-      out += ALPHA2[value >>> bits - 5 & 31];
+      out += ALPHA2[value2 >>> bits - 5 & 31];
       bits -= 5;
     }
   }
@@ -12410,7 +12453,7 @@ var any = (d) => {
 function merge2(d) {
   const here = collect(), same = (n2) => String(n2 || "").normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
   if (d.pro && here.pro && same(d.pro.name) !== same(here.pro.name)) return false;
-  const set = (key, value) => localStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value));
+  const set = (key, value2) => localStorage.setItem(key, typeof value2 === "string" ? value2 : JSON.stringify(value2));
   for (const key of Object.keys(MAPS)) if (Object.keys(d.maps[key]).length) set(key, { ...d.maps[key], ...here.maps[key] });
   if (Object.keys(d.refs).length) {
     const all = { ...d.refs, ...here.refs };
@@ -12419,7 +12462,7 @@ function merge2(d) {
   }
   if (d.packs.codes.length || Object.keys(d.packs.used).length) set("kundali-packs", { codes: [.../* @__PURE__ */ new Set([...here.packs.codes, ...d.packs.codes])], used: { ...d.packs.used, ...here.packs.used } });
   if (d.pro) set("kundali-pro", !here.pro || (d.pro.until || "") > (here.pro.until || "") ? { ...here.pro, ...d.pro } : here.pro);
-  for (const [key, value] of Object.entries(d.choices)) if (!here.choices[key]) set(key, value);
+  for (const [key, value2] of Object.entries(d.choices)) if (!here.choices[key]) set(key, value2);
   return true;
 }
 var pack64 = (d) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -12610,10 +12653,10 @@ var cycle = 360 * unit;
 var signSize = 30 * unit;
 var padaSize = cycle / 108;
 var nep = num;
-var ascii = (value) => String(value ?? "").trim().replace(/[०-९]/g, (digit) => "\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F".indexOf(digit)).replaceAll("\u2212", "-");
+var ascii = (value2) => String(value2 ?? "").trim().replace(/[०-९]/g, (digit) => "\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F".indexOf(digit)).replaceAll("\u2212", "-");
 var mod2 = (n2, d) => (n2 % d + d) % d;
 var ayanNames = { ...names().ayan };
-var APP_VERSION = "2026.12.30-p23";
+var APP_VERSION = "2026.12.30-p24";
 var TESTED_FROM = 1900;
 var TESTED_TO = 2080;
 var rangeCaution = (ad) => {
@@ -12772,7 +12815,7 @@ form.elements.preset.addEventListener("change", () => {
   const place = locations[form.elements.preset.value];
   if (!place) return;
   clearBirthplaceChoice();
-  for (const [key, value] of Object.entries({ place: lang === "ne" ? place[0] : place[4] || place[0], lat: place[1], lon: place[2], zone: place[3], offset: "" })) form.elements[key].value = value;
+  for (const [key, value2] of Object.entries({ place: lang === "ne" ? place[0] : place[4] || place[0], lat: place[1], lon: place[2], zone: place[3], offset: "" })) form.elements[key].value = value2;
   invalidate();
 });
 if (lang !== "ne") {
@@ -12783,8 +12826,8 @@ if (lang !== "ne") {
   }
 }
 syncMode();
-function angle(value, label2) {
-  const text = ascii(value);
+function angle(value2, label2) {
+  const text = ascii(value2);
   const parts = text.split("/").map((part) => part.trim());
   let degree;
   if (parts.length === 1 && /^\d+(?:\.\d+)?$/.test(text)) {
@@ -12796,17 +12839,17 @@ function angle(value, label2) {
   if (!(degree >= 0 && degree < 360)) throw Error(L(label2 + " \u0915\u094B \u0938\u094D\u092A\u0937\u094D\u091F \u0966\xB0 \u0926\u0947\u0916\u093F \u0969\u096C\u0966\xB0 \u092D\u0928\u094D\u0926\u093E \u0915\u092E \u0930\u093E\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", label2 + ": enter a longitude from 0\xB0 up to (not including) 360\xB0.", label2 + " \u0915\u093E \u092D\u094B\u0917\u093E\u0902\u0936 0\xB0 \u0938\u0947 360\xB0 \u0938\u0947 \u0915\u092E \u0930\u0916\u0947\u0902\u0964"));
   return Math.min(cycle - 1, Math.round(degree * unit));
 }
-function clock(value, label2) {
-  const match = /^(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(ascii(value));
+function clock(value2, label2) {
+  const match = /^(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(ascii(value2));
   if (!match) throw Error(L(label2 + ": \u0918\u0923\u094D\u091F\u093E, \u092E\u093F\u0928\u0947\u091F \u0930 \u092A\u0942\u0930\u094D\u0935\u093E\u0939\u094D\u0928/\u0905\u092A\u0930\u093E\u0939\u094D\u0928 \u092A\u0942\u0930\u093E \u091B\u093E\u0928\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", label2 + ": choose the hour, minute and AM/PM.", label2 + ": \u0918\u0902\u091F\u093E, \u092E\u093F\u0928\u091F \u0914\u0930 \u092A\u0942\u0930\u094D\u0935\u093E\u0939\u094D\u0928/\u0905\u092A\u0930\u093E\u0939\u094D\u0928 \u092A\u0942\u0930\u093E \u091A\u0941\u0928\u0947\u0902\u0964"));
   const [h2, m, s2 = 0] = match.slice(1).map((part) => part === void 0 ? void 0 : Number(part));
   if (h2 >= 24 || m >= 60 || s2 >= 60) throw Error(L(label2 + " \u0915\u094B \u0938\u092E\u092F \u092E\u093F\u0932\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D\u0964", label2 + ": check the time.", label2 + " \u0915\u093E \u0938\u092E\u092F \u0920\u0940\u0915 \u0915\u0930\u0947\u0902\u0964"));
   return h2 * 3600 + m * 60 + s2;
 }
-function dateValue(value) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw Error(L("\u091C\u0928\u094D\u092E\u092E\u093F\u0924\u093F \u0908.\u0938\u0902. \u092E\u093E \u0930\u093E\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "Enter the birth date in AD (YYYY-MM-DD).", "\u091C\u0928\u094D\u092E\u0924\u093F\u0925\u093F \u0908\u0938\u094D\u0935\u0940 \u092E\u0947\u0902 \u0932\u093F\u0916\u0947\u0902\u0964"));
-  const date = /* @__PURE__ */ new Date(value + "T00:00:00Z");
-  if (!Number.isFinite(+date) || date.toISOString().slice(0, 10) !== value || value.startsWith("0000")) throw Error(L("\u091C\u0928\u094D\u092E\u092E\u093F\u0924\u093F \u092E\u093F\u0932\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "Check the birth date.", "\u091C\u0928\u094D\u092E\u0924\u093F\u0925\u093F \u0920\u0940\u0915 \u0915\u0930\u0947\u0902\u0964"));
+function dateValue(value2) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value2)) throw Error(L("\u091C\u0928\u094D\u092E\u092E\u093F\u0924\u093F \u0908.\u0938\u0902. \u092E\u093E \u0930\u093E\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "Enter the birth date in AD (YYYY-MM-DD).", "\u091C\u0928\u094D\u092E\u0924\u093F\u0925\u093F \u0908\u0938\u094D\u0935\u0940 \u092E\u0947\u0902 \u0932\u093F\u0916\u0947\u0902\u0964"));
+  const date = /* @__PURE__ */ new Date(value2 + "T00:00:00Z");
+  if (!Number.isFinite(+date) || date.toISOString().slice(0, 10) !== value2 || value2.startsWith("0000")) throw Error(L("\u091C\u0928\u094D\u092E\u092E\u093F\u0924\u093F \u092E\u093F\u0932\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "Check the birth date.", "\u091C\u0928\u094D\u092E\u0924\u093F\u0925\u093F \u0920\u0940\u0915 \u0915\u0930\u0947\u0902\u0964"));
   return +date;
 }
 var dayMs = 864e5;
@@ -12904,14 +12947,14 @@ function signedOffset(seconds) {
   const s2 = Math.abs(seconds);
   return (seconds < 0 ? "\u2212" : "+") + [Math.floor(s2 / 3600), Math.floor(s2 / 60) % 60, ...s2 % 60 ? [s2 % 60] : []].map((n2) => String(n2).padStart(2, "0")).join(":");
 }
-function numeric(value, min, max, label2) {
-  const text = ascii(value);
+function numeric(value2, min, max, label2) {
+  const text = ascii(value2);
   const n2 = Number(text);
   if (!text || !Number.isFinite(n2) || n2 < min || n2 > max) throw Error(L(label2 + " \u0915\u094B \u092E\u093E\u0928 \u092E\u093F\u0932\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D\u0964", label2 + ": check the value.", label2 + " \u0915\u093E \u092E\u093E\u0928 \u0920\u0940\u0915 \u0915\u0930\u0947\u0902\u0964"));
   return n2;
 }
-function offsetSeconds(value) {
-  const match = /^([+-])(\d\d):(\d\d)(?::(\d\d))?$/.exec(ascii(value));
+function offsetSeconds(value2) {
+  const match = /^([+-])(\d\d):(\d\d)(?::(\d\d))?$/.exec(ascii(value2));
   if (!match) throw Error(L("UTC \u092B\u0930\u0915 +HH:MM \u0935\u093E \u2212HH:MM \u0922\u093E\u0901\u091A\u093E\u092E\u093E \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "Write the UTC offset as +HH:MM or \u2212HH:MM.", "UTC \u0905\u0902\u0924\u0930 +HH:MM \u092F\u093E \u2212HH:MM \u0930\u0942\u092A \u092E\u0947\u0902 \u0932\u093F\u0916\u0947\u0902\u0964"));
   const time = clock(match[2] + ":" + match[3] + ":" + (match[4] ?? "00"), L("UTC \u092B\u0930\u0915", "UTC offset", "UTC \u0905\u0902\u0924\u0930"));
   if (time > 14 * 3600) throw Error(L("UTC \u092B\u0930\u0915 \xB1\u0967\u096A \u0918\u0923\u094D\u091F\u093E\u092D\u093F\u0924\u094D\u0930 \u0930\u093E\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "The UTC offset must be within \xB114 hours.", "UTC \u0905\u0902\u0924\u0930 \xB114 \u0918\u0902\u091F\u0947 \u0915\u0947 \u092D\u0940\u0924\u0930 \u0930\u0916\u0947\u0902\u0964"));
@@ -13093,10 +13136,10 @@ function manualNakshatra(record, dates, birth, rise) {
   }
   if (hasGhadi) {
     if (!rise || rise.automatic) throw Error(L("\u0938\u0942\u0930\u094D\u092F \u092A\u091E\u094D\u091A\u093E\u0919\u094D\u0917 \u0918\u0921\u0940\u2013\u092A\u0932\u093E\u0915\u093E \u0932\u093E\u0917\u093F \u092A\u093E\u0924\u094D\u0930\u094B\u0915\u094B \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F \u0930\u093E\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "For almanac gha\u1E6D\u012B\u2013pala, enter the almanac sunrise.", "\u092A\u0902\u091A\u093E\u0902\u0917 \u0915\u0940 \u0918\u0921\u093C\u0940\u2013\u092A\u0932 \u0915\u0947 \u0932\u093F\u090F \u092A\u0902\u091A\u093E\u0902\u0917 \u0915\u093E \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F \u0932\u093F\u0916\u0947\u0902\u0964"));
-    const boundary = (day, value, label2) => {
+    const boundary = (day, value2, label2) => {
       const n2 = numeric(day, -2, 2, label2 + L(" \u0926\u093F\u0928", " day", " \u0926\u093F\u0928"));
       if (!Number.isInteger(n2)) throw Error(L(label2 + " \u0926\u093F\u0928 \u092A\u0942\u0930\u094D\u0923 \u0905\u0919\u094D\u0915\u092E\u093E \u0930\u093E\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", label2 + " day: use a whole number.", label2 + " \u0926\u093F\u0928 \u092A\u0942\u0930\u094D\u0923 \u0905\u0902\u0915 \u092E\u0947\u0902 \u0932\u093F\u0916\u0947\u0902\u0964"));
-      return n2 * 86400 + ghadiInput(value, label2, 60);
+      return n2 * 86400 + ghadiInput(value2, label2, 60);
     };
     const start2 = boundary(record.nakStartDay, record.nakStartGhadi, L("\u0938\u0941\u0930\u0941", "Start", "\u0906\u0930\u0902\u092D"));
     const end = boundary(record.nakEndDay, record.nakEndGhadi, L("\u0938\u092E\u093E\u092A\u094D\u0924\u093F", "End", "\u0938\u092E\u093E\u092A\u094D\u0924\u093F"));
@@ -13105,8 +13148,8 @@ function manualNakshatra(record, dates, birth, rise) {
     return { elapsed, total, source: "ghadi" };
   }
   if (hasEvents) {
-    const parse2 = (value, label2) => {
-      const [date, time] = String(value || "").split("T");
+    const parse2 = (value2, label2) => {
+      const [date, time] = String(value2 || "").split("T");
       if (!time) throw Error(L(label2 + " \u0915\u094B \u092A\u0942\u0930\u093E \u092E\u093F\u0924\u093F \u0930 \u0938\u092E\u092F \u0930\u093E\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", label2 + ": enter the full date and time.", label2 + " \u0915\u0940 \u092A\u0942\u0930\u0940 \u0924\u093F\u0925\u093F \u0914\u0930 \u0938\u092E\u092F \u0932\u093F\u0916\u0947\u0902\u0964"));
       return dateValue(date) + clock(time, label2) * 1e3;
     };
@@ -13273,6 +13316,7 @@ window.addEventListener("resize", () => {
   resizeTimer = setTimeout(redrawCharts, 150);
 });
 function redrawCharts() {
+  if (!patrika) return;
   for (const [id, houses] of Object.entries(drawn)) chartGraphic(houses, id);
 }
 window.addEventListener("themechange", redrawCharts);
@@ -13292,14 +13336,14 @@ function rows(target, values) {
     target.append(row);
   }
 }
-function longitudeText(value) {
-  return nep((value / unit).toFixed(6)) + "\xB0";
+function longitudeText(value2) {
+  return nep((value2 / unit).toFixed(6)) + "\xB0";
 }
-function inSign(value) {
-  const total = Math.round(mod2(value, cycle) / 1e3) % (30 * 3600), d = Math.floor(total / 3600), m = Math.floor(total / 60) % 60, s2 = total % 60;
+function inSign(value2) {
+  const total = Math.round(mod2(value2, cycle) / 1e3) % (30 * 3600), d = Math.floor(total / 3600), m = Math.floor(total / 60) % 60, s2 = total % 60;
   return nep(d) + "\xB0" + nep(String(m).padStart(2, "0")) + "\u2032" + nep(String(s2).padStart(2, "0")) + "\u2033";
 }
-var signPos = (value) => signs[Math.floor(mod2(value, cycle) / signSize)] + " " + inSign(value);
+var signPos = (value2) => signs[Math.floor(mod2(value2, cycle) / signSize)] + " " + inSign(value2);
 var yogas = [...names().yogas];
 var movableKaranas = [...names().karanas];
 var weekdays = [...names().weekdays];
@@ -13418,9 +13462,9 @@ function dashaChart(step, moon, period, born, calendar) {
 }
 function display(record, dates, position, rise, period, metadata, relabel2 = false) {
   const asc = Math.floor(position[0] / signSize), moon = position[2];
-  const all = [...position.slice(1), mod2(position[8] + cycle / 2, cycle)].map((value, index) => {
-    const sign = Math.floor(value / signSize);
-    return { value, index, sign, house: mod2(sign - asc, 12) + 1, navamsa: d9Sign(value), step: Math.floor(value / padaSize) };
+  const all = [...position.slice(1), mod2(position[8] + cycle / 2, cycle)].map((value2, index) => {
+    const sign = Math.floor(value2 / signSize);
+    return { value: value2, index, sign, house: mod2(sign - asc, 12) + 1, navamsa: d9Sign(value2), step: Math.floor(value2 / padaSize) };
   });
   const houses = Array.from({ length: 12 }, (_2, index) => {
     const sign = (asc + index) % 12;
@@ -13444,11 +13488,11 @@ function display(record, dates, position, rise, period, metadata, relabel2 = fal
   if (lunar) values.push([L("\u091A\u093E\u0928\u094D\u0926\u094D\u0930 \u092E\u093E\u0938 \xB7 \u0905\u092E\u093E\u0928\u094D\u0924", "Lunar month \xB7 am\u0101nta", "\u091A\u093E\u0902\u0926\u094D\u0930 \u092E\u093E\u0938 \xB7 \u0905\u092E\u093E\u0902\u0924"), (lunar.adhika ? L("\u0905\u0927\u093F\u0915 ", "Adhika ", "\u0905\u0927\u093F\u0915 ") : "") + n2.lunarMonths[lunar.month] + " \xB7 " + L("\u0936\u093E\u0915\u0947 ", "\u015Aaka ", "\u0936\u0915 ") + nep(saka) + " \xB7 " + L("\u091A\u093E\u0928\u094D\u0926\u094D\u0930 \u0935\u093F.\u0938\u0902. ", "VS ", "\u0935\u093F.\u0938\u0902. ") + nep(saka + 135)]);
   if (rise) values.push([L("\u0938\u094D\u0925\u093E\u0928\u0940\u092F \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F", "Local sunrise", "\u0938\u094D\u0925\u093E\u0928\u0940\u092F \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F"), formatClock(rise.local)], [L("\u0907\u0937\u094D\u091F\u0915\u093E\u0932", "I\u1E63\u1E6Dak\u0101la", "\u0907\u0937\u094D\u091F\u0915\u093E\u0932"), duration(rise.elapsed)]);
   if (period) values.push([L("\u092D\u092F\u093E\u0924", "Bhay\u0101ta", "\u092D\u092F\u093E\u0924"), duration(period.elapsed)], [L("\u092D\u092D\u094B\u0917", "Bhabhoga", "\u092D\u092D\u094B\u0917"), duration(period.total)]);
-  for (const [title, value] of values) {
+  for (const [title, value2] of values) {
     const div = document.createElement("div");
     div.className = "metric";
     addText(div, "small", title);
-    addText(div, "strong", value);
+    addText(div, "strong", value2);
     metrics.append(div);
   }
   const inspection = { all, asc: position[0], metadata, signs, planets: planets2, short: planetShort, inSign, naks: nakshatras, order: dashaOrder };
@@ -13568,7 +13612,7 @@ function display(record, dates, position, rise, period, metadata, relabel2 = fal
   current.testedRange = { from: TESTED_FROM, to: TESTED_TO, inside: !caution, note: caution || void 0 };
   if (previous?.reopened) current.reopened = previous.reopened;
   if (!relabel2 && reopening) {
-    const most = Math.max(0, ...position.map((value, i2) => Math.abs(mod2(value - (reopening.positions?.[i2] ?? value) + cycle / 2, cycle) - cycle / 2)));
+    const most = Math.max(0, ...position.map((value2, i2) => Math.abs(mod2(value2 - (reopening.positions?.[i2] ?? value2) + cycle / 2, cycle) - cycle / 2)));
     current.reopened = { appVersion: reopening.appVersion, savedAt: reopening.savedAt, maxDiff: most / unit * 3600, checkResult: reopening.checkResult, complete: Array.isArray(reopening.positions) && reopening.positions.length === position.length };
     reopening = null;
   }
@@ -13760,7 +13804,7 @@ sampleButton.addEventListener("click", () => {
     rise: "06:00:00",
     priorRise: "06:00:00"
   };
-  for (const [name, value] of Object.entries(sample)) form.elements.namedItem(name).value = value;
+  for (const [name, value2] of Object.entries(sample)) form.elements.namedItem(name).value = value2;
   window.dispatchEvent(new Event("practiceended"));
   setPractice("positions", sample.name);
   syncMode();
@@ -13807,9 +13851,9 @@ importField.addEventListener("change", async (event) => {
     invalidate();
     clearBirthplaceChoice();
     resetForm();
-    for (const [key, value] of Object.entries(record.inputs)) {
+    for (const [key, value2] of Object.entries(record.inputs)) {
       const control = form.elements.namedItem(key);
-      if (control instanceof HTMLElement && "value" in control && typeof value === "string") control.value = value.slice(0, 180);
+      if (control instanceof HTMLElement && "value" in control && typeof value2 === "string") control.value = value2.slice(0, 180);
     }
     if (record.version === 1) form.elements.calendar.value = "ad";
     window.dispatchEvent(new Event("practiceended"));
@@ -13877,8 +13921,8 @@ initTimePickers([
 ]);
 initIshtaPicker(form.elements.ishta);
 syncMode();
-function normalizeTime(value) {
-  const m = /^(\d{1,2})[:.\s]?(\d{2})(?:[:.\s]?(\d{2}))?$/.exec(ascii(value));
+function normalizeTime(value2) {
+  const m = /^(\d{1,2})[:.\s]?(\d{2})(?:[:.\s]?(\d{2}))?$/.exec(ascii(value2));
   if (!m) return null;
   return [m[1].padStart(2, "0"), m[2], m[3] || "00"].join(":");
 }
@@ -14020,9 +14064,9 @@ function caseLines(extra = []) {
 function renderCase(target, extra = []) {
   if (!target) return;
   target.replaceChildren();
-  for (const [label2, value] of caseLines(extra)) {
+  for (const [label2, value2] of caseLines(extra)) {
     addText(target, "dt", label2);
-    addText(target, "dd", value);
+    addText(target, "dd", value2);
   }
 }
 var datePreview = byId("datePreview");
@@ -14040,6 +14084,7 @@ function previewDate() {
     datePreview.textContent = ascii(form.elements.bsDate.value).length >= 8 || form.elements.calendar.value === "ad" ? e3.message : "";
   }
 }
+dateKeys(form.elements.bsDate);
 for (const name of ["bsDate", "date", "calendar"]) form.elements[name].addEventListener("input", previewDate);
 form.elements.calendar.addEventListener("change", previewDate);
 window.addEventListener("formsync", previewDate);
@@ -14141,9 +14186,9 @@ function loadPractice(id) {
   }
   clearBirthplaceChoice();
   resetForm();
-  for (const [key, value] of Object.entries(c.inputs)) {
+  for (const [key, value2] of Object.entries(c.inputs)) {
     const control = form.elements.namedItem(key);
-    if (control && "value" in control) control.value = value;
+    if (control && "value" in control) control.value = value2;
   }
   syncMode();
   previewDate();
@@ -14251,9 +14296,9 @@ function loadExample(id) {
   setPractice("birth", pick(e3.title));
   clearBirthplaceChoice();
   resetForm();
-  for (const [key, value] of Object.entries({ mode: "auto", name: pick(e3.title), ...e3.inputs })) {
+  for (const [key, value2] of Object.entries({ mode: "auto", name: pick(e3.title), ...e3.inputs })) {
     const control = form.elements.namedItem(key);
-    if (control && "value" in control) control.value = value;
+    if (control && "value" in control) control.value = value2;
   }
   syncMode();
   previewDate();
@@ -14416,7 +14461,7 @@ for (const id of ["generate", "sample", "import"]) document.getElementById(id).d
     <div class="form-head"><h2>जन्म विवरण</h2><button type="button" class="form-mode" id="formModeToggle" aria-pressed="false">विस्तृत फारम (ज्योतिषीका लागि)</button></div>
     <div class="fields">
       <label>जन्ममितिको पात्रो<select name="calendar"><option value="bs">वि.सं. (BS)</option><option value="ad">ई.सं. (AD)</option></select></label>
-      <label id="bsField">जन्ममिति (BS / वि.सं.)<input name="bsDate" inputmode="text" placeholder="2045-08-15" maxlength="10"></label>
+      <label id="bsField">जन्ममिति (BS / वि.सं.)<input name="bsDate" inputmode="numeric" placeholder="2045-08-15" maxlength="10"></label>
       <label id="adField" hidden>जन्ममिति (AD / ई.सं.)<input name="date" required type="date"></label>
       <p id="datePreview" class="hint date-preview" aria-live="polite"></p>
       <label>नाम वा केस सङ्केत <small>वैकल्पिक</small><input name="name" maxlength="80" placeholder="जस्तै केस ०१"></label>
@@ -14632,7 +14677,7 @@ for (const id of ["generate", "sample", "import"]) document.getElementById(id).d
     <fieldset class="milan-person"><legend>वर</legend>
       <label>नाम<input name="groomName" autocomplete="off" maxlength="60"></label>
       <label>पात्रो<select name="groomCal"><option value="ad">ईस्वी संवत्</option><option value="bs">विक्रम संवत्</option></select></label>
-      <label>जन्म मिति<input type="date" name="groomDate" required><input name="groomBs" placeholder="२०५०-०४-१५" inputmode="numeric" hidden aria-label="वि.सं. जन्म मिति"></label>
+      <label>जन्म मिति<input type="date" name="groomDate" required><input name="groomBs" placeholder="२०५०-०४-१५" inputmode="numeric" maxlength="14" hidden aria-label="वि.सं. जन्म मिति"></label>
       <label>जन्म समय<input type="time" name="groomTime" step="1" required></label>
       <label>जन्मस्थान<input name="groomPlace" required autocomplete="off" placeholder="सहर वा गाउँ, देश"></label>
       <select id="groomPlaceChoice" hidden aria-label="जन्मस्थान छान्नुहोस्"></select>
@@ -14640,7 +14685,7 @@ for (const id of ["generate", "sample", "import"]) document.getElementById(id).d
     <fieldset class="milan-person"><legend>कन्या</legend>
       <label>नाम<input name="brideName" autocomplete="off" maxlength="60"></label>
       <label>पात्रो<select name="brideCal"><option value="ad">ईस्वी संवत्</option><option value="bs">विक्रम संवत्</option></select></label>
-      <label>जन्म मिति<input type="date" name="brideDate" required><input name="brideBs" placeholder="२०५०-०४-१५" inputmode="numeric" hidden aria-label="वि.सं. जन्म मिति"></label>
+      <label>जन्म मिति<input type="date" name="brideDate" required><input name="brideBs" placeholder="२०५०-०४-१५" inputmode="numeric" maxlength="14" hidden aria-label="वि.सं. जन्म मिति"></label>
       <label>जन्म समय<input type="time" name="brideTime" step="1" required></label>
       <label>जन्मस्थान<input name="bridePlace" required autocomplete="off" placeholder="सहर वा गाउँ, देश"></label>
       <select id="bridePlaceChoice" hidden aria-label="जन्मस्थान छान्नुहोस्"></select>
@@ -14847,11 +14892,11 @@ for (const id of ["generate", "sample", "import"]) document.getElementById(id).d
 <p class="site-links"><a data-source href="https://github.com/lokpokhrel11/jyotisha-darshan-public" target="_blank" rel="noopener">यही संस्करणको स्रोत कोड</a><span class="sep"> · </span><a href="#licences">इजाजतपत्र र आभार</a></p>
 </section>
 </div>
-<section class="panel licences" id="licences"><h2>Licence and source code</h2><p>Kundali Kaksha (कुण्डली कक्ष), version 2026.12.30-p23. Copyright © 2026 Lok Raj Pokhrel.</p>
+<section class="panel licences" id="licences"><h2>Licence and source code</h2><p>Kundali Kaksha (कुण्डली कक्ष), version 2026.12.30-p24. Copyright © 2026 Lok Raj Pokhrel.</p>
 <p>This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.</p>
 <p>It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>
 <h3>Source code</h3>
-<ul><li>Source of this version: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/tree/kundali-2026.12.30-p23" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/tree/kundali-2026.12.30-p23</a></li><li>Build instructions: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.30-p23/kundali/SOURCE.md" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.30-p23/kundali/SOURCE.md</a></li><li>What is licensed: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.30-p23/LICENSE.md" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.30-p23/LICENSE.md</a></li></ul>
+<ul><li>Source of this version: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/tree/kundali-2026.12.30-p24" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/tree/kundali-2026.12.30-p24</a></li><li>Build instructions: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.30-p24/kundali/SOURCE.md" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.30-p24/kundali/SOURCE.md</a></li><li>What is licensed: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.30-p24/LICENSE.md" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2026.12.30-p24/LICENSE.md</a></li></ul>
 <p>The licence covers the software only. The course, articles, books, consultation reports, product photographs, names, marks, signature and seal are © Lok Raj Pokhrel, all rights reserved. LICENSE.md in the source lists them.</p>
 <h3>Work by other people</h3>
 <ul>

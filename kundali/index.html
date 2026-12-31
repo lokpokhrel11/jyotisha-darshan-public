@@ -108,7 +108,7 @@
     <div class="form-head"><h2>जन्म विवरण</h2><button type="button" class="form-mode" id="formModeToggle" aria-pressed="false">विस्तृत फारम (ज्योतिषीका लागि)</button></div>
     <div class="fields">
       <label>जन्ममितिको पात्रो<select name="calendar"><option value="bs">वि.सं. (BS)</option><option value="ad">ई.सं. (AD)</option></select></label>
-      <label id="bsField">जन्ममिति (BS / वि.सं.)<input name="bsDate" inputmode="text" placeholder="2045-08-15" maxlength="10"></label>
+      <label id="bsField">जन्ममिति (BS / वि.सं.)<input name="bsDate" inputmode="numeric" placeholder="2045-08-15" maxlength="10"></label>
       <label id="adField" hidden>जन्ममिति (AD / ई.सं.)<input name="date" required type="date"></label>
       <p id="datePreview" class="hint date-preview" aria-live="polite"></p>
       <label>नाम वा केस सङ्केत <small>वैकल्पिक</small><input name="name" maxlength="80" placeholder="जस्तै केस ०१"></label>
@@ -324,7 +324,7 @@
     <fieldset class="milan-person"><legend>वर</legend>
       <label>नाम<input name="groomName" autocomplete="off" maxlength="60"></label>
       <label>पात्रो<select name="groomCal"><option value="ad">ईस्वी संवत्</option><option value="bs">विक्रम संवत्</option></select></label>
-      <label>जन्म मिति<input type="date" name="groomDate" required><input name="groomBs" placeholder="२०५०-०४-१५" inputmode="numeric" hidden aria-label="वि.सं. जन्म मिति"></label>
+      <label>जन्म मिति<input type="date" name="groomDate" required><input name="groomBs" placeholder="२०५०-०४-१५" inputmode="numeric" maxlength="14" hidden aria-label="वि.सं. जन्म मिति"></label>
       <label>जन्म समय<input type="time" name="groomTime" step="1" required></label>
       <label>जन्मस्थान<input name="groomPlace" required autocomplete="off" placeholder="सहर वा गाउँ, देश"></label>
       <select id="groomPlaceChoice" hidden aria-label="जन्मस्थान छान्नुहोस्"></select>
@@ -332,7 +332,7 @@
     <fieldset class="milan-person"><legend>कन्या</legend>
       <label>नाम<input name="brideName" autocomplete="off" maxlength="60"></label>
       <label>पात्रो<select name="brideCal"><option value="ad">ईस्वी संवत्</option><option value="bs">विक्रम संवत्</option></select></label>
-      <label>जन्म मिति<input type="date" name="brideDate" required><input name="brideBs" placeholder="२०५०-०४-१५" inputmode="numeric" hidden aria-label="वि.सं. जन्म मिति"></label>
+      <label>जन्म मिति<input type="date" name="brideDate" required><input name="brideBs" placeholder="२०५०-०४-१५" inputmode="numeric" maxlength="14" hidden aria-label="वि.सं. जन्म मिति"></label>
       <label>जन्म समय<input type="time" name="brideTime" step="1" required></label>
       <label>जन्मस्थान<input name="bridePlace" required autocomplete="off" placeholder="सहर वा गाउँ, देश"></label>
       <select id="bridePlaceChoice" hidden aria-label="जन्मस्थान छान्नुहोस्"></select>
