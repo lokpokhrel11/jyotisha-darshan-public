@@ -659,7 +659,7 @@ export const DICT = {
   'प्रारम्भिक संस्करण': ['Early version', 'प्रारंभिक संस्करण'],
   '© २०२६': ['© 2026', '© 2026'],
   '· कुण्डली कक्ष (प्रारम्भिक संस्करण)': ['· Kundali Kaksha (early version)', '· कुंडली कक्ष (प्रारंभिक संस्करण)'],
-  'ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: GeoNames, OpenStreetMap योगदानकर्ता': ['Planetary calculation: Swiss Ephemeris (Astrodienst AG) · Places: GeoNames, OpenStreetMap contributors', 'ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: OpenStreetMap योगदानकर्ता'],
+  'ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: GeoNames, OpenStreetMap योगदानकर्ता': ['Planetary calculation: Swiss Ephemeris (Astrodienst AG) · Places: GeoNames, OpenStreetMap contributors', 'ग्रह गणना: Swiss Ephemeris (Astrodienst AG) · स्थान सूची: GeoNames, OpenStreetMap योगदानकर्ता'],
   '♡ सहयोग': ['♡ Donate', '♡ सहयोग'],
   'कुण्डली कक्षलाई सहयोग गर्नुहोस्': ['Support Kundali Kaksha', 'कुंडली कक्ष को सहयोग दें'],
   'कुण्डली बनाउने र चिना जाँच्ने सुविधा सबैका लागि सधैँ निःशुल्क रहनेछ। यो उपयोगी लागेमा, यसलाई चलाइराख्न र अझ राम्रो बनाउन तपाईं इच्छाअनुसार जति पनि रकम सहयोग गर्न सक्नुहुन्छ।': ['Making charts and checking old chinās will always be free for everyone. If you find it useful, you can give any amount you like to help keep it running and improving.', 'कुंडली बनाने और चिना जाँचने की सुविधा सबके लिए हमेशा निःशुल्क रहेगी। यदि यह आपके काम का है, तो इसे चलाते रहने और बेहतर बनाने के लिए आप अपनी इच्छा से कोई भी राशि दे सकते हैं।'],

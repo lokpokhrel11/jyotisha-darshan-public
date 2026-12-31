@@ -273,3 +273,7 @@ Approved by the owner on 29 December 2026: the licence and publication on the pr
 ## 2026-12-30 · One more plan: preserving old chinās (2026.12.30-p25)
 
 - आगामी योजना gains a block with a real one: the opening of a 1770 scroll (Ms. Indic 3, University of Pennsylvania, no copyright in the United States). No price and no date.
+
+## 2026-12-31 · Source link out of the footer (2026.12.31-p26)
+
+The source link is no longer in the footer of every screen. It stays in थप → स्रोत कोड र इजाजतपत्र and at the top of licences.html, because the AGPL (Swiss Ephemeris) requires the source to be offered to users.
