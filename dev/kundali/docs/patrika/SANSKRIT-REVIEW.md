@@ -25,7 +25,7 @@ changed and should be read by a Sanskrit scholar or a practising jyotiṣī befo
 
 - चान्द्रे विक्रमसंवत्सरे …, शालिवाहनशके …: years as figures. The lunar year is named as lunar because it can differ from the solar BS year near the new year.
 - Names in the nominative with इति / इत्याख्यः / इत्याख्या, so that no family name is put into a Sanskrit case ending.
-- सूर्योदयादिष्टं घटीपलात्मकं …, भयातं घटीपलात्मकं …, भभोगो घटीपलात्मकः …
+- सूर्योदयादिष्टकालो घटीपलात्मकः …, भयातं घटीपलात्मकं …, भभोगो घटीपलात्मकः …
 - In the closing verse, यस्याः सा जन्मपत्रिका for a girl, in the same eight syllables. The verse is left out when the sex is not stated.
 - द्वादशभावा भावेशाश्च, लग्नकुण्डली चन्द्रकुण्डली च, कुलपरिचयः as headings.
 
@@ -41,3 +41,11 @@ changed and should be read by a Sanskrit scholar or a practising jyotiṣī befo
 - Saṃvatsara is not calculated: northern and southern counts differ and it has no reference test yet. It can be typed from an almanac.
 - End times of tithi, nakṣatra and yoga; bhāva-calita; D4; ghāta-cakra; Kali and Nepāl Saṃvat years. Each needs its own reference check.
 - The "traditional sample" mentioned with the package was not in the ZIP, so nothing was compared with it.
+
+## 31 December 2026, version 2026.12.31-p28
+
+After a second written review sent by the owner, who approved the result; still not a paṇḍit's certificate.
+
+- सूर्योदयादिष्टं घटीपलात्मकं is now सूर्योदयादिष्टकालो घटीपलात्मकः (the review had इष्टकालः before घ; the visarga is joined, as in भभोगो).
+- जन्मकालीनग्रहस्पष्टम् is now जन्मकालीनस्पष्टग्रहाः; जन्मकालीनदशाशेषः is now जन्मकालीनदशाविवरणम्, because the table also gives the full period.
+- Kept: चान्द्रे विक्रमसंवत्सरे, रेखांशः, यस्याः सा.

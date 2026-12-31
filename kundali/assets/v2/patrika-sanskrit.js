@@ -69,7 +69,7 @@ export function narrative(c, p = {}) {
   const lines = [own.join(', '), kin.join(', ')].filter(Boolean);
   // नाम begins with a nasal and पिता with a hard consonant: तस्या नाम, but तस्याः पिता.
   if (lines.length) out.push(lines.map(t => (sex === 'female' && /^[पक]/.test(t) ? 'तस्याः ' : person.of) + t + ' ।').join(' '));
-  const spans = [c.ishta !== null && c.ishta !== undefined && 'सूर्योदयादिष्टं घटीपलात्मकं ' + ghatiPala(c.ishta), c.bhayata !== null && c.bhayata !== undefined && 'भयातं घटीपलात्मकं ' + ghatiPala(c.bhayata), c.bhabhoga && 'भभोगो घटीपलात्मकः ' + ghatiPala(c.bhabhoga)].filter(Boolean);
+  const spans = [c.ishta !== null && c.ishta !== undefined && 'सूर्योदयादिष्टकालो घटीपलात्मकः ' + ghatiPala(c.ishta), c.bhayata !== null && c.bhayata !== undefined && 'भयातं घटीपलात्मकं ' + ghatiPala(c.bhayata), c.bhabhoga && 'भभोगो घटीपलात्मकः ' + ghatiPala(c.bhabhoga)].filter(Boolean);
   if (spans.length) out.push(spans.join(', ') + ' ।');
   out.push('जन्मकालीनग्रहस्थितिमनुसृत्य ' + person.of + 'जन्मपत्रिकेयं लिख्यते ॥');
   return out;

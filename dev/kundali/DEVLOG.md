@@ -281,3 +281,7 @@ The source link is no longer in the footer of every screen. It stays in थप �
 ## 2026-12-31 · The glimpse rewritten (2026.12.31-p27)
 
 The owner found the glimpse stiff and flat. Each line is now said plainly, by lagna and by house (work, or learning under 18; the running mahādaśā), with the placement it rests on in small print. The closing question had been hidden together with the offer when paid services were switched off; it now stays. The rules are unchanged: no illness, death, loss or dated events, and it says that it is only a glimpse and not a fixed prediction.
+
+## 2026-12-31 · Three Sanskrit terms in the janmapatrikā PDF (2026.12.31-p28)
+
+इष्टकाल, स्पष्टग्रहाः and दशाविवरणम्, to match the lokta form. See docs/patrika/SANSKRIT-REVIEW.md. No number changes.

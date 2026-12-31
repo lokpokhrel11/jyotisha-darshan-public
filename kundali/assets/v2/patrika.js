@@ -261,12 +261,12 @@ export function initPatrika(E) {
     const graha = [[L('लग्न', 'Lagna', 'लग्न'), signs[asc], inSign(position[0]), ...starCells(Math.floor(position[0] / padaSize)), '—'],
       ...all.map(p => [planets[p.index] + (retro(p) ? L(' (वक्री)', ' (R)', ' (वक्री)') : ''), signs[p.sign], inSign(p.value), ...starCells(p.step), gati(p.index)])];
     const p3 = [heading(H('अवकहडाचक्रम्', 'Avakahaḍā')), avt,
-      heading(H('जन्मकालीनग्रहस्पष्टम्', 'Planetary positions'), L('निरयण, जन्म क्षणको', 'Sidereal, at the moment of birth', 'निरयण, जन्म क्षण का')),
+      heading(H('जन्मकालीनस्पष्टग्रहाः', 'Planetary positions'), L('निरयण, जन्म क्षणको', 'Sidereal, at the moment of birth', 'निरयण, जन्म क्षण का')),
       table([L('ग्रह', 'Planet', 'ग्रह'), L('राशि', 'Sign', 'राशि'), L('अंश कला विकला', 'Degree', 'अंश कला विकला'), L('नक्षत्र', 'Nakṣatra', 'नक्षत्र'), L('पाउ', 'Pāda', 'चरण'), L('न. स्वामी', 'Star lord', 'न. स्वामी'), L('दैनिक गति', 'Daily motion', 'दैनिक गति')], graha, [18, 13, 17, 19, 7, 13, 13])];
     p3.push(el('p', 'pj-note', L('गति कला (′) र विकला (″) मा, एक दिनको। राशि, नक्षत्र र पाउ पूरा शुद्धताबाट निकालिएका छन्; अंश नजिकको विकलामा देखाइएको छ।', 'Motion is in minutes and seconds of arc per day. Sign, nakṣatra and pāda come from full precision; degrees are shown to the nearest second.', 'गति कला (′) और विकला (″) में, एक दिन की। राशि, नक्षत्र और चरण पूरी शुद्धता से निकाले गए हैं; अंश निकटतम विकला में दिखाए गए हैं।')));
     const balance = [[L('विंशोत्तरी', 'Viṃśottarī', 'विंशोत्तरी'), periods?.dashaRows], [L('त्रिभागी', 'Tribhāgī', 'त्रिभागी'), periods?.triRows], [L('योगिनी', 'Yoginī', 'योगिनी'), periods?.yoginiRows]].filter(x => x[1]?.balance).map(([k, x]) => [k, x.balance.name, x.balance.full, x.balance.bhukta, x.balance.bhogya]);
-    if (balance.length) p3.push(heading(H('जन्मकालीनदशाशेषः', 'Daśā balance at birth'), L('भुक्त = जन्मअघि बितेको, भोग्य = जन्मपछि बाँकी', 'Bhukta passed before birth; bhogya remained at birth', 'भुक्त = जन्म से पहले बीता, भोग्य = जन्म के बाद शेष')),
-      table([L('दशा', 'System', 'दशा'), L('स्वामी', 'Lord', 'स्वामी'), L('पूर्ण अवधि', 'Full period', 'पूर्ण अवधि'), L('भुक्त', 'Bhukta', 'भुक्त'), L('भोग्य', 'Bhogya', 'भोग्य')], balance, [14, 20, 22, 22, 22]));
+    if (balance.length) p3.push(heading(H('जन्मकालीनदशाविवरणम्', 'Daśā balance at birth'), L('भुक्त = जन्मअघि बितेको, भोग्य = जन्मपछि बाँकी', 'Bhukta passed before birth; bhogya remained at birth', 'भुक्त = जन्म से पहले बीता, भोग्य = जन्म के बाद शेष')),
+      table([L('दशा', 'System', 'दशा'), L('दशास्वामी', 'Lord', 'दशास्वामी'), L('पूर्ण अवधि', 'Full period', 'पूर्ण अवधि'), L('भुक्त', 'Bhukta', 'भुक्त'), L('भोग्य', 'Bhogya', 'भोग्य')], balance, [14, 20, 22, 22, 22]));
     root.append(page(4, p3, SHEETS, true));
 
     // 5–7 · charts
