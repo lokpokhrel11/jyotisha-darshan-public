@@ -1085,7 +1085,14 @@ button.feature-btn:not(.ghost):not(:disabled):hover{background:var(--accent)!imp
 .home-plan p{margin:0 0 .7rem}
 .home-plan ul{margin:0 0 .8rem;padding-left:1.3rem}
 .home-plan li{margin:.25rem 0}
-@media (min-width:640px){[data-services="soon"] .home-plan{grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:center}.home-plan img{width:132px}}
+.home-plan .plan-old{margin:1rem 0;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--panel,var(--soft))}
+.home-plan .plan-old h3{margin:0 0 .5rem;font-size:1.12rem;color:var(--accent)}
+.home-plan .plan-old figure{margin:0 0 .6rem}
+.home-plan .plan-old img{width:100%;max-width:360px;height:auto;border-radius:6px;display:block;justify-self:auto}
+@media (min-width:640px){.home-plan .plan-old{display:grid;grid-template:auto 1fr / 240px minmax(0,1fr);gap:4px 18px}.home-plan .plan-old h3{grid-column:2;margin-top:.2rem}.home-plan .plan-old figure{grid-column:1;grid-row:1/3;margin:0}.home-plan .plan-old p{grid-column:2}}
+.home-plan .plan-old figcaption{margin-top:.3rem;font-size:.85rem;color:var(--muted)}
+.home-plan .plan-old p{margin:0}
+@media (min-width:640px){[data-services="soon"] .home-plan{grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:start}.home-plan img{width:132px}}
 [data-services="soon"] :is(#tabbar [data-tab="seva"],[data-tab-panel="seva"],[data-tab-panel="upahar"],.home-heritage,a[href="#seva"],[data-region-picker],.support-wrap,.support-line,a[data-donate],.svc-only,#chartConsult,.review-offer,.milan-offers,.nama-package,.nama-gift,.jhalak-more,.lock-teaser,#nextSteps a[href="#chartConsult"],#patrikaSampleBtn){display:none!important}
 [data-services="soon"]:not(.is-pro) #results:not(.is-full) :is(details[data-lock],[data-open-patrika]),[data-services="soon"]:not(.is-pro) :is([data-open-varsha],.milan-report){display:none!important}
 .had-code summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}

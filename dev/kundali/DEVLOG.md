@@ -269,3 +269,7 @@ Approved by the owner on 29 December 2026: the licence and publication on the pr
 - Reported by Lok: in kuṇḍalī milān a BS date could not be entered, because the number keypad has no hyphen or slash. `date-keys.js` puts the hyphens in while digits are typed, in the milān form and the birth form. Hyphen, slash, dot and space still work.
 - Turning the phone after changing the birth form no longer raises a hidden script error (`redrawCharts`).
 - Test: `tests/ui/datekeys.cjs`.
+
+## 2026-12-30 · One more plan: preserving old chinās (2026.12.30-p25)
+
+- आगामी योजना gains a block with a real one: the opening of a 1770 scroll (Ms. Indic 3, University of Pennsylvania, no copyright in the United States). No price and no date.
