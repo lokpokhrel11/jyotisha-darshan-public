@@ -285,3 +285,7 @@ The owner found the glimpse stiff and flat. Each line is now said plainly, by la
 ## 2026-12-31 · Three Sanskrit terms in the janmapatrikā PDF (2026.12.31-p28)
 
 इष्टकाल, स्पष्टग्रहाः and दशाविवरणम्, to match the lokta form. See docs/patrika/SANSKRIT-REVIEW.md. No number changes.
+
+## 2027-01-01 · Print on a dark phone (2027.01.01-p29)
+
+A chart printed from an iPhone in dark mode came out with dark boxes, pale text and the phone's stacked tables. The later dark colour block had overridden the print colours, and the narrow-screen rules also matched the paper width. Paper is now always light, the narrow-screen rules apply to screens only, and the drawn charts switch to light before printing. Permanent test: tests/ui/print.cjs. No number changes.

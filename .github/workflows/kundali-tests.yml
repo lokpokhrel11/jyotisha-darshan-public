@@ -84,6 +84,9 @@ jobs:
       - name: BS dates typed on a number keypad
         if: always()
         run: node tests/ui/datekeys.cjs
+      - name: Light paper from a dark phone
+        if: always()
+        run: node tests/ui/print.cjs
       - name: Janmapatrikā, Sanskrit statement and gotra list
         if: always()
         run: node tests/patrika/text.mjs

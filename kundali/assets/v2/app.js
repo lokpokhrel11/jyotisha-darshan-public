@@ -29,7 +29,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2026.12.31-p28';
+const APP_VERSION = '2027.01.01-p29';
 // Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
 // against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
 const TESTED_FROM = 1900, TESTED_TO = 2080;
@@ -1065,7 +1065,7 @@ window.addEventListener('afterprint',()=>{
   for (const details of printDetails) details.open = false;
   printDetails = [];
 });
-byId('print').addEventListener('click',()=>window.print());
+byId('print').addEventListener('click',()=>{ window.dispatchEvent(new Event('printready')); window.print(); });
 for (const b of document.querySelectorAll('[data-press]')) b.addEventListener('click',()=>byId(b.dataset.press).click());
 // Opening a file starts from the header on any page, so its error is shown at the top of the page, not in the chart form.
 function importError(message) {
