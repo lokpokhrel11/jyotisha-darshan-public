@@ -289,3 +289,7 @@ The owner found the glimpse stiff and flat. Each line is now said plainly, by la
 ## 2027-01-01 · Print on a dark phone (2027.01.01-p29)
 
 A chart printed from an iPhone in dark mode came out with dark boxes, pale text and the phone's stacked tables. The later dark colour block had overridden the print colours, and the narrow-screen rules also matched the paper width. Paper is now always light, the narrow-screen rules apply to screens only, and the drawn charts switch to light before printing. Permanent test: tests/ui/print.cjs. No number changes.
+
+## 2027-01-01 · Details stay when asked (2027.01.01-p30)
+
+Leaving for another website and returning lost everything typed. A tick under the chart form and under the matching form, "this is my own phone or computer", now keeps the work in that browser and reopens it at the same place. Unticked, nothing is written, as before (tests/ui/privacy.cjs is unchanged). Unticking or "Clear all details" deletes both the data and the permission. The privacy page says so in Nepali and English. Permanent test: tests/ui/resume.cjs. No number changes.

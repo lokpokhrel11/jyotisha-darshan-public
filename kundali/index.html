@@ -178,6 +178,7 @@
       <dl id="assumptionList"></dl>
       <button type="button" class="linkish" data-open-advanced>बदल्नुहोस्</button>
     </section>
+    <label class="keep-row" for="keepChart"><input type="checkbox" id="keepChart" data-keep><span>यो मेरो आफ्नै फोन वा कम्प्युटर हो। विवरण यहीँ राखिदिनुहोस्।<small>अर्को वेबसाइट हेरेर फर्कँदा फेरि लेख्नु पर्दैन। विवरण यही उपकरणमा मात्र रहन्छ, कतै पठाइँदैन। साझा फोनमा चिन्ह नलगाउनुहोस्।</small></span></label>
     <button class="primary" type="submit" id="generate" disabled>कुण्डली बनाउनुहोस्</button> <button type="button" id="sample" disabled>भाव गणना नमुना</button> <button type="button" id="ownChart" data-own-chart hidden>आफ्नो कुण्डली बनाउनुहोस्</button>
     <p id="calculationStatus" class="hint" role="status">गणक खुल्दै छ…</p>
     <p id="error" class="error" role="alert"></p>
@@ -339,7 +340,8 @@
       <select id="bridePlaceChoice" hidden aria-label="जन्मस्थान छान्नुहोस्"></select>
     </fieldset>
     </div>
-    <div class="actions"><button type="submit" class="primary">मिलान गर्नुहोस्</button></div>
+    <div class="actions"><label class="keep-row" for="keepMilan"><input type="checkbox" id="keepMilan" data-keep><span>यो मेरो आफ्नै फोन वा कम्प्युटर हो। विवरण यहीँ राखिदिनुहोस्।<small>अर्को वेबसाइट हेरेर फर्कँदा फेरि लेख्नु पर्दैन। विवरण यही उपकरणमा मात्र रहन्छ, कतै पठाइँदैन। साझा फोनमा चिन्ह नलगाउनुहोस्।</small></span></label>
+    <button type="submit" class="primary">मिलान गर्नुहोस्</button></div>
     <p class="status" id="milanStatus" role="status"></p>
     <p class="error" id="milanError" role="alert"></p>
   </form>

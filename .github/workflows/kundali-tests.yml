@@ -87,6 +87,9 @@ jobs:
       - name: Light paper from a dark phone
         if: always()
         run: node tests/ui/print.cjs
+      - name: Details kept only when asked
+        if: always()
+        run: node tests/ui/resume.cjs
       - name: Janmapatrikā, Sanskrit statement and gotra list
         if: always()
         run: node tests/patrika/text.mjs

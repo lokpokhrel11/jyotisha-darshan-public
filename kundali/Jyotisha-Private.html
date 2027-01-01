@@ -1325,6 +1325,12 @@ button.feature-btn:not(.ghost):not(:disabled):hover{background:var(--accent)!imp
  .table{overflow:visible!important}.table table{width:100%;min-width:0!important;font-size:9.5pt}
  .table th,.table td{padding:4px 6px!important}
 }
+
+/* One tick: may this device remember the work? */
+.keep-row{display:flex;align-items:flex-start;gap:.7rem;margin:.4rem 0 1rem;padding:.7rem .85rem;border:1px solid var(--border);border-radius:8px;background:var(--soft);font-weight:600;cursor:pointer}
+.keep-row input[type=checkbox]{flex:0 0 auto;width:24px;height:24px;min-height:0;margin:2px 0 0;accent-color:var(--accent)}
+.keep-row small{display:block;margin-top:.2rem;font-weight:400;color:var(--muted);line-height:1.55}
+@media print{.keep-row{display:none!important}}
 </style>
 <script>// Course reference transcription; original print verification pending.
 window.JyotishaNakshatra = {"data":[{"name":"अश्विनी","syll":["चु","चे","चो","ला"],"lord":"केतु","signs":["मेष"]},{"name":"भरणी","syll":["ली","लु","ले","लो"],"lord":"शुक्र","signs":["मेष"],"alternatives":{"2":["लू"]}},{"name":"कृत्तिका","syll":["अ","इ","उ","ए"],"lord":"सूर्य","signs":["मेष","वृष"],"alternatives":{"2":["ई"]}},{"name":"रोहिणी","syll":["ओ","वा","वी","वु"],"lord":"चन्द्र","signs":["वृष"]},{"name":"मृगशिरा","syll":["वे","वो","का","की"],"lord":"मङ्गल","signs":["वृष","मिथुन"]},{"name":"आर्द्रा","syll":["कु","घ","ङ","छ"],"lord":"राहु","signs":["मिथुन"]},{"name":"पुनर्वसु","syll":["के","को","हा","ही"],"lord":"बृहस्पति","signs":["मिथुन","कर्कट"]},{"name":"पुष्य","syll":["हु","हे","हो","डा"],"lord":"शनि","signs":["कर्कट"]},{"name":"आश्लेषा","syll":["डी","डु","डे","डो"],"lord":"बुध","signs":["कर्कट"],"alternatives":{"2":["डू"]}},{"name":"मघा","syll":["मा","मी","मु","मे"],"lord":"केतु","signs":["सिंह"],"alternatives":{"3":["मू"]}},{"name":"पूर्वाफाल्गुनी","syll":["मो","टा","टी","टु"],"lord":"शुक्र","signs":["सिंह"],"alternatives":{"4":["टू"]}},{"name":"उत्तराफाल्गुनी","syll":["टे","टो","पा","पी"],"lord":"सूर्य","signs":["सिंह","कन्या"]},{"name":"हस्त","syll":["पु","ष","ण","ठ"],"lord":"चन्द्र","signs":["कन्या"],"alternatives":{"1":["पू"]}},{"name":"चित्रा","syll":["पे","पो","रा","री"],"lord":"मङ्गल","signs":["कन्या","तुला"]},{"name":"स्वाती","syll":["रु","रे","रो","ता"],"lord":"राहु","signs":["तुला"],"alternatives":{"1":["रू"]}},{"name":"विशाखा","syll":["ती","तु","ते","तो"],"lord":"बृहस्पति","signs":["तुला","वृश्चिक"],"alternatives":{"2":["तू"]}},{"name":"अनुराधा","syll":["ना","नी","नु","ने"],"lord":"शनि","signs":["वृश्चिक"],"alternatives":{"3":["नू"]}},{"name":"ज्येष्ठा","syll":["नो","या","यी","यु"],"lord":"बुध","signs":["वृश्चिक"],"alternatives":{"4":["यू"]}},{"name":"मूल","syll":["ये","यो","भा","भी"],"lord":"केतु","signs":["धनु"]},{"name":"पूर्वाषाढा","syll":["भु","धा","फा","ढा"],"lord":"शुक्र","signs":["धनु"],"alternatives":{"1":["भू"]}},{"name":"उत्तराषाढा","syll":["भे","भो","जा","जी"],"lord":"सूर्य","signs":["धनु","मकर"]},{"name":"श्रवण","syll":["खी","खु","खे","खो"],"lord":"चन्द्र","signs":["मकर"],"alternatives":{"2":["खू"]}},{"name":"धनिष्ठा","syll":["गा","गी","गु","गे"],"lord":"मङ्गल","signs":["मकर","कुम्भ"]},{"name":"शतभिषा","syll":["गो","सा","सी","सु"],"lord":"राहु","signs":["कुम्भ"],"alternatives":{"4":["सू"]}},{"name":"पूर्वाभाद्रपदा","syll":["से","सो","दा","दी"],"lord":"बृहस्पति","signs":["कुम्भ","मीन"]},{"name":"उत्तराभाद्रपदा","syll":["दु","थ","झ","ञ"],"lord":"शनि","signs":["मीन"]},{"name":"रेवती","syll":["दे","दो","चा","ची"],"lord":"बुध","signs":["मीन"]}],"signs":["मेष","वृष","मिथुन","कर्कट","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुम्भ","मीन"],"lords":["मङ्गल","शुक्र","बुध","चन्द्र","सूर्य","बुध","शुक्र","मङ्गल","बृहस्पति","शनि","शनि","बृहस्पति"],"source":"सूर्य पञ्चाङ्ग, अवकहडा चक्र, अध्ययन नोट §५.६ क, पृ. ६०–६१ को प्रतिलिपि; मूल छापाको अक्षरशः पुष्टि बाँकी।","supplementary":{"name":"अभिजित","syll":["जु","जे","जो","ख"],"includedIn108":false}};
@@ -4002,6 +4008,8 @@ var DICT = {
   "\u091C\u094D\u092F\u094B\u0924\u093F\u0937\u0940\u092F \u092A\u0930\u093E\u092E\u0930\u094D\u0936 \u092A\u0930\u092E\u094D\u092A\u0930\u093E\u0917\u0924 \u0905\u0927\u094D\u092F\u092F\u0928 \u0939\u094B; \u091A\u093F\u0915\u093F\u0924\u094D\u0938\u093E, \u0915\u093E\u0928\u0941\u0928\u0940 \u0935\u093E \u0906\u0930\u094D\u0925\u093F\u0915 \u0938\u0932\u094D\u0932\u093E\u0939\u0915\u094B \u0935\u093F\u0915\u0932\u094D\u092A \u0939\u094B\u0907\u0928\u0964": ["A jyoti\u1E63a consultation is a traditional study, not a substitute for medical, legal or financial advice.", "\u091C\u094D\u092F\u094B\u0924\u093F\u0937\u0940\u092F \u092A\u0930\u093E\u092E\u0930\u094D\u0936 \u092A\u093E\u0930\u0902\u092A\u0930\u093F\u0915 \u0905\u0927\u094D\u092F\u092F\u0928 \u0939\u0948; \u091A\u093F\u0915\u093F\u0924\u094D\u0938\u093E, \u0915\u093E\u0928\u0942\u0928\u0940 \u092F\u093E \u0906\u0930\u094D\u0925\u093F\u0915 \u0938\u0932\u093E\u0939 \u0915\u093E \u0935\u093F\u0915\u0932\u094D\u092A \u0928\u0939\u0940\u0902\u0964"],
   "\u0938\u092C\u0948 \u0935\u093F\u0935\u0930\u0923 \u092E\u0947\u091F\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D": ["Clear all details", "\u0938\u093E\u0930\u093E \u0935\u093F\u0935\u0930\u0923 \u092E\u093F\u091F\u093E\u090F\u0901"],
   "\u0938\u093E\u091D\u093E \u092B\u094B\u0928 \u0935\u093E \u0915\u092E\u094D\u092A\u094D\u092F\u0941\u091F\u0930\u092E\u093E \u0915\u093E\u092E \u0938\u0915\u0947\u092A\u091B\u093F \u092F\u094B \u0925\u093F\u091A\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964 \u0924\u092A\u093E\u0908\u0902\u0932\u0947 \u0938\u0941\u0930\u0915\u094D\u0937\u093F\u0924 \u0917\u0930\u0947\u0915\u093E \u092B\u093E\u0907\u0932 \u0930 PDF \u092D\u0928\u0947 \u0909\u092A\u0915\u0930\u0923\u092E\u0948 \u0930\u0939\u0928\u094D\u091B\u0928\u094D; \u0924\u0940 \u0906\u092B\u0948\u0901 \u092E\u0947\u091F\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D\u0964": ["Press this when you finish on a shared phone or computer. Files and PDFs you saved stay on the device; delete those yourself.", "\u0938\u093E\u091D\u093E \u092B\u093C\u094B\u0928 \u092F\u093E \u0915\u0902\u092A\u094D\u092F\u0942\u091F\u0930 \u092A\u0930 \u0915\u093E\u092E \u092A\u0942\u0930\u093E \u0939\u094B\u0928\u0947 \u092A\u0930 \u0907\u0938\u0947 \u0926\u092C\u093E\u090F\u0901\u0964 \u0906\u092A\u0915\u0940 \u0938\u0939\u0947\u091C\u0940 \u092B\u093C\u093E\u0907\u0932\u0947\u0902 \u0914\u0930 PDF \u0909\u092A\u0915\u0930\u0923 \u092A\u0930 \u0939\u0940 \u0930\u0939\u0924\u0940 \u0939\u0948\u0902; \u0909\u0928\u094D\u0939\u0947\u0902 \u0938\u094D\u0935\u092F\u0902 \u092E\u093F\u091F\u093E\u090F\u0901\u0964"],
+  "\u092F\u094B \u092E\u0947\u0930\u094B \u0906\u092B\u094D\u0928\u0948 \u092B\u094B\u0928 \u0935\u093E \u0915\u092E\u094D\u092A\u094D\u092F\u0941\u091F\u0930 \u0939\u094B\u0964 \u0935\u093F\u0935\u0930\u0923 \u092F\u0939\u0940\u0901 \u0930\u093E\u0916\u093F\u0926\u093F\u0928\u0941\u0939\u094B\u0938\u094D\u0964": ["This is my own phone or computer. Keep my details here.", "\u092F\u0939 \u092E\u0947\u0930\u093E \u0905\u092A\u0928\u093E \u092B\u093C\u094B\u0928 \u092F\u093E \u0915\u0902\u092A\u094D\u092F\u0942\u091F\u0930 \u0939\u0948\u0964 \u0935\u093F\u0935\u0930\u0923 \u092F\u0939\u0940\u0902 \u0930\u0916\u0947\u0902\u0964"],
+  "\u0905\u0930\u094D\u0915\u094B \u0935\u0947\u092C\u0938\u093E\u0907\u091F \u0939\u0947\u0930\u0947\u0930 \u092B\u0930\u094D\u0915\u0901\u0926\u093E \u092B\u0947\u0930\u093F \u0932\u0947\u0916\u094D\u0928\u0941 \u092A\u0930\u094D\u0926\u0948\u0928\u0964 \u0935\u093F\u0935\u0930\u0923 \u092F\u0939\u0940 \u0909\u092A\u0915\u0930\u0923\u092E\u093E \u092E\u093E\u0924\u094D\u0930 \u0930\u0939\u0928\u094D\u091B, \u0915\u0924\u0948 \u092A\u0920\u093E\u0907\u0901\u0926\u0948\u0928\u0964 \u0938\u093E\u091D\u093E \u092B\u094B\u0928\u092E\u093E \u091A\u093F\u0928\u094D\u0939 \u0928\u0932\u0917\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D\u0964": ["You will not have to type them again after looking at another website. They stay on this device only and are not sent anywhere. Do not tick this on a shared phone.", "\u0926\u0942\u0938\u0930\u0940 \u0935\u0947\u092C\u0938\u093E\u0907\u091F \u0926\u0947\u0916\u0915\u0930 \u0932\u094C\u091F\u0928\u0947 \u092A\u0930 \u092B\u093F\u0930 \u0932\u093F\u0916\u0928\u093E \u0928\u0939\u0940\u0902 \u092A\u0921\u093C\u0947\u0917\u093E\u0964 \u0935\u093F\u0935\u0930\u0923 \u0915\u0947\u0935\u0932 \u0907\u0938\u0940 \u0909\u092A\u0915\u0930\u0923 \u092A\u0930 \u0930\u0939\u0924\u093E \u0939\u0948, \u0915\u0939\u0940\u0902 \u092D\u0947\u091C\u093E \u0928\u0939\u0940\u0902 \u091C\u093E\u0924\u093E\u0964 \u0938\u093E\u091D\u093E \u092B\u093C\u094B\u0928 \u092A\u0930 \u0928\u093F\u0936\u093E\u0928 \u0928 \u0932\u0917\u093E\u090F\u0901\u0964"],
   "\u0906\u092B\u094D\u0928\u094B \u0915\u0941\u0923\u094D\u0921\u0932\u0940 \u092C\u0928\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D": ["Start my own chart", "\u0905\u092A\u0928\u0940 \u0915\u0941\u0902\u0921\u0932\u0940 \u092C\u0928\u093E\u090F\u0901"],
   "\u091C\u094D\u092F\u094B\u0924\u093F\u0937\u0940\u0915\u093E \u0932\u093E\u0917\u093F \u0967\u0966 PDF \u0915\u094B \u092A\u094D\u092F\u093E\u0915": ["Pack of 10 PDFs for jyoti\u1E63\u012Bs", "\u091C\u094D\u092F\u094B\u0924\u093F\u0937\u093F\u092F\u094B\u0902 \u0915\u0947 \u0932\u093F\u090F 10 PDF \u0915\u093E \u092A\u0948\u0915"],
   "\u0917\u094D\u0930\u093E\u0939\u0915\u0915\u094B \u091C\u0928\u094D\u092E\u092A\u0924\u094D\u0930\u093F\u0915\u093E, \u092E\u093F\u0932\u093E\u0928 \u0930 \u0935\u0930\u094D\u0937\u092B\u0932 PDF \u0906\u092B\u094D\u0928\u0948 \u0928\u093E\u092E \u0930 \u091B\u093E\u092A\u092E\u093E\u0964 \u092A\u0939\u093F\u0932\u094B \u0969 PDF \u0928\u093F\u0903\u0936\u0941\u0932\u094D\u0915\u0964": ["Janmapatrik\u0101, matching and var\u1E63aphala PDFs for your clients, in your own name and seal. The first 3 are free.", "\u0917\u094D\u0930\u093E\u0939\u0915\u094B\u0902 \u0915\u0940 \u091C\u0928\u094D\u092E\u092A\u0924\u094D\u0930\u093F\u0915\u093E, \u092E\u093F\u0932\u093E\u0928 \u0914\u0930 \u0935\u0930\u094D\u0937\u092B\u0932 PDF \u0905\u092A\u0928\u0947 \u0928\u093E\u092E \u0914\u0930 \u092E\u0941\u0939\u0930 \u092E\u0947\u0902\u0964 \u092A\u0939\u0932\u0940 3 PDF \u0928\u093F\u0903\u0936\u0941\u0932\u094D\u0915\u0964"],
@@ -7712,7 +7720,7 @@ Return ONLY a JSON object, no other text, with any of these keys (leave a key ou
 "unclear": a short note listing anything that was hard to read.`;
 function initPhoto(E2) {
   const { byId: byId2 } = E2;
-  const file = byId2("cPhoto"), preview = byId2("cPhotoPreview"), read2 = byId2("cPhotoRead"), msg = byId2("cPhotoMsg");
+  const file = byId2("cPhoto"), preview = byId2("cPhotoPreview"), read3 = byId2("cPhotoRead"), msg = byId2("cPhotoMsg");
   const keyInput = byId2("cApiKey"), consent = byId2("cConsent"), form2 = byId2("checkForm");
   try {
     localStorage.removeItem(LEGACY_KEY);
@@ -7741,11 +7749,11 @@ function initPhoto(E2) {
   if (framed) {
     keyInput.disabled = true;
     consent.disabled = true;
-    read2.disabled = true;
+    read3.disabled = true;
     msg.textContent = L("\u092F\u094B \u090F\u092A \u0905\u0930\u094D\u0915\u094B \u092A\u093E\u0928\u093E\u092D\u093F\u0924\u094D\u0930 \u0916\u0941\u0932\u0947\u0915\u094B \u091B\u0964 \u0938\u0941\u0930\u0915\u094D\u0937\u093E\u0915\u093E \u0932\u093E\u0917\u093F \u092F\u0939\u093E\u0901 API key \u0930\u093E\u0916\u094D\u0928 \u092E\u093F\u0932\u094D\u0926\u0948\u0928; \u090F\u092A\u0932\u093E\u0908 \u0906\u092B\u094D\u0928\u0948 \u091F\u094D\u092F\u093E\u092C\u092E\u093E \u0916\u094B\u0932\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "This app is open inside another page. For safety, an API key cannot be entered here; open the app in its own tab.", "\u092F\u0939 \u0910\u092A \u0915\u093F\u0938\u0940 \u0926\u0942\u0938\u0930\u0947 \u092A\u0947\u091C \u0915\u0947 \u092D\u0940\u0924\u0930 \u0916\u0941\u0932\u093E \u0939\u0948\u0964 \u0938\u0941\u0930\u0915\u094D\u0937\u093E \u0915\u0947 \u0932\u093F\u090F \u092F\u0939\u093E\u0901 API key \u0928\u0939\u0940\u0902 \u0921\u093E\u0932\u0940 \u091C\u093E \u0938\u0915\u0924\u0940; \u0910\u092A \u0915\u094B \u0905\u0932\u0917 \u091F\u0948\u092C \u092E\u0947\u0902 \u0916\u094B\u0932\u0947\u0902\u0964");
   }
   const sync = () => {
-    read2.disabled = framed || !(image && keyInput.value.trim() && consent.checked);
+    read3.disabled = framed || !(image && keyInput.value.trim() && consent.checked);
   };
   keyInput.addEventListener("input", sync);
   consent.addEventListener("change", sync);
@@ -7778,10 +7786,10 @@ function initPhoto(E2) {
     }
     sync();
   });
-  read2.addEventListener("click", async () => {
+  read3.addEventListener("click", async () => {
     if (!image || framed || !consent.checked) return;
     const key = keyInput.value.trim();
-    read2.disabled = true;
+    read3.disabled = true;
     msg.textContent = L("\u092B\u094B\u091F\u094B \u092A\u0922\u094D\u0926\u0948\u2026 (Claude \u092E\u093E \u092A\u0920\u093E\u0907\u092F\u094B)", "Reading the photo\u2026 (sent to Claude)", "\u092B\u093C\u094B\u091F\u094B \u092A\u0922\u093C \u0930\u0939\u0947 \u0939\u0948\u0902\u2026 (Claude \u0915\u094B \u092D\u0947\u091C\u0940 \u0917\u0908)");
     try {
       const response = await fetch("https://api.anthropic.com/v1/messages", {
@@ -9637,7 +9645,7 @@ var sheetText = null;
 function styles() {
   return sheetText ||= (async () => {
     const out = [];
-    const read2 = async (sheet) => {
+    const read3 = async (sheet) => {
       let rules;
       try {
         rules = sheet.cssRules;
@@ -9646,7 +9654,7 @@ function styles() {
       }
       for (const rule of rules) {
         if (rule.type === 3 && rule.styleSheet) {
-          await read2(rule.styleSheet);
+          await read3(rule.styleSheet);
           continue;
         }
         if (rule.type === 1) {
@@ -9664,7 +9672,7 @@ function styles() {
         }
       }
     };
-    for (const sheet of document.styleSheets) await read2(sheet);
+    for (const sheet of document.styleSheets) await read3(sheet);
     if (!out.some((t2) => t2.startsWith("@font-face"))) throw Error("fonts");
     out.push(`:root{--ink:#2B1D14!important;--muted:#2B1D14!important}body.pj-shot{margin:0!important;padding:0!important;width:${W}px;min-width:0;max-width:none;min-height:0;height:${H}px;background:#F1E6CC!important;overflow:hidden}body.pj-shot .pj-page{width:${W}px!important;height:${H}px!important;margin:0}`);
     return out.join("\n");
@@ -10910,7 +10918,7 @@ function initPatrika(E2) {
   const PAYPAL = "https://www.paypal.com/qrcodes/managed/076045b8-ec3f-4296-ba52-5d5ab527da40";
   const EMAIL = "lokpokhrel11@yahoo.com";
   const BANK_DETAILS = "Everest Bank (\u090F\u092D\u0930\u0947\u0937\u094D\u091F \u092C\u0948\u0902\u0915)\n\u0916\u093E\u0924\u093E\u0915\u094B \u0928\u093E\u092E / Account name: LOK RAJ POKHREL\n\u0916\u093E\u0924\u093E \u0928\u0902. / Account no.: 08900501202675\nSWIFT: EVBLNPKA";
-  const KEY3 = "kundali-patrika-unlocked";
+  const KEY4 = "kundali-patrika-unlocked";
   const REGION_KEY = "kundali-region";
   const region = () => {
     try {
@@ -11338,7 +11346,7 @@ function initPatrika(E2) {
   document.querySelectorAll("[data-pro-open]").forEach((b) => b.addEventListener("click", openPro));
   const unlocked = () => {
     try {
-      return JSON.parse(localStorage.getItem(KEY3) || "{}");
+      return JSON.parse(localStorage.getItem(KEY4) || "{}");
     } catch (_2) {
       return {};
     }
@@ -11347,7 +11355,7 @@ function initPatrika(E2) {
     try {
       const u = unlocked();
       u[order] = code;
-      localStorage.setItem(KEY3, JSON.stringify(u));
+      localStorage.setItem(KEY4, JSON.stringify(u));
     } catch (_2) {
     }
     applyLocks();
@@ -12245,10 +12253,10 @@ function initPostcards(E2) {
   const root = byId2("cards");
   if (!root) return;
   const f = byId2("cardForm"), canvas = byId2("cardCanvas"), ctx = canvas.getContext("2d");
-  const KEY3 = "kundali-cards-unlocked";
+  const KEY4 = "kundali-cards-unlocked";
   const unlocked = () => {
     try {
-      return JSON.parse(localStorage.getItem(KEY3) || "{}");
+      return JSON.parse(localStorage.getItem(KEY4) || "{}");
     } catch (_2) {
       return {};
     }
@@ -12481,7 +12489,7 @@ function initPostcards(E2) {
       const u = unlocked();
       u[order] = want;
       try {
-        localStorage.setItem(KEY3, JSON.stringify(u));
+        localStorage.setItem(KEY4, JSON.stringify(u));
       } catch (_2) {
       }
       byId2("cardMsg").textContent = "";
@@ -12632,16 +12640,16 @@ var any = (d) => {
 function merge2(d) {
   const here = collect(), same = (n2) => String(n2 || "").normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
   if (d.pro && here.pro && same(d.pro.name) !== same(here.pro.name)) return false;
-  const set = (key, value2) => localStorage.setItem(key, typeof value2 === "string" ? value2 : JSON.stringify(value2));
-  for (const key of Object.keys(MAPS)) if (Object.keys(d.maps[key]).length) set(key, { ...d.maps[key], ...here.maps[key] });
+  const set2 = (key, value2) => localStorage.setItem(key, typeof value2 === "string" ? value2 : JSON.stringify(value2));
+  for (const key of Object.keys(MAPS)) if (Object.keys(d.maps[key]).length) set2(key, { ...d.maps[key], ...here.maps[key] });
   if (Object.keys(d.refs).length) {
     const all = { ...d.refs, ...here.refs };
     for (const k in all) all[k] = { ...all[k], used: !!(d.refs[k]?.used || here.refs[k]?.used) };
-    set("kundali-refs", all);
+    set2("kundali-refs", all);
   }
-  if (d.packs.codes.length || Object.keys(d.packs.used).length) set("kundali-packs", { codes: [.../* @__PURE__ */ new Set([...here.packs.codes, ...d.packs.codes])], used: { ...d.packs.used, ...here.packs.used } });
-  if (d.pro) set("kundali-pro", !here.pro || (d.pro.until || "") > (here.pro.until || "") ? { ...here.pro, ...d.pro } : here.pro);
-  for (const [key, value2] of Object.entries(d.choices)) if (!here.choices[key]) set(key, value2);
+  if (d.packs.codes.length || Object.keys(d.packs.used).length) set2("kundali-packs", { codes: [.../* @__PURE__ */ new Set([...here.packs.codes, ...d.packs.codes])], used: { ...d.packs.used, ...here.packs.used } });
+  if (d.pro) set2("kundali-pro", !here.pro || (d.pro.until || "") > (here.pro.until || "") ? { ...here.pro, ...d.pro } : here.pro);
+  for (const [key, value2] of Object.entries(d.choices)) if (!here.choices[key]) set2(key, value2);
   return true;
 }
 var pack64 = (d) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -12812,6 +12820,172 @@ function initPurchases({ openOrder, openPro } = {}) {
   }
 }
 
+// v2/resume.js
+var KEY3 = "kundali-resume-v1";
+var ALLOW = "kundali-keep";
+var get = (k) => {
+  try {
+    return localStorage.getItem(k);
+  } catch (_2) {
+    return null;
+  }
+};
+var set = (k, v) => {
+  try {
+    localStorage.setItem(k, v);
+    return true;
+  } catch (_2) {
+    return false;
+  }
+};
+var del = (k) => {
+  try {
+    localStorage.removeItem(k);
+  } catch (_2) {
+  }
+};
+var read2 = () => {
+  try {
+    const v = JSON.parse(get(KEY3) || "null");
+    return v && v.v === 1 ? v : null;
+  } catch (_2) {
+    return null;
+  }
+};
+var wait2 = (test, ms) => new Promise((done) => {
+  const end = Date.now() + ms;
+  (function look() {
+    const r2 = test();
+    if (r2 || Date.now() > end) done(r2 || null);
+    else setTimeout(look, 60);
+  })();
+});
+var entries = (f) => Object.fromEntries([...new FormData(f)].filter(([, v]) => typeof v === "string").map(([k, v]) => [k, v.slice(0, 180)]));
+function startResume({ failed, form: form2, getCurrent, exportChart: exportChart2, openChart: openChart2, practice: practice2, syncMode: syncMode2, milan: milan2, showTab: showTab2 }) {
+  const byId2 = (id) => document.getElementById(id), generate2 = byId2("generate"), milanForm = byId2("milanForm"), ticks = [...document.querySelectorAll("[data-keep]")];
+  let busy = true, cleared = false, timer = 0, unopened = false;
+  const allowed = () => get(ALLOW) === "1";
+  const show = () => {
+    for (const t2 of ticks) t2.checked = allowed();
+  };
+  const sections = () => [...byId2("results").querySelectorAll("details")];
+  const typed = (f) => f && [...f.querySelectorAll("input:not([type=checkbox]):not([type=radio])")].some((i2) => !i2.disabled && i2.value !== i2.defaultValue);
+  function save() {
+    clearTimeout(timer);
+    if (busy || cleared || !allowed() || practice2()) return;
+    const cur = getCurrent(), made = !!milan2.get(), state = { v: 1 };
+    if (cur) state.chart = exportChart2();
+    else if (typed(form2)) state.draft = entries(form2);
+    if (milanForm && (made || typed(milanForm))) state.milan = { values: entries(milanForm), made, places: ["groom", "bride"].map((w2) => {
+      const s3 = byId2(w2 + "PlaceChoice");
+      return s3 && !s3.hidden ? s3.selectedOptions[0]?.text || "" : "";
+    }) };
+    if (!state.chart && !state.draft && !state.milan) {
+      if (!unopened) del(KEY3);
+      return;
+    }
+    unopened = false;
+    state.tab = document.body.dataset.tab || "kundali";
+    state.y = Math.round(window.scrollY);
+    if (cur) state.open = sections().map((d) => d.open ? 1 : 0);
+    set(KEY3, JSON.stringify(state));
+  }
+  const soon = () => {
+    clearTimeout(timer);
+    timer = setTimeout(save, 400);
+  };
+  for (const t2 of ["input", "change", "click", "toggle"]) document.addEventListener(t2, soon, true);
+  window.addEventListener("chartready", soon);
+  window.addEventListener("scroll", soon, { passive: true });
+  window.addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) save();
+  });
+  for (const t2 of ticks) {
+    t2.addEventListener("input", (e3) => e3.stopPropagation());
+    t2.addEventListener("change", (e3) => {
+      e3.stopPropagation();
+      if (t2.checked) {
+        if (set(ALLOW, "1")) save();
+      } else {
+        del(ALLOW);
+        del(KEY3);
+      }
+      show();
+    });
+  }
+  for (const f of document.forms) f.addEventListener("reset", () => setTimeout(show));
+  for (const b of document.querySelectorAll("[data-clear-all]")) b.addEventListener("click", () => {
+    cleared = true;
+    clearTimeout(timer);
+    del(KEY3);
+    del(ALLOW);
+  }, true);
+  async function pair(s3) {
+    for (const [k, v] of Object.entries(s3.values)) {
+      const c = milanForm.elements.namedItem(k);
+      if (c && "value" in c && c.type !== "radio") c.value = v;
+    }
+    for (const w2 of ["groom", "bride"]) milanForm.elements[w2 + "Cal"].dispatchEvent(new Event("change"));
+    if (!s3.made) return;
+    const go = milanForm.querySelector("button[type=submit]");
+    for (let i2 = 0; i2 < 3 && !milan2.get(); i2++) {
+      if (i2) {
+        let found = false;
+        ["groom", "bride"].forEach((w2, n2) => {
+          const c = byId2(w2 + "PlaceChoice"), o2 = [...c.options].find((x) => x.text === s3.places[n2] && x.value !== "");
+          if (!c.hidden && o2 && c.value === "") {
+            c.value = o2.value;
+            found = true;
+          }
+        });
+        if (!found) break;
+      }
+      milanForm.requestSubmit();
+      await wait2(() => !go.disabled, 3e4);
+    }
+  }
+  async function back(s3) {
+    unopened = true;
+    if (!await wait2(() => !generate2.disabled, 6e4)) return;
+    if (getCurrent() || typed(form2)) return;
+    if (s3.milan && milanForm) await pair(s3.milan);
+    if (s3.chart) {
+      openChart2(s3.chart, true);
+      if (!await wait2(() => getCurrent() || !generate2.disabled && failed(), 6e4) || !getCurrent()) return;
+      sections().forEach((d, i2) => {
+        if (s3.open && i2 < s3.open.length) d.open = !!s3.open[i2];
+      });
+    } else if (s3.draft) {
+      for (const [k, v] of Object.entries(s3.draft)) {
+        const c = form2.elements.namedItem(k);
+        if (c && "value" in c) c.value = v;
+      }
+      syncMode2();
+    }
+    if (document.querySelector(`#tabbar [data-tab="${CSS.escape(String(s3.tab))}"]`)) showTab2(s3.tab);
+    let moved = false;
+    for (const t2 of ["touchstart", "wheel", "keydown", "pointerdown"]) window.addEventListener(t2, () => {
+      moved = true;
+    }, { once: true, passive: true });
+    for (const ms of [0, 150, 500, 1e3]) await new Promise((r2) => setTimeout(() => {
+      if (!moved) window.scrollTo(0, s3.y || 0);
+      r2();
+    }, ms));
+  }
+  show();
+  const q = new URLSearchParams(location.search), s2 = allowed() && !q.has("case") && !q.has("example") ? read2() : null;
+  if (!s2) {
+    busy = false;
+    return;
+  }
+  document.documentElement.classList.add("is-returning");
+  back(s2).catch((e3) => console.error(e3.name)).finally(() => {
+    busy = false;
+    document.documentElement.classList.remove("is-returning");
+  });
+}
+
 // v2/app.js
 var byId = (id) => document.getElementById(id);
 var form = byId("chartForm");
@@ -12835,7 +13009,7 @@ var nep = num;
 var ascii = (value2) => String(value2 ?? "").trim().replace(/[०-९]/g, (digit) => "\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F".indexOf(digit)).replaceAll("\u2212", "-");
 var mod2 = (n2, d) => (n2 % d + d) % d;
 var ayanNames = { ...names().ayan };
-var APP_VERSION = "2027.01.01-p29";
+var APP_VERSION = "2027.01.01-p30";
 var TESTED_FROM = 1900;
 var TESTED_TO = 2080;
 var rangeCaution = (ad) => {
@@ -13198,9 +13372,9 @@ function automaticSunrise(swe, day, timezone, latitude, longitude, utc) {
 function daylight(swe, riseUtc, timezone, latitude, longitude) {
   const next = (from, event) => fromJulian(swe.swe_rise_trans(jdUnix + from / dayMs, swe.SE_SUN, null, swe.SEFLG_MOSEPH, event | swe.SE_BIT_HINDU_RISING, [longitude, latitude, 0], 0, 15));
   try {
-    const set = next(riseUtc + 6e4, swe.SE_CALC_SET), again = next(set + 6e4, swe.SE_CALC_RISE);
-    if (!(set - riseUtc < dayMs && again - set < dayMs)) return {};
-    return { set: Math.round(mod2(timezone.local(set), dayMs) / 1e3), dayLength: (set - riseUtc) / 1e3, nightLength: (again - set) / 1e3 };
+    const set2 = next(riseUtc + 6e4, swe.SE_CALC_SET), again = next(set2 + 6e4, swe.SE_CALC_RISE);
+    if (!(set2 - riseUtc < dayMs && again - set2 < dayMs)) return {};
+    return { set: Math.round(mod2(timezone.local(set2), dayMs) / 1e3), dayLength: (set2 - riseUtc) / 1e3, nightLength: (again - set2) / 1e3 };
   } catch (_2) {
     return {};
   }
@@ -13957,10 +14131,13 @@ form.addEventListener("submit", async (event) => {
     importField.disabled = false;
   }
 });
+function exportChart() {
+  const { reopened, ...saved } = current;
+  return { ...saved, ...kindOf(current.inputs) ? { practiceNote: practiceText(kindOf(current.inputs)) } : {}, appVersion: APP_VERSION, savedAt: (/* @__PURE__ */ new Date()).toISOString(), caseCode: caseCode(current.inputs) };
+}
 byId("save").addEventListener("click", () => {
   if (!current) return;
-  const { reopened, ...saved } = current;
-  const url = URL.createObjectURL(new Blob([JSON.stringify({ ...saved, ...kindOf(current.inputs) ? { practiceNote: practiceText(kindOf(current.inputs)) } : {}, appVersion: APP_VERSION, savedAt: (/* @__PURE__ */ new Date()).toISOString(), caseCode: caseCode(current.inputs) }, null, 2)], { type: "application/json" }));
+  const url = URL.createObjectURL(new Blob([JSON.stringify(exportChart(), null, 2)], { type: "application/json" }));
   const link = document.createElement("a");
   link.href = url;
   link.download = (kindOf(current.inputs) ? "practice-chart-" : "kundali-") + caseCode(current.inputs) + ".json";
@@ -14017,6 +14194,25 @@ function importError(message) {
   box.append(close);
   box.scrollIntoView({ block: "center" });
 }
+function openChart(record, quiet = false) {
+  if (record?.format !== "jyotisha-private-chart" || ![1, 2].includes(record.version) || !record.inputs || !["manual", "auto"].includes(record.inputs.mode)) throw Error(L("\u092F\u094B \u090F\u092A\u092C\u093E\u091F \u092C\u091A\u0924 \u0917\u0930\u093F\u090F\u0915\u094B \u091A\u093E\u0930\u094D\u091F \u092B\u093E\u0907\u0932 \u091B\u093E\u0928\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "Choose a chart file saved from this app.", "\u0907\u0938 \u0910\u092A \u0938\u0947 \u0938\u0939\u0947\u091C\u0940 \u0917\u0908 \u091A\u093E\u0930\u094D\u091F \u092B\u093C\u093E\u0907\u0932 \u091A\u0941\u0928\u0947\u0902\u0964"));
+  invalidate();
+  clearBirthplaceChoice();
+  resetForm();
+  for (const [key, value2] of Object.entries(record.inputs)) {
+    const control = form.elements.namedItem(key);
+    if (control instanceof HTMLElement && "value" in control && typeof value2 === "string") control.value = value2.slice(0, 180);
+  }
+  if (record.version === 1) form.elements.calendar.value = "ad";
+  window.dispatchEvent(new Event("practiceended"));
+  setPractice(kindOf(record.inputs), String(record.inputs.name || ""));
+  if (record.inputs.timeMode === "ishta" && record.inputs.ishtaDay) form.elements[record.inputs.calendar === "bs" ? "bsDate" : "date"].value = record.inputs.ishtaDay;
+  syncMode();
+  reopening = { appVersion: record.appVersion || null, savedAt: record.savedAt || null, positions: record.positionsMas, checkResult: record.check?.result || null };
+  window.dispatchEvent(new CustomEvent("checkrestore", { detail: record.check?.values || null }));
+  if (quiet) reopening = null;
+  generate.click();
+}
 importField.addEventListener("change", async (event) => {
   const input = event.target, file = input.files[0];
   if (!file) return;
@@ -14029,22 +14225,7 @@ importField.addEventListener("change", async (event) => {
     } catch (_2) {
       throw Error(L("\u092F\u094B \u091A\u093E\u0930\u094D\u091F \u092B\u093E\u0907\u0932 \u0905\u092A\u0942\u0930\u094D\u0923 \u091B\u0964 \u0905\u0930\u094D\u0915\u094B \u092A\u094D\u0930\u0924\u093F \u092A\u094D\u0930\u092F\u093E\u0938 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "This chart file is incomplete. Try another copy.", "\u092F\u0939 \u091A\u093E\u0930\u094D\u091F \u092B\u093C\u093E\u0907\u0932 \u0905\u0927\u0942\u0930\u0940 \u0939\u0948\u0964 \u0926\u0942\u0938\u0930\u0940 \u092A\u094D\u0930\u0924\u093F \u0906\u091C\u093C\u092E\u093E\u090F\u0901\u0964"));
     }
-    if (record?.format !== "jyotisha-private-chart" || ![1, 2].includes(record.version) || !record.inputs || !["manual", "auto"].includes(record.inputs.mode)) throw Error(L("\u092F\u094B \u090F\u092A\u092C\u093E\u091F \u092C\u091A\u0924 \u0917\u0930\u093F\u090F\u0915\u094B \u091A\u093E\u0930\u094D\u091F \u092B\u093E\u0907\u0932 \u091B\u093E\u0928\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964", "Choose a chart file saved from this app.", "\u0907\u0938 \u0910\u092A \u0938\u0947 \u0938\u0939\u0947\u091C\u0940 \u0917\u0908 \u091A\u093E\u0930\u094D\u091F \u092B\u093C\u093E\u0907\u0932 \u091A\u0941\u0928\u0947\u0902\u0964"));
-    invalidate();
-    clearBirthplaceChoice();
-    resetForm();
-    for (const [key, value2] of Object.entries(record.inputs)) {
-      const control = form.elements.namedItem(key);
-      if (control instanceof HTMLElement && "value" in control && typeof value2 === "string") control.value = value2.slice(0, 180);
-    }
-    if (record.version === 1) form.elements.calendar.value = "ad";
-    window.dispatchEvent(new Event("practiceended"));
-    setPractice(kindOf(record.inputs), String(record.inputs.name || ""));
-    if (record.inputs.timeMode === "ishta" && record.inputs.ishtaDay) form.elements[record.inputs.calendar === "bs" ? "bsDate" : "date"].value = record.inputs.ishtaDay;
-    syncMode();
-    reopening = { appVersion: record.appVersion || null, savedAt: record.savedAt || null, positions: record.positionsMas, checkResult: record.check?.result || null };
-    window.dispatchEvent(new CustomEvent("checkrestore", { detail: record.check?.values || null }));
-    generate.click();
+    openChart(record);
   } catch (exception) {
     importError(exception.message);
   } finally {
@@ -14131,8 +14312,8 @@ function showResultsLayout(mode) {
 if (sectionNav && "IntersectionObserver" in window) {
   const links = [...sectionNav.querySelectorAll("a")];
   const seen = /* @__PURE__ */ new Map();
-  const observer = new IntersectionObserver((entries) => {
-    for (const e3 of entries) seen.set(e3.target.id, e3.isIntersecting ? e3.boundingClientRect.top : null);
+  const observer = new IntersectionObserver((entries2) => {
+    for (const e3 of entries2) seen.set(e3.target.id, e3.isIntersecting ? e3.boundingClientRect.top : null);
     let best = null, top = Infinity;
     for (const a2 of links) {
       const id = a2.getAttribute("href").slice(1), t2 = seen.get(id);
@@ -14564,6 +14745,7 @@ initPostcards({ byId, region: pj.region, PAYPAL: pj.PAYPAL, EMAIL: pj.EMAIL, BAN
   const id = new URLSearchParams(location.search).get("case");
   if (id && CASES[id]) setTimeout(() => loadPractice(id), 0);
 }
+startResume({ failed: () => calculationError.textContent, form, getCurrent: () => current, exportChart, openChart, practice: () => practiceKind || lessonExample, syncMode, milan, showTab });
 
 // v2/entry.js
 document.getElementById("calculationStatus").textContent = "";
@@ -14713,6 +14895,7 @@ for (const id of ["generate", "sample", "import"]) document.getElementById(id).d
       <dl id="assumptionList"></dl>
       <button type="button" class="linkish" data-open-advanced>बदल्नुहोस्</button>
     </section>
+    <label class="keep-row" for="keepChart"><input type="checkbox" id="keepChart" data-keep><span>यो मेरो आफ्नै फोन वा कम्प्युटर हो। विवरण यहीँ राखिदिनुहोस्।<small>अर्को वेबसाइट हेरेर फर्कँदा फेरि लेख्नु पर्दैन। विवरण यही उपकरणमा मात्र रहन्छ, कतै पठाइँदैन। साझा फोनमा चिन्ह नलगाउनुहोस्।</small></span></label>
     <button class="primary" type="submit" id="generate" disabled>कुण्डली बनाउनुहोस्</button> <button type="button" id="sample" disabled>भाव गणना नमुना</button> <button type="button" id="ownChart" data-own-chart hidden>आफ्नो कुण्डली बनाउनुहोस्</button>
     <p id="calculationStatus" class="hint" role="status">गणक खुल्दै छ…</p>
     <p id="error" class="error" role="alert"></p>
@@ -14874,7 +15057,8 @@ for (const id of ["generate", "sample", "import"]) document.getElementById(id).d
       <select id="bridePlaceChoice" hidden aria-label="जन्मस्थान छान्नुहोस्"></select>
     </fieldset>
     </div>
-    <div class="actions"><button type="submit" class="primary">मिलान गर्नुहोस्</button></div>
+    <div class="actions"><label class="keep-row" for="keepMilan"><input type="checkbox" id="keepMilan" data-keep><span>यो मेरो आफ्नै फोन वा कम्प्युटर हो। विवरण यहीँ राखिदिनुहोस्।<small>अर्को वेबसाइट हेरेर फर्कँदा फेरि लेख्नु पर्दैन। विवरण यही उपकरणमा मात्र रहन्छ, कतै पठाइँदैन। साझा फोनमा चिन्ह नलगाउनुहोस्।</small></span></label>
+    <button type="submit" class="primary">मिलान गर्नुहोस्</button></div>
     <p class="status" id="milanStatus" role="status"></p>
     <p class="error" id="milanError" role="alert"></p>
   </form>
@@ -15075,11 +15259,11 @@ for (const id of ["generate", "sample", "import"]) document.getElementById(id).d
 <p class="site-links"><a data-source href="https://github.com/lokpokhrel11/jyotisha-darshan-public" target="_blank" rel="noopener">यही संस्करणको स्रोत कोड</a><span class="sep"> · </span><a href="#licences">इजाजतपत्र र आभार</a></p>
 </section>
 </div>
-<section class="panel licences" id="licences"><h2>Licence and source code</h2><p>Kundali Kaksha (कुण्डली कक्ष), version 2027.01.01-p29. Copyright © 2026 Lok Raj Pokhrel.</p>
+<section class="panel licences" id="licences"><h2>Licence and source code</h2><p>Kundali Kaksha (कुण्डली कक्ष), version 2027.01.01-p30. Copyright © 2026 Lok Raj Pokhrel.</p>
 <p>This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.</p>
 <p>It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>
 <h3>Source code</h3>
-<ul><li>Source of this version: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/tree/kundali-2027.01.01-p29" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/tree/kundali-2027.01.01-p29</a></li><li>Build instructions: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2027.01.01-p29/kundali/SOURCE.md" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2027.01.01-p29/kundali/SOURCE.md</a></li><li>What is licensed: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2027.01.01-p29/LICENSE.md" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2027.01.01-p29/LICENSE.md</a></li></ul>
+<ul><li>Source of this version: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/tree/kundali-2027.01.01-p30" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/tree/kundali-2027.01.01-p30</a></li><li>Build instructions: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2027.01.01-p30/kundali/SOURCE.md" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2027.01.01-p30/kundali/SOURCE.md</a></li><li>What is licensed: <a href="https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2027.01.01-p30/LICENSE.md" target="_blank" rel="noopener">https://github.com/lokpokhrel11/jyotisha-darshan-public/blob/kundali-2027.01.01-p30/LICENSE.md</a></li></ul>
 <p>The licence covers the software only. The course, articles, books, consultation reports, product photographs, names, marks, signature and seal are © Lok Raj Pokhrel, all rights reserved. LICENSE.md in the source lists them.</p>
 <h3>Work by other people</h3>
 <ul>

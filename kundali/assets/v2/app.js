@@ -29,7 +29,7 @@ const nep = num;
 const ascii = value => String(value ?? '').trim().replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit)).replaceAll('−','-');
 const mod = (n, d) => (n % d + d) % d;
 const ayanNames = {...names().ayan};
-const APP_VERSION = '2027.01.01-p29';
+const APP_VERSION = '2027.01.01-p30';
 // Date ranges (P0.5). Supported: what the engine accepts. Sample-tested: where 240 random births were checked
 // against an independent calculation (a sample, not every date). Outside the sample range a caution is shown.
 const TESTED_FROM = 1900, TESTED_TO = 2080;
@@ -1031,10 +1031,13 @@ form.addEventListener('submit',async event=>{
   }
 });
 
+function exportChart() {
+  const {reopened, ...saved} = current;
+  return {...saved,...(kindOf(current.inputs)?{practiceNote:practiceText(kindOf(current.inputs))}:{}),appVersion:APP_VERSION,savedAt:new Date().toISOString(),caseCode:caseCode(current.inputs)};
+}
 byId('save').addEventListener('click',()=>{
   if (!current) return;
-  const {reopened, ...saved} = current;
-  const url = URL.createObjectURL(new Blob([JSON.stringify({...saved,...(kindOf(current.inputs)?{practiceNote:practiceText(kindOf(current.inputs))}:{}),appVersion:APP_VERSION,savedAt:new Date().toISOString(),caseCode:caseCode(current.inputs)},null,2)],{type:'application/json'}));
+  const url = URL.createObjectURL(new Blob([JSON.stringify(exportChart(),null,2)],{type:'application/json'}));
   const link = document.createElement('a');
   link.href=url;
   // The name shows in recent files and synced folders, so it carries the record code, never the birth date.
@@ -1077,6 +1080,25 @@ function importError(message) {
   close.textContent = L('बन्द गर्नुहोस्','Close','बंद करें'); close.addEventListener('click',()=>importError(''));
   box.append(close); box.scrollIntoView({block:'center'});
 }
+function openChart(record, quiet = false) {
+  if (record?.format!=='jyotisha-private-chart' || ![1,2].includes(record.version) || !record.inputs || !['manual','auto'].includes(record.inputs.mode)) throw Error(L('यो एपबाट बचत गरिएको चार्ट फाइल छान्नुहोस्।','Choose a chart file saved from this app.','इस ऐप से सहेजी गई चार्ट फ़ाइल चुनें।'));
+  invalidate();
+  clearBirthplaceChoice();
+  resetForm();
+  for (const [key,value] of Object.entries(record.inputs)) {
+    const control = form.elements.namedItem(key);
+    if (control instanceof HTMLElement && 'value' in control && typeof value==='string') control.value=value.slice(0,180);
+  }
+  if (record.version===1) form.elements.calendar.value='ad';
+  window.dispatchEvent(new Event('practiceended'));
+  setPractice(kindOf(record.inputs), String(record.inputs.name||''));
+  if (record.inputs.timeMode==='ishta' && record.inputs.ishtaDay) form.elements[record.inputs.calendar==='bs'?'bsDate':'date'].value=record.inputs.ishtaDay;
+  syncMode();
+  reopening = {appVersion:record.appVersion||null, savedAt:record.savedAt||null, positions:record.positionsMas, checkResult:record.check?.result||null};
+  window.dispatchEvent(new CustomEvent('checkrestore',{detail:record.check?.values||null}));
+  if (quiet) reopening = null;   // the same work continued, not a file from elsewhere
+  generate.click();
+}
 importField.addEventListener('change',async event=>{
   const input = event.target, file = input.files[0];
   if (!file) return;
@@ -1086,22 +1108,7 @@ importField.addEventListener('change',async event=>{
     let record;
     try { record = JSON.parse(await file.text()); }
     catch (_) { throw Error(L('यो चार्ट फाइल अपूर्ण छ। अर्को प्रति प्रयास गर्नुहोस्।','This chart file is incomplete. Try another copy.','यह चार्ट फ़ाइल अधूरी है। दूसरी प्रति आज़माएँ।')); }
-    if (record?.format!=='jyotisha-private-chart' || ![1,2].includes(record.version) || !record.inputs || !['manual','auto'].includes(record.inputs.mode)) throw Error(L('यो एपबाट बचत गरिएको चार्ट फाइल छान्नुहोस्।','Choose a chart file saved from this app.','इस ऐप से सहेजी गई चार्ट फ़ाइल चुनें।'));
-    invalidate();
-    clearBirthplaceChoice();
-    resetForm();
-    for (const [key,value] of Object.entries(record.inputs)) {
-      const control = form.elements.namedItem(key);
-      if (control instanceof HTMLElement && 'value' in control && typeof value==='string') control.value=value.slice(0,180);
-    }
-    if (record.version===1) form.elements.calendar.value='ad';
-    window.dispatchEvent(new Event('practiceended'));
-    setPractice(kindOf(record.inputs), String(record.inputs.name||''));
-    if (record.inputs.timeMode==='ishta' && record.inputs.ishtaDay) form.elements[record.inputs.calendar==='bs'?'bsDate':'date'].value=record.inputs.ishtaDay;
-    syncMode();
-    reopening = {appVersion:record.appVersion||null, savedAt:record.savedAt||null, positions:record.positionsMas, checkResult:record.check?.result||null};
-    window.dispatchEvent(new CustomEvent('checkrestore',{detail:record.check?.values||null}));
-    generate.click();
+    openChart(record);
   } catch (exception) {
     importError(exception.message);
   } finally {
@@ -1450,6 +1457,8 @@ import {initNamakaran} from './namakaran.js';
 import {initPostcards} from './postcard.js';
 import {initFormGuide} from './form-guide.js';
 import {initPurchases} from './purchases.js';
+import {startResume} from './resume.js';
+import {showTab} from './tabs.js';
 async function sweReady() {
   if (!ephemeris) ephemeris = import('./vendor/ephemeris.mjs').then(module => module.default.init()).catch(error => { ephemeris = null; throw error; });
   return ephemeris;
@@ -1469,3 +1478,4 @@ syncPlansMail(); window.addEventListener('langchange', syncPlansMail);
 for (const a of document.querySelectorAll('[data-source]')) a.href = 'https://github.com/lokpokhrel11/jyotisha-darshan-public/tree/kundali-' + APP_VERSION;   // the source of this very version
 initPostcards({byId,region:pj.region,PAYPAL:pj.PAYPAL,EMAIL:pj.EMAIL,BANK_DETAILS:pj.BANK_DETAILS});
 { const id = new URLSearchParams(location.search).get('case'); if (id && CASES[id]) setTimeout(() => loadPractice(id), 0); }
+startResume({failed:()=>calculationError.textContent,form,getCurrent:()=>current,exportChart,openChart,practice:()=>practiceKind||lessonExample,syncMode,milan,showTab});

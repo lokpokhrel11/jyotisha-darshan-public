@@ -1111,3 +1111,9 @@ button.feature-btn:not(.ghost):not(:disabled):hover{background:var(--accent)!imp
  .table{overflow:visible!important}.table table{width:100%;min-width:0!important;font-size:9.5pt}
  .table th,.table td{padding:4px 6px!important}
 }
+
+/* One tick: may this device remember the work? */
+.keep-row{display:flex;align-items:flex-start;gap:.7rem;margin:.4rem 0 1rem;padding:.7rem .85rem;border:1px solid var(--border);border-radius:8px;background:var(--soft);font-weight:600;cursor:pointer}
+.keep-row input[type=checkbox]{flex:0 0 auto;width:24px;height:24px;min-height:0;margin:2px 0 0;accent-color:var(--accent)}
+.keep-row small{display:block;margin-top:.2rem;font-weight:400;color:var(--muted);line-height:1.55}
+@media print{.keep-row{display:none!important}}
