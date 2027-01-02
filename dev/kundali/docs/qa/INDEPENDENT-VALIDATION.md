@@ -42,7 +42,7 @@ Exact matches required and found for every checked birth: UTC offset, rāśi of 
 
 The largest Moon and ascendant differences occur after 2053, where both programs extrapolate ΔT (the difference between Earth-rotation time and uniform time) and their predictions differ by a few seconds.
 
-BS calendar: 33,238 days compared. They agree except in two documented places: BS 2062 Baiśākh/Jeṣṭha (the app has 30/32 days and matches the published calendar, e.g. vedicmarga.com shows Jeṣṭha 1, 2062 = 14 May 2005; the reference has 31/31), and BS 2087 Kārtik/Mangsir, beyond published calendars, where both are projections.
+BS calendar: 33,238 days compared. They agree except in BS 2087 Kārtik/Mangsir, beyond published calendars, where both are projections.
 
 ## What this increment found
 

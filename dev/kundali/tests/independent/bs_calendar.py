@@ -31,9 +31,8 @@ json.dump(report, open('bs-last-run.json', 'w'), indent=1)
 print(f"BS 2000-2090: app {len(app)} days, reference {len(ref)} days; AD date differs on {len(diffs)} days")
 print(f"month-length differences (year, month, app days, reference days): {mdiff}")
 for d in diffs[:10]: print('  ', d)
-# Documented differences: BS 2062 Baisakh/Jestha (the app follows the published calendar, e.g. vedicmarga.com,
-# Jestha 1 = 2005-05-14; the reference has 31/31) and BS 2087 Kartik/Mangsir (beyond published calendars).
-DOCUMENTED = {(2062, 1), (2062, 2), (2087, 8), (2087, 9)}
+# Documented difference: BS 2087 Kartik/Mangsir (beyond published calendars).
+DOCUMENTED = {(2087, 8), (2087, 9)}
 undocumented = [m for m in mdiff if (m[0], m[1]) not in DOCUMENTED]
 ym = lambda k: (int(k.split('-')[0]), int(k.split('-')[1]))
 undoc_days = [d for d in diffs if ym(d[0]) not in DOCUMENTED]

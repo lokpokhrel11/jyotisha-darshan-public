@@ -297,3 +297,9 @@ Leaving for another website and returning lost everything typed. A tick under th
 ## 2027-01-02 · Hidden price list: lokta prices and US dollars (2027.01.02-p31)
 
 Paid services stay switched off; nothing here is visible until they are opened. Lokta janmapatrikā: standard CA$80 (six sheets, red thread), premium CA$150 (six sheets, wooden rod) and a new full edition CA$250 (ten sheets, wooden rod). The descriptions now match the printed forms: coloured border on every edition, details written by hand. Canada sees CAD; the USA and all other countries outside South Asia see USD, which is the CAD price at a fixed 0.70, rounded up to a whole dollar (one constant in checkout.js, repeated on the website pages). Nepal and India keep their prices; Bangladesh, Sri Lanka, Pakistan, Bhutan and the Maldives start on the India price. Separate, empty slots for USD checkout links, so a CAD link can never be shown beside a USD price. Permanent test: tests/ui/prices.cjs. The three lokta janmapatrikā editions have their own US prices, US$59, 115 and 189, which also cover cross-border payment and customs handling. No astronomical number changes.
+
+## 2027-01-02 · p32 · Jeṭh 2062
+
+- BS 2062: Baiśākh and Jeṭh have 31 days each (30 and 32 before). A birth entered as Jeṭh 2062 was cast one day early. Evidence: Supreme Court judgments dated Jeṭh 26, रोज ५ and Jeṭh 27, रोज ६ (nkp.gov.np 2305, 2295). The same rule reads Baiśākh 15 and Asār 1 correctly.
+- Online calendars disagree on this month, so the court dates decide.
+- Births entered in AD were always right; only the BS date shown beside them changes for 14 May to 14 June 2005.

@@ -893,9 +893,11 @@ var dateConfigMap = {
         Falgun: 30,
         Chaitra: 31,
     },
+    // Changed from the package (30 and 32): Jestha 26 was a Thursday and Jestha 27 a Friday in two Supreme Court
+    // judgments of that month (nkp.gov.np 2305 and 2295), so Jestha 1 was Sunday, 15 May 2005.
     '2062': {
-        Baisakh: 30,
-        Jestha: 32,
+        Baisakh: 31,
+        Jestha: 31,
         Asar: 31,
         Shrawan: 32,
         Bhadra: 31,

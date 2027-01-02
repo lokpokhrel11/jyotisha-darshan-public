@@ -73,7 +73,7 @@ Manual entry: bhayāt 14/40 and bhabhoga 55/58 in Rohiṇī gave a Moon-period b
 
 ## BS calendar
 
-All 33,238 days from 2000-01-01 to 2090-12-30 BS were compared with a second converter (nepali-datetime). They agree except in 2062 (Baiśākh length) and 2087. For 2062 the app agrees with the published calendar at vedicmarga.com (Jeṣṭha 1 = 14 May 2005). 2087 lies beyond published calendars, so both tables are projections.
+All 33,238 days from 2000-01-01 to 2090-12-30 BS were compared with a second converter (nepali-datetime). They agree except in 2087. Jeṣṭha 1, 2062 was Sunday, 15 May 2005: two Supreme Court judgments of that month give Jeṣṭha 26 as a Thursday and Jeṣṭha 27 as a Friday (nkp.gov.np 2305 and 2295). Versions up to p31 had 14 May. 2087 lies beyond published calendars, so both tables are projections.
 
 ## Known limitation: historical time zones outside Nepal and India
 
