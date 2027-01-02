@@ -13,6 +13,7 @@ DATE = ('2026-12-29', '29 December 2026', '२९ डिसेम्बर २�
 MAIL = '<a href="mailto:lokpokhrel11@yahoo.com">lokpokhrel11@yahoo.com</a>'
 if '--publish' in sys.argv and '[[' in ADDRESS + PHONE: sys.exit('Fill in ADDRESS and PHONE first.')
 
+OWN_USD = {'standard': 59, 'premium': 115, 'full': 189}   # the three lokta janmapatrikā editions
 USD_PER_CAD = 0.70   # as in kundali/assets/v2/checkout.js; rounded up to a whole dollar
 # (Nepali, English), what is received, when, CAD, NPR, INR
 P = [
@@ -47,6 +48,7 @@ def table(ne):
     rows = []
     for n, e, dn, de, w, cad, npr, inr in P:
         us = 'US$' + ' / '.join(str(math.ceil(int(v) * USD_PER_CAD - 1e-9)) for v in str(cad).split(' / '))
+        if e.startswith('Handwritten lokta janmapatrikā, '): us = f"US${OWN_USD[e.split(', ')[1]]}"
         a, b, c = f'CA${cad}', f'NPR {comma(npr)}' if npr else '–', f'INR {comma(inr)}' if inr else '–'
         if ne: us = us.translate(nd)
         if ne: a, b, c = a.translate(nd), b.replace('NPR', 'रु').translate(nd), c.replace('INR', 'भा.रु.').translate(nd)

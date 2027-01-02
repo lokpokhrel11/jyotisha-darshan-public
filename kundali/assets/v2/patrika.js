@@ -682,7 +682,8 @@ export function initPatrika(E) {
     return /Kathmandu|Katmandu/.test(tz) ? 'np' : /Kolkata|Calcutta|Colombo|Dhaka|Dacca|Karachi|Thimphu|Thimbu|Maldives/.test(tz) ? 'in' : payFrom('other');
   };
   const setRegion = r => { if (r === 'ca' || r === 'other') setPayFrom(r); try { localStorage.setItem(REGION_KEY, r === 'ca' ? 'other' : r); } catch (_) {} applyRegion(); const on = document.querySelector('#tabbar .tab.is-on'); if (on && on.hidden) document.querySelector('#tabbar [data-tab="seva"]')?.click(); };
-  const dollars = (r, cad) => { const t = dollarPrice(r, cad); return L(t.replace(/\d/g, d => '०१२३४५६७८९'[d]), t, t); };
+  const dollarText = t => L(t.replace(/\d/g, d => '०१२३४५६७८९'[d]), t, t);
+  const dollars = (r, cad) => dollarText(dollarPrice(r, cad));
   // The janmapatrikā PDF and the milān report PDF cost the same.
   const varshaPrice = r => r === 'np' ? L('रु ७००', 'NPR 700', 'नेपाली रु 700') : r === 'in' ? L('भा.रु. ७००', 'INR 700', '₹700') : dollars(r, 25);
   const priceText = (r, kind) => kind === 'varsha' ? varshaPrice(r) : r === 'np' ? L('रु ५००', 'NPR 500', 'नेपाली रु 500') : r === 'in' ? L('भा.रु. ५००', 'INR 500', '₹500') : dollars(r, 20);
@@ -692,7 +693,7 @@ export function initPatrika(E) {
     document.querySelectorAll('[data-region-hide]').forEach(n => { n.hidden = n.dataset.regionHide.split(' ').includes(r === 'ca' ? 'other' : r); });
     document.querySelectorAll('[data-price-pdf]').forEach(n => { n.textContent = priceText(r); });
     document.querySelectorAll('[data-price-milan]').forEach(n => { n.textContent = priceText(r); });
-    document.querySelectorAll('[data-cad]').forEach(n => { n.textContent = n.dataset.cad.split(' ').map(v => dollars(r, +v)).join(n.dataset.join || ' / '); });
+    document.querySelectorAll('[data-cad]').forEach(n => { const own = r === 'other' && n.dataset.usd; n.textContent = (own || n.dataset.cad).split(' ').map(v => own ? dollarText('US$' + v) : dollars(r, +v)).join(n.dataset.join || ' / '); });
     document.querySelectorAll('[data-price-varsha]').forEach(n => { n.textContent = varshaPrice(r); });
     document.querySelectorAll('[data-price-muhurta]').forEach(n => { n.textContent = muhurtaPrice(r); });
     document.querySelectorAll('[data-price-restore]').forEach(n => { n.textContent = restorePrice(r); });

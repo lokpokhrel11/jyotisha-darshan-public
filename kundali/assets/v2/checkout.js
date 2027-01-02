@@ -21,6 +21,8 @@ export const PRIORITY = {np: ['bank'], ca: ['interac', 'stripe', 'paypal'], in: 
 // en/services.html, index.html, en/index.html and dev/kundali/tools/make_policies.py (products.html).
 export const USD_PER_CAD = 0.70;
 export const dollarPrice = (region, cad) => region === 'ca' ? 'CA$' + cad : 'US$' + Math.ceil(cad * USD_PER_CAD - 1e-9);
+// The three lokta janmapatrikā editions have their own US prices (data-usd in index.html), which also cover cross-border payment
+// and customs handling.
 // Only the word 'ca' or 'other' is remembered.
 const FROM = 'kundali-pay-from';
 const CANADA = /^(America\/(Vancouver|Edmonton|Calgary|Regina|Swift_Current|Winnipeg|Toronto|Montreal|Halifax|Moncton|Glace_Bay|St_Johns|Whitehorse|Yellowknife|Iqaluit|Dawson.*|Fort_Nelson|Creston|Inuvik|Thunder_Bay|Rankin_Inlet)|Canada\/.*)$/;

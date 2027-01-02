@@ -154,7 +154,7 @@
     {id:'review', name:'चिना समीक्षा', what:'पुरानो चिनाको हिसाब जाँच र लिखित टिप्पणी', np:'रु १,५००', in:'भा.रु. १,५००', other:'CA$३५', href:'kundali/#check'},
     {id:'muhurta', name:'मुहूर्त', what:'विवाह, व्रतबन्ध, गृहप्रवेश आदिका लागि शुभ समय', np:'रु २,१००', in:'भा.रु. १,५००', other:'CA$५१', href:'kundali/#svcGrid'},
     {id:'restore', name:'पुरानो चिनाको पुनर्लेखन', what:'डिजिटल प्रति; उत्तर अमेरिकामा लोक्ता कागजमा हातले पनि (CA$१५० / CA$९०)', np:'रु २,०००', in:'भा.रु. १,५००', other:'CA$४५', href:'kundali/#svcGrid'},
-    {id:'lokta', name:'हस्तलिखित लोक्ता जन्मपत्रिका', what:'नेपाली लोक्ता कागजमा हातले लेखिएको, उपहार सेटसहित; उत्तर अमेरिकामा हुलाकबाट', np:'', in:'', other:'CA$८० / CA$१५० / CA$२५०', href:'kundali/#lokta', only:'other'},
+    {id:'lokta', name:'हस्तलिखित लोक्ता जन्मपत्रिका', what:'नेपाली लोक्ता कागजमा हातले लेखिएको, उपहार सेटसहित; उत्तर अमेरिकामा हुलाकबाट', np:'', in:'', other:'CA$८० / CA$१५० / CA$२५०', usd:'US$५९ / US$११५ / US$१८९', href:'kundali/#lokta', only:'other'},
     {id:'card', name:'शुभकामना कार्ड', what:'व्रतबन्ध, विवाह, न्वारन आदिका लागि संस्कृत श्लोकसहित', np:'रु २००', in:'भा.रु. १५०', other:'CA$५', href:'kundali/#cards'},
     {id:'pack', name:'ज्योतिषीका लागि १० PDF को प्याक', what:'ग्राहकका PDF आफ्नै नाम र छापमा; पहिलो ३ निःशुल्क', np:'रु १,०००', in:'भा.रु. १,०००', other:'CA$४०', href:'kundali/#proInfo'},
     {id:'pro', name:'ज्योतिषीका लागि वार्षिक लाइसेन्स', what:'सबै PDF खुल्ला, तपाईंकै नाम र छापसहित, असीमित कुण्डली', np:'रु ८,००० / वर्ष', in:'भा.रु. ६,००० / वर्ष', other:'CA$१९९ / वर्ष', href:'kundali/#proInfo'},
@@ -184,7 +184,7 @@
   const usd = t => t.replace(/CA\$([\d०-९]+)/g, (_, n) => { const u = String(Math.ceil(+n.replace(/[०-९]/g, d => DEVA.indexOf(d)) * USD_PER_CAD - 1e-9)); return 'US$' + (/[०-९]/.test(n) ? u.replace(/\d/g, d => DEVA[d]) : u); });
   function render(r) {
     cards.innerHTML = services.filter(s => !s.only || r === 'ca' || r === 'other').map(s => {
-      const cash = r === 'other' ? usd : t => t, price = cash(s[r] || s.other);
+      const cash = r === 'other' ? usd : t => t, price = r === 'other' && s.usd || cash(s[r] || s.other);
       const btns = s.href ? btn(s.href, 'कुण्डली कक्षमा हेर्नुहोस्', true) : (s.enrol ? enrolBtns(s, price, r) : '');
       return `<article class="svc-card${s.feature ? ' feature' : ''}"><h3>${esc(s.name)}</h3><p class="what">${esc(cash(s.what))}</p><p class="price">${esc(price)}</p>${btns ? `<div class="svc-btns">${btns}</div>` : ''}</article>`;
     }).join('') + (r === 'ca' ? `<p class="note svc-cad">मूल्य क्यानेडियन डलर (CAD) मा।</p>` : r === 'other' ? `<p class="note svc-cad">मूल्य अमेरिकी डलर (USD) मा।</p>` : '');
