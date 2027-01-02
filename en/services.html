@@ -86,8 +86,9 @@
 <p>First choose <strong>the region where you currently live</strong>; the fees and payment methods shown will match it. Chapters 1 and 2 and all exercises remain free for everyone.</p>
 <div aria-label="Choose your region" class="svc-region" role="group">
 <button aria-pressed="false" data-r="np" type="button">Living in Nepal</button>
-<button aria-pressed="false" data-r="in" type="button">Living in India</button>
-<button aria-pressed="true" data-r="other" type="button">Canada, USA and other countries</button>
+<button aria-pressed="false" data-r="in" type="button">Living in India or South Asia</button>
+<button aria-pressed="true" data-r="ca" type="button">Living in Canada</button>
+<button aria-pressed="false" data-r="other" type="button">USA and other countries</button>
 </div>
 <div aria-live="polite" class="svc-grid" id="svc-cards"></div>
 <div class="svc-npr" id="svc-npr">
@@ -104,7 +105,7 @@
 <tbody>
 <tr><td data-l="Method">Bank transfer (NPR)</td><td data-l="For">Living in Nepal</td><td data-l="Notes">From a bank in Nepal to a bank in Nepal. Account details in the app or by email.</td></tr>
 <tr><td data-l="Method">Interac e-Transfer (CAD)</td><td data-l="For">Living in Canada</td><td data-l="Notes">From your Canadian bank's app to lokpokhrel11@yahoo.com. Write only the number shown in the app or sent by email.</td></tr>
-<tr><td data-l="Method">PayPal (CAD)</td><td data-l="For">India, Canada, the USA and other countries</td><td data-l="Notes">PayPal converts to your own currency.</td></tr>
+<tr><td data-l="Method">PayPal (CAD, USD)</td><td data-l="For">India, Canada, the USA and other countries</td><td data-l="Notes">PayPal converts to your own currency.</td></tr>
 </tbody>
 </table>
 </div>
@@ -150,7 +151,7 @@
     {id:'review', name:'Chinā review', what:'A check of an existing chinā with written notes', np:'NPR 1,500', in:'INR 1,500', other:'CA$35', href:'../kundali/#check'},
     {id:'muhurta', name:'Muhūrta', what:'An auspicious time for a wedding, vratabandha, housewarming and more', np:'NPR 2,100', in:'INR 1,500', other:'CA$51', href:'../kundali/#svcGrid'},
     {id:'restore', name:'Restoring an old chinā', what:'A digital copy; in North America also handwritten on lokta paper (CA$150 / CA$90)', np:'NPR 2,000', in:'INR 1,500', other:'CA$45', href:'../kundali/#svcGrid'},
-    {id:'lokta', name:'Handwritten lokta janmapatrikā', what:'Handwritten on Nepali lokta paper with the gift set; mailed within North America', np:'', in:'', other:'CA$150 / CA$80', href:'../kundali/#lokta', only:'other'},
+    {id:'lokta', name:'Handwritten lokta janmapatrikā', what:'Handwritten on Nepali lokta paper with the gift set; mailed within North America', np:'', in:'', other:'CA$80 / CA$150 / CA$250', href:'../kundali/#lokta', only:'other'},
     {id:'card', name:'Greeting card', what:'For vratabandha, weddings, naming days and more, with a Sanskrit verse', np:'NPR 200', in:'INR 150', other:'CA$5', href:'../kundali/#cards'},
     {id:'pack', name:'Pack of 10 PDFs for jyotiṣīs', what:'Client PDFs in your own name and seal; the first 3 are free', np:'NPR 1,000', in:'INR 1,000', other:'CA$40', href:'../kundali/#proInfo'},
     {id:'pro', name:'Annual licence for jyotiṣīs', what:'Every PDF unlocked, with your own name and seal, for any number of charts', np:'NPR 8,000 / year', in:'INR 6,000 / year', other:'CA$199 / year', href:'../kundali/#proInfo'},
@@ -174,21 +175,26 @@
   const cards = document.getElementById('svc-cards');
   const npr = document.getElementById('svc-npr');
 
+  // One price list in CAD; the USA and all countries outside South Asia see it in US dollars, rounded up (rate as in kundali/assets/v2/checkout.js).
+  const USD_PER_CAD = 0.70, DEVA = '०१२३४५६७८९';
+  const usd = t => t.replace(/CA\$([\d०-९]+)/g, (_, n) => { const u = String(Math.ceil(+n.replace(/[०-९]/g, d => DEVA.indexOf(d)) * USD_PER_CAD - 1e-9)); return 'US$' + (/[०-९]/.test(n) ? u.replace(/\d/g, d => DEVA[d]) : u); });
   function render(r) {
-    cards.innerHTML = services.filter(s => !s.only || s.only === r).map(s => {
-      const price = s[r] || s.other;
+    cards.innerHTML = services.filter(s => !s.only || r === 'ca' || r === 'other').map(s => {
+      const cash = r === 'other' ? usd : t => t, price = cash(s[r] || s.other);
       const btns = s.href ? btn(s.href, 'View in Kundali Kaksha', true) : (s.enrol ? enrolBtns(s, price, r) : '');
-      return `<article class="svc-card${s.feature ? ' feature' : ''}"><h3>${esc(s.name)}</h3><p class="what">${esc(s.what)}</p><p class="price">${esc(price)}</p>${btns ? `<div class="svc-btns">${btns}</div>` : ''}</article>`;
-    }).join('') + (r === 'other' ? `<p class="note svc-cad">Prices are in Canadian dollars (CAD). Paying by PayPal from another country converts to your own currency.</p>` : '');
+      return `<article class="svc-card${s.feature ? ' feature' : ''}"><h3>${esc(s.name)}</h3><p class="what">${esc(cash(s.what))}</p><p class="price">${esc(price)}</p>${btns ? `<div class="svc-btns">${btns}</div>` : ''}</article>`;
+    }).join('') + (r === 'ca' ? `<p class="note svc-cad">Prices are in Canadian dollars (CAD).</p>` : r === 'other' ? `<p class="note svc-cad">Prices are in US dollars (USD).</p>` : '');
     npr.style.display = r === 'np' ? 'block' : 'none';
     document.querySelectorAll('.svc-region button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r === r)));
-    try { localStorage.setItem('jd-region', r); } catch (e) {}
+    try { localStorage.setItem('jd-region-2', r); } catch (e) {}
   }
   document.querySelectorAll('.svc-region button').forEach(b => b.addEventListener('click', () => render(b.dataset.r)));
   if (LINKS.qr) { const q = document.getElementById('svc-qr'); q.src = /^(https?:|\/)/.test(LINKS.qr) ? LINKS.qr : '../' + LINKS.qr; q.hidden = false; }
-  let start = 'other';
-  try { start = localStorage.getItem('jd-region') || 'other'; } catch (e) {}
-  render(['np', 'in', 'other'].includes(start) ? start : 'other');
+  const zone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
+  let start = /Kathmandu|Katmandu/.test(zone) ? 'np' : /Kolkata|Calcutta|Colombo|Dhaka|Karachi|Thimphu|Thimbu|Maldives/.test(zone) ? 'in'
+    : /^Canada\/|^America\/(Vancouver|Edmonton|Calgary|Regina|Swift_Current|Winnipeg|Toronto|Montreal|Halifax|Moncton|Glace_Bay|St_Johns|Whitehorse|Yellowknife|Iqaluit|Dawson.*|Fort_Nelson|Creston|Inuvik|Thunder_Bay|Rankin_Inlet)$/.test(zone) ? 'ca' : 'other';
+  try { const old = localStorage.getItem('jd-region'); start = localStorage.getItem('jd-region-2') || (old === 'np' || old === 'in' ? old : start); } catch (e) {}
+  render(['np', 'in', 'ca', 'other'].includes(start) ? start : 'other');
 }
 </script>
 <script>

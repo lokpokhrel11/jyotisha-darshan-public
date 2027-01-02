@@ -90,6 +90,8 @@ jobs:
       - name: Details kept only when asked
         if: always()
         run: node tests/ui/resume.cjs
+      - name: Prices by country (CAD, USD, NPR, INR), services switched on for the test
+        run: node tests/ui/prices.cjs
       - name: Janmapatrikā, Sanskrit statement and gotra list
         if: always()
         run: node tests/patrika/text.mjs

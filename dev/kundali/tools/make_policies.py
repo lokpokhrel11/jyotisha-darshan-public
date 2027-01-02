@@ -6,13 +6,14 @@
 
 The page texts are © Lok Raj Pokhrel, all rights reserved; only this script is under the AGPL.
 """
-import os, re, sys
+import math, os, re, sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 ADDRESS, PHONE = '7053 148A Street, Surrey, BC V3S 2X3, Canada', '+1 604-442-7804'
 DATE = ('2026-12-29', '29 December 2026', '२९ डिसेम्बर २०२६')
 MAIL = '<a href="mailto:lokpokhrel11@yahoo.com">lokpokhrel11@yahoo.com</a>'
 if '--publish' in sys.argv and '[[' in ADDRESS + PHONE: sys.exit('Fill in ADDRESS and PHONE first.')
 
+USD_PER_CAD = 0.70   # as in kundali/assets/v2/checkout.js; rounded up to a whole dollar
 # (Nepali, English), what is received, when, CAD, NPR, INR
 P = [
  ('जन्मपत्रिका PDF', 'Janmapatrikā PDF', 'एघार पानाको PDF: जन्म विवरण, ग्रह स्पष्ट, दश कुण्डली, दशा, बाह्र भाव र KP', 'An eleven-sheet PDF: birth record, planet positions, ten charts, daśās, the twelve houses and KP', 'pdf', 20, 500, 500),
@@ -29,7 +30,10 @@ P = [
  ('पुरानो चिनाको पुनर्लेखन, डिजिटल', 'Restoration of an old chart, digital', 'पुरानो चिनाको सफा टाइप गरिएको PDF', 'A clean typed PDF of an old chart', 'w', 45, 2000, 1500),
  ('परामर्श, ४५ मिनेट', 'Consultation, 45 minutes', 'Zoom मा कुराकानी', 'A conversation on Zoom', 'c', 75, 3000, 2000),
  ('परामर्श, ६० मिनेट', 'Consultation, 60 minutes', 'Zoom मा कुराकानी र सम्बन्धित PDF', 'A conversation on Zoom, with the related PDF', 'c', 100, 4000, 3000),
- ('हस्तलिखित लोक्ता जन्मपत्रिका वा मिलान पत्र', 'Handwritten lokta janmapatrikā or matching document', 'विशेष: रङ्गीन किनारा र काठको डन्डी। सामान्य: सादा लोक्ता र रातो धागो', 'Premium: coloured border and wooden rod. Standard: plain lokta and red thread', 'h', '150 / 80', None, None),
+ ('हस्तलिखित लोक्ता जन्मपत्रिका, सामान्य', 'Handwritten lokta janmapatrikā, standard', 'छ पाना, करिब १.७ मिटरको रोल, रातो धागोले बाँधिएको', 'Six sheets, a roll of about 1.7 m, tied with red thread', 'h', 80, None, None),
+ ('हस्तलिखित लोक्ता जन्मपत्रिका, विशेष', 'Handwritten lokta janmapatrikā, premium', 'छ पाना, करिब १.७ मिटरको रोल, काठको डन्डीमा', 'Six sheets, a roll of about 1.7 m, on a wooden rod', 'h', 150, None, None),
+ ('हस्तलिखित लोक्ता जन्मपत्रिका, विस्तृत', 'Handwritten lokta janmapatrikā, full', 'दश पाना, करिब २.९ मिटरको रोल, काठको डन्डीमा', 'Ten sheets, a roll of about 2.9 m, on a wooden rod', 'h', 250, None, None),
+ ('हस्तलिखित लोक्ता मिलान पत्र', 'Handwritten lokta matching document', 'विशेष: रङ्गीन किनारा र काठको डन्डी। सामान्य: सादा लोक्ता र रातो धागो', 'Premium: coloured border and wooden rod. Standard: plain lokta and red thread', 'h', '150 / 80', None, None),
  ('पुरानो चिनाको पुनर्लेखन, लोक्तामा', 'Restoration of an old chart, on lokta', 'नयाँ लोक्तामा हातले सारेको: विशेष वा सामान्य', 'Copied by hand onto new lokta: premium or standard', 'h', '150 / 90', None, None),
 ]
 WHEN = {'pdf': ('कोड इमेलमा, प्रायः २४ घण्टाभित्र, ढिलोमा २ दिनभित्र', 'Code by email, usually within 24 hours and at the latest within 2 days'),
@@ -39,12 +43,14 @@ WHEN = {'pdf': ('कोड इमेलमा, प्रायः २४ घण�
 nd = str.maketrans('0123456789', '०१२३४५६७८९')
 def comma(n): return f'{n:,}'
 def table(ne):
-    head = ('सेवा', 'तपाईंले के पाउनुहुन्छ', 'कहिले र कसरी', 'क्यानाडा र अन्य', 'नेपाल', 'भारत') if ne else ('Item', 'What you receive', 'When and how', 'Canada and elsewhere', 'Nepal', 'India')
+    head = ('सेवा', 'तपाईंले के पाउनुहुन्छ', 'कहिले र कसरी', 'क्यानाडा', 'अमेरिका र अन्य', 'नेपाल', 'भारत') if ne else ('Item', 'What you receive', 'When and how', 'Canada', 'USA and elsewhere', 'Nepal', 'India')
     rows = []
     for n, e, dn, de, w, cad, npr, inr in P:
+        us = 'US$' + ' / '.join(str(math.ceil(int(v) * USD_PER_CAD - 1e-9)) for v in str(cad).split(' / '))
         a, b, c = f'CA${cad}', f'NPR {comma(npr)}' if npr else '–', f'INR {comma(inr)}' if inr else '–'
+        if ne: us = us.translate(nd)
         if ne: a, b, c = a.translate(nd), b.replace('NPR', 'रु').translate(nd), c.replace('INR', 'भा.रु.').translate(nd)
-        cells = (dn if ne else de, WHEN[w][0 if ne else 1], a, b, c)
+        cells = (dn if ne else de, WHEN[w][0 if ne else 1], a, us, b, c)
         rows.append(f'<tr><th scope="row">{n if ne else e}</th>' + ''.join(f'<td data-label="{h}">{x}</td>' for h, x in zip(head[1:], cells)) + '</tr>')
     return '<div class="table-scroll" tabindex="0" role="region" aria-label="' + ('मूल्य सूची' if ne else 'Price list') + '"><table class="price-table"><thead><tr>' + ''.join(f'<th scope="col">{h}</th>' for h in head) + '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
 

@@ -6,15 +6,22 @@
 export const CHECKOUT = {
   live: false,
   stripe: {patrika: '', milan: '', varsha: ''},   // https://buy.stripe.com/... one Payment Link for each product and price
+  stripeUSD: {patrika: '', milan: '', varsha: ''},   // the same, in US dollars, for the USA and all other countries
   stripeIndia: {patrika: '', milan: '', varsha: ''},   // the same, at the price for India
+  paypalUSD: {patrika: '', milan: '', varsha: ''},
   paypal: {patrika: '', milan: '', varsha: ''},   // https://www.paypal.com/ncp/payment/...
   // Email address for Interac e-Transfer, shown to buyers in Canada only. It works without "live": the money goes from
   // bank to bank and no payment company sits between. Empty = not offered.
   interac: 'lokpokhrel11@yahoo.com'
 };
 // Order in which the ways to pay are offered. A way that is not ready is left out.
-export const PRIORITY = {np: ['bank'], ca: ['interac', 'stripe', 'paypal'], in: ['stripeIndia', 'paypal'], other: ['stripe', 'paypal']};
-// Canada has the same prices as the other countries, but one more way to pay. Only the word 'ca' or 'other' is remembered.
+export const PRIORITY = {np: ['bank'], ca: ['interac', 'stripe', 'paypal'], in: ['stripeIndia', 'paypal'], other: ['stripeUSD', 'paypal']};
+// Canada pays in Canadian dollars; the USA and all countries outside South Asia in US dollars. Every price is set once, in
+// CAD; the US price is that amount at this fixed rate, rounded up to a whole dollar. Change the rate here, and in services.html,
+// en/services.html, index.html, en/index.html and dev/kundali/tools/make_policies.py (products.html).
+export const USD_PER_CAD = 0.70;
+export const dollarPrice = (region, cad) => region === 'ca' ? 'CA$' + cad : 'US$' + Math.ceil(cad * USD_PER_CAD - 1e-9);
+// Only the word 'ca' or 'other' is remembered.
 const FROM = 'kundali-pay-from';
 const CANADA = /^(America\/(Vancouver|Edmonton|Calgary|Regina|Swift_Current|Winnipeg|Toronto|Montreal|Halifax|Moncton|Glace_Bay|St_Johns|Whitehorse|Yellowknife|Iqaluit|Dawson.*|Fort_Nelson|Creston|Inuvik|Thunder_Bay|Rankin_Inlet)|Canada\/.*)$/;
 export function payFrom(region) {
@@ -23,7 +30,7 @@ export function payFrom(region) {
   try { return CANADA.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'ca' : 'other'; } catch (_) { return 'other'; }
 }
 export const setPayFrom = v => { try { localStorage.setItem(FROM, v === 'ca' ? 'ca' : 'other'); } catch (_) {} };
-const HOSTS = {stripe: ['buy.stripe.com'], stripeIndia: ['buy.stripe.com'], paypal: ['www.paypal.com', 'paypal.com']};
+const HOSTS = {stripe: ['buy.stripe.com'], stripeUSD: ['buy.stripe.com'], stripeIndia: ['buy.stripe.com'], paypal: ['www.paypal.com', 'paypal.com'], paypalUSD: ['www.paypal.com', 'paypal.com']};
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', KEY = 'kundali-refs';
 export const isRef = r => /^KK-[A-HJ-NP-Z2-9]{8}$/.test(r);
 const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (_) { return {}; } };
@@ -40,8 +47,8 @@ export function useRef(ref, order) { const all = load(); all[ref] = {order, used
 export function payLink(by, kind, ref) {
   if (!CHECKOUT.live || !isRef(ref)) return null;
   let u; try { u = new URL(CHECKOUT[by]?.[kind] || ''); } catch (_) { return null; }
-  if (u.protocol !== 'https:' || !HOSTS[by].includes(u.hostname)) return null;
+  if (u.protocol !== 'https:' || !HOSTS[by]?.includes(u.hostname)) return null;
   u.search = ''; u.hash = '';
-  if (by !== 'paypal') u.searchParams.set('client_reference_id', ref);
+  if (!by.startsWith('paypal')) u.searchParams.set('client_reference_id', ref);
   return u.href;
 }

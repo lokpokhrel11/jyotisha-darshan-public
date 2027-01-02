@@ -293,3 +293,7 @@ A chart printed from an iPhone in dark mode came out with dark boxes, pale text 
 ## 2027-01-01 · Details stay when asked (2027.01.01-p30)
 
 Leaving for another website and returning lost everything typed. A tick under the chart form and under the matching form, "this is my own phone or computer", now keeps the work in that browser and reopens it at the same place. Unticked, nothing is written, as before (tests/ui/privacy.cjs is unchanged). Unticking or "Clear all details" deletes both the data and the permission. The privacy page says so in Nepali and English. Permanent test: tests/ui/resume.cjs. No number changes.
+
+## 2027-01-02 · Hidden price list: lokta prices and US dollars (2027.01.02-p31)
+
+Paid services stay switched off; nothing here is visible until they are opened. Lokta janmapatrikā: standard CA$80 (six sheets, red thread), premium CA$150 (six sheets, wooden rod) and a new full edition CA$250 (ten sheets, wooden rod). The descriptions now match the printed forms: coloured border on every edition, details written by hand. Canada sees CAD; the USA and all other countries outside South Asia see USD, which is the CAD price at a fixed 0.70, rounded up to a whole dollar (one constant in checkout.js, repeated on the website pages). Nepal and India keep their prices; Bangladesh, Sri Lanka, Pakistan, Bhutan and the Maldives start on the India price. Separate, empty slots for USD checkout links, so a CAD link can never be shown beside a USD price. Permanent test: tests/ui/prices.cjs. No astronomical number changes.

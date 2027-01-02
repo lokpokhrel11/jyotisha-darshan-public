@@ -2,7 +2,7 @@
 // शुभकामना कार्ड: postcards for family occasions, each with a classical Sanskrit verse (source cited),
 // its meaning and a message in Nepali, Hindi or English. The card is drawn on a canvas in the browser;
 // the sample mark is removed with a CA$5 unlock code (JC- orders), after which it downloads as a PNG.
-import {CHECKOUT, payFrom} from './checkout.js';
+import {CHECKOUT, payFrom, dollarPrice} from './checkout.js';
 import {nepalBank} from './nepal-qr.js';
 import {L, lang as pageLang} from './i18n.js';
 
@@ -166,7 +166,8 @@ export function initPostcards(E) {
     updateBuy();
   }
 
-  const priceText = r => r === 'np' ? L('रु २००', 'NPR 200', 'नेपाली रु 200') : r === 'in' ? L('भा.रु. १५०', 'INR 150', '₹150') : L('CA$५', 'CA$5', 'CA$5');
+  const dollars = (r, cad) => { const t = dollarPrice(r, cad); return L(t.replace(/\d/g, d => '०१२३४५६७८९'[d]), t, t); };
+  const priceText = r => r === 'np' ? L('रु २००', 'NPR 200', 'नेपाली रु 200') : r === 'in' ? L('भा.रु. १५०', 'INR 150', '₹150') : dollars(r, 5);
   function updateBuy() {
     const box = byId('cardBuy'), r = region();
     const to = f.elements.to.value.trim(), from = f.elements.from.value.trim();
@@ -184,7 +185,7 @@ export function initPostcards(E) {
       const interac = payFrom(r) === 'ca' && CHECKOUT.interac;
       if (interac) { p(L('क्यानाडाबाट Interac e-Transfer: यो इमेलमा CA$५ पठाउनुहोस्। सन्देशमा अर्डर नम्बर र कोड पठाउने इमेल मात्र लेख्नुहोस्।', 'From Canada, Interac e-Transfer: send CA$5 to this email. In the message, write only the order number and the email where you want the code.', 'कनाडा से Interac e-Transfer: इस ईमेल पर CA$5 भेजें। संदेश में केवल ऑर्डर नंबर और वह ईमेल लिखें जिस पर कोड चाहिए।')); bank(interac); p(L('वा PayPal बाट:', 'Or with PayPal:', 'या PayPal से:')); }
       const a = document.createElement('a'); a.className = 'feature-btn'; a.href = PAYPAL; a.target = '_blank'; a.rel = 'noopener'; a.textContent = L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें'); pay.append(a);
-      p(r === 'in' ? L('भारतबाट: करिब CA$३ पठाउनुहोस् र "Add a note" मा अर्डर नम्बर लेख्नुहोस्।', 'From India: send about CA$3 and write the order number in "Add a note".', 'भारत से: लगभग CA$3 भेजें और "Add a note" में ऑर्डर नंबर लिखें।') : L('CA$५ पठाउनुहोस् र "Add a note" मा अर्डर नम्बर लेख्नुहोस्।', 'Send CA$5 and write the order number in "Add a note".', 'CA$5 भेजें और "Add a note" में ऑर्डर नंबर लिखें।'));
+      p(r === 'in' ? L('भारतबाट: करिब CA$३ पठाउनुहोस् र "Add a note" मा अर्डर नम्बर लेख्नुहोस्।', 'From India: send about CA$3 and write the order number in "Add a note".', 'भारत से: लगभग CA$3 भेजें और "Add a note" में ऑर्डर नंबर लिखें।') : L(dollars(r, 5) + ' पठाउनुहोस् र "Add a note" मा अर्डर नम्बर लेख्नुहोस्।', 'Send ' + dollars(r, 5) + ' and write the order number in "Add a note".', dollars(r, 5) + ' भेजें और "Add a note" में ऑर्डर नंबर लिखें।'));
     }
     const mail = byId('cardMail'); mail.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(L('शुभकामना कार्ड अर्डर ', 'Greeting card order ', 'शुभकामना कार्ड ऑर्डर ') + order);
   }

@@ -4,7 +4,7 @@
 'use strict';
 const H = require('../lib/harness.cjs');
 let bad = 0, n = 0; const ok = (c, t) => { n++; if (!c) bad++; console.log((c ? 'ok   ' : 'FAIL ') + t); };
-const MONEY = /CA\$|C\$|\bCAD\b|\bNPR\b|\bINR\b|₹|रु\.? ?[0-9०-९]|भा\.रु|PayPal|Interac|e-Transfer|Everest|खाता नम्बर|consultation|परामर्श|fees?\b|donat|इच्छाअनुसार|price|मूल्य|order|अर्डर|buy|purchase|package|प्याकेज|licen[cs]e for|🔒/i;
+const MONEY = /CA\$|US\$|C\$|\bCAD\b|\bNPR\b|\bINR\b|₹|रु\.? ?[0-9०-९]|भा\.रु|PayPal|Interac|e-Transfer|Everest|खाता नम्बर|consultation|परामर्श|fees?\b|donat|इच्छाअनुसार|price|मूल्य|order|अर्डर|buy|purchase|package|प्याकेज|licen[cs]e for|🔒/i;
 const BIRTH = {calendar: 'ad', date: '1991-04-17', time: '14:35:00', name: 'परीक्षण', place: 'Pokhara', lat: '28.2096', lon: '83.9856', zone: 'Asia/Kathmandu'};
 (async () => {
   const srv = await H.serve(H.APP_DIR, {asShipped: true}), b = await H.launch();
@@ -39,7 +39,7 @@ const BIRTH = {calendar: 'ad', date: '1991-04-17', time: '14:35:00', name: 'प�
     const {ctx, page: p} = await H.openApp(b, srv.url, 'en');
     for (const id of ['seva', 'lokta', 'cards', 'proInfo', 'svcGrid', 'chartConsult', 'oneQuestion', 'patrikaCard']) { await p.goto('about:blank'); await p.goto(srv.url + '#' + id, {waitUntil: 'networkidle'}); await p.waitForTimeout(300); ok(await p.evaluate(() => document.body.dataset.tab === 'home') && await p.isVisible('#plans'), '#' + id + ' opens the plan'); }
     const mail = await p.getAttribute('#plansMail', 'href'); ok(/^mailto:lokpokhrel11@yahoo\.com\?subject=/.test(mail), 'the plan has a way to write');
-    ok(!/CA\$|NPR|PayPal/.test(await p.textContent('#plans')) && await p.locator('#plans li').count() === 4, 'four plans, no price'); ok(/may carry a fee/.test(await p.textContent('#plans')) && /always be free/.test(await p.textContent('#plans')), 'the plan says individual work may carry a fee and the kundali stays free'); await ctx.close();
+    ok(!/CA\$|US\$|NPR|PayPal/.test(await p.textContent('#plans')) && await p.locator('#plans li').count() === 4, 'four plans, no price'); ok(/may carry a fee/.test(await p.textContent('#plans')) && /always be free/.test(await p.textContent('#plans')), 'the plan says individual work may carry a fee and the kundali stays free'); await ctx.close();
   }
   { // Photo reading is switched off
     for (const lang of ['ne', 'en', 'hi']) { const {ctx, page: p, errors} = await H.openApp(b, srv.url, lang); const out = []; p.on('request', r => { if (!r.url().startsWith(srv.url) && !/^(blob|data):/.test(r.url())) out.push(r.url()); });
@@ -60,7 +60,7 @@ const BIRTH = {calendar: 'ad', date: '1991-04-17', time: '14:35:00', name: 'प�
     await p.click('#tabbar [data-tab=kundali]'); await H.fillForm(p, BIRTH); await H.generate(p); await p.waitForTimeout(300);
     ok(!(await p.isVisible('#nextSteps [data-open-patrika]')), 'no PDF button before a code');
     await p.click('#tabbar [data-tab=more]'); if (!(await p.evaluate(() => document.querySelector('.had-code').open))) await p.click('.had-code summary');
-    await p.click('.had-code .actions button >> nth=0'); await p.waitForSelector('.pj-dialog[open]'); const t = await p.innerText('.pj-dialog[open]'); ok(!/CA\$|PayPal|Interac|price/i.test(t), 'the code window asks for no money');
+    await p.click('.had-code .actions button >> nth=0'); await p.waitForSelector('.pj-dialog[open]'); const t = await p.innerText('.pj-dialog[open]'); ok(!/CA\$|US\$|PayPal|Interac|price/i.test(t), 'the code window asks for no money');
     const crypto = require('crypto'), src = require('fs').readFileSync(H.APP_DIR + '/assets/v2/patrika.js', 'utf8'), key = /'jd-patrika-v1\|' \+ order \+ '\|([0-9a-f]+)'/.exec(src)[1];
     const B = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b32 = (x, k) => { let bits = 0, v = 0, o = ''; for (const c of x) { v = ((v << 8) | c) >>> 0; bits += 8; while (bits >= 5 && o.length < k) { o += B[(v >>> (bits - 5)) & 31]; bits -= 5; v &= (1 << bits) - 1; } } return o; };
     const ref = /KK-[A-Z0-9]{8}/.exec(t)?.[0]; ok(!!ref, 'the window shows its reference');

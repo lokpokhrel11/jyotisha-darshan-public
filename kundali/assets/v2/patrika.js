@@ -3,7 +3,7 @@
 // (Gaṇeśa cover, Jaini headings, maroon and gold border). Built on demand and printed with the browser's
 // print dialog, or turned into a PDF file by pdf-file.js. Nothing is calculated here that the app does not
 // already show: every value comes from the last display() through getPatrika().
-import {CHECKOUT, PRIORITY, payFrom, payLink, refFor, refState, setPayFrom, useRef} from './checkout.js';
+import {CHECKOUT, PRIORITY, payFrom, payLink, refFor, refState, setPayFrom, useRef, dollarPrice} from './checkout.js';
 import {nepalBank} from './nepal-qr.js';
 import {pdfFile} from './pdf-file.js';
 import {searchGotra, gotraPhrase, badText} from './gotras.js';
@@ -675,32 +675,34 @@ export function initPatrika(E) {
   const KEY = 'kundali-patrika-unlocked';
   // Region: Nepal and India pay a local price for the PDF only (no mailed scrolls there yet).
   const REGION_KEY = 'kundali-region';
+  // 'ca' = Canada (CAD), 'other' = the USA and everywhere else (USD). Both are kept as 'other' plus the pay-from choice.
   const region = () => {
-    try { const r = localStorage.getItem(REGION_KEY); if (['np', 'in', 'other'].includes(r)) return r; } catch (_) {}
+    try { const r = localStorage.getItem(REGION_KEY); if (['np', 'in', 'other'].includes(r)) return payFrom(r); } catch (_) {}
     const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) { return ''; } })();
-    return /Kathmandu|Katmandu/.test(tz) ? 'np' : /Kolkata|Calcutta/.test(tz) ? 'in' : 'other';
+    return /Kathmandu|Katmandu/.test(tz) ? 'np' : /Kolkata|Calcutta|Colombo|Dhaka|Dacca|Karachi|Thimphu|Thimbu|Maldives/.test(tz) ? 'in' : payFrom('other');
   };
-  const setRegion = r => { try { localStorage.setItem(REGION_KEY, r); } catch (_) {} applyRegion(); const on = document.querySelector('#tabbar .tab.is-on'); if (on && on.hidden) document.querySelector('#tabbar [data-tab="seva"]')?.click(); };
+  const setRegion = r => { if (r === 'ca' || r === 'other') setPayFrom(r); try { localStorage.setItem(REGION_KEY, r === 'ca' ? 'other' : r); } catch (_) {} applyRegion(); const on = document.querySelector('#tabbar .tab.is-on'); if (on && on.hidden) document.querySelector('#tabbar [data-tab="seva"]')?.click(); };
+  const dollars = (r, cad) => { const t = dollarPrice(r, cad); return L(t.replace(/\d/g, d => '०१२३४५६७८९'[d]), t, t); };
   // The janmapatrikā PDF and the milān report PDF cost the same.
-  const varshaPrice = r => r === 'np' ? L('रु ७००', 'NPR 700', 'नेपाली रु 700') : r === 'in' ? L('भा.रु. ७००', 'INR 700', '₹700') : L('CA$२५', 'CA$25', 'CA$25');
-  const priceText = (r, kind) => kind === 'varsha' ? varshaPrice(r) : r === 'np' ? L('रु ५००', 'NPR 500', 'नेपाली रु 500') : r === 'in' ? L('भा.रु. ५००', 'INR 500', '₹500') : L('CA$२०', 'CA$20', 'CA$20');
+  const varshaPrice = r => r === 'np' ? L('रु ७००', 'NPR 700', 'नेपाली रु 700') : r === 'in' ? L('भा.रु. ७००', 'INR 700', '₹700') : dollars(r, 25);
+  const priceText = (r, kind) => kind === 'varsha' ? varshaPrice(r) : r === 'np' ? L('रु ५००', 'NPR 500', 'नेपाली रु 500') : r === 'in' ? L('भा.रु. ५००', 'INR 500', '₹500') : dollars(r, 20);
   function applyRegion() {
     const r = region();
     document.querySelectorAll('[data-region-picker] [data-region]').forEach(b => { const on = b.dataset.region === r; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('is-on', on); });
-    document.querySelectorAll('[data-region-hide]').forEach(n => { n.hidden = n.dataset.regionHide.split(' ').includes(r); });
+    document.querySelectorAll('[data-region-hide]').forEach(n => { n.hidden = n.dataset.regionHide.split(' ').includes(r === 'ca' ? 'other' : r); });
     document.querySelectorAll('[data-price-pdf]').forEach(n => { n.textContent = priceText(r); });
     document.querySelectorAll('[data-price-milan]').forEach(n => { n.textContent = priceText(r); });
-    document.querySelectorAll('[data-price-lokta]').forEach(n => { n.textContent = L('CA$१५० / CA$८०', 'CA$150 / CA$80', 'CA$150 / CA$80'); });
+    document.querySelectorAll('[data-cad]').forEach(n => { n.textContent = n.dataset.cad.split(' ').map(v => dollars(r, +v)).join(n.dataset.join || ' / '); });
     document.querySelectorAll('[data-price-varsha]').forEach(n => { n.textContent = varshaPrice(r); });
     document.querySelectorAll('[data-price-muhurta]').forEach(n => { n.textContent = muhurtaPrice(r); });
     document.querySelectorAll('[data-price-restore]').forEach(n => { n.textContent = restorePrice(r); });
-    document.querySelectorAll('[data-price-pro-month]').forEach(n => { n.textContent = r === 'np' ? L('महिनाको करिब रु ६७०', 'About NPR 670 a month', 'महीने का लगभग नेपाली रु 670') : r === 'in' ? L('महिनाको करिब भा.रु. ५००', 'About INR 500 a month', 'महीने का लगभग ₹500') : L('महिनाको करिब CA$१७', 'About CA$17 a month', 'महीने का लगभग CA$17'); });
+    document.querySelectorAll('[data-price-pro-month]').forEach(n => { n.textContent = r === 'np' ? L('महिनाको करिब रु ६७०', 'About NPR 670 a month', 'महीने का लगभग नेपाली रु 670') : r === 'in' ? L('महिनाको करिब भा.रु. ५००', 'About INR 500 a month', 'महीने का लगभग ₹500') : L('महिनाको करिब ', 'About ', 'महीने का लगभग ') + dollars(r, 17) + L('', ' a month', ''); });
     document.querySelectorAll('[data-price-pro]').forEach(n => { n.textContent = proPrice(r); });
     document.querySelectorAll('[data-price-pack]').forEach(n => { n.textContent = packPrice(r); });
     document.querySelectorAll('[data-price-review]').forEach(n => { n.textContent = reviewPrice(r); });
     document.querySelectorAll('[data-price-reading]').forEach(n => { n.textContent = readingPrice(r); });
     document.querySelectorAll('[data-price-question]').forEach(n => { n.textContent = questionPrice(r); });
-    document.querySelectorAll('[data-price-card]').forEach(n => { n.textContent = r === 'np' ? L('रु २००', 'NPR 200', 'नेपाली रु 200') : r === 'in' ? L('भा.रु. १५०', 'INR 150', '₹150') : L('CA$५', 'CA$5', 'CA$5'); });
+    document.querySelectorAll('[data-price-card]').forEach(n => { n.textContent = r === 'np' ? L('रु २००', 'NPR 200', 'नेपाली रु 200') : r === 'in' ? L('भा.रु. १५०', 'INR 150', '₹150') : dollars(r, 5); });
     document.querySelectorAll('[data-price-nama]').forEach(n => { n.textContent = namaPrice(r); });
     document.querySelectorAll('[data-price-consult]').forEach(n => { n.textContent = consultPrice(r, n.dataset.priceConsult); });
     orderMails();
@@ -708,19 +710,19 @@ export function initPatrika(E) {
   }
   // Zoom consultation prices by region (Nepal and India pay a local price).
   const consultPrice = (r, min) => min === '45'
-    ? (r === 'np' ? L('रु ३,०००', 'NPR 3,000', 'नेपाली रु 3,000') : r === 'in' ? L('भा.रु. २,०००', 'INR 2,000', '₹2,000') : L('CA$७५', 'CA$75', 'CA$75'))
-    : (r === 'np' ? L('रु ४,०००', 'NPR 4,000', 'नेपाली रु 4,000') : r === 'in' ? L('भा.रु. ३,०००', 'INR 3,000', '₹3,000') : L('CA$१००', 'CA$100', 'CA$100'));
-  const reviewPrice = r => r === 'np' ? L('रु १,५००', 'NPR 1,500', 'नेपाली रु 1,500') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : L('CA$३५', 'CA$35', 'CA$35');
+    ? (r === 'np' ? L('रु ३,०००', 'NPR 3,000', 'नेपाली रु 3,000') : r === 'in' ? L('भा.रु. २,०००', 'INR 2,000', '₹2,000') : dollars(r, 75))
+    : (r === 'np' ? L('रु ४,०००', 'NPR 4,000', 'नेपाली रु 4,000') : r === 'in' ? L('भा.रु. ३,०००', 'INR 3,000', '₹3,000') : dollars(r, 100));
+  const reviewPrice = r => r === 'np' ? L('रु १,५००', 'NPR 1,500', 'नेपाली रु 1,500') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : dollars(r, 35);
   // Written faladeśa: 3 to 4 pages Lok writes himself for one chart, sent by email. Nothing is generated by the app.
-  const readingPrice = r => r === 'np' ? L('रु २,०००', 'NPR 2,000', 'नेपाली रु 2,000') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : L('CA$४५', 'CA$45', 'CA$45');
+  const readingPrice = r => r === 'np' ? L('रु २,०००', 'NPR 2,000', 'नेपाली रु 2,000') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : dollars(r, 45);
   // One question, one short written answer; the fee comes off a consultation booked afterwards.
-  const questionPrice = r => r === 'np' ? L('रु ७००', 'NPR 700', 'नेपाली रु 700') : r === 'in' ? L('भा.रु. ५००', 'INR 500', '₹500') : L('CA$१५', 'CA$15', 'CA$15');
-  const muhurtaPrice = r => r === 'np' ? L('रु २,१००', 'NPR 2,100', 'नेपाली रु 2,100') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : L('CA$५१', 'CA$51', 'CA$51');
-  const restorePrice = r => r === 'np' ? L('रु २,०००', 'NPR 2,000', 'नेपाली रु 2,000') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : L('CA$४५', 'CA$45', 'CA$45');
-  const proPrice = r => (r === 'np' ? L('रु ८,०००', 'NPR 8,000', 'नेपाली रु 8,000') : r === 'in' ? L('भा.रु. ६,०००', 'INR 6,000', '₹6,000') : L('CA$१९९', 'CA$199', 'CA$199')) + L(' / वर्ष', ' / year', ' / वर्ष');
+  const questionPrice = r => r === 'np' ? L('रु ७००', 'NPR 700', 'नेपाली रु 700') : r === 'in' ? L('भा.रु. ५००', 'INR 500', '₹500') : dollars(r, 15);
+  const muhurtaPrice = r => r === 'np' ? L('रु २,१००', 'NPR 2,100', 'नेपाली रु 2,100') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : dollars(r, 51);
+  const restorePrice = r => r === 'np' ? L('रु २,०००', 'NPR 2,000', 'नेपाली रु 2,000') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : dollars(r, 45);
+  const proPrice = r => (r === 'np' ? L('रु ८,०००', 'NPR 8,000', 'नेपाली रु 8,000') : r === 'in' ? L('भा.रु. ६,०००', 'INR 6,000', '₹6,000') : dollars(r, 199)) + L(' / वर्ष', ' / year', ' / वर्ष');
   // Pack of ten PDFs for jyotiṣīs: a fifth of the price of ten janmapatrikā PDFs.
-  const packPrice = r => r === 'np' ? L('रु १,०००', 'NPR 1,000', 'नेपाली रु 1,000') : r === 'in' ? L('भा.रु. १,०००', 'INR 1,000', '₹1,000') : L('CA$४०', 'CA$40', 'CA$40');
-  const namaPrice = r => r === 'np' ? L('रु १,५००', 'NPR 1,500', 'नेपाली रु 1,500') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : L('CA$४०', 'CA$40', 'CA$40');
+  const packPrice = r => r === 'np' ? L('रु १,०००', 'NPR 1,000', 'नेपाली रु 1,000') : r === 'in' ? L('भा.रु. १,०००', 'INR 1,000', '₹1,000') : dollars(r, 40);
+  const namaPrice = r => r === 'np' ? L('रु १,५००', 'NPR 1,500', 'नेपाली रु 1,500') : r === 'in' ? L('भा.रु. १,५००', 'INR 1,500', '₹1,500') : dollars(r, 40);
   // Order and request emails (scrolls, matching documents, consultations), written in the page's language.
   function orderMails() {
     const person = who => [L(who[0] + 'को नाम', who[1] + '\'s name', who[2] + ' का नाम'), L(who[0] + 'को जन्म मिति (वि.सं. वा ई.सं.)', who[1] + '\'s date of birth (AD or BS)', who[2] + ' की जन्म तिथि (ई. या वि.सं.)'),
@@ -736,6 +738,7 @@ export function initPatrika(E) {
     const ask = [L('मुख्य प्रश्न वा विषय', 'Main questions or topics', 'मुख्य प्रश्न या विषय')];
     const KINDS = {
       premium: {what: L('हस्तलिखित लोक्ता जन्मपत्रिका (विशेष संस्करण)', 'the handwritten lokta janmapatrikā (premium edition)', 'नेपाली हस्तनिर्मित लोकता कागज पर हस्तलिखित जन्मपत्रिका (विशेष संस्करण)'), scroll: true},
+      long: {what: L('हस्तलिखित लोक्ता जन्मपत्रिका (विस्तृत संस्करण, १० पाना)', 'the handwritten lokta janmapatrikā (full edition, 10 sheets)', 'नेपाली हस्तनिर्मित लोकता कागज पर हस्तलिखित जन्मपत्रिका (विस्तृत संस्करण, 10 पृष्ठ)'), scroll: true},
       standard: {what: L('हस्तलिखित लोक्ता जन्मपत्रिका (सामान्य संस्करण)', 'the handwritten lokta janmapatrikā (standard edition)', 'नेपाली हस्तनिर्मित लोकता कागज पर हस्तलिखित जन्मपत्रिका (सामान्य संस्करण)'), scroll: true},
       milanPremium: {what: L('हस्तलिखित मिलान पत्र (विशेष, काठको डन्डीमा)', 'the handwritten matching document (premium, on a wooden rod)', 'हस्तलिखित मिलान पत्र (विशेष, लकड़ी के डंडे पर)'), fields: [...groom, ...bride, ...gotra, ...post]},
       milanStandard: {what: L('हस्तलिखित मिलान पत्र (सामान्य)', 'the handwritten matching document (standard)', 'हस्तलिखित मिलान पत्र (सामान्य)'), fields: [...groom, ...bride, ...gotra, ...post]},
@@ -762,9 +765,9 @@ export function initPatrika(E) {
         L('सम्बन्धित व्यक्तिको नाम र जन्म मिति, समय, स्थान', 'Name and date, time and place of birth of the person(s) concerned', 'संबंधित व्यक्ति का नाम और जन्म तिथि, समय, स्थान'), L('अन्य कुरा (बिदा, हल उपलब्धता…)', 'Anything else (holidays, venue dates…)', 'अन्य बातें (छुट्टी, स्थल की उपलब्धता…)')]},
       restoreDigital: {what: L('पुरानो चिनाको डिजिटल पुनर्लेखन (', 'digital restoration of an old chinā (', 'पुरानी चिना का डिजिटल पुनर्लेखन (') + restorePrice(region()) + ')', fields: [
         L('जातकको नाम', 'Name of the person', 'जातक का नाम'), L('चिना कसले र कहिले बनाएको (थाहा भए)', 'Who made the chinā and when (if known)', 'चिना किसने और कब बनाई (पता हो तो)'), L('चिनाको फोटो: सबै पाना यो इमेलमा जोड्नुहोस्', 'Photos of the chinā: attach every page to this email', 'चिना की फ़ोटो: सभी पृष्ठ इस ईमेल में जोड़ें')]},
-      restorePremium: {what: L('पुरानो चिना लोक्तामा हातले पुनर्लेखन (विशेष, CA$१५०)', 'an old chinā rewritten by hand on lokta (premium, CA$150)', 'पुरानी चिना लोकता पर हाथ से पुनर्लेखन (विशेष, CA$150)'), fields: [
+      restorePremium: {what: L('पुरानो चिना लोक्तामा हातले पुनर्लेखन (विशेष, ', 'an old chinā rewritten by hand on lokta (premium, ', 'पुरानी चिना लोकता पर हाथ से पुनर्लेखन (विशेष, ') + dollars(region(), 150) + ')', fields: [
         L('जातकको नाम', 'Name of the person', 'जातक का नाम'), L('चिनाको फोटो: सबै पाना यो इमेलमा जोड्नुहोस्', 'Photos of the chinā: attach every page to this email', 'चिना की फ़ोटो: सभी पृष्ठ इस ईमेल में जोड़ें'), ...post]},
-      restoreStandard: {what: L('पुरानो चिना लोक्तामा हातले पुनर्लेखन (सामान्य, CA$९०)', 'an old chinā rewritten by hand on lokta (standard, CA$90)', 'पुरानी चिना लोकता पर हाथ से पुनर्लेखन (सामान्य, CA$90)'), fields: [
+      restoreStandard: {what: L('पुरानो चिना लोक्तामा हातले पुनर्लेखन (सामान्य, ', 'an old chinā rewritten by hand on lokta (standard, ', 'पुरानी चिना लोकता पर हाथ से पुनर्लेखन (सामान्य, ') + dollars(region(), 90) + ')', fields: [
         L('जातकको नाम', 'Name of the person', 'जातक का नाम'), L('चिनाको फोटो: सबै पाना यो इमेलमा जोड्नुहोस्', 'Photos of the chinā: attach every page to this email', 'चिना की फ़ोटो: सभी पृष्ठ इस ईमेल में जोड़ें'), ...post]},
       pro: {what: L('ज्योतिषीका लागि वार्षिक लाइसेन्स (', 'the yearly licence for jyotiṣīs (', 'ज्योतिषियों के लिए वार्षिक लाइसेंस (') + proPrice(region()) + ')', fields: [
         L('PDF मा छापिने पूरा नाम', 'Full name as it should print on the PDFs', 'PDF पर छपने वाला पूरा नाम'), L('पद वा उपाधि (जस्तै ज्यो., पं., डा.)', 'Title (e.g. Jyo., Pt., Dr.)', 'पद या उपाधि (जैसे ज्यो., पं., डॉ.)'),
@@ -775,7 +778,7 @@ export function initPatrika(E) {
       trial: {what: L('ज्योतिषीका लागि ३ निःशुल्क PDF', 'the 3 free trial PDFs for jyotiṣīs', 'ज्योतिषियों के लिए 3 निःशुल्क PDF'), fields: [
         L('PDF मा छापिने पूरा नाम', 'Full name as it should print on the PDFs', 'PDF पर छपने वाला पूरा नाम'), L('पद वा उपाधि (जस्तै ज्यो., पं., डा.)', 'Title (e.g. Jyo., Pt., Dr.)', 'पद या उपाधि (जैसे ज्यो., पं., डॉ.)'),
         L('नामको तलको पंक्ति (जस्तै ज्योतिषी, काठमाडौँ)', 'Line under the name (e.g. Jyotiṣī, Toronto)', 'नाम के नीचे की पंक्ति (जैसे ज्योतिषी, वाराणसी)'), L('फोन', 'Phone', 'फ़ोन')]},
-      milanBundle: {what: L('६० मिनेट परामर्श र विशेष हस्तलिखित मिलान पत्र (CA$२००)', 'the 60-minute consultation with the premium handwritten matching document (CA$200)', '60 मिनट परामर्श और विशेष हस्तलिखित मिलान पत्र (CA$200)'), fields: [...groom, ...bride, ...gotra, ...zoom, ...post]}};
+      milanBundle: {what: L('६० मिनेट परामर्श र विशेष हस्तलिखित मिलान पत्र (', 'the 60-minute consultation with the premium handwritten matching document (', '60 मिनट परामर्श और विशेष हस्तलिखित मिलान पत्र (') + dollars(region(), 200) + ')', fields: [...groom, ...bride, ...gotra, ...zoom, ...post]}};
     for (const link of document.querySelectorAll('[data-order-mail]')) {
       const k = KINDS[link.dataset.orderMail];
       if (!k) continue;
@@ -1039,8 +1042,8 @@ export function initPatrika(E) {
     const body = el('div', 'pj-order');
     const where = el('label', 'pj-region'); where.append(L('तपाईं कहाँबाट तिर्दै हुनुहुन्छ? ', 'Where are you paying from? ', 'आप कहाँ से भुगतान कर रहे हैं? '));
     const from = payFrom(region());
-    const sel = el('select'); for (const [v, t] of [['np', L('नेपाल', 'Nepal', 'नेपाल')], ['in', L('भारत', 'India', 'भारत')], ['ca', L('क्यानाडा', 'Canada', 'कनाडा')], ['other', L('अन्य देश', 'Other countries', 'अन्य देश')]]) { const o = el('option', null, t + ' (' + priceText(v, kind) + ')'); o.value = v; sel.append(o); }
-    sel.value = from; sel.onchange = () => { const v = sel.value; if (v === 'ca' || v === 'other') setPayFrom(v); setRegion(v === 'ca' ? 'other' : v); openOrder(kind); };
+    const sel = el('select'); for (const [v, t] of [['np', L('नेपाल', 'Nepal', 'नेपाल')], ['in', L('भारत र दक्षिण एसिया', 'India and South Asia', 'भारत और दक्षिण एशिया')], ['ca', L('क्यानाडा', 'Canada', 'कनाडा')], ['other', L('अमेरिका र अन्य देश', 'USA and other countries', 'अमेरिका और अन्य देश')]]) { const o = el('option', null, t + ' (' + priceText(v, kind) + ')'); o.value = v; sel.append(o); }
+    sel.value = from; sel.onchange = () => { const v = sel.value; setRegion(v); openOrder(kind); };
     where.append(sel);
     if (!ok && !spend && !SOON) body.append(where);
     if (ok) {
@@ -1068,8 +1071,8 @@ export function initPatrika(E) {
         interac: () => CHECKOUT.interac && ['Interac e-Transfer',
           el('p', null, L('आफ्नो बैंकको एपबाट यो इमेलमा पठाउनुहोस्:', 'Send it from your bank\'s app to this email:', 'अपने बैंक के ऐप से इस ईमेल पर भेजें:')), el('pre', 'pj-bank', CHECKOUT.interac),
           el('p', null, L('सन्देशमा माथिको नम्बर र कोड पठाउने इमेल मात्र लेख्नुहोस्।', 'In the message, write only the number above and the email where you want the code.', 'संदेश में केवल ऊपर का नंबर और वह ईमेल लिखें जिस पर कोड चाहिए।'))],
-        stripe: () => card('stripe'), stripeIndia: () => card('stripeIndia'),
-        paypal: () => ['PayPal', el('p', null, L(cad + ' पठाउनुहोस्। "Add a note" मा माथिको नम्बर मात्र लेख्नुहोस्।', 'Send ' + cad + '. In "Add a note", write only the number above.', cad + ' भेजें। "Add a note" में केवल ऊपर का नंबर लिखें।')), link((hosted && r === 'other' && payLink('paypal', kind, ref)) || PAYPAL, L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें'))]
+        stripe: () => card('stripe'), stripeUSD: () => card('stripeUSD'), stripeIndia: () => card('stripeIndia'),
+        paypal: () => ['PayPal', el('p', null, L(cad + ' पठाउनुहोस्। "Add a note" मा माथिको नम्बर मात्र लेख्नुहोस्।', 'Send ' + cad + '. In "Add a note", write only the number above.', cad + ' भेजें। "Add a note" में केवल ऊपर का नंबर लिखें।')), link((hosted && payLink(from === 'ca' ? 'paypal' : from === 'other' ? 'paypalUSD' : '', kind, ref)) || PAYPAL, L('PayPal बाट तिर्नुहोस्', 'Pay with PayPal', 'PayPal से भुगतान करें'))]
       };
       s1.append(L('मूल्य ', 'The price is ', 'मूल्य '), el('strong', null, priceText(r, kind)), ref ? L('। तपाईंको भुक्तानी नम्बर: ', '. Your payment reference: ', '। आपका भुगतान नंबर: ') : L('। तपाईंको अर्डर नम्बर: ', '. Your order number: ', '। आपका ऑर्डर नंबर: '), no());
       const ways = PRIORITY[from].map(k => WAYS[k]()).filter(Boolean);
